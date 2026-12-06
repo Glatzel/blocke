@@ -9,22 +9,41 @@ use crate::error::Max7219Error;
 use crate::primitives::{Command, DecodeMode, Intensity, ScanLimit};
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Debug, PartialEq, Eq, Hash)]
-pub struct Max7219<SPI: SpiDevice, const N: usize, const BUF: usize> {
+pub struct Max7219<SPI, const N: usize, const BUF: usize>
+where
+    SPI: SpiDevice,
+{
     device: SPI,
     buffer: [u8; BUF],
     updated: [bool; N],
 }
+
+impl<SPI, const N: usize, const BUF: usize> Max7219<SPI, N, BUF>
+where
+    SPI: SpiDevice,
+{
+    /// Creates a new MAX7219 driver for `N` daisy-chained devices (`BUF` must
+    /// be `2 * N`).
+    pub const fn new(device: SPI) -> Self {
+        Self {
+            device,
+            buffer: [0; BUF],
+            updated: [false; N],
+        }
+    }
+
+    /// Destroys the driver and returns the underlying SPI device.
+    pub fn destroy(self) -> SPI { self.device }
+}
+
+/// Creates a new [`Max7219`] instance for `$count` daisy-chained devices.
 #[macro_export]
 macro_rules! max7219_new {
-    ($device:expr,$count:expr) => {
+    ($device:expr, $count:expr) => {{
         const N: usize = $count;
         const BUF: usize = $count * 2;
-        Max7219 {
-            $device,
-            buffer: [0; N],
-            updated: [false; BUF],
-        }
-    };
+        $crate::Max7219::<_, N, BUF>::new($device)
+    }};
 }
 #[cfg(not(feature = "async"))]
 macro_rules! impl_setter {
@@ -73,6 +92,9 @@ where
         command: Command,
         data: u8,
     ) -> Result<&mut Self, Max7219Error> {
+        if index >= N {
+            return Err(Max7219Error::IndexOutOfBounds { index, bound: N });
+        }
         self.buffer[2 * index] = data;
         self.buffer[2 * index + 1] = command as u8;
 
@@ -211,5 +233,153 @@ where
             character as u8 | ((with_dot as u8) << 7),
         )
         .await
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    extern crate std;
+
+    use std::vec::Vec;
+
+    use embedded_hal::spi::{Error, ErrorKind, ErrorType, Operation};
+
+    use super::*;
+    use crate::SegmentChar;
+
+    #[derive(Debug, Clone, Copy, Eq, PartialEq)]
+    struct MockSpiError(ErrorKind);
+
+    impl Error for MockSpiError {
+        fn kind(&self) -> ErrorKind { self.0 }
+    }
+
+    #[derive(Debug, Default, Eq, PartialEq)]
+    struct MockSpi {
+        writes: Vec<Vec<u8>>,
+        fail_with: Option<ErrorKind>,
+    }
+
+    impl ErrorType for MockSpi {
+        type Error = MockSpiError;
+    }
+
+    #[cfg(not(feature = "async"))]
+    impl embedded_hal::spi::SpiDevice for MockSpi {
+        fn transaction(&mut self, operations: &mut [Operation<'_, u8>]) -> Result<(), Self::Error> {
+            if let Some(kind) = self.fail_with {
+                return Err(MockSpiError(kind));
+            }
+            for op in operations {
+                if let Operation::Write(bytes) = op {
+                    self.writes.push(bytes.to_vec());
+                }
+            }
+            Ok(())
+        }
+    }
+
+    #[cfg(feature = "async")]
+    impl embedded_hal_async::spi::SpiDevice for MockSpi {
+        async fn transaction(
+            &mut self,
+            operations: &mut [Operation<'_, u8>],
+        ) -> Result<(), Self::Error> {
+            if let Some(kind) = self.fail_with {
+                return Err(MockSpiError(kind));
+            }
+            for op in operations {
+                if let Operation::Write(bytes) = op {
+                    self.writes.push(bytes.to_vec());
+                }
+            }
+            Ok(())
+        }
+    }
+
+    #[cfg(feature = "async")]
+    fn block_on<F>(fut: F) -> F::Output
+    where
+        F: core::future::Future,
+    {
+        use core::pin::pin;
+        use core::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
+
+        const VTABLE: RawWakerVTable = RawWakerVTable::new(
+            |_| RawWaker::new(core::ptr::null(), &VTABLE),
+            |_| {},
+            |_| {},
+            |_| {},
+        );
+        let waker = unsafe { Waker::from_raw(RawWaker::new(core::ptr::null(), &VTABLE)) };
+        let mut cx = Context::from_waker(&waker);
+        let mut fut = pin!(fut);
+        loop {
+            if let Poll::Ready(out) = fut.as_mut().poll(&mut cx) {
+                return out;
+            }
+        }
+    }
+
+    #[test]
+    fn segment_char_try_from_valid_and_invalid() {
+        assert_eq!(SegmentChar::try_from('7'), Ok(SegmentChar::Seven));
+        assert_eq!(
+            SegmentChar::try_from('Z'),
+            Err(Max7219Error::InvalidSegmentChar('Z'))
+        );
+    }
+
+    #[cfg(not(feature = "async"))]
+    #[test]
+    fn max7219_sync_commands_bounds_and_flush() {
+        let mut max = max7219_new!(MockSpi::default(), 2);
+        assert_eq!(max.count(), 2);
+
+        // Out-of-bounds must return Err instead of panicking.
+        assert_eq!(
+            max.command(2, Command::Power, 1),
+            Err(Max7219Error::IndexOutOfBounds { index: 2, bound: 2 })
+        );
+        assert_eq!(
+            max.command_checked(2, Command::Power, 1),
+            Err(Max7219Error::IndexOutOfBounds { index: 2, bound: 2 })
+        );
+
+        max.set_intensity_checked(0, Intensity::L8).unwrap();
+        max.set_segment_char_checked(1, 0, SegmentChar::Seven, true)
+            .unwrap();
+        // Writing to index 0 again auto-flushes the buffered frame first.
+        max.set_power_checked(0, true).unwrap();
+        max.write().unwrap();
+
+        let spi = max.destroy();
+        assert_eq!(
+            spi.writes,
+            std::vec![
+                std::vec![0x07, Command::Intensity as u8, 0x87, Command::Digit0 as u8],
+                std::vec![0x01, Command::Power as u8, 0x87, Command::Digit0 as u8],
+            ]
+        );
+    }
+
+    #[cfg(feature = "async")]
+    #[test]
+    fn max7219_async_commands_and_flush() {
+        block_on(async {
+            let mut max = max7219_new!(MockSpi::default(), 1);
+            max.set_intensity_checked(0, Intensity::L4).await.unwrap();
+            max.set_digit_checked(0, 0, 0x55).await.unwrap();
+            max.write().await.unwrap();
+
+            let spi = max.destroy();
+            assert_eq!(
+                spi.writes,
+                std::vec![
+                    std::vec![0x03, Command::Intensity as u8],
+                    std::vec![0x55, Command::Digit0 as u8],
+                ]
+            );
+        });
     }
 }

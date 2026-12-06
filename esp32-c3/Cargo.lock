@@ -1003,7 +1003,6 @@ dependencies = [
  "esp-bootloader-esp-idf",
  "esp-hal",
  "esp-println",
- "heapless 0.9.4",
  "mischief",
  "pain",
  "riscv 0.16.1",

@@ -14,7 +14,6 @@ use esp_hal::gpio::{Event, Input, InputConfig, Level, Output, OutputConfig, Pull
 use esp_hal::i2c::master::{Config, I2c};
 use esp_hal::rtc_cntl::sleep::RtcSleepConfig;
 use esp_hal::{main, rtc_cntl};
-use heapless::String;
 use pain as _;
 esp_bootloader_esp_idf::esp_app_desc!();
 use esp_println as _;
@@ -56,7 +55,8 @@ fn app() -> mischief::Result<()> {
         DisplaySize::Lcd16x2,
         delay,
     );
-    lcd.init().ok();
+    lcd.init()
+        .map_err(|_| mischief::mischief!("Failed to initialize LCD"))?;
 
     //init SHT40
     let mut sht40 = Sht4x::new(i2c_bus::RefCellDevice::new(&i2c_ref_cell));
@@ -70,30 +70,22 @@ fn app() -> mischief::Result<()> {
         .home()
         .map_err(|_| mischief::mischief!("Failed to set the cursor to the home position"))?;
 
-    // variables in loop
-    let mut temperature: f32;
-    let mut humidity: f32;
-    let mut buf_temp: String<16> = String::new();
-    let mut buf_humid: String<16> = String::new();
-
     loop {
         delay.delay_millis(500);
         lcd.set_backlight(true)
-            .map_err(|_| mischief::mischief!("Failed to initialize LCD"))?;
+            .map_err(|_| mischief::mischief!("Failed to enable backlight"))?;
 
         if let Ok(measurement) = sht40.measure(Precision::Low, &mut delay) {
-            temperature = measurement.temperature_celsius().to_num();
-            humidity = measurement.humidity_percent().to_num();
+            let temperature: f32 = measurement.temperature_celsius().to_num();
+            let humidity: f32 = measurement.humidity_percent().to_num();
 
-            buf_temp.clear();
-            buf_humid.clear();
-            write!(buf_temp, "Temp: {temperature:.2}C").map_err(|e| mischief::mischief!("{e}"))?;
-            write!(buf_humid, "Hum:  {humidity:.2}%").map_err(|e| mischief::mischief!("{e}"))?;
-            lcd.write_str(&buf_temp)
+            lcd.set_cursor(0, 0)
+                .map_err(|_| mischief::mischief!("Failed to set cursor to line 1"))?;
+            write!(lcd, "Temp: {temperature:.2}C   ")
                 .map_err(|e| mischief::mischief!("{e}"))?;
             lcd.set_cursor(0, 1)
                 .map_err(|_| mischief::mischief!("Failed to set cursor to line 2"))?;
-            lcd.write_str(&buf_humid)
+            write!(lcd, "Hum:  {humidity:.2}%   ")
                 .map_err(|e| mischief::mischief!("{e}"))?;
         }
 

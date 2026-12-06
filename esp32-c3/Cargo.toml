@@ -34,7 +34,6 @@ esp-hal = {
 }
 esp-hal-smartled = { version = "0.18.0", features = ["esp32c3"] }
 esp-println = { version = "0.18.0", features = ["defmt-espflash", "esp32c3"] }
-heapless = "0.9.4"
 micromath = "2.2.0"
 panic-halt = "1.0.0"
 riscv = "0.16.1"
