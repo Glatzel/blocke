@@ -6,10 +6,10 @@ members = ["./crates/*"]
 edition = "2024"
 
 [workspace.dependencies]
-clerk = { git = "https://github.com/Glatzel/toolbox", tag = "v0.0.38" }
+clerk = { git = "https://github.com/Glatzel/toolbox", tag = "v2026.12.0" }
 driver-i2c-char-lcd = { path = "../driver/crates/driver-i2c-char-lcd" }
 driver-sht4x = { path = "../driver/crates/driver-sht4x" }
-mischief = { git = "https://github.com/Glatzel/toolbox", tag = "v0.0.38" }
+mischief = { git = "https://github.com/Glatzel/toolbox", tag = "v2026.12.0", default-features = false, features = ["macros"] }
 pain = { path = "./crates/pain" }
 
 defmt = "1.2.0"
@@ -34,7 +34,6 @@ esp-hal = {
 }
 esp-hal-smartled = { version = "0.18.0", features = ["esp32c3"] }
 esp-println = { version = "0.18.0", features = ["defmt-espflash", "esp32c3"] }
-heapless = "0.9.4"
 micromath = "2.2.0"
 panic-halt = "1.0.0"
 riscv = "0.16.1"

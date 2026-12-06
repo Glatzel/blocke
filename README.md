@@ -3,5 +3,28 @@
 [![CI](https://github.com/Glatzel/blocke/actions/workflows/ci.yml/badge.svg)](https://github.com/Glatzel/blocke/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/Glatzel/blocke/graph/badge.svg?token=NLTQSALvc9)](https://codecov.io/gh/Glatzel/blocke)
 
-**blocke** is a small experimental playground for embedded systems development.
-It’s designed for quick prototyping, testing ideas, and sharing reusable building blocks for low-level work.
+**blocke** is a playground for embedded systems development in Rust, organized into reusable `no_std` hardware drivers and ESP32-C3 firmware crates.
+
+## Workspaces
+
+| Workspace | Target | Description | Docs |
+| :--- | :--- | :--- | :--- |
+| `driver/` | Host / `no_std` | Reusable `embedded-hal` v1.0 sync & async drivers | [driver/README.md](driver/README.md) |
+| `esp32-c3/` | `riscv32imc-unknown-none-elf` | ESP32-C3 firmware apps and hardware examples | [esp32-c3/README.md](esp32-c3/README.md) |
+
+## Quickstart
+
+Test and lint all drivers on the host:
+
+```bash
+cd driver
+cargo nextest run --workspace
+cargo nextest run --workspace --features async
+```
+
+Build the ESP32-C3 firmware workspace:
+
+```bash
+cd esp32-c3
+cargo build --workspace
+```

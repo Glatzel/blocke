@@ -14,7 +14,7 @@ use esp_hal::gpio::{Event, Input, InputConfig, Level, Output, OutputConfig, Pull
 use esp_hal::i2c::master::{Config, I2c};
 use esp_hal::rtc_cntl::sleep::RtcSleepConfig;
 use esp_hal::{main, rtc_cntl};
-use heapless::String;
+use mischief::{IntoMischief, WrapErr};
 use pain as _;
 esp_bootloader_esp_idf::esp_app_desc!();
 use esp_println as _;
@@ -56,62 +56,66 @@ fn app() -> mischief::Result<()> {
         DisplaySize::Lcd16x2,
         delay,
     );
-    lcd.init().ok();
+    lcd.init()
+        .into_mischief()
+        .wrap_err("Failed to initialize LCD")?;
 
     //init SHT40
     let mut sht40 = Sht4x::new(i2c_bus::RefCellDevice::new(&i2c_ref_cell));
     let _serial = sht40.serial_number(&mut delay);
 
     lcd.write_str("Hello !")
-        .map_err(|_| mischief::mischief!("Failed to print initial message"))?;
+        .into_mischief()
+        .wrap_err("Failed to print initial message")?;
     delay.delay_millis(2000);
     lcd.clear()
-        .map_err(|_| mischief::mischief!("Failed to clear screen"))?
+        .into_mischief()
+        .wrap_err("Failed to clear screen")?
         .home()
-        .map_err(|_| mischief::mischief!("Failed to set the cursor to the home position"))?;
-
-    // variables in loop
-    let mut temperature: f32;
-    let mut humidity: f32;
-    let mut buf_temp: String<16> = String::new();
-    let mut buf_humid: String<16> = String::new();
+        .into_mischief()
+        .wrap_err("Failed to set the cursor to the home position")?;
 
     loop {
         delay.delay_millis(500);
         lcd.set_backlight(true)
-            .map_err(|_| mischief::mischief!("Failed to initialize LCD"))?;
+            .into_mischief()
+            .wrap_err("Failed to enable backlight")?;
 
         if let Ok(measurement) = sht40.measure(Precision::Low, &mut delay) {
-            temperature = measurement.temperature_celsius().to_num();
-            humidity = measurement.humidity_percent().to_num();
+            let temperature: f32 = measurement.temperature_celsius().to_num();
+            let humidity: f32 = measurement.humidity_percent().to_num();
 
-            buf_temp.clear();
-            buf_humid.clear();
-            write!(buf_temp, "Temp: {temperature:.2}C").map_err(|e| mischief::mischief!("{e}"))?;
-            write!(buf_humid, "Hum:  {humidity:.2}%").map_err(|e| mischief::mischief!("{e}"))?;
-            lcd.write_str(&buf_temp)
-                .map_err(|e| mischief::mischief!("{e}"))?;
+            lcd.set_cursor(0, 0)
+                .into_mischief()
+                .wrap_err("Failed to set cursor to line 1")?;
+            write!(lcd, "Temp: {temperature:.2}C   ").map_err(|e| mischief::mischief!("{e}"))?;
             lcd.set_cursor(0, 1)
-                .map_err(|_| mischief::mischief!("Failed to set cursor to line 2"))?;
-            lcd.write_str(&buf_humid)
-                .map_err(|e| mischief::mischief!("{e}"))?;
+                .into_mischief()
+                .wrap_err("Failed to set cursor to line 2")?;
+            write!(lcd, "Hum:  {humidity:.2}%   ").map_err(|e| mischief::mischief!("{e}"))?;
         }
 
         // wait 5s and sleep
         delay.delay_millis(5000);
         lcd.clear()
-            .map_err(|_| mischief::mischief!("Failed to clear screen"))?
+            .into_mischief()
+            .wrap_err("Failed to clear screen")?
             .home()
-            .map_err(|_| mischief::mischief!("Failed to set the cursor to the home position"))?
+            .into_mischief()
+            .wrap_err("Failed to set the cursor to the home position")?
             .write_str("Fall Sleep......")
-            .map_err(|_| mischief::mischief!("Failed to show text"))?;
+            .into_mischief()
+            .wrap_err("Failed to show text")?;
         delay.delay_millis(500);
         lcd.set_backlight(false)
-            .map_err(|_| mischief::mischief!("Failed to disable backlight"))?
+            .into_mischief()
+            .wrap_err("Failed to disable backlight")?
             .clear()
-            .map_err(|_| mischief::mischief!("Failed to clear screen"))?
+            .into_mischief()
+            .wrap_err("Failed to clear screen")?
             .home()
-            .map_err(|_| mischief::mischief!("Failed to set the cursor to the home position"))?;
+            .into_mischief()
+            .wrap_err("Failed to set the cursor to the home position")?;
         rtc.sleep_light(sleep_config);
     }
 }

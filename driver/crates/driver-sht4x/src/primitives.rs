@@ -72,14 +72,15 @@ pub enum Address {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 pub enum HeatingPower {
-    /// Operate the heater at 200 mW.
+    /// Operate the heater at 20 mW.
     Low,
     /// Operate the heater at 110 mW.
     Medium,
-    /// Operate the heater at 20 mW.
+    /// Operate the heater at 200 mW.
     High,
 }
 /// Duration of heating when activating the internal heater.
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 pub enum HeatingDuration {
     /// Operate the heater for 100 ms.
@@ -97,7 +98,7 @@ pub enum Precision {
 /// A measurement from the sensor in SI units.
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub struct Measurement {
-    /// The measurred temperature in degree Celsius (°C).
+    /// The measured temperature in degree Celsius (°C).
     temperature: I16F16,
     /// The measured relative humidity in percent (%).
     humidity: I16F16,
@@ -107,7 +108,7 @@ impl defmt::Format for Measurement {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Measurement {{ {} °C, {} m%}}",
+            "Measurement {{ {} °C, {} % }}",
             self.temperature.to_num::<f32>(),
             self.humidity.to_num::<f32>(),
         );
