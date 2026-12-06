@@ -1,13 +1,13 @@
 #![no_std]
 #![no_main]
 
+use driver_i2c_char_lcd::{CharLcd, DisplaySize};
 use esp_alloc::heap_allocator;
 use esp_hal::delay::Delay;
 use esp_hal::gpio::{Level, Output, OutputConfig};
 use esp_hal::i2c::master::{Config, I2c};
 use esp_hal::main;
 use esp_println as _;
-use i2c_character_display::{CharacterDisplayPCF8574T, LcdDisplayType};
 use mischief::WrapErr;
 use pain as _;
 esp_bootloader_esp_idf::esp_app_desc!();
@@ -31,14 +31,14 @@ fn app() -> mischief::Result<()> {
         .with_scl(peripherals.GPIO1);
 
     // PCF8574T adapter for a single HD44780 controller
-    let mut lcd = CharacterDisplayPCF8574T::new(i2c, LcdDisplayType::Lcd16x2, delay);
+    let mut lcd = CharLcd::new_pcf8574(i2c, DisplaySize::Lcd16x2, delay);
     lcd.init()
         .map_err(|e| mischief::mischief!("{e}"))
         .wrap_err("Error initializing LCD")?;
-    lcd.backlight(true)
+    lcd.set_backlight(true)
         .map_err(|e| mischief::mischief!("{e}"))
         .wrap_err("Error enable backlight.")?
-        .print("Hello World!")
+        .write_str("Hello World!")
         .map_err(|e| mischief::mischief!("{e}"))
         .wrap_err("Error show text.")?;
     loop {
