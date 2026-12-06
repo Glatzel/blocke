@@ -1,15 +1,16 @@
 use embedded_hal::i2c::{Error, ErrorKind};
+use mischief_api::IDiagnosis;
 use sensirion_i2c::i2c;
-use thiserror::Error;
 
 /// Error conditions from accessing SHT4x sensors.
-#[derive(Debug, Clone, Copy, Eq, PartialEq, Error)]
+#[derive(Debug, Clone, Copy, Eq, PartialEq, IDiagnosis)]
+#[diagnosis(display, error)]
 pub enum Sht4xError {
-    #[error("Failed I2C read: {0:?}")]
+    #[diagnosis(description = "Failed I2C read: {0:?}")]
     I2cRead(ErrorKind),
-    #[error("Failed I2C write: {0:?}")]
+    #[diagnosis(description = "Failed I2C write: {0:?}")]
     I2cWrite(ErrorKind),
-    #[error("Failed CRC verification of sensor data.")]
+    #[diagnosis(description = "Failed CRC verification of sensor data.")]
     Crc,
 }
 

@@ -1,6 +1,6 @@
 # SHT4x Driver
 
-`no_std` (no `alloc`) I2C driver for Sensirion SHT40 / SHT41 / SHT45 temperature and relative humidity sensors built on `embedded-hal` v1.0 and `sensirion-i2c`.
+`no_std` (+ `alloc` via `mischief-api`) I2C driver for Sensirion SHT40 / SHT41 / SHT45 temperature and relative humidity sensors built on `embedded-hal` v1.0 and `sensirion-i2c`.
 
 ## Features
 

@@ -8,7 +8,7 @@ use esp_hal::gpio::{Level, Output, OutputConfig};
 use esp_hal::i2c::master::{Config, I2c};
 use esp_hal::main;
 use esp_println as _;
-use mischief::WrapErr;
+use mischief::{IntoMischief, WrapErr};
 use pain as _;
 esp_bootloader_esp_idf::esp_app_desc!();
 
@@ -33,13 +33,13 @@ fn app() -> mischief::Result<()> {
     // PCF8574T adapter for a single HD44780 controller
     let mut lcd = CharLcd::new_pcf8574(i2c, DisplaySize::Lcd16x2, delay);
     lcd.init()
-        .map_err(|e| mischief::mischief!("{e}"))
+        .into_mischief()
         .wrap_err("Error initializing LCD")?;
     lcd.set_backlight(true)
-        .map_err(|e| mischief::mischief!("{e}"))
+        .into_mischief()
         .wrap_err("Error enable backlight.")?
         .write_str("Hello World!")
-        .map_err(|e| mischief::mischief!("{e}"))
+        .into_mischief()
         .wrap_err("Error show text.")?;
     loop {
         riscv::asm::wfi();

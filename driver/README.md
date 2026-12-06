@@ -1,6 +1,6 @@
 # driver
 
-Host-testable `no_std` (no `alloc`) peripheral drivers built on `embedded-hal` v1.0 and `embedded-hal-async` v1.0.
+Host-testable `no_std` (+ `alloc` via `mischief-api`) peripheral drivers built on `embedded-hal` v1.0 and `embedded-hal-async` v1.0.
 
 ## Crates
 

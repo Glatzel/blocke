@@ -1,6 +1,6 @@
 # MAX7219 Driver
 
-`no_std` (no `alloc`) SPI driver for daisy-chained MAX7219 / MAX7221 8-digit 7-segment and 8x8 LED matrix controllers.
+`no_std` (+ `alloc` via `mischief-api`) SPI driver for daisy-chained MAX7219 / MAX7221 8-digit 7-segment and 8x8 LED matrix controllers.
 
 ## Features
 

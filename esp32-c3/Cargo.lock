@@ -37,7 +37,7 @@ checksum = "c0cb6f3d4773a2107b94cbeccaa5b5f0b35a88389b5d522d13d659f64317b22d"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -84,8 +84,8 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "clerk"
-version = "0.0.38"
-source = "git+https://github.com/Glatzel/toolbox?tag=v0.0.38#c90b25e7ed0399785a71e1c6c7621f74e2823698"
+version = "2026.12.0"
+source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.0#5f8e4e8b569f358f2c300d81b93511ee00aae0d8"
 dependencies = [
  "defmt 1.2.0",
 ]
@@ -179,7 +179,7 @@ dependencies = [
  "proc-macro2",
  "quote",
  "strsim",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -201,7 +201,7 @@ checksum = "2ac7135c3ef02b2f7833bbeb1be5ba7f966dcde8a87c6b87f65a778d71a02785"
 dependencies = [
  "darling_core 0.24.1",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -232,7 +232,7 @@ dependencies = [
  "defmt-parser",
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -289,7 +289,7 @@ name = "driver-i2c-char-lcd"
 version = "0.1.0"
 dependencies = [
  "embedded-hal 1.0.0",
- "thiserror",
+ "mischief-api",
 ]
 
 [[package]]
@@ -298,8 +298,8 @@ version = "0.1.0"
 dependencies = [
  "embedded-hal 1.0.0",
  "fixed",
+ "mischief-api",
  "sensirion-i2c",
- "thiserror",
 ]
 
 [[package]]
@@ -1043,7 +1043,7 @@ dependencies = [
  "indoc",
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -1127,19 +1127,38 @@ checksum = "0b8215034f6bc076597465737e237afa33ca92c0f16c76647268a6953a4b7fcf"
 
 [[package]]
 name = "mischief"
-version = "0.0.38"
-source = "git+https://github.com/Glatzel/toolbox?tag=v0.0.38#c90b25e7ed0399785a71e1c6c7621f74e2823698"
+version = "2026.12.0"
+source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.0#5f8e4e8b569f358f2c300d81b93511ee00aae0d8"
 dependencies = [
+ "mischief-api",
+ "mischief-core",
  "mischief-macros",
 ]
 
 [[package]]
-name = "mischief-macros"
-version = "0.0.38"
-source = "git+https://github.com/Glatzel/toolbox?tag=v0.0.38#c90b25e7ed0399785a71e1c6c7621f74e2823698"
+name = "mischief-api"
+version = "2026.12.0"
+source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.0#5f8e4e8b569f358f2c300d81b93511ee00aae0d8"
 dependencies = [
+ "mischief-core",
+ "mischief-macros",
+]
+
+[[package]]
+name = "mischief-core"
+version = "2026.12.0"
+source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.0#5f8e4e8b569f358f2c300d81b93511ee00aae0d8"
+
+[[package]]
+name = "mischief-macros"
+version = "2026.12.0"
+source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.0#5f8e4e8b569f358f2c300d81b93511ee00aae0d8"
+dependencies = [
+ "proc-macro-crate",
+ "proc-macro2",
  "quote",
- "syn 2.0.119",
+ "syn 3.0.10",
+ "toml_edit",
 ]
 
 [[package]]
@@ -1414,7 +1433,7 @@ checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -1540,9 +1559,9 @@ dependencies = [
 
 [[package]]
 name = "syn"
-version = "3.0.9"
+version = "3.0.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
+checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1575,23 +1594,23 @@ checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
 name = "toml_datetime"
-version = "1.1.2+spec-1.1.0"
+version = "1.1.3+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2b86d767906c6c42421dcba507eb9d203e779497710a47782a224bb871653053"
+checksum = "173f25c883cd2176a2d8212155638c0a60d484a9d84546d270866f40f56b6e49"
 dependencies = [
  "serde_core",
 ]
 
 [[package]]
 name = "toml_edit"
-version = "0.25.17+spec-1.1.0"
+version = "0.25.21+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e3641d5bbb5349a79e1020a242d251efbc546ad8048d133958323ce9c40a9c9c"
+checksum = "88497dab46de5bf343ec66b05c251e48c6213f3e9170c70a70a823f7abe886a4"
 dependencies = [
  "indexmap",
  "toml_datetime",
@@ -1601,9 +1620,9 @@ dependencies = [
 
 [[package]]
 name = "toml_parser"
-version = "1.1.5+spec-1.1.0"
+version = "1.1.7+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "baa693a8032d7e1cada7d0041e96126df243179ff061456783ac7f12bda4744c"
+checksum = "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a"
 dependencies = [
  "winnow",
 ]

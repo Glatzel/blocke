@@ -1,6 +1,6 @@
 # I2C Character LCD driver
 
-`no_std` (no `alloc`) driver for HD44780-compatible and native-I2C character LCD displays built on `embedded-hal` v1.0.
+`no_std` (+ `alloc` via `mischief-api`) driver for HD44780-compatible and native-I2C character LCD displays built on `embedded-hal` v1.0.
 
 ## Controller & Adapter Architecture
 

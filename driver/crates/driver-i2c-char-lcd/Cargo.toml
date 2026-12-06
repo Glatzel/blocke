@@ -11,4 +11,4 @@ defmt = ["dep:defmt"]
 defmt = { workspace = true, optional = true }
 embedded-hal.workspace = true
 embedded-hal-async = { workspace = true, optional = true }
-thiserror.workspace = true
+mischief-api.workspace = true

@@ -1,17 +1,18 @@
 use embedded_hal::spi::ErrorKind;
-use thiserror::Error;
+use mischief_api::IDiagnosis;
 
 /// Error conditions from accessing MAX7219 devices.
-#[derive(Debug, Clone, Copy, Eq, PartialEq, Error)]
+#[derive(Debug, Clone, Copy, Eq, PartialEq, IDiagnosis)]
+#[diagnosis(display, error)]
 pub enum Max7219Error {
     /// Underlying SPI write failed.
-    #[error("Failed SPI write: {0:?}")]
+    #[diagnosis(description = "Failed SPI write: {0:?}")]
     SpiWriteError(ErrorKind),
     /// Character cannot be represented on a 7-segment display.
-    #[error("Invalid segment char: {0}")]
+    #[diagnosis(description = "Invalid segment char: {0}")]
     InvalidSegmentChar(char),
     /// Device or digit index is out of bounds.
-    #[error("IndexOutOfBounds: {index} / {bound}")]
+    #[diagnosis(description = "IndexOutOfBounds: {index} / {bound}")]
     IndexOutOfBounds { index: usize, bound: usize },
 }
 

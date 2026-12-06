@@ -6,7 +6,7 @@ Guidance for coding agents working in **blocke**.
 
 This repository contains two independent Cargo workspaces:
 
-- `driver/` — Host-testable `no_std` (no `alloc`) peripheral drivers built on `embedded-hal` v1.0 and `embedded-hal-async` v1.0:
+- `driver/` — Host-testable `no_std` (+ `alloc` via `mischief-api`) peripheral drivers built on `embedded-hal` v1.0 and `embedded-hal-async` v1.0:
   - `driver/crates/driver-i2c-char-lcd` (`driver_i2c_char_lcd`) — I2C character LCD driver (`Pcf8574`, `Pcf8574Dual`, `Mcp23008`, `Aip31068`, `St7032i`).
   - `driver/crates/driver-max7219` (`driver_max7219`) — SPI MAX7219 LED matrix / 7-segment driver.
   - `driver/crates/driver-sht4x` (`driver_sht4x`) — I2C Sensirion SHT4x temperature/humidity sensor driver.
@@ -17,7 +17,7 @@ This repository contains two independent Cargo workspaces:
 
 ## Driver Conventions
 
-- Every driver crate is `#![no_std]` without `alloc`.
+- Every driver crate is `#![no_std]` (using `mischief-api` for `#[derive(IDiagnosis)]` structured diagnostics).
 - Async support is gated behind `#[cfg(feature = "async")]` (mutually exclusive with sync `#[cfg(not(feature = "async"))]`).
 - `defmt` support is gated behind `#[cfg(feature = "defmt")]`. Because `embedded-hal` does not enable `defmt-03` in `driver/Cargo.toml`, error enums wrapping `embedded_hal::*::ErrorKind` must implement `defmt::Format` manually using `defmt::Debug2Format(kind)`.
 - Follow `driver/rustfmt.toml` (`fn_single_line = true`, `group_imports = "StdExternalCrate"`, `imports_granularity = "Module"`).
