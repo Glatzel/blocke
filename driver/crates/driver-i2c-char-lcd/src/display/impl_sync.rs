@@ -247,8 +247,6 @@ where
     D: DelayNs,
 {
     fn write_str(&mut self, s: &str) -> fmt::Result {
-        CharLcd::write_str(self, s)
-            .map(|_| ())
-            .map_err(|_| fmt::Error)
+        Self::write_str(self, s).map(|_| ()).map_err(|_| fmt::Error)
     }
 }

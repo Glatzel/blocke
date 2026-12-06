@@ -62,19 +62,20 @@ impl<I> Mcp23008<I> {
 }
 
 #[cfg(not(feature = "async"))]
-impl<I: I2c> Mcp23008<I> {
+impl<I> Mcp23008<I>
+where
+    I: I2c,
+{
     fn write_reg(&mut self, reg: u8, value: u8) -> Result<(), DisplayError> {
         self.i2c
             .write(self.address, &[reg, value])
             .map_err(|e| DisplayError::I2cWrite(e.kind()))
     }
 
-    fn pulse_nibble<D: DelayNs>(
-        &mut self,
-        nibble: u8,
-        rs: bool,
-        delay: &mut D,
-    ) -> Result<(), DisplayError> {
+    fn pulse_nibble<D>(&mut self, nibble: u8, rs: bool, delay: &mut D) -> Result<(), DisplayError>
+    where
+        D: DelayNs,
+    {
         let base = self.encode_nibble(nibble, rs);
         self.write_reg(REG_GPIO, base | EN)?;
         delay.delay_us(1);
@@ -83,13 +84,16 @@ impl<I: I2c> Mcp23008<I> {
         Ok(())
     }
 
-    fn write_byte_4bit<D: DelayNs>(
+    fn write_byte_4bit<D>(
         &mut self,
         byte: u8,
         rs: bool,
         delay: &mut D,
         post_delay_us: u32,
-    ) -> Result<(), DisplayError> {
+    ) -> Result<(), DisplayError>
+    where
+        D: DelayNs,
+    {
         self.pulse_nibble((byte >> 4) & 0x0F, rs, delay)?;
         self.pulse_nibble(byte & 0x0F, rs, delay)?;
         delay.delay_us(post_delay_us);
@@ -98,7 +102,11 @@ impl<I: I2c> Mcp23008<I> {
 }
 
 #[cfg(not(feature = "async"))]
-impl<I: I2c, D: DelayNs> Transport<D> for Mcp23008<I> {
+impl<I, D> Transport<D> for Mcp23008<I>
+where
+    I: I2c,
+    D: DelayNs,
+{
     fn init_bus(&mut self, rows: u8, delay: &mut D) -> Result<(), DisplayError> {
         self.write_reg(REG_IODIR, 0x00)?;
         self.write_reg(REG_GPIO, self.backlight_bit())?;
@@ -137,7 +145,10 @@ impl<I: I2c, D: DelayNs> Transport<D> for Mcp23008<I> {
 }
 
 #[cfg(not(feature = "async"))]
-impl<I: I2c> Backlight for Mcp23008<I> {
+impl<I> Backlight for Mcp23008<I>
+where
+    I: I2c,
+{
     fn set_backlight(&mut self, on: bool) -> Result<(), DisplayError> {
         self.backlight = on;
         self.write_reg(REG_GPIO, self.backlight_bit())
@@ -145,7 +156,10 @@ impl<I: I2c> Backlight for Mcp23008<I> {
 }
 
 #[cfg(feature = "async")]
-impl<I: I2c> Mcp23008<I> {
+impl<I> Mcp23008<I>
+where
+    I: I2c,
+{
     async fn write_reg(&mut self, reg: u8, value: u8) -> Result<(), DisplayError> {
         self.i2c
             .write(self.address, &[reg, value])
@@ -153,12 +167,15 @@ impl<I: I2c> Mcp23008<I> {
             .map_err(|e| DisplayError::I2cWrite(e.kind()))
     }
 
-    async fn pulse_nibble<D: DelayNs>(
+    async fn pulse_nibble<D>(
         &mut self,
         nibble: u8,
         rs: bool,
         delay: &mut D,
-    ) -> Result<(), DisplayError> {
+    ) -> Result<(), DisplayError>
+    where
+        D: DelayNs,
+    {
         let base = self.encode_nibble(nibble, rs);
         self.write_reg(REG_GPIO, base | EN).await?;
         delay.delay_us(1).await;
@@ -167,13 +184,16 @@ impl<I: I2c> Mcp23008<I> {
         Ok(())
     }
 
-    async fn write_byte_4bit<D: DelayNs>(
+    async fn write_byte_4bit<D>(
         &mut self,
         byte: u8,
         rs: bool,
         delay: &mut D,
         post_delay_us: u32,
-    ) -> Result<(), DisplayError> {
+    ) -> Result<(), DisplayError>
+    where
+        D: DelayNs,
+    {
         self.pulse_nibble((byte >> 4) & 0x0F, rs, delay).await?;
         self.pulse_nibble(byte & 0x0F, rs, delay).await?;
         delay.delay_us(post_delay_us).await;
@@ -182,7 +202,11 @@ impl<I: I2c> Mcp23008<I> {
 }
 
 #[cfg(feature = "async")]
-impl<I: I2c, D: DelayNs> Transport<D> for Mcp23008<I> {
+impl<I, D> Transport<D> for Mcp23008<I>
+where
+    I: I2c,
+    D: DelayNs,
+{
     async fn init_bus(&mut self, rows: u8, delay: &mut D) -> Result<(), DisplayError> {
         self.write_reg(REG_IODIR, 0x00).await?;
         self.write_reg(REG_GPIO, self.backlight_bit()).await?;
@@ -223,7 +247,10 @@ impl<I: I2c, D: DelayNs> Transport<D> for Mcp23008<I> {
 }
 
 #[cfg(feature = "async")]
-impl<I: I2c> Backlight for Mcp23008<I> {
+impl<I> Backlight for Mcp23008<I>
+where
+    I: I2c,
+{
     async fn set_backlight(&mut self, on: bool) -> Result<(), DisplayError> {
         self.backlight = on;
         self.write_reg(REG_GPIO, self.backlight_bit()).await

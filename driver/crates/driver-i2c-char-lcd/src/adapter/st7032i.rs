@@ -98,8 +98,14 @@ impl<I> St7032i<I> {
 }
 
 #[cfg(not(feature = "async"))]
-impl<I: I2c> St7032i<I> {
-    fn send_cmd<D: DelayNs>(&mut self, cmd_byte: u8, delay: &mut D) -> Result<(), DisplayError> {
+impl<I> St7032i<I>
+where
+    I: I2c,
+{
+    fn send_cmd<D>(&mut self, cmd_byte: u8, delay: &mut D) -> Result<(), DisplayError>
+    where
+        D: DelayNs,
+    {
         self.i2c
             .write(self.address, &[CTRL_CMD, cmd_byte])
             .map_err(|e| DisplayError::I2cWrite(e.kind()))?;
@@ -109,7 +115,11 @@ impl<I: I2c> St7032i<I> {
 }
 
 #[cfg(not(feature = "async"))]
-impl<I: I2c, D: DelayNs> Transport<D> for St7032i<I> {
+impl<I, D> Transport<D> for St7032i<I>
+where
+    I: I2c,
+    D: DelayNs,
+{
     fn init_bus(&mut self, rows: u8, delay: &mut D) -> Result<(), DisplayError> {
         if self.config.contrast > 63 {
             return Err(DisplayError::InvalidContrast {
@@ -156,7 +166,11 @@ impl<I: I2c, D: DelayNs> Transport<D> for St7032i<I> {
 }
 
 #[cfg(not(feature = "async"))]
-impl<I: I2c, D: DelayNs> Contrast<D> for St7032i<I> {
+impl<I, D> Contrast<D> for St7032i<I>
+where
+    I: I2c,
+    D: DelayNs,
+{
     fn set_contrast(&mut self, contrast: u8, delay: &mut D) -> Result<(), DisplayError> {
         if contrast > 63 {
             return Err(DisplayError::InvalidContrast { value: contrast });
@@ -170,12 +184,14 @@ impl<I: I2c, D: DelayNs> Contrast<D> for St7032i<I> {
 }
 
 #[cfg(feature = "async")]
-impl<I: I2c> St7032i<I> {
-    async fn send_cmd<D: DelayNs>(
-        &mut self,
-        cmd_byte: u8,
-        delay: &mut D,
-    ) -> Result<(), DisplayError> {
+impl<I> St7032i<I>
+where
+    I: I2c,
+{
+    async fn send_cmd<D>(&mut self, cmd_byte: u8, delay: &mut D) -> Result<(), DisplayError>
+    where
+        D: DelayNs,
+    {
         self.i2c
             .write(self.address, &[CTRL_CMD, cmd_byte])
             .await
@@ -186,7 +202,11 @@ impl<I: I2c> St7032i<I> {
 }
 
 #[cfg(feature = "async")]
-impl<I: I2c, D: DelayNs> Transport<D> for St7032i<I> {
+impl<I, D> Transport<D> for St7032i<I>
+where
+    I: I2c,
+    D: DelayNs,
+{
     async fn init_bus(&mut self, rows: u8, delay: &mut D) -> Result<(), DisplayError> {
         if self.config.contrast > 63 {
             return Err(DisplayError::InvalidContrast {
@@ -235,7 +255,11 @@ impl<I: I2c, D: DelayNs> Transport<D> for St7032i<I> {
 }
 
 #[cfg(feature = "async")]
-impl<I: I2c, D: DelayNs> Contrast<D> for St7032i<I> {
+impl<I, D> Contrast<D> for St7032i<I>
+where
+    I: I2c,
+    D: DelayNs,
+{
     async fn set_contrast(&mut self, contrast: u8, delay: &mut D) -> Result<(), DisplayError> {
         if contrast > 63 {
             return Err(DisplayError::InvalidContrast { value: contrast });

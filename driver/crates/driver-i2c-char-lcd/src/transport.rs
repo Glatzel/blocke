@@ -12,7 +12,10 @@ use crate::primitives::ControllerTarget;
 /// Low-level transport for sending HD44780 commands and data to a display
 /// controller.
 #[cfg(not(feature = "async"))]
-pub trait Transport<D: DelayNs> {
+pub trait Transport<D>
+where
+    D: DelayNs,
+{
     /// Returns `true` if this transport supports dual-controller displays (such
     /// as 40x4).
     fn supports_dual_controller(&self) -> bool { false }
@@ -41,7 +44,10 @@ pub trait Transport<D: DelayNs> {
 /// Low-level transport for sending HD44780 commands and data to a display
 /// controller.
 #[cfg(feature = "async")]
-pub trait Transport<D: DelayNs> {
+pub trait Transport<D>
+where
+    D: DelayNs,
+{
     /// Returns `true` if this transport supports dual-controller displays (such
     /// as 40x4).
     fn supports_dual_controller(&self) -> bool { false }
@@ -87,14 +93,20 @@ pub trait Backlight {
 
 /// Optional software contrast control supported by controllers such as ST7032i.
 #[cfg(not(feature = "async"))]
-pub trait Contrast<D: DelayNs> {
+pub trait Contrast<D>
+where
+    D: DelayNs,
+{
     /// Sets the display contrast level.
     fn set_contrast(&mut self, contrast: u8, delay: &mut D) -> Result<(), DisplayError>;
 }
 
 /// Optional software contrast control supported by controllers such as ST7032i.
 #[cfg(feature = "async")]
-pub trait Contrast<D: DelayNs> {
+pub trait Contrast<D>
+where
+    D: DelayNs,
+{
     /// Sets the display contrast level.
     fn set_contrast(
         &mut self,

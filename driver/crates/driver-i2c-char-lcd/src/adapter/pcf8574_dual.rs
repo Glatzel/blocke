@@ -61,19 +61,25 @@ impl<I> Pcf8574Dual<I> {
 }
 
 #[cfg(not(feature = "async"))]
-impl<I: I2c> Pcf8574Dual<I> {
+impl<I> Pcf8574Dual<I>
+where
+    I: I2c,
+{
     fn write_raw(&mut self, value: u8) -> Result<(), DisplayError> {
         self.i2c
             .write(self.address, &[value])
             .map_err(|e| DisplayError::I2cWrite(e.kind()))
     }
 
-    fn pulse_nibble_en<D: DelayNs>(
+    fn pulse_nibble_en<D>(
         &mut self,
         base: u8,
         en_pin: u8,
         delay: &mut D,
-    ) -> Result<(), DisplayError> {
+    ) -> Result<(), DisplayError>
+    where
+        D: DelayNs,
+    {
         self.write_raw(base | en_pin)?;
         delay.delay_us(1);
         self.write_raw(base)?;
@@ -81,13 +87,16 @@ impl<I: I2c> Pcf8574Dual<I> {
         Ok(())
     }
 
-    fn pulse_nibble<D: DelayNs>(
+    fn pulse_nibble<D>(
         &mut self,
         target: ControllerTarget,
         nibble: u8,
         rs: bool,
         delay: &mut D,
-    ) -> Result<(), DisplayError> {
+    ) -> Result<(), DisplayError>
+    where
+        D: DelayNs,
+    {
         let base = self.encode_nibble(nibble, rs);
         match target {
             ControllerTarget::Primary => self.pulse_nibble_en(base, E1, delay),
@@ -99,14 +108,17 @@ impl<I: I2c> Pcf8574Dual<I> {
         }
     }
 
-    fn write_byte_4bit<D: DelayNs>(
+    fn write_byte_4bit<D>(
         &mut self,
         target: ControllerTarget,
         byte: u8,
         rs: bool,
         delay: &mut D,
         post_delay_us: u32,
-    ) -> Result<(), DisplayError> {
+    ) -> Result<(), DisplayError>
+    where
+        D: DelayNs,
+    {
         self.pulse_nibble(target, (byte >> 4) & 0x0F, rs, delay)?;
         self.pulse_nibble(target, byte & 0x0F, rs, delay)?;
         delay.delay_us(post_delay_us);
@@ -115,7 +127,11 @@ impl<I: I2c> Pcf8574Dual<I> {
 }
 
 #[cfg(not(feature = "async"))]
-impl<I: I2c, D: DelayNs> Transport<D> for Pcf8574Dual<I> {
+impl<I, D> Transport<D> for Pcf8574Dual<I>
+where
+    I: I2c,
+    D: DelayNs,
+{
     fn supports_dual_controller(&self) -> bool { true }
 
     fn init_bus(&mut self, rows: u8, delay: &mut D) -> Result<(), DisplayError> {
@@ -161,7 +177,10 @@ impl<I: I2c, D: DelayNs> Transport<D> for Pcf8574Dual<I> {
 }
 
 #[cfg(not(feature = "async"))]
-impl<I: I2c> Backlight for Pcf8574Dual<I> {
+impl<I> Backlight for Pcf8574Dual<I>
+where
+    I: I2c,
+{
     fn set_backlight(&mut self, on: bool) -> Result<(), DisplayError> {
         self.backlight = on;
         self.write_raw(self.backlight_bit())
@@ -169,7 +188,10 @@ impl<I: I2c> Backlight for Pcf8574Dual<I> {
 }
 
 #[cfg(feature = "async")]
-impl<I: I2c> Pcf8574Dual<I> {
+impl<I> Pcf8574Dual<I>
+where
+    I: I2c,
+{
     async fn write_raw(&mut self, value: u8) -> Result<(), DisplayError> {
         self.i2c
             .write(self.address, &[value])
@@ -177,12 +199,15 @@ impl<I: I2c> Pcf8574Dual<I> {
             .map_err(|e| DisplayError::I2cWrite(e.kind()))
     }
 
-    async fn pulse_nibble_en<D: DelayNs>(
+    async fn pulse_nibble_en<D>(
         &mut self,
         base: u8,
         en_pin: u8,
         delay: &mut D,
-    ) -> Result<(), DisplayError> {
+    ) -> Result<(), DisplayError>
+    where
+        D: DelayNs,
+    {
         self.write_raw(base | en_pin).await?;
         delay.delay_us(1).await;
         self.write_raw(base).await?;
@@ -190,13 +215,16 @@ impl<I: I2c> Pcf8574Dual<I> {
         Ok(())
     }
 
-    async fn pulse_nibble<D: DelayNs>(
+    async fn pulse_nibble<D>(
         &mut self,
         target: ControllerTarget,
         nibble: u8,
         rs: bool,
         delay: &mut D,
-    ) -> Result<(), DisplayError> {
+    ) -> Result<(), DisplayError>
+    where
+        D: DelayNs,
+    {
         let base = self.encode_nibble(nibble, rs);
         match target {
             ControllerTarget::Primary => self.pulse_nibble_en(base, E1, delay).await,
@@ -208,14 +236,17 @@ impl<I: I2c> Pcf8574Dual<I> {
         }
     }
 
-    async fn write_byte_4bit<D: DelayNs>(
+    async fn write_byte_4bit<D>(
         &mut self,
         target: ControllerTarget,
         byte: u8,
         rs: bool,
         delay: &mut D,
         post_delay_us: u32,
-    ) -> Result<(), DisplayError> {
+    ) -> Result<(), DisplayError>
+    where
+        D: DelayNs,
+    {
         self.pulse_nibble(target, (byte >> 4) & 0x0F, rs, delay)
             .await?;
         self.pulse_nibble(target, byte & 0x0F, rs, delay).await?;
@@ -225,7 +256,11 @@ impl<I: I2c> Pcf8574Dual<I> {
 }
 
 #[cfg(feature = "async")]
-impl<I: I2c, D: DelayNs> Transport<D> for Pcf8574Dual<I> {
+impl<I, D> Transport<D> for Pcf8574Dual<I>
+where
+    I: I2c,
+    D: DelayNs,
+{
     fn supports_dual_controller(&self) -> bool { true }
 
     async fn init_bus(&mut self, rows: u8, delay: &mut D) -> Result<(), DisplayError> {
@@ -277,7 +312,10 @@ impl<I: I2c, D: DelayNs> Transport<D> for Pcf8574Dual<I> {
 }
 
 #[cfg(feature = "async")]
-impl<I: I2c> Backlight for Pcf8574Dual<I> {
+impl<I> Backlight for Pcf8574Dual<I>
+where
+    I: I2c,
+{
     async fn set_backlight(&mut self, on: bool) -> Result<(), DisplayError> {
         self.backlight = on;
         self.write_raw(self.backlight_bit()).await

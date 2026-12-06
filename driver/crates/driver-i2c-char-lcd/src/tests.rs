@@ -97,7 +97,10 @@ impl embedded_hal_async::delay::DelayNs for MockDelay {
 }
 
 #[cfg(feature = "async")]
-fn block_on<F: core::future::Future>(fut: F) -> F::Output {
+fn block_on<F>(fut: F) -> F::Output
+where
+    F: core::future::Future,
+{
     use core::pin::pin;
     use core::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
 

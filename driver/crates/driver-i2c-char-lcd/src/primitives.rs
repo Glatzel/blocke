@@ -131,7 +131,7 @@ pub enum ControllerTarget {
 }
 
 /// HD44780 instruction set constants and timing helpers.
-pub(crate) mod cmd {
+pub mod cmd {
     pub const CLEAR_DISPLAY: u8 = 0x01;
     pub const RETURN_HOME: u8 = 0x02;
     pub const ENTRY_MODE_SET: u8 = 0x04;
@@ -147,8 +147,6 @@ pub(crate) mod cmd {
     pub const FUNCTION_SET: u8 = 0x20;
     pub const DATA_8BIT: u8 = 0x10;
     pub const TWO_LINE: u8 = 0x08;
-    #[allow(dead_code)]
-    pub const FONT_5X10: u8 = 0x04;
     pub const SET_CGRAM_ADDR: u8 = 0x40;
     pub const SET_DDRAM_ADDR: u8 = 0x80;
 

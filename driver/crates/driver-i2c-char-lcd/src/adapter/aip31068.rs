@@ -39,7 +39,11 @@ impl<I> Aip31068<I> {
 }
 
 #[cfg(not(feature = "async"))]
-impl<I: I2c, D: DelayNs> Transport<D> for Aip31068<I> {
+impl<I, D> Transport<D> for Aip31068<I>
+where
+    I: I2c,
+    D: DelayNs,
+{
     fn init_bus(&mut self, rows: u8, delay: &mut D) -> Result<(), DisplayError> {
         delay.delay_ms(50);
         let lines = if rows > 1 { cmd::TWO_LINE } else { 0 };
@@ -78,7 +82,11 @@ impl<I: I2c, D: DelayNs> Transport<D> for Aip31068<I> {
 }
 
 #[cfg(feature = "async")]
-impl<I: I2c, D: DelayNs> Transport<D> for Aip31068<I> {
+impl<I, D> Transport<D> for Aip31068<I>
+where
+    I: I2c,
+    D: DelayNs,
+{
     async fn init_bus(&mut self, rows: u8, delay: &mut D) -> Result<(), DisplayError> {
         delay.delay_ms(50).await;
         let lines = if rows > 1 { cmd::TWO_LINE } else { 0 };
