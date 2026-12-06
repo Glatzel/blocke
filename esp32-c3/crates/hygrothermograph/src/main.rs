@@ -4,6 +4,7 @@
 use core::cell::RefCell;
 use core::fmt::Write;
 
+use driver_i2c_char_lcd::{CharLcd, DisplaySize};
 use driver_sht4x::{Precision, Sht4x};
 use embedded_hal_bus::i2c as i2c_bus;
 use esp_alloc as _;
@@ -14,7 +15,6 @@ use esp_hal::i2c::master::{Config, I2c};
 use esp_hal::rtc_cntl::sleep::RtcSleepConfig;
 use esp_hal::{main, rtc_cntl};
 use heapless::String;
-use i2c_character_display::{CharacterDisplayPCF8574T, LcdDisplayType};
 use pain as _;
 esp_bootloader_esp_idf::esp_app_desc!();
 use esp_println as _;
@@ -51,9 +51,9 @@ fn app() -> mischief::Result<()> {
     let sleep_config = RtcSleepConfig::default();
 
     // init lcd1602
-    let mut lcd = CharacterDisplayPCF8574T::new(
+    let mut lcd = CharLcd::new_pcf8574(
         i2c_bus::RefCellDevice::new(&i2c_ref_cell),
-        LcdDisplayType::Lcd16x2,
+        DisplaySize::Lcd16x2,
         delay,
     );
     lcd.init().ok();
@@ -62,7 +62,7 @@ fn app() -> mischief::Result<()> {
     let mut sht40 = Sht4x::new(i2c_bus::RefCellDevice::new(&i2c_ref_cell));
     let _serial = sht40.serial_number(&mut delay);
 
-    lcd.print("Hello !")
+    lcd.write_str("Hello !")
         .map_err(|_| mischief::mischief!("Failed to print initial message"))?;
     delay.delay_millis(2000);
     lcd.clear()
@@ -78,7 +78,7 @@ fn app() -> mischief::Result<()> {
 
     loop {
         delay.delay_millis(500);
-        lcd.backlight(true)
+        lcd.set_backlight(true)
             .map_err(|_| mischief::mischief!("Failed to initialize LCD"))?;
 
         if let Ok(measurement) = sht40.measure(Precision::Low, &mut delay) {
@@ -103,10 +103,10 @@ fn app() -> mischief::Result<()> {
             .map_err(|_| mischief::mischief!("Failed to clear screen"))?
             .home()
             .map_err(|_| mischief::mischief!("Failed to set the cursor to the home position"))?
-            .print("Fall Sleep......")
+            .write_str("Fall Sleep......")
             .map_err(|_| mischief::mischief!("Failed to show text"))?;
         delay.delay_millis(500);
-        lcd.backlight(false)
+        lcd.set_backlight(false)
             .map_err(|_| mischief::mischief!("Failed to disable backlight"))?
             .clear()
             .map_err(|_| mischief::mischief!("Failed to clear screen"))?

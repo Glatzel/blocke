@@ -22,12 +22,6 @@ checksum = "be5eb007b7cacc6c660343e96f650fedf4b5a77512399eb952ca6642cf8d13f7"
 
 [[package]]
 name = "bitfield"
-version = "0.17.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f798d2d157e547aa99aab0967df39edd0b70307312b6f8bd2848e6abe40896e0"
-
-[[package]]
-name = "bitfield"
 version = "0.19.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b45721c9db4c7a20899d05efb7ad9235f50b256e980db30ffb229abf732934c3"
@@ -288,6 +282,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d4b8a88685455ed29a21542a33abd9cb6510b6b129abadabdcef0f4c55bc8f61"
 dependencies = [
  "litrs",
+]
+
+[[package]]
+name = "driver-i2c-char-lcd"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "thiserror",
 ]
 
 [[package]]
@@ -572,7 +574,7 @@ version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "29af83596922b5e0b27aa1498951a6e8e22587b832ca7d1375a8eaaf3f53e5c9"
 dependencies = [
- "bitfield 0.19.5",
+ "bitfield",
  "bytemuck",
  "critical-section",
  "defmt 1.2.0",
@@ -742,13 +744,13 @@ version = "0.1.0"
 dependencies = [
  "clerk",
  "defmt 1.2.0",
+ "driver-i2c-char-lcd",
  "driver-sht4x",
  "esp-alloc",
  "esp-bootloader-esp-idf",
  "esp-hal",
  "esp-hal-smartled",
  "esp-println",
- "i2c-character-display",
  "micromath",
  "mischief",
  "pain",
@@ -994,6 +996,7 @@ dependencies = [
 name = "hygrothermograph"
 version = "0.1.0"
 dependencies = [
+ "driver-i2c-char-lcd",
  "driver-sht4x",
  "embedded-hal-bus",
  "esp-alloc",
@@ -1001,20 +1004,9 @@ dependencies = [
  "esp-hal",
  "esp-println",
  "heapless 0.9.4",
- "i2c-character-display",
  "mischief",
  "pain",
  "riscv 0.16.1",
-]
-
-[[package]]
-name = "i2c-character-display"
-version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6e02551d8468ae998f07ef6d59c78f0c3d0bd6f9938ba0861825d1489642d4eb"
-dependencies = [
- "bitfield 0.17.0",
- "embedded-hal 1.0.0",
 ]
 
 [[package]]

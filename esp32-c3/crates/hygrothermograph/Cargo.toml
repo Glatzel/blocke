@@ -7,6 +7,7 @@ edition.workspace = true
 ignored = ["defmt"]
 
 [dependencies]
+driver-i2c-char-lcd.workspace = true
 driver-sht4x.workspace = true
 embedded-hal-bus.workspace = true
 esp-alloc.workspace = true
@@ -14,7 +15,6 @@ esp-bootloader-esp-idf.workspace = true
 esp-hal.workspace = true
 esp-println.workspace = true
 heapless.workspace = true
-i2c-character-display.workspace = true
 mischief.workspace = true
 pain.workspace = true
 riscv.workspace = true

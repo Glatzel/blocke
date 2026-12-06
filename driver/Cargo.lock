@@ -64,6 +64,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "driver-i2c-char-lcd"
+version = "0.1.0"
+dependencies = [
+ "defmt",
+ "embedded-hal",
+ "embedded-hal-async",
+ "thiserror",
+]
+
+[[package]]
 name = "driver-max7219"
 version = "0.1.0"
 dependencies = [
