@@ -81,12 +81,10 @@ fn app() -> mischief::Result<()> {
 
             lcd.set_cursor(0, 0)
                 .map_err(|_| mischief::mischief!("Failed to set cursor to line 1"))?;
-            write!(lcd, "Temp: {temperature:.2}C   ")
-                .map_err(|e| mischief::mischief!("{e}"))?;
+            write!(lcd, "Temp: {temperature:.2}C   ").map_err(|e| mischief::mischief!("{e}"))?;
             lcd.set_cursor(0, 1)
                 .map_err(|_| mischief::mischief!("Failed to set cursor to line 2"))?;
-            write!(lcd, "Hum:  {humidity:.2}%   ")
-                .map_err(|e| mischief::mischief!("{e}"))?;
+            write!(lcd, "Hum:  {humidity:.2}%   ").map_err(|e| mischief::mischief!("{e}"))?;
         }
 
         // wait 5s and sleep
