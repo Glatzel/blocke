@@ -67,7 +67,7 @@
       "command": "parameters.add",
       "params": {
         "name": "saddle_h",
-        "expression": "3.5 mm"
+        "expression": "9.0 mm"
       }
     },
     {
@@ -75,6 +75,34 @@
       "params": {
         "name": "saddle_r",
         "expression": "19 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "strap_w",
+        "expression": "28 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "strap_h",
+        "expression": "3.2 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "strap_top_z",
+        "expression": "-0.6 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "strap_bridge_t",
+        "expression": "2.0 mm"
       }
     },
     {
@@ -624,12 +652,12 @@
       "command": "sketch.rectangle.rounded",
       "params": {
         "p0": [
-          -19.5,
-          -33
+          -20.5,
+          -31.0
         ],
         "p1": [
-          19.5,
-          33
+          20.5,
+          31.0
         ],
         "radius": "3 mm"
       }
@@ -664,7 +692,7 @@
       "params": {
         "center": [
           0,
-          "saddle_r"
+          "-strap_top_z + strap_h + strap_bridge_t + saddle_r"
         ],
         "radius": "saddle_r"
       }
@@ -688,8 +716,46 @@
     {
       "command": "sketch.create",
       "params": {
+        "plane": "YZ",
+        "offset": "-25 mm",
+        "name": "StrapSlotSketch"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          "-strap_w/2",
+          "strap_top_z - strap_h"
+        ],
+        "p1": [
+          "strap_w/2",
+          "strap_top_z"
+        ],
+        "radius": "1.2 mm"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "StrapSlotSketch",
+        "distance": "50 mm",
+        "operation": "cut",
+        "targets": [
+          "BottomTub"
+        ],
+        "name": "StrapSlotCut"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
         "plane": "XY",
-        "offset": "-4 mm",
+        "offset": "-10 mm",
         "name": "VentSketch"
       }
     },
@@ -711,172 +777,12 @@
       "command": "solid.extrude",
       "params": {
         "sketch": "VentSketch",
-        "distance": "7 mm",
+        "distance": "13 mm",
         "operation": "cut",
         "targets": [
           "BottomTub"
         ],
         "name": "VentCut"
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "plane": "XY",
-        "offset": "1.5 mm",
-        "name": "LugArmSketch"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          "outer_w/2 - 0.5",
-          14.5
-        ],
-        "p1": [
-          "outer_w/2 + 4.5",
-          23.5
-        ],
-        "radius": "1.5 mm"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          "outer_w/2 - 0.5",
-          -23.5
-        ],
-        "p1": [
-          "outer_w/2 + 4.5",
-          -14.5
-        ],
-        "radius": "1.5 mm"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          "-outer_w/2 - 4.5",
-          14.5
-        ],
-        "p1": [
-          "-outer_w/2 + 0.5",
-          23.5
-        ],
-        "radius": "1.5 mm"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          "-outer_w/2 - 4.5",
-          -23.5
-        ],
-        "p1": [
-          "-outer_w/2 + 0.5",
-          -14.5
-        ],
-        "radius": "1.5 mm"
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": "LugArmSketch",
-        "distance": "4.5 mm",
-        "operation": "join",
-        "targets": [
-          "BottomTub"
-        ],
-        "name": "LugArms"
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "plane": "XY",
-        "offset": 0,
-        "name": "LugHookSketch"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          "outer_w/2 + 2.3",
-          14.5
-        ],
-        "p1": [
-          "outer_w/2 + 4.5",
-          23.5
-        ],
-        "radius": "1.0 mm"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          "outer_w/2 + 2.3",
-          -23.5
-        ],
-        "p1": [
-          "outer_w/2 + 4.5",
-          -14.5
-        ],
-        "radius": "1.0 mm"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          "-outer_w/2 - 4.5",
-          14.5
-        ],
-        "p1": [
-          "-outer_w/2 - 2.3",
-          23.5
-        ],
-        "radius": "1.0 mm"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          "-outer_w/2 - 4.5",
-          -23.5
-        ],
-        "p1": [
-          "-outer_w/2 - 2.3",
-          -14.5
-        ],
-        "radius": "1.0 mm"
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": "LugHookSketch",
-        "distance": "1.5 mm",
-        "operation": "join",
-        "targets": [
-          "BottomTub"
-        ],
-        "name": "LugHooks"
       }
     },
     {

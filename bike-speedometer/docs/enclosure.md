@@ -6,7 +6,7 @@ Target: **Portrait stem-mounted (`把立竖向`), rain/splash/wash protection (I
 
 ## Portrait Stem-Mounted Envelope & Stackup
 
-- **Outer body dimensions:** **47.0 mm (W) × 82.0 mm (L) × 20.0 mm (H)** (plus `3.5 mm` concave stem saddle below `Z = 0` and `4.5 mm` side O-ring hook lugs, total envelope `56.0 × 82.0 × 23.5 mm`).
+- **Outer body dimensions:** **47.0 mm (W) × 82.0 mm (L) × 20.0 mm (H)** (plus `9.0 mm` integrated stem saddle below `Z = 0`, total envelope **`47.0 × 82.0 × 29.0 mm`**; flush side walls with no protruding lugs).
 - **Z-Stackup (Top → Bottom, `Z = 0` = bottom floor outer face):**
   1. **Top Bezel (`TopBezel`, `Z = 14.3 .. 20.0 mm`):** `24.2 × 49.0 mm` viewing cutout with `30.4 × 60.4 × 1.6 mm` recessed pocket for a `1.5 mm` clear acrylic / polycarbonate lens bonded with **neutral-cure RTV silicone**.
   2. **2.13" E-Ink Panel (`Z = 15.1 .. 16.3 mm`):** `29.2 × 59.2 mm` (`GDEY0213B74`), rotated `180°` so its FPC wraps cleanly over the `+Y` top edge to `J2`.
@@ -23,16 +23,24 @@ Target: **Portrait stem-mounted (`把立竖向`), rain/splash/wash protection (I
 
 - **Captive button (`ButtonCap`):** Centered on the rear/bottom chin `(0.0, -32.43)` mm directly over `SW1`. Retain inside `TopBezel`'s `Ø 7.4 / Ø 10.0 mm` stepped bore, optionally backed by a thin silicone boot or RTV bead around the flange for IP65 sealing.
 - **USB-C cutout (`J1`):** Slot (`10.6 × 5.2 mm`, `R = 2.6 mm`) through the sheltered `-Y` rear wall at **`X = +10.14 mm, Z = 11.9 mm`**. Seal with a **$0.10 silicone USB-C dust/water plug** while riding.
-- **Barometer vent (`J5`):** `Ø 1.2 mm` pinhole through the bottom floor at **`X = -10.05 mm, Y = -20.62 mm`**. Stick an adhesive **ePTFE waterproof breathable membrane patch** on the inside floor over the pinhole.
+- **Barometer vent (`J5`):** `Ø 1.2 mm` pinhole through the bottom floor at **`X = -10.05 mm, Y = -20.62 mm`**. Stick an adhesive **ePTFE waterproof breathable membrane patch** on the inside floor over the pinhole. Note that `|Y| = 20.62 mm` lies outside the `28.0 mm` strap tunnel (`|Y| <= 14.0 mm`), so the vent exits cleanly into the sheltered rear concave stem arch.
 
 ## Stem Mount (`把立固定`)
 
-- **Concave stem saddle (`R = 19 mm`):** Molded under `BottomTub` (`Z = -3.5 .. 0.0 mm`); line with a `2 mm` stick-on EPDM anti-slip pad.
-- **4× Side hook lugs:** Molded along `±X` flanks at `Y = ±19.0 mm` for crossed EPDM/silicone O-ring straps (zero through-holes into the electronics cavity).
+- **Concave stem saddle (`R = 19 mm`):** Molded under `BottomTub` (`Z = -9.0 .. 0.0 mm`, concave arch `Z = -5.8 .. -9.0 mm`); line with a `2 mm` stick-on EPDM anti-slip pad.
+- **Elastic Velcro strap pass-through tunnel (`魔术贴弹性绑带孔`):** `28.0 mm (W) × 3.2 mm (H)` rounded-rectangle horizontal tunnel (`R = 1.2 mm`, `Y = -14.0 .. +14.0 mm`, `Z = -3.8 .. -0.6 mm`) cutting cleanly through `±X` above the concave arch, with a `2.0 mm` lower arch bridge and a solid `3.1 mm` waterproof floor wall separating the tunnel from the interior battery bay (`Z >= 2.5 mm`). Zero protruding side lugs and zero through-holes into the electronics cavity.
 
 ## JLCPCB 3D Printing Guide
 
-Run the SolidCraft scripts in [enclosure/](../enclosure/) (`*.json`) to regenerate `.step` / `.stl` files into `enclosure/output/` (gitignored):
+SolidCraft Desktop GUI opens binary `.sc` files rather than `.json` scripts (only `.json` command scripts are tracked in Git). Run `solidcraft-cli run` in [enclosure/](../enclosure/) to regenerate local `.sc` project files and `.step` / `.stl` exports into `enclosure/output/` (all gitignored):
+
+```bash
+cd bike-speedometer/enclosure
+solidcraft-cli run bottom_tub.json --save bottom_tub.sc --out output/bottom_tub.step --out output/bottom_tub.stl
+solidcraft-cli run top_bezel.json --save top_bezel.sc --out output/top_bezel.step --out output/top_bezel.stl
+solidcraft-cli run button_cap.json --save button_cap.sc --out output/button_cap.step --out output/button_cap.stl
+solidcraft-cli run assembly.json --save assembly.sc --out output/assembly.step
+```
 
 | Part | Upload File (`enclosure/output/`) | Recommended JLCPCB Material | Notes |
 | :--- | :--- | :--- | :--- |
