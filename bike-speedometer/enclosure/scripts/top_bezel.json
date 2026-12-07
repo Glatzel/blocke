@@ -1,0 +1,70 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "outer_w", "expression": "47 mm"}},
+    {"command": "parameters.add", "params": {"name": "outer_l", "expression": "82 mm"}},
+    {"command": "parameters.add", "params": {"name": "corner_r", "expression": "4.5 mm"}},
+    {"command": "parameters.add", "params": {"name": "tub_h", "expression": "15.5 mm"}},
+    {"command": "parameters.add", "params": {"name": "bezel_h", "expression": "4.5 mm"}},
+    {"command": "parameters.add", "params": {"name": "lip_h", "expression": "1.2 mm"}},
+    {"command": "parameters.add", "params": {"name": "screw_x", "expression": "19.8 mm"}},
+    {"command": "parameters.add", "params": {"name": "screw_y", "expression": "36.5 mm"}},
+    {"command": "parameters.add", "params": {"name": "btn_y", "expression": "-32.43 mm"}},
+
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "tub_h", "name": "CoverBaseSketch"}},
+    {"command": "sketch.rectangle.rounded", "params": {"p0": ["-outer_w/2", "-outer_l/2"], "p1": ["outer_w/2", "outer_l/2"], "radius": "corner_r"}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"sketch": "CoverBaseSketch", "distance": "bezel_h", "body_name": "TopBezel", "name": "CoverExtrude"}},
+
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "tub_h", "name": "PocketInnerSketch"}},
+    {"command": "sketch.rectangle.rounded", "params": {"p0": [-15.8, -28.5], "p1": [15.8, 35.5], "radius": "2.0 mm"}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"sketch": "PocketInnerSketch", "distance": "1.3 mm", "operation": "cut", "targets": ["TopBezel"], "name": "EinkClearanceCut"}},
+
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "tub_h - lip_h", "name": "SkirtSketch"}},
+    {"command": "sketch.rectangle.rounded", "params": {"p0": [-21.8, -39.3], "p1": [21.8, 39.3], "radius": "2.8 mm"}},
+    {"command": "sketch.rectangle.rounded", "params": {"p0": [-20.6, -38.1], "p1": [20.6, 38.1], "radius": "2.0 mm"}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"sketch": "SkirtSketch", "distance": "lip_h", "operation": "join", "targets": ["TopBezel"], "name": "SkirtExtrude"}},
+
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "tub_h - lip_h", "name": "TopBossPadSketch"}},
+    {"command": "sketch.circle.center", "params": {"center": ["screw_x", "screw_y"], "radius": "2.7 mm"}},
+    {"command": "sketch.circle.center", "params": {"center": ["-screw_x", "screw_y"], "radius": "2.7 mm"}},
+    {"command": "sketch.circle.center", "params": {"center": ["screw_x", "-screw_y"], "radius": "2.7 mm"}},
+    {"command": "sketch.circle.center", "params": {"center": ["-screw_x", "-screw_y"], "radius": "2.7 mm"}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"sketch": "TopBossPadSketch", "distance": "lip_h", "operation": "join", "targets": ["TopBezel"], "name": "TopBossPads"}},
+
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "tub_h - lip_h", "name": "PilotHoleSketch"}},
+    {"command": "sketch.circle.center", "params": {"center": ["screw_x", "screw_y"], "radius": "0.9 mm"}},
+    {"command": "sketch.circle.center", "params": {"center": ["-screw_x", "screw_y"], "radius": "0.9 mm"}},
+    {"command": "sketch.circle.center", "params": {"center": ["screw_x", "-screw_y"], "radius": "0.9 mm"}},
+    {"command": "sketch.circle.center", "params": {"center": ["-screw_x", "-screw_y"], "radius": "0.9 mm"}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"sketch": "PilotHoleSketch", "distance": "4.4 mm", "operation": "cut", "targets": ["TopBezel"], "name": "PilotHoleCut"}},
+
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "tub_h", "name": "ViewWinSketch"}},
+    {"command": "sketch.rectangle.rounded", "params": {"p0": [-12.1, -23.5], "p1": [12.1, 25.5], "radius": "1.0 mm"}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"sketch": "ViewWinSketch", "distance": "bezel_h", "operation": "cut", "targets": ["TopBezel"], "name": "ViewWinCut"}},
+
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "tub_h + bezel_h", "name": "LensPocketSketch"}},
+    {"command": "sketch.rectangle.rounded", "params": {"p0": [-15.2, -28.1], "p1": [15.2, 32.3], "radius": "1.5 mm"}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"sketch": "LensPocketSketch", "distance": "1.6 mm", "direction": "negative", "operation": "cut", "targets": ["TopBezel"], "name": "LensPocketCut"}},
+
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "tub_h", "name": "BtnThruSketch"}},
+    {"command": "sketch.circle.center", "params": {"center": [0, "btn_y"], "radius": "3.7 mm"}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"sketch": "BtnThruSketch", "distance": "bezel_h", "operation": "cut", "targets": ["TopBezel"], "name": "BtnThruCut"}},
+
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "tub_h", "name": "BtnFlangeSketch"}},
+    {"command": "sketch.circle.center", "params": {"center": [0, "btn_y"], "radius": "5.0 mm"}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"sketch": "BtnFlangeSketch", "distance": "2.0 mm", "operation": "cut", "targets": ["TopBezel"], "name": "BtnFlangeCut"}},
+
+    {"command": "solid.fillet", "params": {"edges": [[23.5, 0, 20.0]], "radius": 1.2, "body": "TopBezel", "name": "TopRimFillet"}},
+
+    {"command": "appearance.assign", "params": {"bodies": ["TopBezel"], "color": "#1f2328"}},
+    {"command": "body.print_face", "params": {"body": "TopBezel", "point": [0, -39, 20]}}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "btn_y", "expression": "-32.43 mm"}},
+    {"command": "parameters.add", "params": {"name": "flange_z", "expression": "16.6 mm"}},
+    {"command": "parameters.add", "params": {"name": "flange_h", "expression": "1.2 mm"}},
+    {"command": "parameters.add", "params": {"name": "stem_h", "expression": "3.2 mm"}},
+
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "flange_z", "name": "FlangeSketch"}},
+    {"command": "sketch.circle.center", "params": {"center": [0, "btn_y"], "radius": "4.6 mm"}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"sketch": "FlangeSketch", "distance": "flange_h", "body_name": "ButtonCap", "name": "FlangeExtrude"}},
+
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "flange_z + flange_h", "name": "StemSketch"}},
+    {"command": "sketch.circle.center", "params": {"center": [0, "btn_y"], "radius": "3.4 mm"}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"sketch": "StemSketch", "distance": "stem_h", "operation": "join", "targets": ["ButtonCap"], "name": "StemExtrude"}},
+
+    {"command": "solid.fillet", "params": {"edges": [[3.4, -32.43, 21.0]], "radius": 0.6, "body": "ButtonCap", "name": "BtnTopFillet"}},
+
+    {"command": "appearance.assign", "params": {"bodies": ["ButtonCap"], "color": "#e05a2b"}},
+    {"command": "body.print_face", "params": {"body": "ButtonCap", "point": [0, -32.43, 16.6]}}
+  ]
+}

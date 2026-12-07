@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kicad": {
+      "command": "uv",
+      "args": ["tool", "run", "kicad-mcp-kipy"]
+    }
+  }
+}
