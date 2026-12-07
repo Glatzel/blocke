@@ -248,19 +248,19 @@
     },
     {
       "name": "flange_z",
-      "expr": "16.6 mm",
+      "expr": "16.9 mm",
       "unit": "mm",
       "model": false
     },
     {
       "name": "flange_h",
-      "expr": "1.2 mm",
+      "expr": "1.0 mm",
       "unit": "mm",
       "model": false
     },
     {
       "name": "stem_h",
-      "expr": "3.2 mm",
+      "expr": "3.1 mm",
       "unit": "mm",
       "model": false
     }
@@ -3782,32 +3782,32 @@
           },
           {
             "id": "p5",
-            "pos": [-13.8, -28.5],
+            "pos": [-13.8, -27.8],
             "fixed": false
           },
           {
             "id": "p6",
-            "pos": [-15.8, -26.5],
+            "pos": [-15.8, -25.8],
             "fixed": false
           },
           {
             "id": "a1.center",
-            "pos": [-13.8, -26.5],
+            "pos": [-13.8, -25.8],
             "fixed": false
           },
           {
             "id": "p7",
-            "pos": [13.8, -28.5],
+            "pos": [13.8, -27.8],
             "fixed": false
           },
           {
             "id": "p8",
-            "pos": [15.8, -26.5],
+            "pos": [15.8, -25.8],
             "fixed": false
           },
           {
             "id": "a2.center",
-            "pos": [13.8, -26.5],
+            "pos": [13.8, -25.8],
             "fixed": false
           },
           {
@@ -3842,7 +3842,7 @@
           },
           {
             "id": "p13",
-            "pos": [0.0, 3.5],
+            "pos": [0.0, 3.8499999999999996],
             "fixed": false
           }
         ],
@@ -4037,7 +4037,7 @@
         "type": "all"
       },
       "extent": {
-        "distance": "1.3 mm",
+        "distance": "1.0 mm",
         "convention": "total_distance",
         "direction": "positive"
       },
@@ -5537,7 +5537,7 @@
             "id": "c1",
             "type": "circle",
             "c": 1,
-            "r": 5.0,
+            "r": 4.5,
             "construction": false
           }
         ],
@@ -5561,7 +5561,7 @@
         "type": "all"
       },
       "extent": {
-        "distance": "2.0 mm",
+        "distance": "2.7 mm",
         "convention": "total_distance",
         "direction": "positive"
       },
@@ -5572,10 +5572,80 @@
     },
     {
       "id": 45,
-      "name": "TopRimFillet",
+      "name": "BtnMembraneSketch",
       "suppressed": false,
       "param_names": [
         "d59"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "tub_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -32.43],
+            "fixed": true,
+            "exprs": {
+              "y": "btn_y"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 5.4,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "c": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 46,
+      "name": "BtnMembraneCut",
+      "suppressed": false,
+      "param_names": [
+        "d60"
+      ],
+      "type": "extrude",
+      "sketch": 45,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "1.4 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "TopBezel"
+      ]
+    },
+    {
+      "id": 47,
+      "name": "TopRimFillet",
+      "suppressed": false,
+      "param_names": [
+        "d61"
       ],
       "edge_refs": [
         {
@@ -5596,11 +5666,11 @@
       "turn": "auto"
     },
     {
-      "id": 46,
+      "id": 48,
       "name": "ViewWinFillet",
       "suppressed": false,
       "param_names": [
-        "d60"
+        "d62"
       ],
       "edge_refs": [
         {
@@ -5621,11 +5691,11 @@
       "turn": "auto"
     },
     {
-      "id": 47,
+      "id": 49,
       "name": "BtnRimFillet",
       "suppressed": false,
       "param_names": [
-        "d61"
+        "d63"
       ],
       "edge_refs": [
         {
@@ -5646,11 +5716,11 @@
       "turn": "auto"
     },
     {
-      "id": 48,
+      "id": 50,
       "name": "FlangeSketch",
       "suppressed": false,
       "param_names": [
-        "d62"
+        "d64"
       ],
       "type": "sketch",
       "plane": {
@@ -5682,7 +5752,7 @@
             "id": "c1",
             "type": "circle",
             "c": 1,
-            "r": 4.6,
+            "r": 4.2,
             "construction": false
           }
         ],
@@ -5694,7 +5764,7 @@
       }
     },
     {
-      "id": 49,
+      "id": 51,
       "name": "FlangeExtrude",
       "suppressed": false,
       "body_names": [
@@ -5704,10 +5774,10 @@
         "ButtonCap"
       ],
       "param_names": [
-        "d63"
+        "d65"
       ],
       "type": "extrude",
-      "sketch": 48,
+      "sketch": 50,
       "profiles": {
         "type": "all"
       },
@@ -5719,11 +5789,11 @@
       "operation": "new_body"
     },
     {
-      "id": 50,
+      "id": 52,
       "name": "StemSketch",
       "suppressed": false,
       "param_names": [
-        "d64"
+        "d66"
       ],
       "type": "sketch",
       "plane": {
@@ -5767,14 +5837,14 @@
       }
     },
     {
-      "id": 51,
+      "id": 53,
       "name": "StemExtrude",
       "suppressed": false,
       "param_names": [
-        "d65"
+        "d67"
       ],
       "type": "extrude",
-      "sketch": 50,
+      "sketch": 52,
       "profiles": {
         "type": "all"
       },
@@ -5789,21 +5859,21 @@
       ]
     },
     {
-      "id": 52,
+      "id": 54,
       "name": "BtnTopFillet",
       "suppressed": false,
       "param_names": [
-        "d66"
+        "d68"
       ],
       "edge_refs": [
         {
           "dir": [0.0, 0.0, 1.0],
-          "min": [-4.6, -37.03000000000001, 16.599999999999998],
-          "max": [4.6, -27.829999999999995, 21.000000000000004]
+          "min": [-4.2, -36.63, 16.899999999999995],
+          "max": [4.2, -28.23, 21.000000000000004]
         }
       ],
       "edge_names": [
-        "F51:side:c1|F51:top"
+        "F53:side:c1|F53:top"
       ],
       "type": "fillet",
       "edges": [
@@ -5814,36 +5884,36 @@
       "turn": "auto"
     },
     {
-      "id": 53,
+      "id": 55,
       "name": "BtnRootFillet",
       "suppressed": false,
       "param_names": [
-        "d67"
+        "d69"
       ],
       "edge_refs": [
         {
           "dir": [0.0, 0.0, 1.0],
-          "min": [-4.6, -37.03000000000001, 16.599999999999998],
-          "max": [4.6, -27.829999999999995, 21.0]
+          "min": [-4.2, -36.63, 16.899999999999995],
+          "max": [4.2, -28.23, 21.00000000000001]
         }
       ],
       "edge_names": [
-        "F49:top|F51:side:c1"
+        "F51:top|F53:side:c1"
       ],
       "type": "fillet",
       "edges": [
-        [3.4, -32.43, 17.8]
+        [3.4, -32.43, 17.9]
       ],
       "radius": "0.4",
       "body": "ButtonCap",
       "turn": "auto"
     },
     {
-      "id": 54,
+      "id": 56,
       "name": "PcbRefSketch",
       "suppressed": false,
       "param_names": [
-        "d68"
+        "d70"
       ],
       "type": "sketch",
       "plane": {
@@ -6007,7 +6077,7 @@
       }
     },
     {
-      "id": 55,
+      "id": 57,
       "name": "PcbRefExtrude",
       "suppressed": false,
       "body_names": [
@@ -6017,10 +6087,10 @@
         "PCB_Ref"
       ],
       "param_names": [
-        "d69"
+        "d71"
       ],
       "type": "extrude",
-      "sketch": 54,
+      "sketch": 56,
       "profiles": {
         "type": "curves",
         "loops": [
@@ -6060,11 +6130,11 @@
       "operation": "new_body"
     },
     {
-      "id": 56,
+      "id": 58,
       "name": "EinkRefSketch",
       "suppressed": false,
       "param_names": [
-        "d70"
+        "d72"
       ],
       "type": "sketch",
       "plane": {
@@ -6163,7 +6233,7 @@
       }
     },
     {
-      "id": 57,
+      "id": 59,
       "name": "EinkRefExtrude",
       "suppressed": false,
       "body_names": [
@@ -6173,10 +6243,10 @@
         "EInk_Ref"
       ],
       "param_names": [
-        "d71"
+        "d73"
       ],
       "type": "extrude",
-      "sketch": 56,
+      "sketch": 58,
       "profiles": {
         "type": "all"
       },
@@ -6188,49 +6258,86 @@
       "operation": "new_body"
     },
     {
-      "id": 68,
+      "id": 60,
+      "name": "MembraneRefSketch",
+      "suppressed": false,
+      "param_names": [
+        "d74"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "16.6 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -32.43],
+            "fixed": true,
+            "exprs": {
+              "y": "btn_y"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 5.25,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "c": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 61,
+      "name": "MembraneRefExtrude",
+      "suppressed": false,
+      "body_names": [
+        "SiliconeMembrane_Ref"
+      ],
+      "requested_body_names": [
+        "SiliconeMembrane_Ref"
+      ],
+      "param_names": [
+        "d75"
+      ],
+      "type": "extrude",
+      "sketch": 60,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "0.3 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 74,
       "name": "BodyTransfer1",
-      "suppressed": false,
-      "component": 58,
-      "type": "body_transfer",
-      "bodies": [
-        "BottomTub"
-      ],
-      "from": 0,
-      "to": 58,
-      "transform": [
-        [1.0, 0.0, 0.0, 0.0],
-        [0.0, 1.0, 0.0, 0.0],
-        [0.0, 0.0, 1.0, 0.0],
-        [0.0, 0.0, 0.0, 1.0]
-      ]
-    },
-    {
-      "id": 69,
-      "name": "BodyTransfer2",
-      "suppressed": false,
-      "component": 60,
-      "type": "body_transfer",
-      "bodies": [
-        "PCB_Ref"
-      ],
-      "from": 0,
-      "to": 60,
-      "transform": [
-        [1.0, 0.0, 0.0, 0.0],
-        [0.0, 1.0, 0.0, 0.0],
-        [0.0, 0.0, 1.0, 0.0],
-        [0.0, 0.0, 0.0, 1.0]
-      ]
-    },
-    {
-      "id": 70,
-      "name": "BodyTransfer3",
       "suppressed": false,
       "component": 62,
       "type": "body_transfer",
       "bodies": [
-        "EInk_Ref"
+        "BottomTub"
       ],
       "from": 0,
       "to": 62,
@@ -6242,13 +6349,13 @@
       ]
     },
     {
-      "id": 71,
-      "name": "BodyTransfer4",
+      "id": 75,
+      "name": "BodyTransfer2",
       "suppressed": false,
       "component": 64,
       "type": "body_transfer",
       "bodies": [
-        "TopBezel"
+        "PCB_Ref"
       ],
       "from": 0,
       "to": 64,
@@ -6260,13 +6367,13 @@
       ]
     },
     {
-      "id": 72,
-      "name": "BodyTransfer5",
+      "id": 76,
+      "name": "BodyTransfer3",
       "suppressed": false,
       "component": 66,
       "type": "body_transfer",
       "bodies": [
-        "ButtonCap"
+        "EInk_Ref"
       ],
       "from": 0,
       "to": 66,
@@ -6276,46 +6383,106 @@
         [0.0, 0.0, 1.0, 0.0],
         [0.0, 0.0, 0.0, 1.0]
       ]
+    },
+    {
+      "id": 77,
+      "name": "BodyTransfer4",
+      "suppressed": false,
+      "component": 68,
+      "type": "body_transfer",
+      "bodies": [
+        "SiliconeMembrane_Ref"
+      ],
+      "from": 0,
+      "to": 68,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 78,
+      "name": "BodyTransfer5",
+      "suppressed": false,
+      "component": 70,
+      "type": "body_transfer",
+      "bodies": [
+        "ButtonCap"
+      ],
+      "from": 0,
+      "to": 70,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 79,
+      "name": "BodyTransfer6",
+      "suppressed": false,
+      "component": 72,
+      "type": "body_transfer",
+      "bodies": [
+        "TopBezel"
+      ],
+      "from": 0,
+      "to": 72,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
     }
   ],
-  "next_id": 74,
+  "next_id": 81,
   "components": [
     {
-      "id": 58,
+      "id": 62,
       "identification_color_index": 0,
       "name": "BottomTub",
       "parent": 0
     },
     {
-      "id": 60,
+      "id": 64,
       "identification_color_index": 1,
       "name": "PCB_Ref",
       "parent": 0
     },
     {
-      "id": 62,
+      "id": 66,
       "identification_color_index": 2,
       "name": "EInk_Ref",
       "parent": 0
     },
     {
-      "id": 64,
+      "id": 68,
       "identification_color_index": 3,
-      "name": "TopBezel",
+      "name": "SiliconeMembrane_Ref",
       "parent": 0
     },
     {
-      "id": 66,
+      "id": 70,
       "identification_color_index": 4,
       "name": "ButtonCap",
       "parent": 0
+    },
+    {
+      "id": 72,
+      "identification_color_index": 5,
+      "name": "TopBezel",
+      "parent": 0
     }
   ],
-  "next_component_color_index": 5,
+  "next_component_color_index": 6,
   "occurrences": [
     {
-      "id": 59,
-      "component": 58,
+      "id": 63,
+      "component": 62,
       "parent": 0,
       "name": "BottomTub:1",
       "transform": [
@@ -6327,36 +6494,10 @@
       "grounded": true
     },
     {
-      "id": 61,
-      "component": 60,
-      "parent": 0,
-      "name": "PCB_Ref:1",
-      "transform": [
-        [1.0, 0.0, 0.0, 0.0],
-        [0.0, 1.0, 0.0, 0.0],
-        [0.0, 0.0, 1.0, 0.0],
-        [0.0, 0.0, 0.0, 1.0]
-      ],
-      "grounded": false
-    },
-    {
-      "id": 63,
-      "component": 62,
-      "parent": 0,
-      "name": "EInk_Ref:1",
-      "transform": [
-        [1.0, 0.0, 0.0, 0.0],
-        [0.0, 1.0, 0.0, 0.0],
-        [0.0, 0.0, 1.0, 0.0],
-        [0.0, 0.0, 0.0, 1.0]
-      ],
-      "grounded": false
-    },
-    {
       "id": 65,
       "component": 64,
       "parent": 0,
-      "name": "TopBezel:1",
+      "name": "PCB_Ref:1",
       "transform": [
         [1.0, 0.0, 0.0, 0.0],
         [0.0, 1.0, 0.0, 0.0],
@@ -6369,7 +6510,46 @@
       "id": 67,
       "component": 66,
       "parent": 0,
+      "name": "EInk_Ref:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 69,
+      "component": 68,
+      "parent": 0,
+      "name": "SiliconeMembrane_Ref:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 71,
+      "component": 70,
+      "parent": 0,
       "name": "ButtonCap:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 73,
+      "component": 72,
+      "parent": 0,
+      "name": "TopBezel:1",
       "transform": [
         [1.0, 0.0, 0.0, 0.0],
         [0.0, 1.0, 0.0, 0.0],
@@ -6382,27 +6562,31 @@
   "assembly": {
     "exploded": [
       {
-        "id": 73,
+        "id": 80,
         "name": "Exploded View",
         "moves": [
           [
-            59,
+            63,
             [0.0, 0.0, 0.0]
           ],
           [
-            61,
+            65,
             [0.0, 0.0, 14.0]
           ],
           [
-            63,
+            67,
             [0.0, 0.0, 26.0]
           ],
           [
-            65,
-            [0.0, 0.0, 40.0]
+            69,
+            [0.0, 0.0, 34.0]
           ],
           [
-            67,
+            71,
+            [0.0, 0.0, 42.0]
+          ],
+          [
+            73,
             [0.0, 0.0, 56.0]
           ]
         ]
@@ -6429,6 +6613,11 @@
       "PCB_Ref": {
         "name": "Custom",
         "color": [46, 125, 50],
+        "opacity": 1.0
+      },
+      "SiliconeMembrane_Ref": {
+        "name": "Custom",
+        "color": [56, 189, 248],
         "opacity": 1.0
       },
       "TopBezel": {

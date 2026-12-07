@@ -458,32 +458,32 @@
           },
           {
             "id": "p5",
-            "pos": [-13.8, -28.5],
+            "pos": [-13.8, -27.8],
             "fixed": false
           },
           {
             "id": "p6",
-            "pos": [-15.8, -26.5],
+            "pos": [-15.8, -25.8],
             "fixed": false
           },
           {
             "id": "a1.center",
-            "pos": [-13.8, -26.5],
+            "pos": [-13.8, -25.8],
             "fixed": false
           },
           {
             "id": "p7",
-            "pos": [13.8, -28.5],
+            "pos": [13.8, -27.8],
             "fixed": false
           },
           {
             "id": "p8",
-            "pos": [15.8, -26.5],
+            "pos": [15.8, -25.8],
             "fixed": false
           },
           {
             "id": "a2.center",
-            "pos": [13.8, -26.5],
+            "pos": [13.8, -25.8],
             "fixed": false
           },
           {
@@ -518,7 +518,7 @@
           },
           {
             "id": "p13",
-            "pos": [0.0, 3.5],
+            "pos": [0.0, 3.8499999999999996],
             "fixed": false
           }
         ],
@@ -713,7 +713,7 @@
         "type": "all"
       },
       "extent": {
-        "distance": "1.3 mm",
+        "distance": "1.0 mm",
         "convention": "total_distance",
         "direction": "positive"
       },
@@ -2213,7 +2213,7 @@
             "id": "c1",
             "type": "circle",
             "c": 1,
-            "r": 5.0,
+            "r": 4.5,
             "construction": false
           }
         ],
@@ -2237,7 +2237,7 @@
         "type": "all"
       },
       "extent": {
-        "distance": "2.0 mm",
+        "distance": "2.7 mm",
         "convention": "total_distance",
         "direction": "positive"
       },
@@ -2248,10 +2248,80 @@
     },
     {
       "id": 19,
-      "name": "TopRimFillet",
+      "name": "BtnMembraneSketch",
       "suppressed": false,
       "param_names": [
         "d25"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "tub_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -32.43],
+            "fixed": true,
+            "exprs": {
+              "y": "btn_y"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 5.4,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "c": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 20,
+      "name": "BtnMembraneCut",
+      "suppressed": false,
+      "param_names": [
+        "d26"
+      ],
+      "type": "extrude",
+      "sketch": 19,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "1.4 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "TopBezel"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "TopRimFillet",
+      "suppressed": false,
+      "param_names": [
+        "d27"
       ],
       "edge_refs": [
         {
@@ -2272,11 +2342,11 @@
       "turn": "auto"
     },
     {
-      "id": 20,
+      "id": 22,
       "name": "ViewWinFillet",
       "suppressed": false,
       "param_names": [
-        "d26"
+        "d28"
       ],
       "edge_refs": [
         {
@@ -2297,11 +2367,11 @@
       "turn": "auto"
     },
     {
-      "id": 21,
+      "id": 23,
       "name": "BtnRimFillet",
       "suppressed": false,
       "param_names": [
-        "d27"
+        "d29"
       ],
       "edge_refs": [
         {
@@ -2322,7 +2392,7 @@
       "turn": "auto"
     }
   ],
-  "next_id": 22,
+  "next_id": 24,
   "next_component_color_index": 0,
   "print_faces": {
     "TopBezel": {

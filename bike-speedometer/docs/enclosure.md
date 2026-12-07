@@ -15,14 +15,14 @@ Target: **Portrait stem-mounted (`把立竖向`), rain/splash/wash protection (I
 
 ## Shell, Closure & Perimeter Seal
 
-- **Two-part housing:** [bottom_tub.json](../enclosure/bottom_tub.json) + [top_bezel.json](../enclosure/top_bezel.json) + captive [button_cap.json](../enclosure/button_cap.json) (combined in [assembly.json](../enclosure/assembly.json), which includes a native **`Exploded View`** separating all 5 stackup layers vertically along `+Z`—switch between `Exploded View` and `None`/Assembled in SolidCraft).
+- **Two-part housing:** [bottom_tub.json](../enclosure/bottom_tub.json) + [top_bezel.json](../enclosure/top_bezel.json) + captive rigid [button_cap.json](../enclosure/button_cap.json) (combined in [assembly.json](../enclosure/assembly.json), which includes a 6-layer native **`Exploded View`** separating `BottomTub`, `PCB_Ref`, `EInk_Ref`, `SiliconeMembrane_Ref`, `ButtonCap`, and `TopBezel` vertically along `+Z`—switch between `Exploded View` and `None`/Assembled in SolidCraft).
 - **Ergonomic & print-friendly fillets:** `TopBezel` features an `R 2.2 mm` outer top rim fillet, `R 0.5 mm` viewing cutout fillet, and `R 0.6 mm` button bore lead-in; `ButtonCap` has an `R 1.0 mm` domed top and `R 0.4 mm` stem root fillet; `BottomTub` has an `R 1.0 mm` bottom outer perimeter fillet, `R 0.3 mm` stem-arch edge fillet, `R 0.8 mm` anti-chafe strap tunnel rim fillets, and `R 0.5 mm` USB-C port lead-in.
 - **Bottom-up screw closure:** **4× `M2.0 × 14 mm` stainless screws** inserted from the 4 flush bottom corner counterbores (`(±19.8, ±36.5)` mm, `Z = -9.0 .. +2.5 mm`) thread into `4.4 mm` deep blind pilot holes (`Ø 1.8 mm`) in `TopBezel`, keeping the top face completely screw-free for waterproofing.
 - **Perimeter lap joint:** `BottomTub` has a `1.4 mm` outer step lip (`Z = 14.3 .. 15.5 mm`) mating with `TopBezel`'s `1.2 mm` inner skirt (`0.3 mm` radial assembly clearance). Apply a thin bead of **neutral-cure RTV silicone** or printed TPU gasket inside the step channel before tightening.
 
 ## Single Button, USB-C & Barometer Vent
 
-- **Captive button (`ButtonCap`):** Centered on the rear/bottom chin `(0.0, -32.43)` mm directly over `SW1`. Retain inside `TopBezel`'s `Ø 7.4 / Ø 10.0 mm` stepped bore, optionally backed by a thin silicone boot or RTV bead around the flange for IP65 sealing.
+- **Captive rigid button + continuous silicone membrane (`ButtonCap`, IP67):** Centered on the rear/bottom chin `(0.0, -32.43)` mm directly over `SW1` (`Z = 16.6 mm`). Insert the rigid 3D-printed `ButtonCap` (`Ø 6.8 mm` stem, `Ø 8.4 × 1.0 mm` flange) from inside `TopBezel` into the `Ø 7.4 / Ø 9.0 mm` stepped bore (`Z = 16.9 .. 18.2 mm`, `0.3 mm` radial and axial play). Then bond a **`Ø 10.5 mm × 0.3 mm` soft silicone sheet disc** (Shore 30A–50A) continuously `360°` onto `TopBezel`'s unbroken `Ø 9.0 .. Ø 10.8 mm` sealing shelf at `Z = 16.9 mm` using **neutral-cure RTV silicone** (704/705), completely sealing the opening behind the button while transmitting crisp tactile clicks to `SW1`.
 - **USB-C cutout (`J1`):** Slot (`10.6 × 5.2 mm`, `R = 2.6 mm`) through the sheltered `-Y` rear wall at **`X = +10.14 mm, Z = 11.9 mm`**. Seal with a **$0.10 silicone USB-C dust/water plug** while riding.
 - **Barometer vent (`J5`):** `Ø 1.2 mm` pressure-equalization pinhole through the bottom floor at **`X = -10.05 mm, Y = -20.62 mm`** so the `J5` barometer measures ambient air pressure accurately for altitude/climb tracking. Stick an adhesive **ePTFE waterproof breathable membrane patch** on the inside floor over the pinhole. Because `|Y| = 20.62 mm` lies outside the `28.0 mm` strap tunnel (`|Y| <= 14.0 mm`), the vent exits cleanly into the sheltered rear concave stem arch.
 
@@ -47,7 +47,7 @@ solidcraft-cli run --in assembly.json --out output/assembly.step
 | :--- | :--- | :--- | :--- |
 | Bottom Tub | `bottom_tub.step` (or `.stl`) | **MJF PA12** (Black Nylon) or **SLA 8001/9000R** | `PA12` is toughest for stem straps & self-tapping `M2.0` screws |
 | Top Bezel | `top_bezel.step` (or `.stl`) | **MJF PA12** (Black Nylon) or **SLA 8001/9000R** | Print face set to flat top (`Z = 20 mm`) |
-| Button Cap | `button_cap.step` (or `.stl`) | **MJF PA12** or **SLA** (or **TPU** if available) | Captive flange `Ø 9.2 mm`, stem `Ø 6.8 mm` |
+| Button Cap | `button_cap.step` (or `.stl`) | **MJF PA12** or **SLA** | Rigid cap: `Ø 8.4 mm` flange, `Ø 6.8 mm` stem (sealed behind by `Ø 10.5 × 0.3 mm` silicone disc) |
 
 ## PCB Conformal Coating
 

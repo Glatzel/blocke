@@ -46,7 +46,7 @@ Target budget: **~$10–$14 USD per unit** (DIY, soldering-iron friendly using `
 | **Battery** | 1S 3.7 V LiPo 600–800 mAh (`≤ 6 × 25 × 40 mm`) with built-in PCM & JST-PH 2.0 2P plug | ~$2.00 | Must include PCM; verify polarity against `J3` (`Pin 1 = VBAT+`, `Pin 2 = GND-`) before plugging in |
 | **Fasteners** | 4× `M2.0 × 14 mm` stainless screws (`head Ø ≤ 4.0 mm`) + 4× `M2.0 × 4–5 mm` stainless screws | ~$0.50 | Closure screws (`M2.0 × 14`) + PCB-to-standoff screws (`M2.0 × 4–5`, `ID 1.8 mm`) |
 | **Stem Mounting** | Elastic Velcro strap (`width ≤ 25 mm`, `thickness ≤ 2.5 mm`) + 2 mm adhesive EPDM anti-slip pad | ~$0.80 | Passes through `28.0 × 3.2 mm` bottom tunnel; EPDM pad lines `R 19 mm` stem arch |
-| **Window & Waterproofing** | `30.0 × 60.0 × 1.5 mm` clear acrylic/PC lens (`R 1.5 mm` corners), neutral-cure RTV silicone (704/705), `Ø 5–8 mm` ePTFE vent sticker, USB-C silicone plug, optional conformal coating | ~$1.50 | See [enclosure.md](enclosure.md) |
+| **Window & Waterproofing** | `30.0 × 60.0 × 1.5 mm` clear acrylic/PC lens (`R 1.5 mm` corners), `0.3 mm` soft silicone sheet (Shore 30A–50A, cut to `Ø 10.5 mm` button seal disc), neutral-cure RTV silicone (704/705), `Ø 5–8 mm` ePTFE vent sticker, USB-C silicone plug, optional conformal coating | ~$1.50 | See [enclosure.md](enclosure.md) |
 
 ## Power Budget & Runtime Estimate
 
