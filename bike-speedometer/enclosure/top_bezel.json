@@ -2267,12 +2267,62 @@
       "edges": [
         [23.5, 0.0, 20.0]
       ],
-      "radius": "1.2",
+      "radius": "2.2",
+      "body": "TopBezel",
+      "turn": "auto"
+    },
+    {
+      "id": 20,
+      "name": "ViewWinFillet",
+      "suppressed": false,
+      "param_names": [
+        "d26"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 1.0, 0.0],
+          "min": [-23.5, -41.0, 14.299999999999999],
+          "max": [23.5, 41.0, 20.000000000000004]
+        }
+      ],
+      "edge_names": [
+        "F12:side:l2|F14:bottom"
+      ],
+      "type": "fillet",
+      "edges": [
+        [12.1, 0.0, 18.4]
+      ],
+      "radius": "0.5",
+      "body": "TopBezel",
+      "turn": "auto"
+    },
+    {
+      "id": 21,
+      "name": "BtnRimFillet",
+      "suppressed": false,
+      "param_names": [
+        "d27"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-23.5, -41.0, 14.299999999999999],
+          "max": [23.5, 41.0, 20.000000000000004]
+        }
+      ],
+      "edge_names": [
+        "F16:side:c1|F2:top"
+      ],
+      "type": "fillet",
+      "edges": [
+        [3.7, -32.43, 20.0]
+      ],
+      "radius": "0.6",
       "body": "TopBezel",
       "turn": "auto"
     }
   ],
-  "next_id": 20,
+  "next_id": 22,
   "next_component_color_index": 0,
   "print_faces": {
     "TopBezel": {

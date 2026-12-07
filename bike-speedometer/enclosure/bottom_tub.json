@@ -3234,9 +3234,130 @@
       "targets": [
         "BottomTub"
       ]
+    },
+    {
+      "id": 23,
+      "name": "BottomOuterFillet",
+      "suppressed": false,
+      "param_names": [
+        "d31"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 1.0, 0.0],
+          "min": [-23.5, -41.00000000000001, -9.000000000000004],
+          "max": [23.5, 41.0, 15.500000000000002]
+        },
+        {
+          "dir": [0.0, -1.0, 0.0],
+          "min": [-23.5, -41.00000000000001, -9.000000000000004],
+          "max": [23.5, 41.0, 15.500000000000002]
+        }
+      ],
+      "edge_names": [
+        "F2:side:l2|F2:start#[F12:side:c1,F12:side:c3,F2:side:a2,F2:side:a3,F2:side:l2]",
+        "F2:side:l4|F2:start#[F12:side:c2,F12:side:c4,F2:side:a1,F2:side:a4,F2:side:l4]"
+      ],
+      "type": "fillet",
+      "edges": [
+        [23.5, 0.0, -9.0],
+        [-23.5, 0.0, -9.0]
+      ],
+      "radius": "1",
+      "body": "BottomTub",
+      "turn": "auto"
+    },
+    {
+      "id": 24,
+      "name": "ArchEdgeFillet",
+      "suppressed": false,
+      "param_names": [
+        "d32"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 1.0, 0.0],
+          "min": [-23.500000000000007, -41.00000000000001, -9.000000000000004],
+          "max": [23.5, 41.00000000000001, 15.500000000000002]
+        },
+        {
+          "dir": [0.0, 1.0, 0.0],
+          "min": [-23.500000000000007, -41.00000000000001, -9.000000000000004],
+          "max": [23.5, 41.00000000000001, 15.500000000000002]
+        }
+      ],
+      "edge_names": [
+        "F18:side:c1|F2:start#[F12:side:c1,F12:side:c3,F2:side:a2,F2:side:a3,F2:side:l2]",
+        "F18:side:c1|F2:start#[F12:side:c2,F12:side:c4,F2:side:a1,F2:side:a4,F2:side:l4]~2"
+      ],
+      "type": "fillet",
+      "edges": [
+        [10.553, 0.0, -9.0],
+        [-10.553, 0.0, -9.0]
+      ],
+      "radius": "0.3",
+      "body": "BottomTub",
+      "turn": "auto"
+    },
+    {
+      "id": 25,
+      "name": "StrapSlotFillet",
+      "suppressed": false,
+      "param_names": [
+        "d33"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, -1.0, 0.0],
+          "min": [-23.500000000000007, -41.000000000000014, -9.000000000000004],
+          "max": [23.5, 41.00000000000001, 15.500000000000002]
+        },
+        {
+          "dir": [0.0, 1.0, 0.0],
+          "min": [-23.500000000000007, -41.000000000000014, -9.000000000000004],
+          "max": [23.5, 41.00000000000001, 15.500000000000002]
+        }
+      ],
+      "edge_names": [
+        "F20:side:l3|F2:side:l2",
+        "F20:side:l3|F2:side:l4"
+      ],
+      "type": "fillet",
+      "edges": [
+        [23.5, 0.0, -0.6],
+        [-23.5, 0.0, -0.6]
+      ],
+      "radius": "0.8",
+      "body": "BottomTub",
+      "turn": "auto"
+    },
+    {
+      "id": 26,
+      "name": "UsbcRimFillet",
+      "suppressed": false,
+      "param_names": [
+        "d34"
+      ],
+      "edge_refs": [
+        {
+          "dir": [-1.0, 0.0, 0.0],
+          "min": [-23.500000000000007, -41.000000000000014, -9.000000000000004],
+          "max": [23.500000000000004, 41.00000000000001, 15.500000000000002]
+        }
+      ],
+      "edge_names": [
+        "F16:side:l1|F2:side:l1"
+      ],
+      "type": "fillet",
+      "edges": [
+        [10.14, -41.0, 14.5]
+      ],
+      "radius": "0.5",
+      "body": "BottomTub",
+      "turn": "auto"
     }
   ],
-  "next_id": 23,
+  "next_id": 27,
   "next_component_color_index": 0,
   "print_faces": {
     "BottomTub": {

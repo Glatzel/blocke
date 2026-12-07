@@ -211,20 +211,8 @@
       "model": false
     },
     {
-      "name": "d32",
+      "name": "d36",
       "expr": "corner_r",
-      "unit": "mm",
-      "model": true
-    },
-    {
-      "name": "d35",
-      "expr": "2.0 mm",
-      "unit": "mm",
-      "model": true
-    },
-    {
-      "name": "d38",
-      "expr": "2.8 mm",
       "unit": "mm",
       "model": true
     },
@@ -235,13 +223,25 @@
       "model": true
     },
     {
-      "name": "d46",
+      "name": "d42",
+      "expr": "2.8 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d43",
+      "expr": "2.0 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d50",
       "expr": "1.0 mm",
       "unit": "mm",
       "model": true
     },
     {
-      "name": "d49",
+      "name": "d53",
       "expr": "1.5 mm",
       "unit": "mm",
       "model": true
@@ -3303,10 +3303,131 @@
     },
     {
       "id": 23,
-      "name": "CoverBaseSketch",
+      "name": "BottomOuterFillet",
       "suppressed": false,
       "param_names": [
         "d31"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 1.0, 0.0],
+          "min": [-23.5, -41.00000000000001, -9.000000000000004],
+          "max": [23.5, 41.0, 15.500000000000002]
+        },
+        {
+          "dir": [0.0, -1.0, 0.0],
+          "min": [-23.5, -41.00000000000001, -9.000000000000004],
+          "max": [23.5, 41.0, 15.500000000000002]
+        }
+      ],
+      "edge_names": [
+        "F2:side:l2|F2:start#[F12:side:c1,F12:side:c3,F2:side:a2,F2:side:a3,F2:side:l2]",
+        "F2:side:l4|F2:start#[F12:side:c2,F12:side:c4,F2:side:a1,F2:side:a4,F2:side:l4]"
+      ],
+      "type": "fillet",
+      "edges": [
+        [23.5, 0.0, -9.0],
+        [-23.5, 0.0, -9.0]
+      ],
+      "radius": "1",
+      "body": "BottomTub",
+      "turn": "auto"
+    },
+    {
+      "id": 24,
+      "name": "ArchEdgeFillet",
+      "suppressed": false,
+      "param_names": [
+        "d32"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 1.0, 0.0],
+          "min": [-23.500000000000007, -41.00000000000001, -9.000000000000004],
+          "max": [23.5, 41.00000000000001, 15.500000000000002]
+        },
+        {
+          "dir": [0.0, 1.0, 0.0],
+          "min": [-23.500000000000007, -41.00000000000001, -9.000000000000004],
+          "max": [23.5, 41.00000000000001, 15.500000000000002]
+        }
+      ],
+      "edge_names": [
+        "F18:side:c1|F2:start#[F12:side:c1,F12:side:c3,F2:side:a2,F2:side:a3,F2:side:l2]",
+        "F18:side:c1|F2:start#[F12:side:c2,F12:side:c4,F2:side:a1,F2:side:a4,F2:side:l4]~2"
+      ],
+      "type": "fillet",
+      "edges": [
+        [10.553, 0.0, -9.0],
+        [-10.553, 0.0, -9.0]
+      ],
+      "radius": "0.3",
+      "body": "BottomTub",
+      "turn": "auto"
+    },
+    {
+      "id": 25,
+      "name": "StrapSlotFillet",
+      "suppressed": false,
+      "param_names": [
+        "d33"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, -1.0, 0.0],
+          "min": [-23.500000000000007, -41.000000000000014, -9.000000000000004],
+          "max": [23.5, 41.00000000000001, 15.500000000000002]
+        },
+        {
+          "dir": [0.0, 1.0, 0.0],
+          "min": [-23.500000000000007, -41.000000000000014, -9.000000000000004],
+          "max": [23.5, 41.00000000000001, 15.500000000000002]
+        }
+      ],
+      "edge_names": [
+        "F20:side:l3|F2:side:l2",
+        "F20:side:l3|F2:side:l4"
+      ],
+      "type": "fillet",
+      "edges": [
+        [23.5, 0.0, -0.6],
+        [-23.5, 0.0, -0.6]
+      ],
+      "radius": "0.8",
+      "body": "BottomTub",
+      "turn": "auto"
+    },
+    {
+      "id": 26,
+      "name": "UsbcRimFillet",
+      "suppressed": false,
+      "param_names": [
+        "d34"
+      ],
+      "edge_refs": [
+        {
+          "dir": [-1.0, 0.0, 0.0],
+          "min": [-23.500000000000007, -41.000000000000014, -9.000000000000004],
+          "max": [23.500000000000004, 41.00000000000001, 15.500000000000002]
+        }
+      ],
+      "edge_names": [
+        "F16:side:l1|F2:side:l1"
+      ],
+      "type": "fillet",
+      "edges": [
+        [10.14, -41.0, 14.5]
+      ],
+      "radius": "0.5",
+      "body": "BottomTub",
+      "turn": "auto"
+    },
+    {
+      "id": 27,
+      "name": "CoverBaseSketch",
+      "suppressed": false,
+      "param_names": [
+        "d35"
       ],
       "type": "sketch",
       "plane": {
@@ -3527,7 +3648,7 @@
             "type": "radius",
             "c": 4,
             "value": 4.5,
-            "param": "d32"
+            "param": "d36"
           },
           {
             "id": "k10",
@@ -3612,7 +3733,7 @@
       }
     },
     {
-      "id": 24,
+      "id": 28,
       "name": "CoverExtrude",
       "suppressed": false,
       "body_names": [
@@ -3622,10 +3743,10 @@
         "TopBezel"
       ],
       "param_names": [
-        "d33"
+        "d37"
       ],
       "type": "extrude",
-      "sketch": 23,
+      "sketch": 27,
       "profiles": {
         "type": "all"
       },
@@ -3637,11 +3758,11 @@
       "operation": "new_body"
     },
     {
-      "id": 25,
+      "id": 29,
       "name": "PocketInnerSketch",
       "suppressed": false,
       "param_names": [
-        "d34"
+        "d38"
       ],
       "type": "sketch",
       "plane": {
@@ -3832,7 +3953,7 @@
             "type": "radius",
             "c": 4,
             "value": 2.0,
-            "param": "d35"
+            "param": "d39"
           },
           {
             "id": "k8",
@@ -3904,14 +4025,14 @@
       }
     },
     {
-      "id": 26,
+      "id": 30,
       "name": "EinkClearanceCut",
       "suppressed": false,
       "param_names": [
-        "d36"
+        "d40"
       ],
       "type": "extrude",
-      "sketch": 25,
+      "sketch": 29,
       "profiles": {
         "type": "all"
       },
@@ -3926,11 +4047,11 @@
       ]
     },
     {
-      "id": 27,
+      "id": 31,
       "name": "SkirtSketch",
       "suppressed": false,
       "param_names": [
-        "d37"
+        "d41"
       ],
       "type": "sketch",
       "plane": {
@@ -4253,7 +4374,7 @@
             "type": "radius",
             "c": 4,
             "value": 2.8,
-            "param": "d38"
+            "param": "d42"
           },
           {
             "id": "k8",
@@ -4352,7 +4473,7 @@
             "type": "radius",
             "c": 13,
             "value": 2.0,
-            "param": "d39"
+            "param": "d43"
           },
           {
             "id": "k25",
@@ -4424,14 +4545,14 @@
       }
     },
     {
-      "id": 28,
+      "id": 32,
       "name": "SkirtExtrude",
       "suppressed": false,
       "param_names": [
-        "d40"
+        "d44"
       ],
       "type": "extrude",
-      "sketch": 27,
+      "sketch": 31,
       "profiles": {
         "type": "curves",
         "loops": [
@@ -4494,11 +4615,11 @@
       ]
     },
     {
-      "id": 29,
+      "id": 33,
       "name": "TopBossPadSketch",
       "suppressed": false,
       "param_names": [
-        "d41"
+        "d45"
       ],
       "type": "sketch",
       "plane": {
@@ -4591,14 +4712,14 @@
       }
     },
     {
-      "id": 30,
+      "id": 34,
       "name": "TopBossPads",
       "suppressed": false,
       "param_names": [
-        "d42"
+        "d46"
       ],
       "type": "extrude",
-      "sketch": 29,
+      "sketch": 33,
       "profiles": {
         "type": "all"
       },
@@ -4613,11 +4734,11 @@
       ]
     },
     {
-      "id": 31,
+      "id": 35,
       "name": "PilotHoleSketch",
       "suppressed": false,
       "param_names": [
-        "d43"
+        "d47"
       ],
       "type": "sketch",
       "plane": {
@@ -4710,14 +4831,14 @@
       }
     },
     {
-      "id": 32,
+      "id": 36,
       "name": "PilotHoleCut",
       "suppressed": false,
       "param_names": [
-        "d44"
+        "d48"
       ],
       "type": "extrude",
-      "sketch": 31,
+      "sketch": 35,
       "profiles": {
         "type": "all"
       },
@@ -4732,11 +4853,11 @@
       ]
     },
     {
-      "id": 33,
+      "id": 37,
       "name": "ViewWinSketch",
       "suppressed": false,
       "param_names": [
-        "d45"
+        "d49"
       ],
       "type": "sketch",
       "plane": {
@@ -4927,7 +5048,7 @@
             "type": "radius",
             "c": 4,
             "value": 1.0,
-            "param": "d46"
+            "param": "d50"
           },
           {
             "id": "k8",
@@ -4999,14 +5120,14 @@
       }
     },
     {
-      "id": 34,
+      "id": 38,
       "name": "ViewWinCut",
       "suppressed": false,
       "param_names": [
-        "d47"
+        "d51"
       ],
       "type": "extrude",
-      "sketch": 33,
+      "sketch": 37,
       "profiles": {
         "type": "all"
       },
@@ -5021,11 +5142,11 @@
       ]
     },
     {
-      "id": 35,
+      "id": 39,
       "name": "LensPocketSketch",
       "suppressed": false,
       "param_names": [
-        "d48"
+        "d52"
       ],
       "type": "sketch",
       "plane": {
@@ -5216,7 +5337,7 @@
             "type": "radius",
             "c": 4,
             "value": 1.5,
-            "param": "d49"
+            "param": "d53"
           },
           {
             "id": "k8",
@@ -5288,14 +5409,14 @@
       }
     },
     {
-      "id": 36,
+      "id": 40,
       "name": "LensPocketCut",
       "suppressed": false,
       "param_names": [
-        "d50"
+        "d54"
       ],
       "type": "extrude",
-      "sketch": 35,
+      "sketch": 39,
       "profiles": {
         "type": "all"
       },
@@ -5310,11 +5431,11 @@
       ]
     },
     {
-      "id": 37,
+      "id": 41,
       "name": "BtnThruSketch",
       "suppressed": false,
       "param_names": [
-        "d51"
+        "d55"
       ],
       "type": "sketch",
       "plane": {
@@ -5358,14 +5479,14 @@
       }
     },
     {
-      "id": 38,
+      "id": 42,
       "name": "BtnThruCut",
       "suppressed": false,
       "param_names": [
-        "d52"
+        "d56"
       ],
       "type": "extrude",
-      "sketch": 37,
+      "sketch": 41,
       "profiles": {
         "type": "all"
       },
@@ -5380,11 +5501,11 @@
       ]
     },
     {
-      "id": 39,
+      "id": 43,
       "name": "BtnFlangeSketch",
       "suppressed": false,
       "param_names": [
-        "d53"
+        "d57"
       ],
       "type": "sketch",
       "plane": {
@@ -5428,14 +5549,14 @@
       }
     },
     {
-      "id": 40,
+      "id": 44,
       "name": "BtnFlangeCut",
       "suppressed": false,
       "param_names": [
-        "d54"
+        "d58"
       ],
       "type": "extrude",
-      "sketch": 39,
+      "sketch": 43,
       "profiles": {
         "type": "all"
       },
@@ -5450,11 +5571,11 @@
       ]
     },
     {
-      "id": 41,
+      "id": 45,
       "name": "TopRimFillet",
       "suppressed": false,
       "param_names": [
-        "d55"
+        "d59"
       ],
       "edge_refs": [
         {
@@ -5464,22 +5585,72 @@
         }
       ],
       "edge_names": [
-        "F24:side:l2|F24:top"
+        "F28:side:l2|F28:top"
       ],
       "type": "fillet",
       "edges": [
         [23.5, 0.0, 20.0]
       ],
-      "radius": "1.2",
+      "radius": "2.2",
       "body": "TopBezel",
       "turn": "auto"
     },
     {
-      "id": 42,
+      "id": 46,
+      "name": "ViewWinFillet",
+      "suppressed": false,
+      "param_names": [
+        "d60"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 1.0, 0.0],
+          "min": [-23.5, -41.0, 14.299999999999999],
+          "max": [23.5, 41.0, 20.000000000000004]
+        }
+      ],
+      "edge_names": [
+        "F38:side:l2|F40:bottom"
+      ],
+      "type": "fillet",
+      "edges": [
+        [12.1, 0.0, 18.4]
+      ],
+      "radius": "0.5",
+      "body": "TopBezel",
+      "turn": "auto"
+    },
+    {
+      "id": 47,
+      "name": "BtnRimFillet",
+      "suppressed": false,
+      "param_names": [
+        "d61"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-23.5, -41.0, 14.299999999999999],
+          "max": [23.5, 41.0, 20.000000000000004]
+        }
+      ],
+      "edge_names": [
+        "F28:top|F42:side:c1"
+      ],
+      "type": "fillet",
+      "edges": [
+        [3.7, -32.43, 20.0]
+      ],
+      "radius": "0.6",
+      "body": "TopBezel",
+      "turn": "auto"
+    },
+    {
+      "id": 48,
       "name": "FlangeSketch",
       "suppressed": false,
       "param_names": [
-        "d56"
+        "d62"
       ],
       "type": "sketch",
       "plane": {
@@ -5523,7 +5694,7 @@
       }
     },
     {
-      "id": 43,
+      "id": 49,
       "name": "FlangeExtrude",
       "suppressed": false,
       "body_names": [
@@ -5533,10 +5704,10 @@
         "ButtonCap"
       ],
       "param_names": [
-        "d57"
+        "d63"
       ],
       "type": "extrude",
-      "sketch": 42,
+      "sketch": 48,
       "profiles": {
         "type": "all"
       },
@@ -5548,11 +5719,11 @@
       "operation": "new_body"
     },
     {
-      "id": 44,
+      "id": 50,
       "name": "StemSketch",
       "suppressed": false,
       "param_names": [
-        "d58"
+        "d64"
       ],
       "type": "sketch",
       "plane": {
@@ -5596,14 +5767,14 @@
       }
     },
     {
-      "id": 45,
+      "id": 51,
       "name": "StemExtrude",
       "suppressed": false,
       "param_names": [
-        "d59"
+        "d65"
       ],
       "type": "extrude",
-      "sketch": 44,
+      "sketch": 50,
       "profiles": {
         "type": "all"
       },
@@ -5618,11 +5789,11 @@
       ]
     },
     {
-      "id": 46,
+      "id": 52,
       "name": "BtnTopFillet",
       "suppressed": false,
       "param_names": [
-        "d60"
+        "d66"
       ],
       "edge_refs": [
         {
@@ -5632,22 +5803,47 @@
         }
       ],
       "edge_names": [
-        "F45:side:c1|F45:top"
+        "F51:side:c1|F51:top"
       ],
       "type": "fillet",
       "edges": [
         [3.4, -32.43, 21.0]
       ],
-      "radius": "0.6",
+      "radius": "1",
       "body": "ButtonCap",
       "turn": "auto"
     },
     {
-      "id": 47,
+      "id": 53,
+      "name": "BtnRootFillet",
+      "suppressed": false,
+      "param_names": [
+        "d67"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-4.6, -37.03000000000001, 16.599999999999998],
+          "max": [4.6, -27.829999999999995, 21.0]
+        }
+      ],
+      "edge_names": [
+        "F49:top|F51:side:c1"
+      ],
+      "type": "fillet",
+      "edges": [
+        [3.4, -32.43, 17.8]
+      ],
+      "radius": "0.4",
+      "body": "ButtonCap",
+      "turn": "auto"
+    },
+    {
+      "id": 54,
       "name": "PcbRefSketch",
       "suppressed": false,
       "param_names": [
-        "d61"
+        "d68"
       ],
       "type": "sketch",
       "plane": {
@@ -5811,7 +6007,7 @@
       }
     },
     {
-      "id": 48,
+      "id": 55,
       "name": "PcbRefExtrude",
       "suppressed": false,
       "body_names": [
@@ -5821,10 +6017,10 @@
         "PCB_Ref"
       ],
       "param_names": [
-        "d62"
+        "d69"
       ],
       "type": "extrude",
-      "sketch": 47,
+      "sketch": 54,
       "profiles": {
         "type": "curves",
         "loops": [
@@ -5864,11 +6060,11 @@
       "operation": "new_body"
     },
     {
-      "id": 49,
+      "id": 56,
       "name": "EinkRefSketch",
       "suppressed": false,
       "param_names": [
-        "d63"
+        "d70"
       ],
       "type": "sketch",
       "plane": {
@@ -5967,7 +6163,7 @@
       }
     },
     {
-      "id": 50,
+      "id": 57,
       "name": "EinkRefExtrude",
       "suppressed": false,
       "body_names": [
@@ -5977,10 +6173,10 @@
         "EInk_Ref"
       ],
       "param_names": [
-        "d64"
+        "d71"
       ],
       "type": "extrude",
-      "sketch": 49,
+      "sketch": 56,
       "profiles": {
         "type": "all"
       },
@@ -5990,10 +6186,229 @@
         "direction": "positive"
       },
       "operation": "new_body"
+    },
+    {
+      "id": 68,
+      "name": "BodyTransfer1",
+      "suppressed": false,
+      "component": 58,
+      "type": "body_transfer",
+      "bodies": [
+        "BottomTub"
+      ],
+      "from": 0,
+      "to": 58,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 69,
+      "name": "BodyTransfer2",
+      "suppressed": false,
+      "component": 60,
+      "type": "body_transfer",
+      "bodies": [
+        "PCB_Ref"
+      ],
+      "from": 0,
+      "to": 60,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 70,
+      "name": "BodyTransfer3",
+      "suppressed": false,
+      "component": 62,
+      "type": "body_transfer",
+      "bodies": [
+        "EInk_Ref"
+      ],
+      "from": 0,
+      "to": 62,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 71,
+      "name": "BodyTransfer4",
+      "suppressed": false,
+      "component": 64,
+      "type": "body_transfer",
+      "bodies": [
+        "TopBezel"
+      ],
+      "from": 0,
+      "to": 64,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 72,
+      "name": "BodyTransfer5",
+      "suppressed": false,
+      "component": 66,
+      "type": "body_transfer",
+      "bodies": [
+        "ButtonCap"
+      ],
+      "from": 0,
+      "to": 66,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
     }
   ],
-  "next_id": 51,
-  "next_component_color_index": 0,
+  "next_id": 74,
+  "components": [
+    {
+      "id": 58,
+      "identification_color_index": 0,
+      "name": "BottomTub",
+      "parent": 0
+    },
+    {
+      "id": 60,
+      "identification_color_index": 1,
+      "name": "PCB_Ref",
+      "parent": 0
+    },
+    {
+      "id": 62,
+      "identification_color_index": 2,
+      "name": "EInk_Ref",
+      "parent": 0
+    },
+    {
+      "id": 64,
+      "identification_color_index": 3,
+      "name": "TopBezel",
+      "parent": 0
+    },
+    {
+      "id": 66,
+      "identification_color_index": 4,
+      "name": "ButtonCap",
+      "parent": 0
+    }
+  ],
+  "next_component_color_index": 5,
+  "occurrences": [
+    {
+      "id": 59,
+      "component": 58,
+      "parent": 0,
+      "name": "BottomTub:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": true
+    },
+    {
+      "id": 61,
+      "component": 60,
+      "parent": 0,
+      "name": "PCB_Ref:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 63,
+      "component": 62,
+      "parent": 0,
+      "name": "EInk_Ref:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 65,
+      "component": 64,
+      "parent": 0,
+      "name": "TopBezel:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 67,
+      "component": 66,
+      "parent": 0,
+      "name": "ButtonCap:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    }
+  ],
+  "assembly": {
+    "exploded": [
+      {
+        "id": 73,
+        "name": "Exploded View",
+        "moves": [
+          [
+            59,
+            [0.0, 0.0, 0.0]
+          ],
+          [
+            61,
+            [0.0, 0.0, 14.0]
+          ],
+          [
+            63,
+            [0.0, 0.0, 26.0]
+          ],
+          [
+            65,
+            [0.0, 0.0, 40.0]
+          ],
+          [
+            67,
+            [0.0, 0.0, 56.0]
+          ]
+        ]
+      }
+    ]
+  },
   "appearances": {
     "bodies": {
       "BottomTub": {
