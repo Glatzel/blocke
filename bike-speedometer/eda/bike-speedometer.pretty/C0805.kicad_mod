@@ -7,7 +7,7 @@
 	(property "Reference" "REF**"
 		(at 0 -2 0)
 		(layer "F.SilkS")
-		(uuid "3879c71f-28bb-4f09-9bce-934958e785b0")
+		(uuid "a458c995-a3d7-40aa-b556-733867b395c8")
 		(effects
 			(font
 				(size 1 1)
@@ -18,7 +18,7 @@
 	(property "Value" "C0805"
 		(at 0 2 0)
 		(layer "F.Fab")
-		(uuid "db8b82aa-65e3-40b1-81df-818fa94ea54a")
+		(uuid "6533f9b7-c310-4b2d-af2c-96506e922077")
 		(effects
 			(font
 				(size 1 1)
@@ -30,7 +30,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "e7013a92-5e66-4bc0-97cd-a920d487a375")
+		(uuid "a67fc0ea-07ac-4779-9234-586638c51eb5")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -41,7 +41,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "14614fcc-9a33-47f1-9c49-8de8385d415c")
+		(uuid "c8afb158-b0cf-44fa-9083-5833daae5933")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -51,104 +51,24 @@
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
-		(start -1.9636 -0.7512)
-		(end -2.286 1.8112)
+		(start -0.65 -0.85)
+		(end 0.65 -0.85)
 		(stroke
-			(width 0.1524)
-			(type solid)
+			(width 0.15)
+			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "f260504d-35e3-4615-b50f-0a2ae26bcf30")
+		(uuid "92a72984-db06-46ca-9f89-32ece6c056be")
 	)
 	(fp_line
-		(start -1.9636 0.7512)
-		(end -1.9636 -0.7512)
+		(start -0.65 0.85)
+		(end 0.65 0.85)
 		(stroke
-			(width 0.1524)
-			(type solid)
+			(width 0.15)
+			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "46ec67ff-c69d-4a43-a5b0-345986a73e67")
-	)
-	(fp_line
-		(start -1.8112 -0.9036)
-		(end -0.4012 -0.9036)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "4bfd6328-b695-410d-9529-a36b6a8979ba")
-	)
-	(fp_line
-		(start -1.8112 0.9036)
-		(end -2.286 1.9636)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "2ec5dc86-c27f-451c-b1bd-695110fcbf0c")
-	)
-	(fp_line
-		(start -0.4012 0.9036)
-		(end -1.8112 0.9036)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "ebc75d1a-b7ff-4f0b-b197-9ea8fbc166d7")
-	)
-	(fp_line
-		(start 0.4012 0.9036)
-		(end 1.8112 0.9036)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "667172d4-dff0-4104-acdd-3ffe634c9fa4")
-	)
-	(fp_line
-		(start 1.8112 -0.9036)
-		(end 0.4012 -0.9036)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "122b5020-329d-4b82-ad41-82ad97ad050a")
-	)
-	(fp_line
-		(start 1.8112 0.9036)
-		(end 2.286 -1.9636)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "2d78a042-9524-47e7-ad1d-b7805fce5ef2")
-	)
-	(fp_line
-		(start 1.9636 -0.7512)
-		(end 2.286 -1.8112)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "c8810573-01bc-4f52-9022-0d9d8cbfedd5")
-	)
-	(fp_line
-		(start 1.9636 0.7512)
-		(end 1.9636 -0.7512)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "e8c55513-922b-48cc-9a5c-86ad4fdf29c8")
+		(uuid "04a1200a-6172-4507-a964-4bf275cca393")
 	)
 	(fp_line
 		(start -1 -0.625)
@@ -158,7 +78,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "120b902e-274a-41d6-aad7-15ff85698d80")
+		(uuid "adaef952-cb91-47b2-8464-76397dcd33dd")
 	)
 	(fp_line
 		(start -1 0.625)
@@ -168,7 +88,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "ff0598de-ba43-4d6a-8c61-ed1babf1f7f6")
+		(uuid "4503d70f-171c-45df-af42-d21895bb3930")
 	)
 	(fp_line
 		(start 1 -0.625)
@@ -178,7 +98,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "f4cfda1a-a696-4e33-b230-1a360bcfb96c")
+		(uuid "2758a29f-68ae-46fb-ba36-d8fab76abe3d")
 	)
 	(fp_line
 		(start 1 0.625)
@@ -188,19 +108,19 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "11c36e48-e639-4cbb-a370-48309e87d1e9")
+		(uuid "243e6578-4154-4258-a7a3-8db5b35852ba")
 	)
 	(pad "1" smd rect
 		(at -1 0)
 		(size 1.41 1.35)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "109d0be4-2302-4bd3-80c7-41f57aa83763")
+		(uuid "9efa46cf-8461-402d-9b17-bc562c9d1e5e")
 	)
 	(pad "2" smd rect
 		(at 1 0)
 		(size 1.41 1.35)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "7f216e19-9272-468a-a7f2-0a11ea8f6e9e")
+		(uuid "99b1ddc8-cce7-486f-9b76-a32a7872dfec")
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
