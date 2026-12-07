@@ -41,7 +41,7 @@ Waterproof, portrait stem-mounted GPS + barometer e-ink bicycle speedometer buil
 
 ## Repository Layout
 
-- `bike-speedometer/` — Standalone speedometer docs, version-controlled KiCad 10 project (`eda/`), parametric SolidCraft 3D shell scripts (`enclosure/*.json`), and future standalone workspace (`crates/core`, `crates/firmware`).
+- `bike-speedometer/` — Standalone speedometer docs, version-controlled KiCad 10 project (`eda/`), SolidCraft native plain-text 3D enclosure designs (`enclosure/*.json`, including a native Exploded View), and future standalone workspace (`crates/core`, `crates/firmware`).
 - `../driver/crates/` — Reusable `no_std` `embedded-hal` v1.0 drivers (`driver-dps310`, `driver-ssd1680`) shared at the repo root.
 
 ## Documentation
@@ -53,7 +53,7 @@ Waterproof, portrait stem-mounted GPS + barometer e-ink bicycle speedometer buil
 
 ## KiCad 10 & JLCPCB Workflow
 
-The repo-local KiCad plugin in `../.agents/plugins/kicad/` configures the `kicad` MCP server (`kicad-mcp-kipy` over KiCad 10's IPC API) and agent skill for headless `kicad-cli` checks and JLCPCB exports. Only plain-text KiCad sources and `enclosure/*.json` are tracked in Git; all generated outputs and binary files are gitignored.
+The repo-local plugins in `../.agents/plugins/kicad/` and `../.agents/plugins/solidcraft/` configure the `kicad` (`kicad-mcp-kipy`) and `solidcraft` (`solidcraft-cli`) MCP servers and agent skills. Only plain-text KiCad sources and SolidCraft native `enclosure/*.json` designs are tracked in Git; all generated outputs and binary files are gitignored.
 
 - **JLCPCB KiCad 10 Plugins:** Installed **Fabrication Toolkit** (`5.3.1`) and **KiCAD JLCPCB tools** (`2026.04.03`) in KiCad 10 PCM (`%USERPROFILE%\Documents\KiCad\10.0\3rdparty\`). Both read the `LCSC` property populated on all schematic symbols and PCB footprints.
 - **Headless ERC / DRC & Manufacturing Exports:**

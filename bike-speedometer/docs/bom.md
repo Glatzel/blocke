@@ -40,11 +40,13 @@ Target budget: **~$10–$14 USD per unit** (DIY, soldering-iron friendly using `
 | Item | Spec | Approx. Cost | Notes |
 | :--- | :--- | :--- | :--- |
 | **MCU Board** | Waveshare `ESP32-C3-Zero` (4 MB Flash, onboard `ME6217C33M5G` LDO, USB-C, WS2812) | ~$3.00 | User-supplied; solder directly via castellated edges or `H1`/`H2` headers |
-| **Barometer Module** | 4-pin `SPL06-001` or `DPS310` I2C breakout (`VCC`, `GND`, `SCL`, `SDA`) | ~$0.80 | Plugs into `J5` |
-| **E-Ink Panel** | 2.13" 122×250 B&W bare panel (`SSD1680`, e.g. GDEY0213B74) | ~$4.50 | Supports ~0.3 s fast partial refresh |
-| **GNSS Antenna** | 1575.42 MHz 50 Ω ceramic patch with U.FL/IPEX pigtail | ~$0.80 | Mounted above PCB top edge clear of e-ink backing |
-| **Battery** | 1S 3.7 V LiPo 600–800 mAh with built-in PCM | ~$2.00 | Must include protection circuit module (PCM) |
-| **Waterproofing** | 1.5 mm acrylic window, neutral RTV silicone, ePTFE vent sticker, USB-C silicone plug, M2.5 screws | ~$1.50 | See [enclosure.md](enclosure.md) |
+| **Barometer Module** | 4-pin `SPL06-001` or `DPS310` I2C breakout (`VCC`, `GND`, `SCL`, `SDA`) | ~$0.80 | Plugs into `J5`; verify pin order matches `J5` |
+| **E-Ink Panel** | 2.13" 122×250 B&W bare panel (`SSD1680`, e.g. `GDEY0213B74`, `29.2 × 59.2 mm`) | ~$4.50 | Supports ~0.3 s fast partial refresh |
+| **GNSS Antenna** | 1575.42 MHz 50 Ω passive ceramic patch with U.FL/IPEX pigtail (`15×15` or `18×18 mm`) | ~$0.80 | Plugs into `J4`; mounted above PCB top edge clear of e-ink backing |
+| **Battery** | 1S 3.7 V LiPo 600–800 mAh (`≤ 6 × 25 × 40 mm`) with built-in PCM & JST-PH 2.0 2P plug | ~$2.00 | Must include PCM; verify polarity against `J3` (`Pin 1 = VBAT+`, `Pin 2 = GND-`) before plugging in |
+| **Fasteners** | 4× `M2.0 × 14 mm` stainless screws (`head Ø ≤ 4.0 mm`) + 4× `M2.0 × 4–5 mm` stainless screws | ~$0.50 | Closure screws (`M2.0 × 14`) + PCB-to-standoff screws (`M2.0 × 4–5`, `ID 1.8 mm`) |
+| **Stem Mounting** | Elastic Velcro strap (`width ≤ 25 mm`, `thickness ≤ 2.5 mm`) + 2 mm adhesive EPDM anti-slip pad | ~$0.80 | Passes through `28.0 × 3.2 mm` bottom tunnel; EPDM pad lines `R 19 mm` stem arch |
+| **Window & Waterproofing** | `30.0 × 60.0 × 1.5 mm` clear acrylic/PC lens (`R 1.5 mm` corners), neutral-cure RTV silicone (704/705), `Ø 5–8 mm` ePTFE vent sticker, USB-C silicone plug, optional conformal coating | ~$1.50 | See [enclosure.md](enclosure.md) |
 
 ## Power Budget & Runtime Estimate
 
