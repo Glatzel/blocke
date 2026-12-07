@@ -302,6 +302,17 @@
 			(uuid "c0344f3f-73de-5d74-8bd9-41dcc8007d20")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:C0805"
 		(layer "F.Cu")
@@ -520,6 +531,17 @@
 			(uuid "acff2a3f-6d42-52a3-b917-d0723bf94ab2")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:MountingHole_2.2mm_M2_NPTH"
 		(layer "F.Cu")
@@ -778,6 +800,17 @@
 			(uuid "62b250e2-5177-5bdd-a145-7f3b5dfef263")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 		(layer "F.Cu")
@@ -964,6 +997,17 @@
 			(uuid "b4a6bf39-88fe-5da7-b780-5bf3c8b993c1")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-3.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
 	)
 	(footprint "bike-speedometer:R0805"
 		(layer "F.Cu")
@@ -1102,6 +1146,17 @@
 			(uuid "4753210a-8561-562a-80d4-63aad510d450")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:SOD-123_L2.7-W1.6-LS3.7-RD-1"
 		(layer "F.Cu")
@@ -1360,6 +1415,17 @@
 			(uuid "b6e5cd7d-1334-5f1e-b95b-a003b8996b87")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:ANT-SMD_UFL-R-SMT-1-10"
 		(layer "F.Cu")
@@ -1575,6 +1641,17 @@
 			(uuid "f06c722c-407d-5a9e-bf96-22c2fcec6969")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/U.FL_Hirose_U.FL-R-SMT-1_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:C0805"
 		(layer "F.Cu")
@@ -1793,6 +1870,17 @@
 			(uuid "0eb2b296-d5e9-5ef4-ab30-72cdf0546248")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:LED0805-R-RD"
 		(layer "F.Cu")
@@ -2041,6 +2129,17 @@
 			(uuid "ffde13dd-e246-5818-a7cd-0030c9e3f2b8")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
 	)
 	(footprint "bike-speedometer:IND-SMD_L4.9-W4.9_CDRH4D28C"
 		(layer "F.Cu")
@@ -2219,6 +2318,17 @@
 			(uuid "797843be-a0a8-5ebb-b3f5-8e691bab8ce4")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_APV_ANR5020.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 45)
+			)
+		)
 	)
 	(footprint "bike-speedometer:R0805"
 		(layer "F.Cu")
@@ -2357,6 +2467,17 @@
 			(uuid "3e38e63c-6322-532b-bb31-22c3e28233c2")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:R0805"
 		(layer "F.Cu")
@@ -2495,6 +2616,17 @@
 			(uuid "f3c26afe-2a0b-5b7d-8917-4ee782fd38b3")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:C0805"
 		(layer "F.Cu")
@@ -2713,6 +2845,17 @@
 			(uuid "2defc677-2949-5ade-aade-00dc7338ad98")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:HDR-TH_4P-P2.54-V-M"
 		(layer "F.Cu")
@@ -2873,6 +3016,17 @@
 			(uuid "ad0b2181-f0f0-514f-b0a1-81e149387c8b")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step"
+			(offset
+				(xyz -3.81 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -90)
+			)
+		)
 	)
 	(footprint "bike-speedometer:C0805"
 		(layer "F.Cu")
@@ -3091,6 +3245,17 @@
 			(uuid "c3843897-1e44-5834-8eb1-766d2c6c4ac6")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:FPC-SMD_24P-P0.50_FPC-05F-24PH20"
 		(layer "F.Cu")
@@ -3464,6 +3629,17 @@
 			(uuid "087d4421-43ce-50c8-9a60-dc1655896bfe")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_FFC-FPC.3dshapes/Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal.step"
+			(offset
+				(xyz 0 0.56 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:LED0805-RD"
 		(layer "F.Cu")
@@ -3702,6 +3878,17 @@
 			(uuid "efa5b6fe-022b-579f-8e0c-42a69503a0bf")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:SOD-123_L2.7-W1.6-LS3.7-RD-1"
 		(layer "F.Cu")
@@ -3960,6 +4147,17 @@
 			(uuid "8e58944d-2bcf-5278-9e7f-20145bf3b484")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:CONN-SMD_P2.00_S2B-PH-SM4-TB-LF-SN"
 		(layer "F.Cu")
@@ -4251,6 +4449,17 @@
 			(uuid "1445c725-c2a2-51b0-a680-97805cf30e33")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal.step"
+			(offset
+				(xyz 1 -2.925 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
 	)
 	(footprint "bike-speedometer:C0805"
 		(layer "F.Cu")
@@ -4469,6 +4678,17 @@
 			(uuid "f58babd3-12ab-53b4-a9a9-aa98caef6a9c")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:HDR-TH_9P-P2.54-V-M"
 		(layer "F.Cu")
@@ -4701,6 +4921,17 @@
 			(uuid "7bbb6193-dae6-51da-bcd3-606743f44ce3")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x09_P2.54mm_Vertical.step"
+			(offset
+				(xyz -10.16 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -90)
+			)
+		)
 	)
 	(footprint "bike-speedometer:GPSM-SMD_ATGM336H-TR"
 		(layer "F.Cu")
@@ -5003,6 +5234,17 @@
 			(uuid "fabd330c-4757-595f-b7c1-7ce032e7d011")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/RF_Module.3dshapes/Taiyo-Yuden_EYSGJNZWY.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1.05 0.75 1.2)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:R0805"
 		(layer "F.Cu")
@@ -5141,6 +5383,17 @@
 			(uuid "837eed89-732d-5af9-98b4-9302672c75bd")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:C0805"
 		(layer "F.Cu")
@@ -5359,6 +5612,17 @@
 			(uuid "705952a2-98e2-5890-bdc7-54746985e63c")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:R0805"
 		(layer "F.Cu")
@@ -5497,6 +5761,17 @@
 			(uuid "c7f9bd4b-66e4-5979-be64-9ab05bedd373")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:R0805"
 		(layer "F.Cu")
@@ -5635,6 +5910,17 @@
 			(uuid "21022081-b4bb-51c2-b680-80a69f5805d8")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:SOD-123_L2.7-W1.6-LS3.7-RD-1"
 		(layer "F.Cu")
@@ -5893,6 +6179,17 @@
 			(uuid "16baaf17-45c4-51c4-844d-3ff9a817c3b0")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:MountingHole_2.2mm_M2_NPTH"
 		(layer "F.Cu")
@@ -6171,6 +6468,17 @@
 			(uuid "6f462fc9-57d5-5dad-9168-4db930abe39b")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:C0805"
 		(layer "F.Cu")
@@ -6389,6 +6697,17 @@
 			(uuid "cbf4ac8d-8344-52db-be02-9c57abfd1f7f")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:HDR-TH_9P-P2.54-V-M"
 		(layer "F.Cu")
@@ -6624,6 +6943,17 @@
 			(uuid "da75efb4-c6e9-5033-bb7e-0951b9639c3e")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x09_P2.54mm_Vertical.step"
+			(offset
+				(xyz -10.16 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -90)
+			)
+		)
 	)
 	(footprint "bike-speedometer:R0805"
 		(layer "F.Cu")
@@ -6762,6 +7092,17 @@
 			(uuid "2d4a5c78-7ce6-56ae-9ee9-bc1592aae73c")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:C0805"
 		(layer "F.Cu")
@@ -6980,6 +7321,17 @@
 			(uuid "ea0c47c2-5dad-5d0b-8fbf-0a46f29d271d")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:R0805"
 		(layer "F.Cu")
@@ -7118,6 +7470,17 @@
 			(uuid "38897863-e067-5271-b307-ae15b7d3a7a2")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:MountingHole_2.2mm_M2_NPTH"
 		(layer "F.Cu")
@@ -7436,6 +7799,17 @@
 			(uuid "b47c24cf-0c2c-5f58-bf75-84d62cab124b")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:C0805"
 		(layer "F.Cu")
@@ -7654,6 +8028,17 @@
 			(uuid "ee78b76c-4f56-59e4-b754-a6bedad1b00b")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:C0805"
 		(layer "F.Cu")
@@ -7872,6 +8257,17 @@
 			(uuid "0ff40999-0fc0-5f09-8365-bc07deadc594")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:R0805"
 		(layer "F.Cu")
@@ -8010,6 +8406,17 @@
 			(uuid "ded5901f-a701-5599-8273-71c99f8ae01d")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:R0805"
 		(layer "F.Cu")
@@ -8148,6 +8555,17 @@
 			(uuid "085338bf-2c76-5070-9c5c-be5d08e72026")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:R0805"
 		(layer "F.Cu")
@@ -8286,6 +8704,17 @@
 			(uuid "734e58a5-0082-5b09-a17a-664d15e23de2")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:C0805"
 		(layer "F.Cu")
@@ -8504,6 +8933,17 @@
 			(uuid "f517518b-98c0-5929-8ce2-46e11fb7f592")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:R0805"
 		(layer "F.Cu")
@@ -8642,6 +9082,17 @@
 			(uuid "6b17fa0e-645b-533a-a9b1-0215a87c9ad6")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP"
 		(layer "F.Cu")
@@ -8891,6 +9342,17 @@
 			(uuid "6bc8f726-10a2-58ff-80db-839ab7b61c8d")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -90)
+			)
+		)
 	)
 	(footprint "bike-speedometer:R0805"
 		(layer "F.Cu")
@@ -9029,6 +9491,17 @@
 			(uuid "dd0f3ffc-637b-54a1-b317-3cbaeae7592d")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 		(layer "F.Cu")
@@ -9215,6 +9688,17 @@
 			(uuid "ac73d089-6457-5b76-8a63-dcd833d29866")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-3.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
 	)
 	(footprint "bike-speedometer:SOD-123_L2.7-W1.6-LS3.7-RD-1"
 		(layer "F.Cu")
@@ -9473,6 +9957,17 @@
 			(uuid "4d14a0ea-812d-59d0-bd13-2868f4294736")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:C0805"
 		(layer "F.Cu")
@@ -9691,6 +10186,17 @@
 			(uuid "4ea7058b-fddd-5e7c-aea3-667d38ab06c1")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:C0805"
 		(layer "F.Cu")
@@ -9909,6 +10415,17 @@
 			(uuid "ef9d3979-7e30-5afa-b960-b4feb4964316")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:USB-C-SMD_10P-P1.00-L6.8-W8.9"
 		(layer "F.Cu")
@@ -10141,6 +10658,17 @@
 			(uuid "c7b5d4a1-1929-5a16-9b71-4a44f4cff23a")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal.step"
+			(offset
+				(xyz 0 1 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:C0805"
 		(layer "F.Cu")
@@ -10359,6 +10887,17 @@
 			(uuid "286360b0-1aec-5188-b510-ba48e73a9229")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "bike-speedometer:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5"
 		(layer "B.Cu")
@@ -10704,6 +11243,17 @@
 			(uuid "5ccffa57-57d8-5d9a-9f5e-06c73e943031")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPST_Omron_B3FS-105xP.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.85 0.85 0.85)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(gr_line
 		(start 100 50.0108)

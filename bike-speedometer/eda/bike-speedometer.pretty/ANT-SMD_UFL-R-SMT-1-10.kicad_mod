@@ -7,7 +7,7 @@
 	(property "Reference" "REF**"
 		(at 0 -2 0)
 		(layer "F.SilkS")
-		(uuid "6d787e18-b09d-5e9a-8659-323c22ed6f01")
+		(uuid "db5069bf-8f11-48d9-9e79-77a4da895246")
 		(effects
 			(font
 				(size 1 1)
@@ -18,7 +18,7 @@
 	(property "Value" "ANT-SMD_UFL-R-SMT-1-10"
 		(at 0 2 0)
 		(layer "F.Fab")
-		(uuid "f9f1febe-26b0-5283-89c9-345ce08697a2")
+		(uuid "393431d6-9237-4610-9231-897002f26fe6")
 		(effects
 			(font
 				(size 1 1)
@@ -30,7 +30,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "edb6d7f3-9efb-416c-9c46-83f8496c1474")
+		(uuid "247d23dd-a17f-4d4b-a5b3-37e4c6d184e0")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -41,7 +41,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "6caff9c6-390e-483b-949c-ba30e76b5bab")
+		(uuid "d0e84ab8-24d9-426e-9756-db2824cb10ef")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -58,7 +58,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "254a899b-a195-5473-8edb-be15c35d4560")
+		(uuid "53bc07f9-c2d2-4ea9-b4a3-3e86665ddebc")
 	)
 	(fp_line
 		(start -0.85 -0.7)
@@ -68,7 +68,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "14a0e9d8-c078-5284-8e43-4ba819c1814b")
+		(uuid "92c6fbfc-98ff-4899-94a3-6925da4566ba")
 	)
 	(fp_line
 		(start -0.85 1.3001)
@@ -78,7 +78,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "ea2b127b-4632-59fe-a983-727bde47de5b")
+		(uuid "ef3d9caf-b937-41e2-9dd7-3afec802979b")
 	)
 	(fp_line
 		(start -0.6499 1.3001)
@@ -88,7 +88,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9e3c44d3-2c8b-5df6-8ab6-9c0671128b2e")
+		(uuid "6d30dd40-8eec-4747-84da-af435d9ef110")
 	)
 	(fp_line
 		(start 1.95 -1.3)
@@ -98,7 +98,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "7a8eb43d-ece9-56d4-bac0-d05ef60e3b6f")
+		(uuid "af1ed92a-6bdc-4d3c-a1a1-8756d3d0c79d")
 	)
 	(fp_line
 		(start -0.8064 -1.315)
@@ -108,7 +108,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "7250eb2e-44cc-5d6f-83a6-7bbceb7afe94")
+		(uuid "83910d32-0f70-47c9-86fd-13a4f55712df")
 	)
 	(fp_line
 		(start -0.8064 1.285)
@@ -118,7 +118,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "1a3e0e74-511e-524b-ba68-2be833151f26")
+		(uuid "48eccbb1-ec3d-41d2-a157-0996e93f205a")
 	)
 	(fp_line
 		(start 1.7936 -1.315)
@@ -128,7 +128,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "a6dca68d-491d-5c9e-8bf4-00f31b1599a0")
+		(uuid "cdb5cfb6-9b48-45d7-9a3c-94c40d3e4ded")
 	)
 	(fp_line
 		(start 1.7936 -0.315)
@@ -138,7 +138,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "8e2b1cf2-5726-5578-ab63-14377742ac63")
+		(uuid "ac701738-1c3e-4e32-a648-37e7f3c3d49b")
 	)
 	(fp_line
 		(start 1.7936 0.285)
@@ -148,7 +148,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "a851561c-104a-5c80-9151-20b6a9f05480")
+		(uuid "94e7de4e-9d43-4955-8290-ec1cbb21db32")
 	)
 	(fp_line
 		(start 1.7936 1.285)
@@ -158,7 +158,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "3efd603f-e0c0-585b-864c-121dfeeeb13f")
+		(uuid "de34efc1-56e9-4f85-b1bf-821cfa53c038")
 	)
 	(fp_line
 		(start 2.0436 -0.315)
@@ -168,7 +168,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "995bba62-1b27-59b2-8405-c08dde77ca30")
+		(uuid "c1d775fc-43c7-4267-9cb8-e29eb9e3e007")
 	)
 	(fp_line
 		(start 2.0436 0.285)
@@ -178,25 +178,36 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "a68eee16-0f6c-5325-aba6-54c848781eee")
+		(uuid "5ddf46a5-be10-48c9-939c-cffc1de86df3")
 	)
 	(pad "1" smd rect
 		(at 0.625 -1.5 270)
 		(size 1.1 2.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "4f32e140-9051-52f5-8be8-2e2e913a31a7")
+		(uuid "1db18303-b698-4227-a993-22035aba4418")
 	)
 	(pad "2" smd rect
 		(at -0.625 -0.0011)
 		(size 1.5 1.1)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "e279f8bc-aa41-5f39-b3dd-0b37fea766d1")
+		(uuid "81f90050-a433-4026-ac18-3b55af5e6349")
 	)
 	(pad "3" smd rect
 		(at 0.625 1.5 270)
 		(size 1.1 2.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "a22c34df-716e-5ff8-b7de-e470da01f0d2")
+		(uuid "f852834a-8cfa-4c09-bc3a-b454a719b037")
 	)
 	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/U.FL_Hirose_U.FL-R-SMT-1_Vertical.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

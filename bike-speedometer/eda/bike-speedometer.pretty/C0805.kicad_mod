@@ -7,7 +7,7 @@
 	(property "Reference" "REF**"
 		(at 0 -2 0)
 		(layer "F.SilkS")
-		(uuid "87b8e384-f929-59e5-921b-a14c32e2a990")
+		(uuid "3879c71f-28bb-4f09-9bce-934958e785b0")
 		(effects
 			(font
 				(size 1 1)
@@ -18,7 +18,7 @@
 	(property "Value" "C0805"
 		(at 0 2 0)
 		(layer "F.Fab")
-		(uuid "a8129193-3a36-5486-a9ce-8e17a44ddffe")
+		(uuid "db8b82aa-65e3-40b1-81df-818fa94ea54a")
 		(effects
 			(font
 				(size 1 1)
@@ -30,7 +30,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "8a63ae36-4c66-4518-9a2d-3475babb064d")
+		(uuid "e7013a92-5e66-4bc0-97cd-a920d487a375")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -41,7 +41,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "0e6fb869-0366-411b-ac28-79b76ba45b38")
+		(uuid "14614fcc-9a33-47f1-9c49-8de8385d415c")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -58,7 +58,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "963f3a93-7ccc-56d6-bfad-2df46454cc47")
+		(uuid "f260504d-35e3-4615-b50f-0a2ae26bcf30")
 	)
 	(fp_line
 		(start -1.9636 0.7512)
@@ -68,7 +68,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "f5135f59-1cc8-5d02-b878-f646a55fa836")
+		(uuid "46ec67ff-c69d-4a43-a5b0-345986a73e67")
 	)
 	(fp_line
 		(start -1.8112 -0.9036)
@@ -78,7 +78,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "8af8b4b4-7dcf-545e-9481-d3dd75708f8a")
+		(uuid "4bfd6328-b695-410d-9529-a36b6a8979ba")
 	)
 	(fp_line
 		(start -1.8112 0.9036)
@@ -88,7 +88,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "825d1d9d-07b3-5969-9d68-31ac79992b98")
+		(uuid "2ec5dc86-c27f-451c-b1bd-695110fcbf0c")
 	)
 	(fp_line
 		(start -0.4012 0.9036)
@@ -98,7 +98,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "216f26af-6e90-550c-a615-0531e47692e3")
+		(uuid "ebc75d1a-b7ff-4f0b-b197-9ea8fbc166d7")
 	)
 	(fp_line
 		(start 0.4012 0.9036)
@@ -108,7 +108,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "fd5d8c86-409b-5718-9f60-b16957dc5784")
+		(uuid "667172d4-dff0-4104-acdd-3ffe634c9fa4")
 	)
 	(fp_line
 		(start 1.8112 -0.9036)
@@ -118,7 +118,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "cfd2be77-938c-5994-a01b-a7f7158a9f77")
+		(uuid "122b5020-329d-4b82-ad41-82ad97ad050a")
 	)
 	(fp_line
 		(start 1.8112 0.9036)
@@ -128,7 +128,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "f4934f1e-b3e1-549c-a512-d0f02c31e423")
+		(uuid "2d78a042-9524-47e7-ad1d-b7805fce5ef2")
 	)
 	(fp_line
 		(start 1.9636 -0.7512)
@@ -138,7 +138,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "49576ceb-db14-5109-b60e-eb06d86f2a50")
+		(uuid "c8810573-01bc-4f52-9022-0d9d8cbfedd5")
 	)
 	(fp_line
 		(start 1.9636 0.7512)
@@ -148,7 +148,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "d1f66f74-cb4c-5ab1-80d8-8b9292c414ed")
+		(uuid "e8c55513-922b-48cc-9a5c-86ad4fdf29c8")
 	)
 	(fp_line
 		(start -1 -0.625)
@@ -158,7 +158,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "9f55ac5a-b012-579c-9d27-dd1fad5885a4")
+		(uuid "120b902e-274a-41d6-aad7-15ff85698d80")
 	)
 	(fp_line
 		(start -1 0.625)
@@ -168,7 +168,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "32666aa6-782b-5dba-9c2c-396f8af87dae")
+		(uuid "ff0598de-ba43-4d6a-8c61-ed1babf1f7f6")
 	)
 	(fp_line
 		(start 1 -0.625)
@@ -178,7 +178,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "1b7230a5-a13f-5bba-b3b9-1f89c2e9a17b")
+		(uuid "f4cfda1a-a696-4e33-b230-1a360bcfb96c")
 	)
 	(fp_line
 		(start 1 0.625)
@@ -188,19 +188,30 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "16f96ea9-ee65-51ba-8086-1eed7acf7224")
+		(uuid "11c36e48-e639-4cbb-a370-48309e87d1e9")
 	)
 	(pad "1" smd rect
 		(at -1 0)
 		(size 1.41 1.35)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "43c423a4-9958-5f1b-aafb-8391261085f4")
+		(uuid "109d0be4-2302-4bd3-80c7-41f57aa83763")
 	)
 	(pad "2" smd rect
 		(at 1 0)
 		(size 1.41 1.35)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "7a1408c4-5080-5f9e-96e3-6020b94ef482")
+		(uuid "7f216e19-9272-468a-a7f2-0a11ea8f6e9e")
 	)
 	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
