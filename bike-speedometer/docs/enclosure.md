@@ -2,7 +2,7 @@
 
 Target: **Portrait stem-mounted (`把立竖向`), rain/splash/wash protection (IP65–IP67 DIY)** using 3D-printed parts and inexpensive off-the-shelf sealing materials.
 
-> **Status:** Phase 2C parametric 3D CAD scripts completed in **SolidCraft** ([enclosure/scripts/](../enclosure/scripts/)) using frozen Phase 2B PCB mechanical coordinates from [hardware.md](hardware.md). Binary `.sc`, `.step`, and `.stl` files are generated outputs and gitignored.
+> **Status:** Phase 2C parametric 3D CAD scripts completed in **SolidCraft** ([enclosure/](../enclosure/)) using frozen Phase 2B PCB mechanical coordinates from [hardware.md](hardware.md). Binary `.sc`, `.step`, and `.stl` files are generated outputs and gitignored.
 
 ## Portrait Stem-Mounted Envelope & Stackup
 
@@ -15,7 +15,7 @@ Target: **Portrait stem-mounted (`把立竖向`), rain/splash/wash protection (I
 
 ## Shell, Closure & Perimeter Seal
 
-- **Two-part housing:** [bottom_tub.json](../enclosure/scripts/bottom_tub.json) + [top_bezel.json](../enclosure/scripts/top_bezel.json) + captive [button_cap.json](../enclosure/scripts/button_cap.json) (combined in [assembly.json](../enclosure/scripts/assembly.json)).
+- **Two-part housing:** [bottom_tub.json](../enclosure/bottom_tub.json) + [top_bezel.json](../enclosure/top_bezel.json) + captive [button_cap.json](../enclosure/button_cap.json) (combined in [assembly.json](../enclosure/assembly.json)).
 - **Bottom-up screw closure:** **4× `M2.0 × 14 mm` stainless screws** inserted from the bottom counterbores (`(±19.8, ±36.5)` mm) thread into `4.4 mm` deep blind pilot holes (`Ø 1.8 mm`) in `TopBezel`, keeping the top face completely screw-free for waterproofing.
 - **Perimeter lap joint:** `BottomTub` has a `1.4 mm` outer step lip (`Z = 14.3 .. 15.5 mm`) mating with `TopBezel`'s `1.2 mm` inner skirt (`0.3 mm` radial assembly clearance). Apply a thin bead of **neutral-cure RTV silicone** or printed TPU gasket inside the step channel before tightening.
 
@@ -32,7 +32,7 @@ Target: **Portrait stem-mounted (`把立竖向`), rain/splash/wash protection (I
 
 ## JLCPCB 3D Printing Guide
 
-Run the SolidCraft scripts in [enclosure/scripts/](../enclosure/scripts/) to regenerate `.step` / `.stl` files into `enclosure/output/` (gitignored):
+Run the SolidCraft scripts in [enclosure/](../enclosure/) (`*.json`) to regenerate `.step` / `.stl` files into `enclosure/output/` (gitignored):
 
 | Part | Upload File (`enclosure/output/`) | Recommended JLCPCB Material | Notes |
 | :--- | :--- | :--- | :--- |

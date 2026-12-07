@@ -18,6 +18,7 @@ bike-speedometer/enclosure/*.sc
 bike-speedometer/enclosure/*.sc.bak
 
 # KiCad transient, backup & cache files
+.history/
 *-backups/
 *.kicad_prl
 *.kicad_pcb-bak
