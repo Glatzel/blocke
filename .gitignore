@@ -47,3 +47,4 @@ model/**/*.step
 model/**/*.stp
 model/**/*.stl
 model/**/*.png
+*.json.lock
