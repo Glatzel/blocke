@@ -5,84 +5,11 @@
   ],
   "name": "button_cap",
   "units": "mm",
-  "params": [
-    {
-      "name": "btn_y",
-      "expr": "-32.43 mm",
-      "unit": "mm",
-      "model": false
-    },
-    {
-      "name": "flange_z",
-      "expr": "16.9 mm",
-      "unit": "mm",
-      "model": false
-    },
-    {
-      "name": "flange_h",
-      "expr": "1.0 mm",
-      "unit": "mm",
-      "model": false
-    },
-    {
-      "name": "stem_h",
-      "expr": "3.1 mm",
-      "unit": "mm",
-      "model": false
-    }
-  ],
+  "params": [],
   "features": [
     {
       "id": 1,
-      "name": "FlangeSketch",
-      "suppressed": false,
-      "param_names": [
-        "d1"
-      ],
-      "type": "sketch",
-      "plane": {
-        "type": "offset",
-        "base": {
-          "type": "origin",
-          "name": "XY"
-        },
-        "distance": "flange_z"
-      },
-      "sketch": {
-        "points": [
-          {
-            "id": "origin",
-            "pos": [0.0, 0.0],
-            "fixed": true
-          },
-          {
-            "id": "p1",
-            "pos": [0.0, -32.43],
-            "fixed": true,
-            "exprs": {
-              "y": "btn_y"
-            }
-          }
-        ],
-        "curves": [
-          {
-            "id": "c1",
-            "type": "circle",
-            "c": 1,
-            "r": 4.2,
-            "construction": false
-          }
-        ],
-        "constraints": [],
-        "counters": {
-          "c": 1,
-          "p": 1
-        }
-      }
-    },
-    {
-      "id": 2,
-      "name": "FlangeExtrude",
+      "name": "CapFlangeExtrude",
       "suppressed": false,
       "body_names": [
         "ButtonCap"
@@ -91,157 +18,94 @@
         "ButtonCap"
       ],
       "param_names": [
+        "d1",
         "d2"
       ],
-      "type": "extrude",
-      "sketch": 1,
-      "profiles": {
-        "type": "all"
-      },
-      "extent": {
-        "distance": "flange_h",
-        "convention": "total_distance",
-        "direction": "positive"
-      },
+      "type": "cylinder",
+      "base": [0.0, -41.2, 22.9],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "4.2",
+      "height": "1",
       "operation": "new_body"
     },
     {
-      "id": 3,
-      "name": "StemSketch",
+      "id": 2,
+      "name": "CapStemExtrude",
       "suppressed": false,
       "param_names": [
-        "d3"
-      ],
-      "type": "sketch",
-      "plane": {
-        "type": "offset",
-        "base": {
-          "type": "origin",
-          "name": "XY"
-        },
-        "distance": "flange_z + flange_h"
-      },
-      "sketch": {
-        "points": [
-          {
-            "id": "origin",
-            "pos": [0.0, 0.0],
-            "fixed": true
-          },
-          {
-            "id": "p1",
-            "pos": [0.0, -32.43],
-            "fixed": true,
-            "exprs": {
-              "y": "btn_y"
-            }
-          }
-        ],
-        "curves": [
-          {
-            "id": "c1",
-            "type": "circle",
-            "c": 1,
-            "r": 3.4,
-            "construction": false
-          }
-        ],
-        "constraints": [],
-        "counters": {
-          "c": 1,
-          "p": 1
-        }
-      }
-    },
-    {
-      "id": 4,
-      "name": "StemExtrude",
-      "suppressed": false,
-      "param_names": [
+        "d3",
         "d4"
       ],
-      "type": "extrude",
-      "sketch": 3,
-      "profiles": {
-        "type": "all"
-      },
-      "extent": {
-        "distance": "stem_h",
-        "convention": "total_distance",
-        "direction": "positive"
-      },
-      "operation": "join",
-      "targets": [
+      "participants": [
         "ButtonCap"
-      ]
+      ],
+      "type": "cylinder",
+      "base": [0.0, -41.2, 23.9],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "3.4",
+      "height": "3.9",
+      "operation": "join"
     },
     {
-      "id": 5,
-      "name": "BtnTopFillet",
+      "id": 3,
+      "name": "CapTopFillet",
       "suppressed": false,
       "param_names": [
         "d5"
       ],
       "edge_refs": [
         {
-          "dir": [0.0, 0.0, 1.0],
-          "min": [-4.2, -36.63, 16.899999999999995],
-          "max": [4.2, -28.23, 21.000000000000004]
+          "dir": [0.0, 0.0, 0.0],
+          "min": [-4.197562192416822, -45.39756219241683, 22.899999999999995],
+          "max": [4.197562192416821, -37.00243780758318, 27.8]
         }
       ],
       "edge_names": [
-        "F4:side:c1|F4:top"
+        "F2:side|F2:top"
       ],
       "type": "fillet",
       "edges": [
-        [3.4, -32.43, 21.0]
+        [3.4, -41.2, 27.8]
       ],
       "radius": "1",
-      "body": "ButtonCap",
       "turn": "auto"
     },
     {
-      "id": 6,
-      "name": "BtnRootFillet",
+      "id": 4,
+      "name": "CapRootFillet",
       "suppressed": false,
       "param_names": [
         "d6"
       ],
       "edge_refs": [
         {
-          "dir": [0.0, 0.0, 1.0],
-          "min": [-4.2, -36.63, 16.899999999999995],
-          "max": [4.2, -28.23, 21.00000000000001]
+          "dir": [0.0, 0.0, 0.0],
+          "min": [-4.197562192416822, -45.39756219241683, 22.899999999999995],
+          "max": [4.197562192416821, -37.00243780758318, 27.800000000000004]
         }
       ],
       "edge_names": [
-        "F2:top|F4:side:c1"
+        "F1:top|F2:side"
       ],
       "type": "fillet",
       "edges": [
-        [3.4, -32.43, 17.9]
+        [3.4, -41.2, 23.9]
       ],
       "radius": "0.4",
-      "body": "ButtonCap",
       "turn": "auto"
     }
   ],
-  "next_id": 7,
+  "next_id": 5,
   "next_component_color_index": 0,
   "print_faces": {
     "ButtonCap": {
       "body": "ButtonCap",
-      "origin_feature": 2,
-      "name": "F2:cap:low:7413f52a973aff7f96f4640d0279843de057931afd8c2eb678e06607c9d37214",
-      "point": [0.0, 0.0, 16.9],
+      "origin_feature": 1,
+      "name": "F1:bottom",
+      "point": [0.0, -41.2, 22.9],
       "certificate": {
-        "kind": "extrude_cap",
-        "sketch": 1,
-        "high": false,
-        "outer": [
-          "c1"
-        ],
-        "holes": []
+        "kind": "cylinder_cap",
+        "high": false
       }
     }
   },
@@ -249,7 +113,7 @@
     "bodies": {
       "ButtonCap": {
         "name": "Custom",
-        "color": [224, 90, 43],
+        "color": [209, 213, 219],
         "opacity": 1.0
       }
     }

@@ -1,0 +1,194 @@
+{
+  "format": "solidcraft/81",
+  "format_pending": [
+    "obj-fan-diagonals"
+  ],
+  "name": "lipo_104060",
+  "units": "mm",
+  "params": [
+    {
+      "name": "cell_w",
+      "expr": "40.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "cell_l",
+      "expr": "60.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "cell_t",
+      "expr": "10.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "pcm_w",
+      "expr": "34.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "pcm_l",
+      "expr": "3.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "pcm_t",
+      "expr": "3.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "wire_len",
+      "expr": "6.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "wire_d",
+      "expr": "1.4 mm",
+      "unit": "mm",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "PouchCellBox",
+      "suppressed": false,
+      "body_names": [
+        "PouchCell"
+      ],
+      "requested_body_names": [
+        "PouchCell"
+      ],
+      "param_names": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "type": "box",
+      "corner": [
+        0.0,
+        0.0,
+        "cell_t / 2"
+      ],
+      "length": "cell_w",
+      "width": "cell_l",
+      "height": "cell_t",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 2,
+      "name": "PcmStripBox",
+      "suppressed": false,
+      "body_names": [
+        "PcmStrip"
+      ],
+      "requested_body_names": [
+        "PcmStrip"
+      ],
+      "param_names": [
+        "d4",
+        "d5",
+        "d6"
+      ],
+      "type": "box",
+      "corner": [
+        0.0,
+        "cell_l / 2 + pcm_l / 2",
+        "cell_t / 2"
+      ],
+      "length": "pcm_w",
+      "width": "pcm_l",
+      "height": "pcm_t",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 3,
+      "name": "LeadPosBox",
+      "suppressed": false,
+      "body_names": [
+        "LeadPos"
+      ],
+      "requested_body_names": [
+        "LeadPos"
+      ],
+      "param_names": [
+        "d7",
+        "d8",
+        "d9"
+      ],
+      "type": "box",
+      "corner": [
+        -2.5,
+        "cell_l / 2 + pcm_l + wire_len / 2",
+        "cell_t / 2"
+      ],
+      "length": "wire_d",
+      "width": "wire_len",
+      "height": "wire_d",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 4,
+      "name": "LeadNegBox",
+      "suppressed": false,
+      "body_names": [
+        "LeadNeg"
+      ],
+      "requested_body_names": [
+        "LeadNeg"
+      ],
+      "param_names": [
+        "d10",
+        "d11",
+        "d12"
+      ],
+      "type": "box",
+      "corner": [
+        2.5,
+        "cell_l / 2 + pcm_l + wire_len / 2",
+        "cell_t / 2"
+      ],
+      "length": "wire_d",
+      "width": "wire_len",
+      "height": "wire_d",
+      "operation": "new_body",
+      "centred": true
+    }
+  ],
+  "next_id": 5,
+  "next_component_color_index": 0,
+  "appearances": {
+    "bodies": {
+      "LeadNeg": {
+        "name": "Custom",
+        "color": [38, 41, 46],
+        "opacity": 1.0
+      },
+      "LeadPos": {
+        "name": "Custom",
+        "color": [217, 56, 41],
+        "opacity": 1.0
+      },
+      "PcmStrip": {
+        "name": "Custom",
+        "color": [212, 155, 42],
+        "opacity": 1.0
+      },
+      "PouchCell": {
+        "name": "Custom",
+        "color": [184, 192, 200],
+        "opacity": 1.0
+      }
+    }
+  }
+}

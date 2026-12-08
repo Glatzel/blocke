@@ -1,48 +1,65 @@
 # Implementation Plan
 
-Five-phase plan for the waterproof portrait stem-mounted GPS + barometer e-ink bicycle speedometer.
+Plan for the waterproof portrait stem-mounted GPS + barometer e-ink bicycle speedometer.
 
-## Phase 1: Worktree, Design Docs & KiCad Agent Setup (Complete)
+## Phase 1: Worktree, Design Docs & Agent Setup (Complete)
 
 - Create `.worktree/bike-speedometer` on branch `feat/bike-speedometer`.
-- Configure repo-local KiCad 10 agent plugin (`.agents/plugins/kicad/` with `kicad-mcp-kipy` MCP + skill) and install JLCPCB KiCad plugins (`Fabrication Toolkit` + `KiCAD JLCPCB tools`).
-- Create standalone `bike-speedometer/` folder with [README.md](README.md), [docs/bom.md](docs/bom.md), [docs/hardware.md](docs/hardware.md), and [docs/enclosure.md](docs/enclosure.md).
+- Configure repo-local KiCad 10 (`kicad-mcp-kipy`) and SolidCraft (`solidcraft-cli`) plugins in `.agents/plugins/`.
+- Create standalone `bike-speedometer/` docs ([README.md](README.md), [docs/bom.md](docs/bom.md), [docs/hardware.md](docs/hardware.md), [docs/enclosure.md](docs/enclosure.md)).
 
-## Phase 2: PCB Design in KiCad 10 & Enclosure Draft (Pending Pre-Fab Fixes)
+## Phase 2 Draft (2.13" `GDEY0213B74` Prototype — Superseded)
 
-Design and order the PCB first so JLCPCB fabrication/SMT assembly runs in parallel with firmware development, and freeze the final routed GPIO pinout before coding:
+- Captured an initial 50-component 2.13" carrier PCB (`34 × 66 mm`) in [eda/](eda/) and a parametric enclosure (`47 × 82 × 29 mm`) in [enclosure/](enclosure/).
+- A pre-fabrication mechanical audit uncovered critical collisions (`MH1`–`MH4` screw heads hitting the glass, `J3`/`R1`/`J5` crowding, `B.Cu` PTH pins under the panel, recessed `J1` USB-C, and missing GNSS antenna cavity), and the purchased display was finalized as the **2.7" `GDEY027T91`**. Both `eda/` and `enclosure/` are frozen as the legacy baseline until Phases B and C rebuild them for the locked Phase A spec.
 
-- **Phase 2A (Complete):** Captured 50-component soldering-iron-friendly single-sheet schematic (`eda/bike-speedometer.kicad_sch`) with `Waveshare ESP32-C3-Zero` 2×9P, 0805 passives, 6P USB-C, `TP4056`, dual-Schottky `VSYS` OR-ing, `1×4P` barometer header, `ATGM336H-5N31` + `AO3401A` switch, and `FPC-05F-24PH20` + `SSD1680` boost; passed `kicad-cli sch erc` (`0` errors) and verified 100% netlist parity.
-- **Phase 2B (Complete):** Laid out all 50 footprints (49 on `F.Cu`, `SW1` centered on `B.Cu` chin), 4× M2.0 NPTH mounting holes (`MH1`–`MH4`), `U5` EPAD thermal via (`47/71 mil`), and `ESP32-C3-Zero` antenna `rule_area` (`copperpour not_allowed`) keepouts on the `34 × 66 mm` 2-layer PCB; routed all nets (`0` unconnected items), filled `F.Cu`/`B.Cu` `GND` zones, passed `kicad-cli pcb drc` (`0` errors), and froze mechanical coordinates in [docs/hardware.md](docs/hardware.md).
-- **Phase 2C (Complete):** Generated parametric `BottomTub`, `TopBezel`, `ButtonCap`, and `assembly` CAD models from [enclosure/](enclosure/) (`*.json`) in **SolidCraft**, verified clearances via multi-view & cross-section snapshots, and updated [docs/enclosure.md](docs/enclosure.md) (generated `.sc`, `.step`, and `.stl` binaries are gitignored).
+## Phase A: Hardware Spec Freeze & Component Reference Models (Complete)
 
-### Open Issues Before PCB / Enclosure Fabrication (Pending)
+Locked all electrical, thermal, and mechanical specifications and built SolidCraft reference models in [../model/](../model/README.md):
 
-**Critical (Must fix before ordering PCB / 3D print):**
+- **Display:** Purchased **Dalian Good Display `GDEY027T91`** (`2.7"`, `176×264` portrait, `SSD1680`, `45.80 × 70.42 × 1.00 mm`, active area `38.19 × 57.29 mm`, `CONTACT SIDE = +Z` front face, FPC offset `+9.11 mm` right) — [../model/gdey027t91.json](../model/gdey027t91.json).
+- **Battery & Thermal Charging:** **`104060` (`3000 mAh`)** 1S LiPo with built-in PCM (`~60–65 h` runtime) — [../model/lipo_104060.json](../model/lipo_104060.json); `TP4056` set to **`500 mA` (`R3 = 2.4 kΩ`)** + **`10 kΩ B3950 NTC` (`5.1 kΩ` `R17` to `VBUS`, `51 kΩ` `R18` parallel to `GND`)** hardware `0–45°C` charging cutoff for summer safety.
+- **Power Path & Battery Sense:** **`LM66100DCKR`** (`SC-70-6`) ideal diode replacing `D5` (prevents `ESP32-C3-Zero` USB-C back-feeding and recovers ~15% usable capacity); **`GPIO10` = `EPD_BUSY`** freeing **`GPIO1` (`ADC1_CH1`)** for `470 kΩ / 470 kΩ` + `100 nF` `VBAT_ADC` monitoring and `3.35 V` low-battery shutdown.
+- **GNSS & Active Antenna:** `ATGM336H-5N31` + **`18×18×4 mm` active 3.3 V GPS+BDS ceramic patch** (`3–5 cm` U.FL pigtail) in a dedicated **top forehead bay** — [../model/gnss_active_18x18.json](../model/gnss_active_18x18.json); add `VCC_RF` (Pin 14) bias-tee (`10 Ω` `0805` + `47 nH` **`0603`** RF choke + `100 nF`).
+- **Barometer:** Bare **`DPS310XTSA1` (`VLGA-8`)** soldered directly on carrier PCB (eliminates `J5` header and off-board breakout), aligned near the ePTFE vent and away from `TP4056` heat.
+- **MCU & Assembly:** Owned Waveshare **`ESP32-C3-Zero`** soldered **SMD castellated** (eliminating `H1`/`H2` PTH pins) — [../model/esp32_c3_zero.json](../model/esp32_c3_zero.json); `0805` main passives, **`10×10 cm` hot-plate reflow without a stencil**.
+- **Orientation, Optics & Shell:** Panel mounted **upright** (FPC exiting `-Y`, folded 180° behind PCB into **top-contact** 24-pin `0.5 mm` ZIF `J2`), **screwless PCB clamping** + `1.0–1.5 mm` single-sided adhesive EVA foam backing, **`45.0 × 66.0 × 0.33 mm`** full-transparent 3.0" camera tempered glass — [../model/tempered_glass_45x66.json](../model/tempered_glass_45x66.json), **`30.0 mm`** elastic Velcro strap tunnel, and **white/light-grey heat-resistant shell** (`SLA 9000R` / `ASA` / `PETG`).
 
-- [ ] **PCB mounting screw heads (`MH1`–`MH4`) collide with e-ink glass & `TopBezel`:** `M2.0` pan heads (`Ø 3.8–4.0 mm`, `H 1.3–1.6 mm`, `Z = 15.1..16.7 mm`) at `(±14.21, +25.99)` / `(±14.21, -27.35)` overlap all 4 corners of `GDEY0213B74` (`X ∈ [-14.6, +14.6]`, `Y ∈ [-27.5, +31.7]`, `Z = 15.1..16.1 mm`) by `2.39 mm` in X (`4.0 mm` / `2.15 mm` in Y) and extend outside `TopBezel`'s `EinkClearanceCut` (`[-15.8..+15.8, -27.8..+35.5]`), hitting solid plastic at `Z = 15.5 mm`. Fix by switching to screwless clamping, countersunk/low-profile fasteners outside the glass footprint, or relocated mounting ears.
-- [ ] **`J3` (`S2B-PH-SM4-TB`) & `R1` interfere with `BottomTub` standoffs (`MH4` / `MH3`) and `J5`:** `J3` (`X ∈ [-13.64, -5.44]`, `Y ∈ [-36.24, -26.79]`) overlaps the `OD 4.8 mm` `MH4` standoff (`-14.21, -27.35`) by `-1.83 mm`; `R1` encroaches on the `MH3` standoff by `-0.25 mm`; and `J3`'s `+Y` cable entry leaves only `6.17 mm` to `J5` (`Y = -20.62`), insufficient for a mated JST-PH plug and wire bend (`~9–11 mm`). Reposition `J3`, `R1`, and `J5`.
-- [ ] **Through-hole pins (`H1`, `H2`, `J5`, `J1` shield tabs) protrude onto `B.Cu` (`Z > 15.1 mm`):** 22 PTH leads of `H1`/`H2`/`J5` (`X ∈ [-13.86, +12.43]`, `Y ∈ [-20.62, +7.20]`) sit directly underneath the bare `GDEY0213B74` glass backing (risking cracking, shorting, and Z-stackup overrun above `Z = 16.5 mm`), while `J1`'s 4 PTH shield tabs (`X ∈ [5.82, 14.46]`, `Y ∈ [-35.75, -31.95]`) sit under solid `TopBezel` plastic (`Z = 15.5 mm`, only `0.4 mm` clearance). Convert `H1`/`H2` to SMD castellated pads or add a `1.0–1.2 mm` insulated clearance layer / `TopBezel` relief pocket for `J1` shield legs.
-- [ ] **Dalian Good Display (`GDEY0213B74`) FPC Pin 1 polarity, contact side, FPC length, and window offset:** Obtain the official Good Display `GDEY0213B74` mechanical drawing PDF before fabrication and verify: (a) **Pin 1 left/right polarity** — on current PCB `J2` (`FPC-05F-24PH20`, bottom-contact), viewing from display front (`+Z`), Pin 1 is on the left (`X = -5.77 mm`) and Pin 24 on the right (`X = +5.73 mm`), whereas rotating a bare `GDEY0213B74` `180°` (FPC exiting `+Y`) and folding `180°` behind the PCB likely puts Pin 1 on the right (`+X`), risking `1 <-> 24` reversal; (b) **gold finger side** (bottom-contact vs top-contact after 180° wrap); (c) **FPC tail length & bend radius** (`Y = +31.7` wrapping back to `J2` slot at `Y = +28.78`, `~15 mm` min); (d) **`ViewWinCut` Y-alignment** against the asymmetric active area (`23.70 × 48.55 mm`, current `4.0 / 6.2 mm` margins likely shifted `1.5–2.0 mm` vs actual `~2.5–3.0 / ~7.6–8.2 mm` borders); (e) **SKU check** — order bare B&W `GDEY0213B74` (`1.0 mm` thick, single 24-pin FPC), not `-FL`/`-FT` (`1.6–2.15 mm`) or adapter-board modules.
+## Phase B: Carrier PCB Redesign in KiCad 10 (Complete)
 
-**Major (Assembly & packaging clearances):**
+Rebuilt [eda/bike-speedometer.kicad_sch](eda/bike-speedometer.kicad_sch) and [eda/bike-speedometer.kicad_pcb](eda/bike-speedometer.kicad_pcb) for the 2.7" envelope (`44.0 × 78.0 mm`, `R 1.5 mm` corners, internal `23.5 × 2.2 mm` FPC pass-through slot, single-sided SMD on `F.Cu` + `SW1` on `B.Cu`; 58 components, 64 nets, `0` ERC errors, `0` DRC errors, `0` unconnected items, verified JLCPCB Gerber/Drill/POS exports):
 
-- [ ] **Battery bay (`11.0 mm` clear Z) stackup, Zero USB-C access, GNSS antenna pocket, and `J5` barometer clearance:** `ESP32-C3-Zero` must be soldered directly via castellated pads (`~3.8–4.0 mm` height, not pin headers), leaving `~7.0 mm` (recommend `≤ 5.0 mm` LiPo such as `502540`); `D1`/`C14`–`C21` (`4.0 mm` ahead of Zero's `+Y` USB-C port) block USB-C plug boots when flashing on the carrier board; there is currently no unobstructed sky-facing cavity for the `15×15×4 mm` / `18×18×4 mm` ceramic GNSS patch antenna (`PCB` top `+29.0` to inner wall `+38.2` is only `9.2 mm` and covered by e-ink/FPC); and a `~13×10 mm` `J5` barometer module overlaps `C12`/`R9`/`R10`/`C2`/`C3`/`R14`.
-- [ ] **USB-C port (`J1`) recessed `2.52 mm` from outer wall & intrudes `-0.28 mm` into inner wall:** `J1` front face (`Y = -38.48 mm`) passes `-0.28 mm` past `BottomTub`'s inner wall (`Y = -38.20 mm`, requiring tilted PCB insertion) and sits `2.52 mm` behind the outer face (`Y = -41.0 mm`), while `UsbcCut` (`10.6 × 5.2 mm`) blocks standard USB-C plug overmolds (`~11.5–12.5 × 6.5 mm`), leaving only `~4.0 mm` plug engagement. Add an outer stepped plug-boot recess or reduce local wall thickness.
-- [ ] **Tight `0.10 mm` PCB-to-corner-boss clearance:** Lower enclosure screw bosses at `(±19.8, -36.5)` (`R = 2.7 mm`, inner edge `X = ±17.10 mm`) leave only `0.10 mm` per side to the `34.0 mm` PCB (`X = ±17.00 mm`), below combined PCB + 3D-print tolerances. Increase clearance to `≥ 0.6 mm`.
+- [x] Replace `H1`/`H2` PTH headers with SMD castellated pads for `ESP32-C3-Zero` (keep antenna keepout clear and allow `J1`/Zero USB-C access).
+- [x] Replace `J2` with a **top-contact** 24-pin `0.5 mm` ZIF (`AFC07-S24ECC-00`, `C11092`), verify Pin 1 polarity after 180° `-Y` wrap, and align to the `+9.11 mm` FPC offset.
+- [x] Replace `D5` with `LM66100DCKR` (`C2869734`); update `R3` to `2.4 kΩ`; add `10 kΩ B3950 NTC` (`5.1 kΩ` `R17` / `51 kΩ` `R18`) on `TP4056` `TEMP`; add bold `+`/`-` silkscreen at `J3`.
+- [x] Reassign `GPIO10` = `EPD_BUSY` and add `VBAT_ADC` (`470 kΩ / 470 kΩ` + `100 nF`) on `GPIO1`.
+- [x] Add `ATGM336H` `VCC_RF` bias-tee (`10 Ω` + `0603 47 nH` + `100 nF`) feeding `J4` (`U.FL`).
+- [x] Replace `J5` header with bare `DPS310XTSA1` (`VLGA-8`, `C130156`), away from `TP4056` heat (`56.0 mm` separation).
+- [x] Remove `MH1`–`MH4` PCB screw holes (for screwless clamping), reposition `J3`/`J1`/`SW1` with generous clearances, pass `kicad-cli sch erc` and `kicad-cli pcb drc` with `0` errors / `0` unconnected items, and freeze new mechanical coordinates in [docs/hardware.md](docs/hardware.md).
 
-## Phase 3: Reusable Drivers (`driver/crates/`)
+## Phase C: White/Light-Colored Enclosure Redesign in SolidCraft (Complete)
+
+Rebuilt [enclosure/](enclosure/) (`bottom_tub.json`, `top_bezel.json`, `button_cap.json`, `assembly.json`) around the Phase B `44.0 × 78.0 mm` PCB and [../model/](../model/README.md) reference parts (`56.0 × 108.0 × 36.0 mm` total height; `"closed": true`, `open_bodies_skipped: 0`, `print_faces` `all_set: true`, verified with STEP/STL exports and multi-view + cross-section renders):
+
+- [x] Expand outer shell to `56.0 × 108.0 mm` (`36.0 mm` total height incl. `9.2 mm` stem saddle) with **white/light-grey** SolidCraft appearance colors (`#e5e7eb` / `#f4f5f7` / `#d1d5db`) and document heat-resistant print materials (`SLA 9000R white` / `ASA` / `PETG`).
+- [x] Add a dedicated **top forehead bay** (`19.0 × 19.0 mm` cradle at `(0.0, +45.7)` under a `1.60 mm` thin white radome) for the `18×18×6.3 mm` active GPS+BDS patch antenna with unobstructed sky view above the e-ink glass.
+- [x] Size the lower battery bay to **`11.5 × 41.8 × 64.5 mm`** for the `104060` 3000 mAh cell + EVA foam / shaded silicone thermal pad buffer.
+- [x] Update `TopBezel` viewing window (`40.4 × 59.6 mm`) and `45.8 × 66.8 mm` pocket (`0.50 mm` RTV perimeter clearance) for the `45.0 × 66.0 × 0.33 mm` tempered glass direct-bonded onto `GDEY027T91`.
+- [x] Implement **screwless PCB clamping ribs** + `1.5 mm` EVA foam backing, stepped outer USB-C plug-boot recess (`13.0 × 7.0 mm`) for `J1`, `Ø 1.2 mm` barometer vent at `(+1.5, +28.0)`, and **`30.0 × 3.4 mm`** elastic Velcro strap pass-through tunnel (`Y ∈ [-15.0, +15.0]`).
+- [x] Verify clearances with multi-view + cross-section snapshots and `"closed": true` / `open_bodies_skipped: 0`.
+
+## Phase 3: Reusable Drivers (`driver/crates/`) (Next — Pending)
 
 Create host-testable `no_std` (+ `alloc` via `mischief-api`) `embedded-hal` v1.0 drivers in the root `driver/` workspace, supporting `async` and `defmt` feature flags:
 
 1. **`driver/crates/driver-dps310`**:
-   - I2C driver supporting both Goertek `SPL06-001` and Infineon `DPS310` (register-compatible).
+   - I2C driver supporting Infineon `DPS310` (and register-compatible `SPL06-001`).
    - Reads calibration coefficients (`0x10..=0x21`), configures `PRS_CFG`, `TMP_CFG`, and `MEAS_CFG`.
    - Computes compensated pressure (Pa) and temperature (°C) using datasheet scaling factors.
    - Host unit tests with mock I2C transactions.
 
 2. **`driver/crates/driver-ssd1680`**:
-   - SPI driver for 2.13" 122×250 portrait B&W e-ink panels (`SSD1680` controller, e.g. GDEY0213B74) using SPI + `DC`, `RST`, and `BUSY` pins.
+   - SPI driver for `SSD1680` B&W e-ink panels (supporting `GDEY027T91` `176×264` portrait) using SPI + `DC`, `RST`, and `BUSY` pins.
    - Supports full refresh, fast partial refresh (~0.3 s), and deep sleep (`0x10`).
    - Host unit tests with mock SPI/GPIO.
 
@@ -65,11 +82,12 @@ Create a `no_std`, host-testable crate inside `bike-speedometer/`:
 - **Speed:** Doppler speed over ground from `RMC`/`VTG` converted to `km/h`, with stationary jitter clamping (`< 1.5 km/h` -> `0.0 km/h`).
 - **Distance:** Equirectangular/Haversine accumulation between consecutive fixes, gated by valid fix status, `HDOP <= 2.5`, minimum moving speed, and outlier jump rejection.
 - **Cumulative elevation gain (`+m`):**
-  - Convert `SPL06-001` pressure to relative altitude change via barometric formula.
+  - Convert `DPS310` pressure to relative altitude change via barometric formula.
   - Apply moving-average / IIR smoothing and a hysteresis deadband (~1.0–1.5 m) to reject wind gusts and sensor noise before accumulating positive climb.
   - Anchor/sanity-check baseline against GGA altitude when GPS fix quality is good.
+- **Battery fuel estimation:** Convert `VBAT_ADC` (`GPIO1`) readings using a LiPo discharge LUT for minimal UI battery bars and automatic `LOW BAT` deep-sleep cutoff at `3.35 V`.
 - **Button FSM (`ButtonController`):** Debounced state machine detecting `PowerToggle` (hold 2 s), `ClearTrip` (double-press within ~400 ms), and `FullRefresh` (single short press).
-- **Display renderer (`DisplayView`):** `embedded-graphics` `DrawTarget<Color = BinaryColor>` for `122×250` portrait rendering, verified with host unit tests.
+- **Display renderer (`DisplayView`):** `embedded-graphics` `DrawTarget<Color = BinaryColor>` for `176×264` portrait rendering, verified with host unit tests.
 
 Verification commands (from `bike-speedometer/`):
 
@@ -79,14 +97,15 @@ cargo nextest run -p bike-speedometer-core
 
 ## Phase 5: ESP32-C3 Firmware (`bike-speedometer/crates/firmware`)
 
-Create a standalone ESP32-C3 binary crate inside `bike-speedometer/` targeting the frozen Phase 2 PCB pinout and matching the repo's `riscv32imc-unknown-none-elf` toolchain (Rust `1.100.1`, `esp-hal` 1.2.3, `esp-alloc`, `mischief`, `clerk`, `pain`):
+Create a standalone ESP32-C3 binary crate inside `bike-speedometer/` targeting the frozen Phase B PCB pinout and matching the repo's `riscv32imc-unknown-none-elf` toolchain (Rust `1.100.1`, `esp-hal` 1.2.3, `esp-alloc`, `mischief`, `clerk`, `pain`):
 
 - Initialize `UART1` (`GPIO20`/`GPIO21`) for `ATGM336H-5N31` NMEA stream.
-- Initialize `I2C0` (`GPIO8`/`GPIO9`) for `SPL06-001` barometer breakout.
-- Initialize `SPI2` (`GPIO4`/`GPIO5` + `GPIO2`/`GPIO6`/`GPIO7`/`GPIO1`) for `SSD1680` e-ink (`GPIO1` = `EPD_BUSY`, leaving `GPIO10` free for the Zero's WS2812 LED).
+- Initialize `I2C0` (`GPIO8`/`GPIO9`) for `DPS310` barometer (`0x76`).
+- Initialize `SPI2` (`GPIO4`/`GPIO5` + `GPIO2`/`GPIO6`/`GPIO7`/`GPIO10`) for `SSD1680` `GDEY027T91` (`GPIO10` = `EPD_BUSY`).
+- Sample `VBAT_ADC` on `GPIO1` (`ADC1_CH1`) using `esp-hal` eFuse calibration.
 - Control `AO3401A` GNSS load switch via `GPIO0` (pull UART pins low/input before cutting power to prevent back-powering).
 - Poll `GPIO3` button and configure RTC deep-sleep wakeup on `GPIO3` low level when powered off.
-- Run 1 Hz partial e-ink updates with periodic full refresh every ~60 updates and on trip clear.
+- Run 1 Hz partial e-ink updates with light sleep between ticks, periodic full refresh every ~60 updates and on trip clear, and automatic `LOW BAT` shutdown below `3.35 V`.
 
 Verification commands (from `bike-speedometer/`):
 

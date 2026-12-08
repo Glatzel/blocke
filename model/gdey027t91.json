@@ -1,0 +1,512 @@
+{
+  "format": "solidcraft/81",
+  "format_pending": [
+    "obj-fan-diagonals"
+  ],
+  "name": "gdey027t91",
+  "units": "mm",
+  "params": [
+    {
+      "name": "panel_w",
+      "expr": "45.80 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "panel_h",
+      "expr": "70.42 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "panel_t",
+      "expr": "1.00 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "glass_t",
+      "expr": "0.50 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "fpl_t",
+      "expr": "0.50 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "ledge_h",
+      "expr": "4.00 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "aa_w",
+      "expr": "38.19 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "aa_h",
+      "expr": "57.29 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "aa_left",
+      "expr": "3.80 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "aa_top",
+      "expr": "3.82 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "aa_t",
+      "expr": "0.02 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "fpc_len",
+      "expr": "24.00 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "fpc_w",
+      "expr": "12.50 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "fpc_right",
+      "expr": "7.54 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "fpc_t",
+      "expr": "0.14 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "stiff_len",
+      "expr": "5.00 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "stiff_t",
+      "expr": "0.16 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "pad_w",
+      "expr": "11.80 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "pad_len",
+      "expr": "3.65 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "pad_t",
+      "expr": "0.02 mm",
+      "unit": "mm",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "GlassSubstrateBox",
+      "suppressed": false,
+      "body_names": [
+        "GlassSubstrate"
+      ],
+      "requested_body_names": [
+        "GlassSubstrate"
+      ],
+      "param_names": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "type": "box",
+      "corner": [
+        0.0,
+        0.0,
+        "glass_t / 2"
+      ],
+      "length": "panel_w",
+      "width": "panel_h",
+      "height": "glass_t",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 2,
+      "name": "FrontLaminateBox",
+      "suppressed": false,
+      "body_names": [
+        "FrontLaminate"
+      ],
+      "requested_body_names": [
+        "FrontLaminate"
+      ],
+      "param_names": [
+        "d4",
+        "d5",
+        "d6"
+      ],
+      "type": "box",
+      "corner": [
+        0.0,
+        "ledge_h / 2",
+        "glass_t + fpl_t / 2"
+      ],
+      "length": "panel_w",
+      "width": "panel_h - ledge_h",
+      "height": "fpl_t",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 3,
+      "name": "ActiveAreaPocketCut",
+      "suppressed": false,
+      "param_names": [
+        "d7",
+        "d8",
+        "d9"
+      ],
+      "participants": [
+        "FrontLaminate"
+      ],
+      "type": "box",
+      "corner": [
+        "-panel_w / 2 + aa_left + aa_w / 2",
+        "panel_h / 2 - aa_top - aa_h / 2",
+        "panel_t - aa_t / 2"
+      ],
+      "length": "aa_w",
+      "width": "aa_h",
+      "height": "aa_t",
+      "operation": "cut",
+      "centred": true
+    },
+    {
+      "id": 4,
+      "name": "ActiveAreaBox",
+      "suppressed": false,
+      "body_names": [
+        "ActiveArea"
+      ],
+      "requested_body_names": [
+        "ActiveArea"
+      ],
+      "param_names": [
+        "d10",
+        "d11",
+        "d12"
+      ],
+      "type": "box",
+      "corner": [
+        "-panel_w / 2 + aa_left + aa_w / 2",
+        "panel_h / 2 - aa_top - aa_h / 2",
+        "panel_t - aa_t / 2"
+      ],
+      "length": "aa_w",
+      "width": "aa_h",
+      "height": "aa_t",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 5,
+      "name": "FpcFlexSketch",
+      "suppressed": false,
+      "param_names": [
+        "d13"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "glass_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [-6.5, -33.21],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [-6.5, -39.21],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [2.86, -39.21],
+            "fixed": false
+          },
+          {
+            "id": "l3.end",
+            "pos": [2.86, -59.21],
+            "fixed": false
+          },
+          {
+            "id": "l4.end",
+            "pos": [15.36, -59.21],
+            "fixed": false
+          },
+          {
+            "id": "l5.end",
+            "pos": [15.36, -37.21],
+            "fixed": false
+          },
+          {
+            "id": "l6.end",
+            "pos": [5.5, -37.21],
+            "fixed": false
+          },
+          {
+            "id": "l7.end",
+            "pos": [5.5, -33.21],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 8
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "FpcFlexExtrude",
+      "suppressed": false,
+      "body_names": [
+        "FpcFlex"
+      ],
+      "requested_body_names": [
+        "FpcFlex"
+      ],
+      "param_names": [
+        "d14"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "fpc_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 7,
+      "name": "FpcStiffenerBox",
+      "suppressed": false,
+      "body_names": [
+        "FpcStiffener"
+      ],
+      "requested_body_names": [
+        "FpcStiffener"
+      ],
+      "param_names": [
+        "d15",
+        "d16",
+        "d17"
+      ],
+      "type": "box",
+      "corner": [
+        "panel_w / 2 - fpc_right - fpc_w / 2",
+        "-panel_h / 2 - fpc_len + stiff_len / 2",
+        "glass_t - stiff_t / 2"
+      ],
+      "length": "fpc_w",
+      "width": "stiff_len",
+      "height": "stiff_t",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 8,
+      "name": "FpcContactsBox",
+      "suppressed": false,
+      "body_names": [
+        "FpcContacts"
+      ],
+      "requested_body_names": [
+        "FpcContacts"
+      ],
+      "param_names": [
+        "d18",
+        "d19",
+        "d20"
+      ],
+      "type": "box",
+      "corner": [
+        "panel_w / 2 - fpc_right - fpc_w / 2",
+        "-panel_h / 2 - fpc_len + pad_len / 2",
+        "glass_t + fpc_t + pad_t / 2"
+      ],
+      "length": "pad_w",
+      "width": "pad_len",
+      "height": "pad_t",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 9,
+      "name": "Pin1MarkerBox",
+      "suppressed": false,
+      "body_names": [
+        "Pin1Marker"
+      ],
+      "requested_body_names": [
+        "Pin1Marker"
+      ],
+      "param_names": [
+        "d21",
+        "d22",
+        "d23"
+      ],
+      "type": "box",
+      "corner": [
+        "panel_w / 2 - fpc_right - fpc_w / 2 - pad_w / 2 + 0.15",
+        "-panel_h / 2 - fpc_len + pad_len + 0.66",
+        "glass_t + fpc_t + pad_t / 2"
+      ],
+      "length": "0.6",
+      "width": "0.6",
+      "height": "pad_t",
+      "operation": "new_body",
+      "centred": true
+    }
+  ],
+  "next_id": 10,
+  "next_component_color_index": 0,
+  "appearances": {
+    "bodies": {
+      "ActiveArea": {
+        "name": "Custom",
+        "color": [43, 48, 54],
+        "opacity": 1.0
+      },
+      "FpcContacts": {
+        "name": "Custom",
+        "color": [212, 175, 55],
+        "opacity": 1.0
+      },
+      "FpcFlex": {
+        "name": "Custom",
+        "color": [196, 122, 44],
+        "opacity": 1.0
+      },
+      "FpcStiffener": {
+        "name": "Custom",
+        "color": [43, 76, 126],
+        "opacity": 1.0
+      },
+      "FrontLaminate": {
+        "name": "Custom",
+        "color": [242, 242, 238],
+        "opacity": 1.0
+      },
+      "GlassSubstrate": {
+        "name": "Custom",
+        "color": [207, 214, 220],
+        "opacity": 1.0
+      },
+      "Pin1Marker": {
+        "name": "Custom",
+        "color": [217, 56, 41],
+        "opacity": 1.0
+      }
+    }
+  }
+}

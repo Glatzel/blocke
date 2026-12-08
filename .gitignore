@@ -9,6 +9,7 @@ rattler/output
 node_modules/
 
 # bike-speedometer generated outputs & binary files
+bike-speedometer/temp/
 bike-speedometer/eda/output/
 bike-speedometer/eda/**/production/
 bike-speedometer/eda/**/jlcpcb/
@@ -37,3 +38,12 @@ bike-speedometer/**/*.pdf
 bike-speedometer/**/*.png
 bike-speedometer/**/*.gbr
 bike-speedometer/**/*.drl
+
+# Shared SolidCraft component models (generated outputs)
+model/output/
+model/*.sc
+model/*.sc.bak
+model/**/*.step
+model/**/*.stp
+model/**/*.stl
+model/**/*.png

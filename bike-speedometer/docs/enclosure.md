@@ -1,39 +1,52 @@
 # Waterproofing & Enclosure Design (SolidCraft + JLCPCB 3D Printing)
 
-Target: **Portrait stem-mounted (`把立竖向`), rain/splash/wash protection (IP65–IP67 DIY)** using 3D-printed parts and inexpensive off-the-shelf sealing materials.
+Target: **Portrait stem-mounted (`把立竖向`), rain/splash/wash protection (IP65–IP67 DIY)** using light-colored heat-resistant 3D-printed parts and inexpensive off-the-shelf sealing materials.
 
-> **Status:** Phase 2C parametric 3D CAD scripts completed in **SolidCraft** ([enclosure/](../enclosure/)) using frozen Phase 2B PCB mechanical coordinates from [hardware.md](hardware.md). Binary `.sc`, `.step`, and `.stl` files are generated outputs and gitignored.
+> **Status:** **Phase C complete** — rebuilt in [enclosure/](../enclosure/) (`56.0 × 108.0 × 36.0 mm` total height including `9.2 mm` stem saddle / `26.8 mm` main housing; `closed: true`, `open_bodies_skipped: 0`, `print_faces` `all_set: true`, verified with multi-view + cross-section renders) around the Phase B `44.0 × 78.0 mm` PCB and [../model/](../model/README.md) reference assemblies.
 
-## Portrait Stem-Mounted Envelope & Stackup
+## Summer Thermal & Print Material Requirements (Mandatory)
 
-- **Outer body dimensions:** **47.0 mm (W) × 82.0 mm (L) × 29.0 mm (H)** (`Z = -9.0 .. +20.0 mm`, `corner_r = 4.5 mm`), with the lower stem-mount section **100% flush** with the upper housing (zero step or ledge around the perimeter).
-- **Z-Stackup (Top → Bottom, `Z = 0` = bottom floor outer face):**
-  1. **Top Bezel (`TopBezel`, `Z = 14.3 .. 20.0 mm`):** `24.2 × 49.0 mm` viewing cutout with `30.4 × 60.4 × 1.6 mm` recessed pocket for a `1.5 mm` clear acrylic / polycarbonate lens bonded with **neutral-cure RTV silicone**.
-  2. **2.13" E-Ink Panel (`Z = 15.1 .. 16.3 mm`):** `29.2 × 59.2 mm` (`GDEY0213B74`), rotated `180°` so its FPC wraps cleanly over the `+Y` top edge to `J2`.
-  3. **Carrier PCB (`Z = 13.5 .. 15.1 mm`):** `34.0 × 66.0 × 1.6 mm` mounted **upside-down** (`X = 17.0 - x_pcb`, `Y = y_pcb - 37.0`) onto 4× `M2.0` internal standoffs (`(±14.21, +25.99)` and `(±14.21, -27.35)` mm, `OD 4.8 mm`, `ID 1.8 mm`), with the 49 Top SMD components facing down into the battery bay and `SW1` facing up on the bottom-front chin `(0.0, -32.43)`.
-  4. **Battery Bay (`Z = 2.5 .. 13.5 mm`):** `1S 600–800 mAh` LiPo cell (`~6 × 25 × 40 mm`) beneath the PCB.
+- **Print Color & Material:** Must be printed in **white or light-grey heat-resistant material** to minimize solar heat absorption during summer outdoor rides (black shells run +10–15°C hotter in direct sun, threatening `GDEY027T91`'s `50°C` operating limit and LiPo safety):
+  - **Recommended JLCPCB SLA:** **9000R White** or **LEDO 6060 White** resin.
+  - **Recommended FDM / MJF:** **White or light-grey ASA / PETG** (never use PLA, which softens near `55°C`, and avoid black nylon/resin).
+- **CAD Appearance Convention:** All SolidCraft enclosure bodies in Phase C use white/light-grey colors: `BottomTub` (`#e5e7eb`), `TopBezel` (`#f4f5f7`), and `ButtonCap` (`#d1d5db`).
 
-## Shell, Closure & Perimeter Seal
+## Phase C Frozen 2.7" Envelope & Z-Stackup (`56.0 × 108.0 mm`)
 
-- **Two-part housing:** [bottom_tub.json](../enclosure/bottom_tub.json) + [top_bezel.json](../enclosure/top_bezel.json) + captive rigid [button_cap.json](../enclosure/button_cap.json) (combined in [assembly.json](../enclosure/assembly.json), which includes a 6-layer native **`Exploded View`** separating `BottomTub`, `PCB_Ref`, `EInk_Ref`, `SiliconeMembrane_Ref`, `ButtonCap`, and `TopBezel` vertically along `+Z`—switch between `Exploded View` and `None`/Assembled in SolidCraft).
-- **Ergonomic & print-friendly fillets:** `TopBezel` features an `R 2.2 mm` outer top rim fillet, `R 0.5 mm` viewing cutout fillet, and `R 0.6 mm` button bore lead-in; `ButtonCap` has an `R 1.0 mm` domed top and `R 0.4 mm` stem root fillet; `BottomTub` has an `R 1.0 mm` bottom outer perimeter fillet, `R 0.3 mm` stem-arch edge fillet, `R 0.8 mm` anti-chafe strap tunnel rim fillets, and `R 0.5 mm` USB-C port lead-in.
-- **Bottom-up screw closure:** **4× `M2.0 × 14 mm` stainless screws** inserted from the 4 flush bottom corner counterbores (`(±19.8, ±36.5)` mm, `Z = -9.0 .. +2.5 mm`) thread into `4.4 mm` deep blind pilot holes (`Ø 1.8 mm`) in `TopBezel`, keeping the top face completely screw-free for waterproofing.
-- **Perimeter lap joint:** `BottomTub` has a `1.4 mm` outer step lip (`Z = 14.3 .. 15.5 mm`) mating with `TopBezel`'s `1.2 mm` inner skirt (`0.3 mm` radial assembly clearance). Apply a thin bead of **neutral-cure RTV silicone** or printed TPU gasket inside the step channel before tightening.
+- **Outer Envelope:** **`56.0 mm (W) × 108.0 mm (L)`** (`X ∈ [-28.0, +28.0]`, `Y ∈ [-50.0, +58.0]`, `R 5.0 mm` corners, `2.8 mm` walls; `36.0 mm` total height from `Z = -9.20` saddle foot to `Z = +26.80` bezel top).
+- **Front Lens (Off-the-Shelf Tempered Glass):** `45.0 × 66.0 × 0.33 mm` (`R 1.5 mm` corners, centered at `(0.0, +2.0)`) 3.0" 3:2 full-transparent camera tempered glass bonded directly onto `GDEY027T91`'s `FrontLaminate` (`45.80 × 66.42 mm`, stopping cleanly above the bottom FPC glass ledge). `TopBezel` provides a **`40.4 × 59.6 mm`** (`R 1.5 mm`) viewing window centered on `ActiveArea` (`(0.0, +2.75)`) and a `45.8 × 66.8 mm` pocket (`0.50 mm` inner perimeter clearance) filled with **neutral-cure RTV silicone (704/705)**. *(Verify exact dimensions of the received tempered glass before final print.)*
+- **Top Forehead GNSS Bay:** Dedicated upper cradle (`19.0 × 19.0 mm` pocket centered at `(0.0, +45.7)` with a `6.5 mm` coax exit notch toward `J4` at `(+15.5, +28.5)`) housing the **`18×18×4 mm` active GPS+BDS ceramic patch antenna** (`6.3 mm` total height, `Z = +18.70 .. +25.00`) directly beneath a **`1.60 mm` thin white RF-transparent radome** (`Z = +25.20 .. +26.80`), kept completely clear of the e-ink glass and battery.
+- **Screwless PCB Retention & Foam Backing:** `BottomTub` side support ledges (`Z = +19.50`), lateral/end locating ribs (`Z = +19.50 .. +21.00`), and two `TopBezel` bottom-chin clamping posts (`(±15.0, -43.0)`, `Z = +21.15`) hold the **`44.0 × 78.0 mm`** carrier PCB without `M2` PCB screws. Place a **`1.5 mm` single-sided adhesive black EVA foam pad** (`40 × 66 mm`, `Z = +21.10 .. +22.60`) between `B.Cu` and the e-ink glass backing for shock absorption and electrical insulation (avoid EPE pearl foam, which permanently compresses in summer heat).
+- **Battery Bay:** **`11.5 × 41.8 × 64.5 mm`** cavity (`X ∈ [-20.9, +20.9]`, `Y ∈ [-39.0, +25.5]`, `Z = +2.40 .. +13.90`) beneath the PCB for the **`104060` (`3000 mAh`)** LiPo cell (`40 × 60 × 10 mm` + `3 mm` PCM + foam/silicone thermal pad buffer). An electrically insulating silicone thermal pad (`导热硅胶垫`) may optionally be used as the soft cushion between the `104060` bottom face and the shaded stem-side floor (keep `TP4056` thermally isolated from the battery and never couple the battery to sunlit top/side walls).
 
-## Single Button, USB-C & Barometer Vent
+| Z Range (`mm`) | Layer / Component | Notes |
+| :--- | :--- | :--- |
+| `-9.20 .. -5.50` | `R 19.0 mm` concave stem saddle | Center `(X=0, Z=-24.5)`, crown at `Z = -5.50` |
+| `-3.50 .. -0.10` | `30.0 × 3.4 mm` strap tunnel | `Y ∈ [-15.0, +15.0]`, `2.0 mm` bridge below, `2.5 mm` floor above |
+| `+2.40 .. +13.90` | `104060` 3000 mAh battery bay | `11.5 × 41.8 × 64.5 mm` cavity |
+| `+13.90 .. +19.50` | `F.Cu` tall-component clearance | `ESP32-C3-Zero` (`4.8 mm`), `J3` (`4.5 mm`), `J1` (`3.2 mm`) |
+| `+19.50 .. +21.10` | `44.0 × 78.0 × 1.6 mm` carrier PCB | `X ∈ [-22.0, +22.0]`, `Y ∈ [-45.0, +33.0]` |
+| `+21.10 .. +22.60` | `1.5 mm` EVA foam + `SW1` | `SW1` plunger top at `Z = +22.60` |
+| `+22.60 .. +23.60` | `GDEY027T91` 2.7" e-ink panel | `45.80 × 70.42 × 1.00 mm` centered at `(0.0, 0.0)` |
+| `+23.60 .. +23.93` | `45.0 × 66.0 × 0.33 mm` tempered glass | Centered at `(0.0, +2.0)` in `TopBezel` RTV pocket |
+| `+25.20 .. +26.80` | `TopBezel` roof / GNSS radome | `1.60 mm` radome over `(0.0, +45.7)` GNSS bay |
 
-- **Captive rigid button + continuous silicone membrane (`ButtonCap`, IP67):** Centered on the rear/bottom chin `(0.0, -32.43)` mm directly over `SW1` (`Z = 16.6 mm`). Insert the rigid 3D-printed `ButtonCap` (`Ø 6.8 mm` stem, `Ø 8.4 × 1.0 mm` flange) from inside `TopBezel` into the `Ø 7.4 / Ø 9.0 mm` stepped bore (`Z = 16.9 .. 18.2 mm`, `0.3 mm` radial and axial play). Then bond a **`Ø 10.5 mm × 0.3 mm` soft silicone sheet disc** (Shore 30A–50A) continuously `360°` onto `TopBezel`'s unbroken `Ø 9.0 .. Ø 10.8 mm` sealing shelf at `Z = 16.9 mm` using **neutral-cure RTV silicone** (704/705), completely sealing the opening behind the button while transmitting crisp tactile clicks to `SW1`.
-- **USB-C cutout (`J1`):** Slot (`10.6 × 5.2 mm`, `R = 2.6 mm`) through the sheltered `-Y` rear wall at **`X = +10.14 mm, Z = 11.9 mm`**. Seal with a **$0.10 silicone USB-C dust/water plug** while riding.
-- **Barometer vent (`J5`):** `Ø 1.2 mm` pressure-equalization pinhole through the bottom floor at **`X = -10.05 mm, Y = -20.62 mm`** so the `J5` barometer measures ambient air pressure accurately for altitude/climb tracking. Stick an adhesive **ePTFE waterproof breathable membrane patch** on the inside floor over the pinhole. Because `|Y| = 20.62 mm` lies outside the `28.0 mm` strap tunnel (`|Y| <= 14.0 mm`), the vent exits cleanly into the sheltered rear concave stem arch.
+## Shell Closure, Single Button, USB-C & Barometer Vent
+
+- **Bottom-up screw closure:** 4× `M2.0 × 25 mm` stainless screws inserted from flush bottom corner counterbores (`(±24.0, -46.2)` and `(±24.0, +54.0)`) into `Ø 1.75 mm` blind pilot holes in `TopBezel`, keeping the top face screw-free.
+- **Perimeter lap joint:** `BottomTub` step lip (`1.30 mm` wall, `Z = +21.40 .. +22.60`) mating with `TopBezel` inner skirt (`1.25 mm` wall, `0.25 mm` radial clearance), sealed with a thin bead of **neutral-cure RTV silicone** or printed TPU gasket.
+- **Captive rigid button + continuous silicone membrane (`ButtonCap`, IP67):** Centered on the bottom chin over `SW1` at `(0.0, -41.2)`. Rigid `ButtonCap` inserted from inside `TopBezel` (`+1.0 mm` proud at `Z = +27.80`), sealed behind by a **`Ø 10.5 mm × 0.3 mm` soft silicone sheet disc** (Shore 30A–50A) bonded `360°` with neutral-cure RTV silicone.
+- **USB-C cutout (`J1`):** Stepped outer plug-boot recess (`13.0 × 7.0 mm`, `2.2 mm` deep around `9.6 × 3.8 mm` inner port) on the sheltered `-Y` rear wall at `(-14.5, -50.0, Z = +17.90)` for full USB-C plug engagement, sealed with a **silicone USB-C dust/water plug** while riding.
+- **Barometer vent (`DPS310`):** `Ø 1.2 mm` pressure-equalization pinhole through the bottom floor at `(+1.5, +28.0)` aligned near `DPS310` (`(+1.5, +27.5)`), `13.0 mm` clear of the `30 mm` strap tunnel and `2.5 mm` north of the battery bay, backed internally by a `Ø 9.0 × 0.3 mm` alignment recess for an adhesive **ePTFE waterproof breathable membrane patch**.
 
 ## Stem Mount (`把立固定`)
 
-- **Concave stem saddle (`R = 19 mm`):** Molded seamlessly end-to-end across the flush `47.0 × 82.0 mm` bottom (`Z = -9.0 .. 0.0 mm`, concave arch `Z = -5.8 .. -9.0 mm`); line with a `2 mm` stick-on EPDM anti-slip pad.
-- **Elastic Velcro strap pass-through tunnel (`魔术贴弹性绑带孔`):** `28.0 mm (W) × 3.2 mm (H)` rounded-rectangle horizontal tunnel (`R = 1.2 mm`, `Y = -14.0 .. +14.0 mm`, `Z = -3.8 .. -0.6 mm`) cutting cleanly through `±X` above the concave arch, with a `2.0 mm` lower arch bridge and a solid `3.1 mm` waterproof floor wall separating the tunnel from the interior battery bay (`Z >= 2.5 mm`). Zero protruding side lugs and zero through-holes into the electronics cavity.
+- **Concave stem saddle (`R = 19 mm`):** Molded flush across the bottom, lined with a `2 mm` stick-on EPDM or EVA anti-slip pad.
+- **Elastic Velcro strap pass-through tunnel (`魔术贴弹性绑带孔`):** **`30.0 mm (W) × 3.4 mm (H)`** rounded-rectangle (`R 1.0 mm`) horizontal tunnel (`Y ∈ [-15.0, +15.0]`, `Z ∈ [-3.50, -0.10]`) cutting cleanly through `±X` above the concave arch, separated from the electronics/battery bay by a `2.5 mm` solid waterproof floor wall.
 
-## JLCPCB 3D Printing Guide
+## SolidCraft & Printing Workflow
 
-The files in [enclosure/](../enclosure/) (`*.json`) are **SolidCraft native plain-text design files**, directly openable in the SolidCraft Desktop GUI while keeping Git zero-binary. Export `.step` / `.stl` files into `enclosure/output/` (gitignored) with `solidcraft-cli`:
+Design files in [enclosure/](../enclosure/) (`*.json`) are **SolidCraft native plain-text design files**. Export `.step` / `.stl` files into `enclosure/output/` (gitignored) with `solidcraft-cli`:
 
 ```bash
 cd bike-speedometer/enclosure
@@ -43,12 +56,6 @@ solidcraft-cli run --in button_cap.json --out output/button_cap.step --out outpu
 solidcraft-cli run --in assembly.json --out output/assembly.step
 ```
 
-| Part | Upload File (`enclosure/output/`) | Recommended JLCPCB Material | Notes |
-| :--- | :--- | :--- | :--- |
-| Bottom Tub | `bottom_tub.step` (or `.stl`) | **MJF PA12** (Black Nylon) or **SLA 8001/9000R** | `PA12` is toughest for stem straps & self-tapping `M2.0` screws |
-| Top Bezel | `top_bezel.step` (or `.stl`) | **MJF PA12** (Black Nylon) or **SLA 8001/9000R** | Print face set to flat top (`Z = 20 mm`) |
-| Button Cap | `button_cap.step` (or `.stl`) | **MJF PA12** or **SLA** | Rigid cap: `Ø 8.4 mm` flange, `Ø 6.8 mm` stem (sealed behind by `Ø 10.5 × 0.3 mm` silicone disc) |
-
 ## PCB Conformal Coating
 
-Apply silicone or acrylic conformal coating to both sides of the assembled PCB (masking the barometer sensor port, `J2` FPC contacts, `SW1` actuator, and `J1`/Zero USB-C interiors).
+Apply silicone or acrylic conformal coating to both sides of the assembled PCB—**strictly masking the `DPS310` top pressure port**, `J2` FPC contacts, `SW1` actuator, and `J1`/Zero USB-C interiors.
