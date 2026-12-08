@@ -325,12 +325,12 @@
 		(uuid "05b4c67e-f7a6-4371-92ce-893194a4092a")
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPST_Omron_B3FS-105xP.step"
+	(model "${KIPRJMOD}/../../model/output/sw_smd_5x5_h1p5.step"
 		(offset
 			(xyz 0 0 0)
 		)
 		(scale
-			(xyz 0.85 0.85 0.85)
+			(xyz 1 1 1)
 		)
 		(rotate
 			(xyz 0 0 0)

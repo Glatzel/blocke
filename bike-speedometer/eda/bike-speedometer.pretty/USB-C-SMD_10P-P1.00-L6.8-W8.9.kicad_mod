@@ -211,7 +211,7 @@
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal.step"
 		(offset
-			(xyz 0 1 0)
+			(xyz 0 -1.3 0)
 		)
 		(scale
 			(xyz 1 1 1)

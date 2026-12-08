@@ -56,7 +56,7 @@
     },
     {
       "name": "coax_stub",
-      "expr": "7.0 mm",
+      "expr": "1.5 mm",
       "unit": "mm",
       "model": false
     }

@@ -39,4 +39,15 @@
 	(pad "17" smd roundrect (at 8.3 -7.62) (size 2.6 1.6) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.2) (uuid "082bf09e-ab72-45ed-bf05-4c1e97303fa6"))
 	(pad "18" smd roundrect (at 8.3 -10.16) (size 2.6 1.6) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.2) (uuid "0fc7eb92-f04c-432d-a620-b3bb23b68841"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../../model/output/esp32_c3_zero.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

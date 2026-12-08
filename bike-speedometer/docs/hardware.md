@@ -1,6 +1,6 @@
 # Hardware Pinout & KiCad 10 Design Notes
 
-> **Status:** **Phase B complete** — schematic and `44.0 × 78.0 mm` 2-layer carrier PCB captured in `eda/` (`0` ERC errors, `0` DRC errors, `0` unconnected items, `100%` netlist parity across 58 components / 64 nets) with verified JLCPCB exports. Ready for **Phase C** enclosure redesign.
+> **Status:** **Phase B complete** — schematic and `44.0 × 81.0 mm` 2-layer carrier PCB captured in `eda/` (`0` DRC errors, `0` unconnected items) with verified JLCPCB & KiCad 3D STEP exports.
 
 ## Waveshare ESP32-C3-Zero Pin Assignment (Phase A Locked)
 
@@ -70,33 +70,34 @@ On ESP32-C3, **only `GPIO0`–`GPIO5` (RTC GPIOs) can wake the chip from deep sl
 - **`J2` Connector Change:** `GDEY027T91` has `CONTACT SIDE` on the **front (`+Z`)** face, `STIFFENER` on the **back (`-Z`)** face, Pin 1 on the left (viewing front), and an FPC tail offset **`+9.11 mm` to the right**. Folding the `-Y` FPC 180° behind the PCB onto `F.Cu` places the gold fingers facing **up (`-Z` away from `F.Cu`)**, requiring a **top-contact** 24-pin `0.5 mm` ZIF (`AFC07-S24ECC-00`, `C11092`) with Pin 1 polarity verified against the connector datasheet.
 - **Boost Circuit:** `Q2` (`SI2302`), `R15 = 2.2 Ω` (`RESE`, `0805`), `L1 = 47 µH`, `D1`–`D3` (`MBR0530`), `C13`–`C21` (`1 µF 50 V X7R 0805` — retained over `0603` for lower DC-bias capacitance loss), and `BS1` (Pin 8) tied to `GND` for 4-wire SPI.
 
-### 6. `2.7"` Carrier PCB Layout (`44.0 × 78.0 mm`)
+### 6. `2.7"` Carrier PCB Layout (`44.0 × 81.0 mm`)
 
-- Expanded PCB from `34 × 66 mm` to `44.0 × 78.0 mm` (`R 1.5 mm` corners) with an internal `23.5 × 2.2 mm` FPC pass-through slot (`x_pcb 5.5..29.0 × y_pcb 7.6..9.8`, `R 1.1 mm`) for single-sided SMD hot-plate reflow on `F.Cu` (`SW1` tactile switch only on `B.Cu`).
+- Expanded PCB to `44.0 × 81.0 mm` (`R 1.5 mm` corners) with an internal `23.5 × 3.4 mm` FPC pass-through slot (`x_pcb 5.5..29.0 × y_pcb 9.0..12.4`, `R 1.7 mm`) for a stress-free `R = 2.40 mm` 180° U-bend and single-sided SMD hot-plate reflow on `F.Cu` (`SW1` tactile switch only on `B.Cu`).
+- Rotated `J3` (`S2B-PH-SM4-TB`) to `90°` so its battery-plug mouth opens inward (`+X_enc`) with `> 11 mm` of clear plug and 26AWG wire-bend space.
 - Removed `MH1`–`MH4` PCB mounting holes (Phase C enclosure uses screwless perimeter/rib clamping).
-- Kept the `ESP32-C3-Zero` ceramic antenna (`rule_area` copper-pour keepout `x_pcb 28.0..35.0 × y_pcb 44.5..49.0`) and `+Y` USB-C flashing lane (`x_pcb 25.0..38.0`) plus `J1` port completely unobstructed.
+- Kept the `ESP32-C3-Zero` ceramic antenna (`rule_area` copper-pour keepout `x_pcb 28.0..35.0 × y_pcb 47.5..52.0`) and `+Y` USB-C flashing lane (`x_pcb 25.0..38.0`) plus `J1` port completely unobstructed.
 
 ---
 
-## Phase B Frozen PCB Mechanical Coordinates (`44.0 × 78.0 mm`)
+## Phase B Frozen PCB Mechanical Coordinates (`44.0 × 81.0 mm`)
 
-PCB origin `(0, 0)` is the bottom-left corner of the `44.0 × 78.0 mm` board (`aux_axis_origin = (100.0, 128.0)` mm in [bike-speedometer.kicad_pcb](../eda/bike-speedometer.kicad_pcb); `x_kicad = 100.0 + x_pcb`, `y_kicad = 128.0 - y_pcb`).
+PCB origin `(0, 0)` is the bottom-left corner of the `44.0 × 81.0 mm` board (`aux_axis_origin = (100.0, 131.0)` mm in [bike-speedometer.kicad_pcb](../eda/bike-speedometer.kicad_pcb); `x_kicad = 100.0 + x_pcb`, `y_kicad = 131.0 - y_pcb`).
 
 Enclosure mapping (`F.Cu` faces `-Z` down toward battery/stem; `B.Cu` faces `+Z` up toward e-ink glass):
 - `X_enc = 22.0 - x_pcb` (`X_enc ∈ [-22.0, +22.0] mm`)
-- `Y_enc = y_pcb - 45.0` (`Y_enc ∈ [-45.0, +33.0] mm`)
+- `Y_enc = y_pcb - 48.0` (`Y_enc ∈ [-48.0, +33.0] mm`)
 
 | Feature / Part | Layer | PCB `(x, y)` mm | Enclosure `(X, Y)` mm | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Board Outline | `Edge.Cuts` | `0..44.0 × 0..78.0` (`R 1.5`) | `-22.0..+22.0 × -45.0..+33.0` | Screwless clamping; `MH1`–`MH4` removed |
-| FPC Pass-Through Slot | `Edge.Cuts` | `5.5..29.0 × 7.6..9.8` (`R 1.1`) | Center `(+4.75, -36.30)` | `23.5 × 2.2 mm` internal stadium slot (center `(17.25, 8.70)`) |
-| `SW1` (Tactile Switch) | `B.Cu` | `(22.0, 3.8)` | `(0.0, -41.2)` | Bottom-chin front user button |
-| `J1` (6P USB-C) | `F.Cu` | `(36.5, 4.65)` | `(-14.5, -40.35)` | Charging port (`4×` TH shield tabs) |
-| `J2` (`AFC07-S24ECC-00`) | `F.Cu` (`0°`) | `(12.89, 24.5)` | `(+9.11, -20.5)` | Top-contact 24P `0.5 mm` ZIF, mouth `-Y`, Pin 1=`VCOM`..Pin 24=`NC` |
-| `U5` (`TP4056`) | `F.Cu` | `(36.5, 16.5)` | `(-14.5, -28.5)` | `500 mA` (`R3 = 2.4 kΩ`), `1.2/2.0 mm` thermal via; `RT1` NTC at `(31.5, 22.5)` |
-| `U6` (`LM66100DCKR`) | `F.Cu` | `(36.5, 26.8)` | `(-14.5, -18.2)` | `VBAT -> VSYS` ideal diode |
-| `J3` (`S2B-PH-SM4-TB`) | `F.Cu` (`270°`) | `(38.5, 37.5)` | `(-16.5, -7.5)` | JST-PH battery header, mouth `-x_pcb` (`+X_enc`), bold `+`/`-` silkscreen |
-| `U1` (`ESP32-C3-Zero`) | `F.Cu` | `(31.5, 58.0)` | `(-9.5, +13.0)` | Castellated SMD; antenna keepout `x_pcb 28.0..35.0 × y_pcb 44.5..49.0`; `+Y` USB-C flashing lane `x_pcb 25.0..38.0` |
-| `U2` (`ATGM336H-5N31`) | `F.Cu` | `(10.0, 63.5)` | `(+12.0, +18.5)` | GNSS receiver |
-| `J4` (`U.FL` Coax) | `F.Cu` | `(6.5, 73.5)` | `(+15.5, +28.5)` | Feeds top forehead bay active patch via `VCC_RF` bias-tee (`L2`/`C22`/`R16`) |
-| `U3` (`DPS310XTSA1`) | `F.Cu` | `(20.5, 72.5)` | `(+1.5, +27.5)` | Bare `VLGA-8` barometer (`56.0 mm` from `U5`, `12.5 mm` clear of `30 mm` Velcro tunnel) |
+| Board Outline | `Edge.Cuts` | `0..44.0 × 0..81.0` (`R 1.5`) | `-22.0..+22.0 × -48.0..+33.0` | Screwless clamping; `MH1`–`MH4` removed |
+| FPC Pass-Through Slot | `Edge.Cuts` | `5.5..29.0 × 9.0..12.4` (`R 1.7`) | Center `(+4.75, -37.30)` | `23.5 × 3.4 mm` internal stadium slot (center `(17.25, 10.70)`) |
+| `SW1` (Tactile Switch) | `B.Cu` | `(22.0, 3.8)` | `(0.0, -44.2)` | Bottom-chin front user button |
+| `J1` (6P USB-C) | `F.Cu` | `(36.5, 4.65)` | `(-14.5, -43.35)` | Charging port (`4×` TH shield tabs) |
+| `J2` (`AFC07-S24ECC-00`) | `F.Cu` (`0°`) | `(12.89, 27.5)` | `(+9.11, -20.5)` | Top-contact 24P `0.5 mm` ZIF, mouth `-Y`, Pin 1=`VCOM`..Pin 24=`NC` |
+| `U5` (`TP4056`) | `F.Cu` | `(36.5, 19.5)` | `(-14.5, -28.5)` | `500 mA` (`R3 = 2.4 kΩ`), `1.2/2.0 mm` thermal via; `RT1` NTC at `(31.5, 25.5)` |
+| `U6` (`LM66100DCKR`) | `F.Cu` | `(36.5, 29.8)` | `(-14.5, -18.2)` | `VBAT -> VSYS` ideal diode |
+| `J3` (`S2B-PH-SM4-TB`) | `F.Cu` (`90°`) | `(38.5, 40.5)` | `(-16.5, -7.5)` | JST-PH battery header, mouth inward `+X_enc`, bold `+`/`-` silkscreen |
+| `U1` (`ESP32-C3-Zero`) | `F.Cu` | `(31.5, 61.0)` | `(-9.5, +13.0)` | Castellated SMD; antenna keepout `x_pcb 28.0..35.0 × y_pcb 47.5..52.0`; `+Y` USB-C flashing lane `x_pcb 25.0..38.0` |
+| `U2` (`ATGM336H-5N31`) | `F.Cu` | `(10.0, 66.5)` | `(+12.0, +18.5)` | GNSS receiver |
+| `J4` (`U.FL` Coax) | `F.Cu` | `(6.5, 76.5)` | `(+15.5, +28.5)` | Feeds top forehead bay active patch via `VCC_RF` bias-tee (`L2`/`C22`/`R16`) |
+| `U3` (`DPS310XTSA1`) | `F.Cu` | `(20.5, 75.5)` | `(+1.5, +27.5)` | Bare `VLGA-8` barometer (`56.0 mm` from `U5`, `12.5 mm` clear of `30 mm` Velcro tunnel) |
