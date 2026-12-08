@@ -1,0 +1,33 @@
+---
+name: diy-parts-library
+description: >-
+  Use when designing any new hardware project, selecting electronic or mechanical
+  components, creating KiCad schematics or PCBs, designing 3D enclosures, or
+  generating procurement BOMs in this repository. Enforces reusing the stocked
+  DIY parts library in parts/ and hot-plate DIY assembly constraints.
+---
+
+# DIY Parts Library Reuse Workflow
+
+Before selecting parts or drawing schematics, PCBs, or enclosures for any hardware project in `blocke`, consult the shared DIY parts inventory at the repository root.
+
+## Inventory Files
+
+- [parts/lcsc-bom.csv](../../../parts/lcsc-bom.csv) — Standardized LCSC SMD passives, MOSFETs, diodes, power/charging ICs, connectors, switches, and LEDs.
+- [parts/non-lcsc-bom.csv](../../../parts/non-lcsc-bom.csv) — Off-LCSC reusable stock (0805 resistor sample book, MCU modules, EC11 encoders, buzzers, M2 fasteners, magnets, and hot-plate soldering consumables).
+
+## Design Rules
+
+1. **Read inventory first:** Load both CSV files before proposing a hardware architecture or BOM.
+2. **Reuse before adding new SKUs:** Default to stocked parts whenever electrically and mechanically suitable:
+   - Resistors: `0805` 1% values from the sample book.
+   - Capacitors: `0805` `100 nF`, `1 uF`, `10 uF`, `22 uF` from `parts/lcsc-bom.csv`.
+   - Switching & protection: `AO3401A` (`C15127`), `AO3400A` (`C20917`), `B5819W` (`C8598`).
+   - Power & battery ecosystem: `TYPE-C-31-M-17` (`C283540`), `TP4056` (`C382139`) + `10 kOhm B3950` `0805` NTC (`C2892549`), `LM66100DCKR` (`C2869734`), `S2B-PH-SM4-TB` (`C295747`), `ME6211C33M5G-N` (`C82942`).
+   - UI & mechanical: `TS-1187A` (`C318884`), `0805` red/green LEDs (`C84256`/`C2297`), vertical THT `EC11` (`15 mm` knurled shaft, 20 detents, positive pulse, 5-pin with switch), `M2` stainless screws + `M2` brass heat-set inserts.
+   - MCU: Prefer `ESP32-C3 SuperMini` (lower-cost default for new DIY projects) or `Waveshare ESP32-C3-Zero` (3D envelope in `model/esp32_c3_zero.json`) when their GPIO/memory/radio specs fit the project.
+3. **Hot-plate DIY constraints:** Target a `10x10 cm` hot plate with no stencil. Keep main passives `0805`, favor single-sided `F.Cu` SMD assembly, avoid `0402` or fine-pitch BGAs unless electrically mandatory, and reserve through-hole footprints for high-stress mechanical components (such as `EC11` encoders) soldered by hand after reflow.
+4. **Split project BOMs by stock status:** Whenever presenting or exporting a project BOM, clearly separate:
+   - **In-stock reusable parts** (already covered by `parts/`), and
+   - **Project-specific parts to buy** (new sensors, displays, batteries, custom connectors, or special screw lengths).
+5. **Keep `parts/` curated:** Only add a newly chosen component to `parts/` if it is expected to be reused across multiple future projects, and always verify its live LCSC `C#` code before adding it to `parts/lcsc-bom.csv`.
