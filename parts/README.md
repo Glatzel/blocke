@@ -7,7 +7,7 @@ Personal standardized component inventory reused across all hardware projects in
 | File | Scope | Notes |
 | :--- | :--- | :--- |
 | [lcsc-bom.csv](lcsc-bom.csv) | LCSC SMD parts | Capacitors, MOSFETs, Schottky diodes, USB-C, `TP4056`, NTC, `LM66100`, JST-PH, LDO, tactile switch, LEDs |
-| [non-lcsc-bom.csv](non-lcsc-bom.csv) | Off-LCSC stock | `0805` resistor sample book, `ESP32-C3 SuperMini` / `ESP32-C3-Zero`, `EC11` encoders, buzzers, standardized `M2`/`M3` hardware, magnets, foam, hot-plate consumables |
+| [non-lcsc-bom.csv](non-lcsc-bom.csv) | Off-LCSC stock | `0805` resistor sample book, `ESP32-C3 SuperMini` / `ESP32-C3-Zero`, `EC11` encoders, buzzers, standardized `M2`/`M3` hardware, magnets, foam, adhesives/tapes, hot-plate consumables |
 
 ## Ordering on LCSC
 

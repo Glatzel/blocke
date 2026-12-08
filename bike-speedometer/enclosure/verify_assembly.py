@@ -35,24 +35,19 @@ P = {
     "y_mid": 2.5,          # Y span [-53.0, +58.0]
     "corner_r": 5.0,
     "wall": 2.8,           # Inner cavity: 50.4 x 105.4 (X: +/-25.2, Y: -50.2..+55.2)
-    "saddle_h": 9.2,       # Bottom at Z = -9.20
-    "saddle_r": 19.0,      # Arch center Z = -24.50 -> crown at Z = -5.50
-    "saddle_cz": -24.5,
-    "strap_w": 30.0,       # Y in [-15.0, +15.0]
-    "strap_h": 3.4,        # Z in [-3.50, -0.10]
-    "strap_z_bot": -3.50,
-    "floor_t": 2.50,       # Z in [-0.10, +2.40]
-    "tub_h": 22.60,        # Tub rim at Z = +22.60
-    "lip_h": 1.20,         # Lap joint Z = +21.40..+22.60
-    "bezel_h": 4.20,       # TopBezel top at Z = +26.80
-    "pcb_z_bot": 19.50,
-    "pcb_z_top": 21.10,
+    "floor_t": 2.40,       # Flat bottom floor Z = 0.00 .. +2.40 (for 3M VHB Garmin adapter)
+    "tub_h": 18.60,        # Tub rim at Z = +18.60 (total housing 22.80 mm with 604060 battery)
+    "lip_h": 1.20,         # Lap joint Z = +17.40..+18.60
+    "bezel_h": 4.20,       # TopBezel top at Z = +22.80
+    "cb_seat_z": 5.60,     # Deepened counterbore seat for stock M2.0 x 16 mm screws
+    "pcb_z_bot": 15.50,
+    "pcb_z_top": 17.10,
     "screw_x": 24.0,
     "screw_y_bot": -49.2,
     "screw_y_top": 54.0,
     "usbc_x": -14.5,
     "usbc_y_wall": -53.0,
-    "usbc_z": 17.90,
+    "usbc_z": 13.90,
     "vent_x": 1.5,
     "vent_y": 28.0,
     "btn_x": 0.0,
@@ -119,25 +114,25 @@ def add_cyl_extrude(cmds, sk_name, ext_name, cx, cy, r, z_bot, dist, op, body_na
 
 def build_bottom_tub_cmds(standalone=True):
     cmds = []
-    # 1. Outer solid block Z = -9.20 .. +22.60
+    # 1. Outer solid block Z = 0.00 .. +18.60 (flat bottom for Garmin VHB adapter)
     add_rounded_box(
         cmds, "TubOuter",
-        P["outer_w"], P["outer_l"], P["tub_h"] + P["saddle_h"],
-        0.0, P["y_mid"], -P["saddle_h"], P["corner_r"],
+        P["outer_w"], P["outer_l"], P["tub_h"],
+        0.0, P["y_mid"], 0.0, P["corner_r"],
         op="new_body", body_name="BottomTub",
     )
 
-    # 2. Inner cavity cut Z = +2.40 .. +23.60 (50.4 x 102.4)
+    # 2. Inner cavity cut Z = +2.40 .. +19.60 (50.4 x 105.4)
     in_w = P["outer_w"] - 2 * P["wall"]
     in_l = P["outer_l"] - 2 * P["wall"]
     add_rounded_box(
         cmds, "TubCavity",
-        in_w, in_l, 21.20,
+        in_w, in_l, 17.20,
         0.0, P["y_mid"], 2.40, 2.4,
         op="cut", targets=["BottomTub"],
     )
 
-    # 3. Join internal screw bosses (4x R=2.3mm, Z = +2.0 .. +22.60)
+    # 3. Join stepped internal screw bosses (4x, lower R=3.20mm for deepened M2x16 counterbore + upper R=2.30mm)
     boss_pts = [
         ("BL", -P["screw_x"], P["screw_y_bot"]),
         ("BR", P["screw_x"], P["screw_y_bot"]),
@@ -146,57 +141,62 @@ def build_bottom_tub_cmds(standalone=True):
     ]
     for tag, bx, by in boss_pts:
         add_cyl_extrude(
-            cmds, f"BossSk{tag}", f"BossJoin{tag}",
-            bx, by, 2.3, 2.0, 20.60,
+            cmds, f"BossLowerSk{tag}", f"BossLower{tag}",
+            bx, by, 3.20, 0.50, 7.10,
+            "join", targets=["BottomTub"],
+        )
+        add_cyl_extrude(
+            cmds, f"BossUpperSk{tag}", f"BossUpper{tag}",
+            bx, by, 2.30, 7.00, 11.60,
             "join", targets=["BottomTub"],
         )
 
-    # 4. Join screwless PCB side support ledges (Z = +2.0 .. +19.50) & locating ribs (Z = +19.40 .. +21.00)
+    # 4. Join screwless PCB side support ledges (Z = +2.0 .. +15.50) & locating ribs (Z = +15.40 .. +17.00)
     for tag, sx in [("L", -23.2), ("R", 23.2)]:
         cmds.append(cmd("solid.box", {
-            "length": 4.6, "width": 70.0, "height": 17.50,
-            "center": [sx, -4.0, 2.0 + 17.50 / 2.0],
+            "length": 4.6, "width": 70.0, "height": 13.50,
+            "center": [sx, -4.0, 2.0 + 13.50 / 2.0],
             "operation": "join", "targets": ["BottomTub"], "name": f"PcbLedge{tag}",
         }))
     for tag, sx in [("L", -23.825), ("R", 23.825)]:
         cmds.append(cmd("solid.box", {
             "length": 3.35, "width": 70.0, "height": 1.60,
-            "center": [sx, -4.0, 19.40 + 0.80],
+            "center": [sx, -4.0, 15.40 + 0.80],
             "operation": "join", "targets": ["BottomTub"], "name": f"PcbSideRib{tag}",
         }))
     # North locating tabs at Y = +33.15 .. +36.15 (NL fused to -X wall; NR at X=-5.5 fused to GnssCradleJoin)
     cmds.append(cmd("solid.box", {
         "length": 8.8, "width": 3.0, "height": 1.60,
-        "center": [-20.9, 34.65, 19.40 + 0.80],
+        "center": [-20.9, 34.65, 15.40 + 0.80],
         "operation": "join", "targets": ["BottomTub"], "name": "PcbTabNL",
     }))
     cmds.append(cmd("solid.box", {
         "length": 4.0, "width": 3.0, "height": 1.60,
-        "center": [-5.5, 34.65, 19.40 + 0.80],
+        "center": [-5.5, 34.65, 15.40 + 0.80],
         "operation": "join", "targets": ["BottomTub"], "name": "PcbTabNR",
     }))
     for tag, tx in [("SL", -6.0), ("SR", 10.0)]:
         cmds.append(cmd("solid.box", {
             "length": 4.0, "width": 2.35, "height": 1.60,
-            "center": [tx, -49.325, 19.40 + 0.80],
+            "center": [tx, -49.325, 15.40 + 0.80],
             "operation": "join", "targets": ["BottomTub"], "name": f"PcbTab{tag}",
         }))
 
     # 5. Top Forehead GNSS Cradle Block + widened coax exit notch toward J4 (+15.5, +28.5)
     cmds.append(cmd("solid.box", {
-        "length": 23.0, "width": 19.7, "height": 19.50,
-        "center": [0.0, 45.65, 2.0 + 19.50 / 2.0],
+        "length": 23.0, "width": 19.7, "height": 15.50,
+        "center": [0.0, 45.65, 2.0 + 15.50 / 2.0],
         "operation": "join", "targets": ["BottomTub"], "name": "GnssCradleJoin",
     }))
     cmds.append(cmd("solid.box", {
         "length": 19.0, "width": 19.3, "height": 3.80,
-        "center": [0.0, 45.85, 18.70 + 1.90],
+        "center": [0.0, 45.85, 14.70 + 1.90],
         "operation": "cut", "targets": ["BottomTub"], "name": "GnssPocketCut",
     }))
-    # Widened GNSS coax notch: X in [-1.5, +13.0], Y in [+35.0, +41.0], Z in [+16.5, +22.5]
+    # Widened GNSS coax notch: X in [-1.5, +13.0], Y in [+35.0, +41.0], Z in [+12.5, +18.5]
     cmds.append(cmd("solid.box", {
         "length": 14.5, "width": 6.0, "height": 6.00,
-        "center": [5.75, 38.00, 19.50],
+        "center": [5.75, 38.00, 15.50],
         "operation": "cut", "targets": ["BottomTub"], "name": "GnssCoaxNotchCut",
     }))
 
@@ -208,16 +208,16 @@ def build_bottom_tub_cmds(standalone=True):
         op="cut", targets=["BottomTub"],
     )
 
-    # 7. Screw through-holes & counterbores
+    # 7. Screw through-holes & deepened counterbores (stock M2.0 x 16 mm, seat at Z = +9.60)
     for tag, bx, by in boss_pts:
         add_cyl_extrude(
             cmds, f"ThruSk{tag}", f"ThruCut{tag}",
-            bx, by, 1.15, 0.50, 23.10,
+            bx, by, 1.15, P["cb_seat_z"], 14.00,
             "cut", targets=["BottomTub"],
         )
         add_cyl_extrude(
             cmds, f"CbSk{tag}", f"CbCut{tag}",
-            bx, by, 2.10, -9.60, 10.10,
+            bx, by, 2.10, -0.40, P["cb_seat_z"] + 0.40,
             "cut", targets=["BottomTub"],
         )
 
@@ -259,41 +259,10 @@ def build_bottom_tub_cmds(standalone=True):
         "target": "BottomTub", "tools": ["Tool_UsbcBoot"], "operation": "cut", "name": "UsbcBootCombine",
     }))
 
-    # 9. Concave stem saddle arch (R = 19.0 mm)
-    cmds.append(cmd("solid.cylinder", {
-        "radius": P["saddle_r"],
-        "height": 115.0,
-        "base": [0.0, -55.0, P["saddle_cz"]],
-        "axis": [0, 1, 0],
-        "operation": "cut",
-        "targets": ["BottomTub"],
-        "name": "SaddleArchCut",
-    }))
-
-    # 10. 30.0 x 3.4 mm Velcro strap pass-through tunnel
-    cmds.append(cmd("solid.box", {
-        "length": 60.0, "width": P["strap_w"], "height": P["strap_h"],
-        "center": [0.0, 0.0, P["strap_z_bot"] + P["strap_h"] / 2.0],
-        "operation": "new_body", "body_name": "Tool_StrapTunnel", "name": "StrapTunnelCut",
-    }))
-    cmds.append(cmd("solid.fillet", {
-        "edges": [
-            [0.0, P["strap_w"] / 2.0, P["strap_z_bot"]],
-            [0.0, -P["strap_w"] / 2.0, P["strap_z_bot"]],
-            [0.0, P["strap_w"] / 2.0, P["strap_z_bot"] + P["strap_h"]],
-            [0.0, -P["strap_w"] / 2.0, P["strap_z_bot"] + P["strap_h"]],
-        ],
-        "radius": 1.0,
-        "name": "StrapTunnelFillet",
-    }))
-    cmds.append(cmd("solid.combine", {
-        "target": "BottomTub", "tools": ["Tool_StrapTunnel"], "operation": "cut", "name": "StrapTunnelCombine",
-    }))
-
-    # 11. Barometer vent pinhole + ePTFE recess
+    # 9. Barometer vent pinhole + ePTFE recess through flat floor (Z = 0.00 .. +2.40)
     add_cyl_extrude(
         cmds, "VentSk", "VentCut",
-        P["vent_x"], P["vent_y"], 0.60, -9.60, 12.60,
+        P["vent_x"], P["vent_y"], 0.60, -0.40, 3.40,
         "cut", targets=["BottomTub"],
     )
     add_cyl_extrude(
@@ -304,7 +273,7 @@ def build_bottom_tub_cmds(standalone=True):
 
     cmds.append(cmd("appearance.assign", {"bodies": ["BottomTub"], "color": "#e5e7eb"}))
     if standalone:
-        cmds.append(cmd("body.print_face", {"body": "BottomTub", "point": [20.0, 25.0, -P["saddle_h"]]}))
+        cmds.append(cmd("body.print_face", {"body": "BottomTub", "point": [0.0, 0.0, 0.0]}))
         cmds.append(cmd("document.inspect", {"measure": True}))
     return cmds
 
@@ -338,29 +307,29 @@ def build_top_bezel_cmds(standalone=True):
     for tag, px in [("PL", -15.0), ("PR", 15.0)]:
         add_cyl_extrude(
             cmds, f"ClampPostSk{tag}", f"ClampPostJoin{tag}",
-            px, -46.0, 1.6, 21.15, 1.65,
+            px, -46.0, 1.6, 17.15, 1.65,
             "join", targets=["TopBezel"],
         )
 
-    # 4. GDEY027T91 panel pocket (46.60 x 71.20, Z = +22.00 .. +23.60)
+    # 4. GDEY027T91 panel pocket (46.60 x 71.20, Z = +18.00 .. +19.60)
     cmds.append(cmd("solid.box", {
         "length": 46.60, "width": 71.20, "height": 1.60,
-        "center": [0.0, 0.0, 22.00 + 0.80],
+        "center": [0.0, 0.0, 18.00 + 0.80],
         "operation": "cut", "targets": ["TopBezel"], "name": "EinkPocketCut",
     }))
 
-    # 4b. Underside FPC exit relief pocket south of EinkPocketCut (Y in [-38.80, -35.00], Z in [+22.00, +23.50])
+    # 4b. Underside FPC exit relief pocket south of EinkPocketCut (Y in [-38.80, -35.00], Z in [+18.00, +19.50])
     cmds.append(cmd("solid.box", {
         "length": 23.40, "width": 3.80, "height": 1.50,
-        "center": [4.50, -36.90, 22.00 + 0.75],
+        "center": [4.50, -36.90, 18.00 + 0.75],
         "operation": "cut", "targets": ["TopBezel"], "name": "EinkFpcReliefCut",
     }))
 
-    # 5. TemperedGlass lens pocket (45.80 x 66.80, R 1.8, Z = +23.50 .. +24.43)
+    # 5. TemperedGlass lens pocket (45.80 x 66.80, R 1.8, Z = +19.50 .. +20.43)
     add_rounded_box(
         cmds, "GlassPocket",
         45.80, 66.80, 0.93,
-        0.0, 2.0, 23.50, 1.8,
+        0.0, 2.0, 19.50, 1.8,
         op="cut", targets=["TopBezel"],
     )
 
@@ -368,14 +337,14 @@ def build_top_bezel_cmds(standalone=True):
     add_rounded_box(
         cmds, "ViewWin",
         40.40, 59.60, 4.00,
-        0.0, 2.75, 23.50, 1.5,
+        0.0, 2.75, 19.50, 1.5,
         op="cut", targets=["TopBezel"],
     )
 
     # 7. Top Forehead GNSS Radome Recess
     cmds.append(cmd("solid.box", {
         "length": 19.20, "width": 19.20, "height": 3.20,
-        "center": [0.0, P["gnss_y"], 22.00 + 1.60],
+        "center": [0.0, P["gnss_y"], 18.00 + 1.60],
         "operation": "cut", "targets": ["TopBezel"], "name": "GnssRadomeCut",
     }))
 
@@ -389,25 +358,25 @@ def build_top_bezel_cmds(standalone=True):
     for tag, bx, by in boss_pts:
         add_cyl_extrude(
             cmds, f"PilotSk{tag}", f"PilotCut{tag}",
-            bx, by, 0.875, 22.00, 3.80,
+            bx, by, 0.875, 18.00, 3.80,
             "cut", targets=["TopBezel"],
         )
 
-    # 9. Single button cavities at (0.0, -41.2) — BtnMemCut R=5.00 mm (Y_max=-36.20, clear of FPC bend)
-    # Membrane sits at Z = +22.70 .. +23.00 (clears SW1 plunger at Z_enc = +22.685)
+    # 9. Single button cavities at (0.0, -44.2) — BtnMemCut R=5.00 mm (clear of FPC bend)
+    # Membrane sits at Z = +18.70 .. +19.00 (clears SW1 plunger at Z_enc = +18.685)
     add_cyl_extrude(
         cmds, "BtnMemSk", "BtnMemCut",
-        P["btn_x"], P["btn_y"], 5.00, 22.00, 1.00,
+        P["btn_x"], P["btn_y"], 5.00, 18.00, 1.00,
         "cut", targets=["TopBezel"],
     )
     add_cyl_extrude(
         cmds, "BtnFlangeSk", "BtnFlangeCut",
-        P["btn_x"], P["btn_y"], 4.40, 22.90, 1.50,
+        P["btn_x"], P["btn_y"], 4.40, 18.90, 1.50,
         "cut", targets=["TopBezel"],
     )
     add_cyl_extrude(
         cmds, "BtnThruSk", "BtnThruCut",
-        P["btn_x"], P["btn_y"], 3.70, 24.30, 3.20,
+        P["btn_x"], P["btn_y"], 3.70, 20.30, 3.20,
         "cut", targets=["TopBezel"],
     )
 
@@ -423,68 +392,68 @@ def build_button_cap_cmds(standalone=True):
     bx, by = P["btn_x"], P["btn_y"]
     add_cyl_extrude(
         cmds, "CapFlangeSk", "CapFlangeExtrude",
-        bx, by, 4.20, 23.00, 1.00,
+        bx, by, 4.20, 19.00, 1.00,
         "new_body", body_name="ButtonCap",
     )
     add_cyl_extrude(
         cmds, "CapStemSk", "CapStemExtrude",
-        bx, by, 3.40, 24.00, 3.90,
+        bx, by, 3.40, 20.00, 3.90,
         "join", targets=["ButtonCap"],
     )
     cmds.append(cmd("solid.fillet", {
-        "edges": [[bx + 3.40, by, 27.90]],
+        "edges": [[bx + 3.40, by, 23.90]],
         "radius": 1.0,
         "name": "CapTopFillet",
     }))
     cmds.append(cmd("solid.fillet", {
-        "edges": [[bx + 3.40, by, 24.00]],
+        "edges": [[bx + 3.40, by, 20.00]],
         "radius": 0.4,
         "name": "CapRootFillet",
     }))
     cmds.append(cmd("appearance.assign", {"bodies": ["ButtonCap"], "color": "#d1d5db"}))
     if standalone:
-        cmds.append(cmd("body.print_face", {"body": "ButtonCap", "point": [bx, by, 23.00]}))
+        cmds.append(cmd("body.print_face", {"body": "ButtonCap", "point": [bx, by, 19.00]}))
         cmds.append(cmd("document.inspect", {"measure": True}))
     return cmds
 
 
 def add_eink_and_fpc_cmds(cmds):
     """Add strict GDEY027T91 panel (recessed ActiveArea) + folded 3D 24-pin FPC into J2."""
-    # 1. GlassSubstrate: 45.80 x 70.42 x 0.50 mm, Z = +22.60 .. +23.10
+    # 1. GlassSubstrate: 45.80 x 70.42 x 0.50 mm, Z = +18.60 .. +19.10
     cmds.append(cmd("solid.box", {
         "length": 45.80, "width": 70.42, "height": 0.50,
-        "center": [0.0, 0.0, 22.85],
+        "center": [0.0, 0.0, 18.85],
         "operation": "new_body", "body_name": "EinkGlass", "name": "EinkGlassBox",
     }))
-    # 2. FrontLaminate: 45.80 x 66.42 x 0.50 mm, Z = +23.10 .. +23.60, with ActiveArea pocket cut
+    # 2. FrontLaminate: 45.80 x 66.42 x 0.50 mm, Z = +19.10 .. +19.60, with ActiveArea pocket cut
     cmds.append(cmd("solid.box", {
         "length": 45.80, "width": 66.42, "height": 0.50,
-        "center": [0.0, 2.0, 23.35],
+        "center": [0.0, 2.0, 19.35],
         "operation": "new_body", "body_name": "EinkFrontLam", "name": "EinkFrontLamBox",
     }))
     cmds.append(cmd("solid.box", {
         "length": 38.19, "width": 57.29, "height": 0.04,
-        "center": [0.0, 2.75, 23.60],
+        "center": [0.0, 2.75, 19.60],
         "operation": "cut", "targets": ["EinkFrontLam"], "name": "EinkActivePocketCut",
     }))
-    # 3. ActiveArea: 38.19 x 57.29 x 0.02 mm, Z = +23.58 .. +23.60 (0.000 mm3 overlap)
+    # 3. ActiveArea: 38.19 x 57.29 x 0.02 mm, Z = +19.58 .. +19.60 (0.000 mm3 overlap)
     cmds.append(cmd("solid.box", {
         "length": 38.19, "width": 57.29, "height": 0.02,
-        "center": [0.0, 2.75, 23.59],
+        "center": [0.0, 2.75, 19.59],
         "operation": "new_body", "body_name": "EinkActiveArea", "name": "EinkActiveAreaBox",
     }))
 
     # 4. Smooth stress-free 180-deg semicircle U-bend FPC (0.14 mm polyimide flex, R_mid = 2.40 mm)
-    # 4a. Glass-ledge bond + 0.60 mm straight exit buffer: X in [-6.50, +5.50], Y in [-35.81, -33.21], Z in [+23.10, +23.24]
+    # 4a. Glass-ledge bond + 0.60 mm straight exit buffer: X in [-6.50, +5.50], Y in [-35.81, -33.21], Z in [+19.10, +19.24]
     cmds.append(cmd("solid.box", {
         "length": 12.00, "width": 2.60, "height": 0.14,
-        "center": [-0.50, -34.51, 23.17],
+        "center": [-0.50, -34.51, 19.17],
         "operation": "new_body", "body_name": "EinkFpcFlex", "name": "FpcBondBox",
     }))
-    # 4b. 180-deg semicircle U-bend centered at (Y_c = -35.81, Z_c = +20.77), R_in=2.33, R_out=2.47
+    # 4b. 180-deg semicircle U-bend centered at (Y_c = -35.81, Z_c = +16.77), R_in=2.33, R_out=2.47
     # Extruded across full X in [-6.50, +15.36] (width 21.86 mm), then trimmed to exact developable L-step dog-leg
     import math as _m
-    yc, zc = -35.81, 20.77
+    yc, zc = -35.81, 16.77
     r_in, r_out = 2.33, 2.47
     n_seg = 16
     outer_pts = [
@@ -505,36 +474,36 @@ def add_eink_and_fpc_cmds(cmds):
         "sketch": "FpcUbendSk", "distance": 21.86, "direction": "positive",
         "operation": "join", "targets": ["EinkFpcFlex"], "name": "FpcUbendExt",
     }))
-    # Trim top half X > +5.50 before s=2.0 mm (Z > +22.80)
+    # Trim top half X > +5.50 before s=2.0 mm (Z > +18.80)
     cmds.append(cmd("solid.box", {
         "length": 10.50, "width": 3.50, "height": 1.20,
-        "center": [10.75, -37.25, 23.40],
+        "center": [10.75, -37.25, 19.40],
         "operation": "cut", "targets": ["EinkFpcFlex"], "name": "FpcUbendTopTrim",
     }))
-    # Trim bottom half X < +2.86 after s=4.0 mm (Z < +21.15)
+    # Trim bottom half X < +2.86 after s=4.0 mm (Z < +17.15)
     cmds.append(cmd("solid.box", {
         "length": 9.86, "width": 3.50, "height": 3.15,
-        "center": [-2.07, -37.25, 19.575],
+        "center": [-2.07, -37.25, 15.575],
         "operation": "cut", "targets": ["EinkFpcFlex"], "name": "FpcUbendBotTrim",
     }))
 
-    # 4c. Horizontal tail along F.Cu into J2 mouth (Y in [-35.81, -24.95], Z in [+18.30, +18.44])
+    # 4c. Horizontal tail along F.Cu into J2 mouth (Y in [-35.81, -24.95], Z in [+14.30, +14.44])
     cmds.append(cmd("solid.box", {
         "length": 12.50, "width": 10.86, "height": 0.14,
-        "center": [9.11, -30.38, 18.37],
+        "center": [9.11, -30.38, 14.37],
         "operation": "join", "targets": ["EinkFpcFlex"], "name": "FpcTailBox",
     }))
 
-    # 4d. FPC Stiffener (0.16 mm on +Z side facing F.Cu, Y in [-29.95, -24.95], Z in [+18.44, +18.60])
+    # 4d. FPC Stiffener (0.16 mm on +Z side facing F.Cu, Y in [-29.95, -24.95], Z in [+14.44, +14.60])
     cmds.append(cmd("solid.box", {
         "length": 12.50, "width": 5.00, "height": 0.16,
-        "center": [9.11, -27.45, 18.52],
+        "center": [9.11, -27.45, 14.52],
         "operation": "new_body", "body_name": "EinkFpcStiffener", "name": "FpcStiffBox",
     }))
-    # 4e. FPC Gold Contacts (11.80 x 3.65 x 0.02 mm on -Z side facing away from F.Cu, Z in [+18.28, +18.30])
+    # 4e. FPC Gold Contacts (11.80 x 3.65 x 0.02 mm on -Z side facing away from F.Cu, Z in [+14.28, +14.30])
     cmds.append(cmd("solid.box", {
         "length": 11.80, "width": 3.65, "height": 0.02,
-        "center": [9.11, -26.775, 18.29],
+        "center": [9.11, -26.775, 14.29],
         "operation": "new_body", "body_name": "EinkFpcContacts", "name": "FpcContactsBox",
     }))
 
@@ -547,11 +516,11 @@ def add_eink_and_fpc_cmds(cmds):
 
 
 def add_gnss_coax_cmds(cmds):
-    """Add routed dia 1.13 mm GNSS coaxial cable from GnssActivePatch (0, +37.2, 19.45) to J4 (+15.5, +28.5, 18.20)."""
+    """Add routed dia 1.13 mm GNSS coaxial cable from GnssActivePatch (0, +37.2, 15.45) to J4 (+15.5, +28.5, 14.20)."""
     # Smooth 3-segment swept path:
-    # 1. Vertical/sloped drop from CoaxExit (0, 36.8, 19.45) down to Z=17.55 at (0, 36.8)
+    # 1. Vertical/sloped drop from CoaxExit (0, 36.8, 15.45) down to Z=13.55 at (0, 36.8)
     cmds.append(cmd("sketch.create", {
-        "plane": {"origin": [0.0, 0.0, 17.55], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]},
+        "plane": {"origin": [0.0, 0.0, 13.55], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]},
         "name": "CoaxRunPathSk",
     }))
     cmds.append(cmd("sketch.line", {
@@ -563,7 +532,7 @@ def add_gnss_coax_cmds(cmds):
     cmds.append(cmd("sketch.finish", {}))
 
     cmds.append(cmd("sketch.create", {
-        "plane": {"origin": [0.0, 36.50, 17.55], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1]},
+        "plane": {"origin": [0.0, 36.50, 13.55], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1]},
         "name": "CoaxProfSk",
     }))
     cmds.append(cmd("sketch.circle.center", {"center": [0.0, 0.0], "radius": 0.565}))
@@ -577,18 +546,18 @@ def add_gnss_coax_cmds(cmds):
         "body_name": "GnssCoaxCable",
         "name": "CoaxRunSweep",
     }))
-    # Vertical riser at GnssActivePatch exit (0, 36.50, Z=17.55..19.45) + short bridge to CoaxExit (Y=37.20)
+    # Vertical riser at GnssActivePatch exit (0, 36.50, Z=13.55..15.45) + short bridge to CoaxExit (Y=37.20)
     cmds.append(cmd("solid.cylinder", {
-        "radius": 0.565, "height": 1.90, "base": [0.0, 36.50, 17.55], "axis": [0, 0, 1],
+        "radius": 0.565, "height": 1.90, "base": [0.0, 36.50, 13.55], "axis": [0, 0, 1],
         "operation": "join", "targets": ["GnssCoaxCable"], "name": "CoaxAntRiser",
     }))
     cmds.append(cmd("solid.cylinder", {
-        "radius": 0.565, "height": 0.65, "base": [0.0, 36.50, 19.45], "axis": [0, 1, 0],
+        "radius": 0.565, "height": 0.65, "base": [0.0, 36.50, 15.45], "axis": [0, 1, 0],
         "operation": "join", "targets": ["GnssCoaxCable"], "name": "CoaxAntStubJoin",
     }))
-    # Vertical U.FL plug riser at J4 (15.50, 28.50, Z=17.55..18.20)
+    # Vertical U.FL plug riser at J4 (15.50, 28.50, Z=13.55..14.20)
     cmds.append(cmd("solid.cylinder", {
-        "radius": 0.565, "height": 0.65, "base": [15.50, 28.50, 17.55], "axis": [0, 0, 1],
+        "radius": 0.565, "height": 0.65, "base": [15.50, 28.50, 13.55], "axis": [0, 0, 1],
         "operation": "join", "targets": ["GnssCoaxCable"], "name": "CoaxUflRiser",
     }))
     cmds.append(cmd("appearance.assign", {"bodies": ["GnssCoaxCable"], "color": "#1e293b"}))
@@ -601,8 +570,8 @@ def build_assembly_cmds():
     cmds.append(cmd("component.insert_design", {"path": str(ENC_DIR / "top_bezel.json"), "name": "TopBezelComp"}))
     cmds.append(cmd("component.insert_design", {"path": str(ENC_DIR / "button_cap.json"), "name": "ButtonCapComp"}))
 
-    # Insert real KiCad PCB STEP (B.Cu at Z=+21.10, F.Cu at Z=+19.50, Y_enc = Y_pcb - 48.0)
-    pcb_mat = [-1, 0, 0, 22.0, 0, 1, 0, -48.0, 0, 0, -1, 21.10, 0, 0, 0, 1]
+    # Insert real KiCad PCB STEP (B.Cu at Z=+17.10, F.Cu at Z=+15.50, Y_enc = Y_pcb - 48.0)
+    pcb_mat = [-1, 0, 0, 22.0, 0, 1, 0, -48.0, 0, 0, -1, 17.10, 0, 0, 0, 1]
     cmds.append(cmd("file.insert_step", {
         "path": str(EDA_OUT / "bike-speedometer-pcb.step"),
         "name": "KiCadPCB",
@@ -612,19 +581,19 @@ def build_assembly_cmds():
 
     # Insert off-board component models
     cmds.append(cmd("component.insert_design", {
-        "path": str(MODEL_DIR / "lipo_104060.json"),
-        "name": "Battery104060",
+        "path": str(MODEL_DIR / "lipo_604060.json"),
+        "name": "Battery604060",
         "translate": [0.0, -8.5, 2.9],
     }))
     cmds.append(cmd("component.insert_design", {
         "path": str(MODEL_DIR / "gnss_active_18x18.json"),
         "name": "GnssActivePatch",
-        "translate": [0.0, P["gnss_y"], 18.7],
+        "translate": [0.0, P["gnss_y"], 14.7],
     }))
     cmds.append(cmd("component.insert_design", {
         "path": str(MODEL_DIR / "tempered_glass_45x66.json"),
         "name": "TemperedGlass",
-        "translate": [0.0, 2.0, 23.6],
+        "translate": [0.0, 2.0, 19.6],
     }))
 
     # Add strict E-ink panel + smooth U-bend FPC + GNSS coax + mated JST PHR-2 battery plug & wire bundle
@@ -634,12 +603,12 @@ def build_assembly_cmds():
     # Mated JST PHR-2 battery plug (at inward-facing J3 mouth X=-12.125, extending +3.50 mm inward to X=-8.575)
     cmds.append(cmd("solid.box", {
         "length": 3.50, "width": 5.80, "height": 4.40,
-        "center": [-10.325, -7.50, 17.25],
+        "center": [-10.325, -7.50, 13.25],
         "operation": "new_body", "body_name": "JstPhr2Plug", "name": "JstPhr2PlugBox",
     }))
-    # 26AWG twin-lead battery wire bundle (dia 2.0 mm) curving from PHR-2 rear (-8.55, -7.50, 17.25) to PCM (0, +23.0, 14.20)
+    # 26AWG twin-lead battery wire bundle (dia 2.0 mm) curving from PHR-2 rear (-8.55, -7.50, 13.25) to PCM (0, +23.0, 10.20)
     cmds.append(cmd("sketch.create", {
-        "plane": {"origin": [0.0, 0.0, 14.20], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]},
+        "plane": {"origin": [0.0, 0.0, 10.20], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]},
         "name": "BatWirePathSk",
     }))
     cmds.append(cmd("sketch.line", {
@@ -649,7 +618,7 @@ def build_assembly_cmds():
     cmds.append(cmd("sketch.fillet", {"a": "l1", "b": "l2", "radius": 4.0}))
     cmds.append(cmd("sketch.finish", {}))
     cmds.append(cmd("sketch.create", {
-        "plane": {"origin": [-3.50, -7.50, 14.20], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1]},
+        "plane": {"origin": [-3.50, -7.50, 10.20], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1]},
         "name": "BatWireProfSk",
     }))
     cmds.append(cmd("sketch.circle.center", {"center": [0.0, 0.0], "radius": 1.00}))
@@ -658,19 +627,19 @@ def build_assembly_cmds():
         "sketch": "BatWireProfSk", "path_sketch": "BatWirePathSk", "path": ["l1", "a1", "l2"],
         "operation": "new_body", "body_name": "BatteryWireBundle", "name": "BatWireSweep",
     }))
-    # Entry bridge from JstPhr2Plug rear (-8.55, -7.50, 17.25) to (-3.50, -7.50, 14.20)
+    # Entry bridge from JstPhr2Plug rear (-8.55, -7.50, 13.25) to (-3.50, -7.50, 10.20)
     cmds.append(cmd("sketch.create", {
         "plane": {"origin": [0.0, -7.50, 0.0], "x_dir": [1, 0, 0], "y_dir": [0, 0, 1]},
         "name": "BatWireEntryPathSk",
     }))
     cmds.append(cmd("sketch.line", {
-        "points": [[-8.55, 17.25], [-5.50, 17.25], [-3.50, 14.20]],
+        "points": [[-8.55, 13.25], [-5.50, 13.25], [-3.50, 10.20]],
         "closed": False,
     }))
     cmds.append(cmd("sketch.fillet", {"a": "l1", "b": "l2", "radius": 2.2}))
     cmds.append(cmd("sketch.finish", {}))
     cmds.append(cmd("sketch.create", {
-        "plane": {"origin": [-8.55, -7.50, 17.25], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1]},
+        "plane": {"origin": [-8.55, -7.50, 13.25], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1]},
         "name": "BatWireEntryProfSk",
     }))
     cmds.append(cmd("sketch.circle.center", {"center": [0.0, 0.0], "radius": 1.00}))
@@ -684,12 +653,12 @@ def build_assembly_cmds():
 
     cmds.append(cmd("solid.box", {
         "length": 40.0, "width": 66.0, "height": 1.50,
-        "center": [0.0, -1.0, 21.85],
+        "center": [0.0, -1.0, 17.85],
         "operation": "new_body", "body_name": "EvaFoamPad", "name": "RefEvaFoam",
     }))
     cmds.append(cmd("solid.cylinder", {
         "radius": 4.90, "height": 0.30,
-        "base": [P["btn_x"], P["btn_y"], 22.70], "axis": [0, 0, 1],
+        "base": [P["btn_x"], P["btn_y"], 18.70], "axis": [0, 0, 1],
         "operation": "new_body", "body_name": "SiliconeMembrane", "name": "RefMemExtrude",
     }))
     cmds.append(cmd("appearance.assign", {"bodies": ["EvaFoamPad"], "color": "#1f2937"}))
