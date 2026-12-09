@@ -316,8 +316,8 @@
     "legacy_lib_list": [],
     "top_level_sheets": [
       {
-        "filename": "phase_b_tmp.kicad_sch",
-        "name": "phase_b_tmp",
+        "filename": "bike-speedometer.kicad_sch",
+        "name": "bike-speedometer",
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
     ]

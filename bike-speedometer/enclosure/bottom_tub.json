@@ -942,9 +942,56 @@
       "radius": "4.5",
       "height": "0.4",
       "operation": "cut"
+    },
+    {
+      "id": 44,
+      "name": "TubBotFillet",
+      "suppressed": false,
+      "param_names": [
+        "d90"
+      ],
+      "edge_refs": [
+        {
+          "dir": [-1.0, 0.0, 0.0],
+          "min": [-28.0, -53.00000000000001, 0.0],
+          "max": [28.0, 58.0, 18.6]
+        }
+      ],
+      "edge_names": [
+        "F1:+y|F1:-z"
+      ],
+      "type": "fillet",
+      "edges": [
+        [0.0, 58.0, 0.0]
+      ],
+      "radius": "1",
+      "turn": "auto"
+    },
+    {
+      "id": 45,
+      "name": "UsbcRimChamfer",
+      "suppressed": false,
+      "param_names": [
+        "d91"
+      ],
+      "edge_refs": [
+        {
+          "dir": [1.0, 0.0, 0.0],
+          "min": [-28.0, -53.00000000000001, 0.0],
+          "max": [28.0, 58.0, 18.6]
+        }
+      ],
+      "edge_names": [
+        "F1:-y|F39:-z"
+      ],
+      "type": "chamfer",
+      "edges": [
+        [-14.5, -53.0, 10.4]
+      ],
+      "distance": "0.5"
     }
   ],
-  "next_id": 44,
+  "next_id": 46,
   "next_component_color_index": 0,
   "print_faces": {
     "BottomTub": {

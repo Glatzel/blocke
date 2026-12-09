@@ -271,6 +271,18 @@ def build_bottom_tub_cmds(standalone=True):
         "cut", targets=["BottomTub"],
     )
 
+    # 10. Ergonomic outer bottom fillet & 45-deg USB-C outer recess chamfer
+    cmds.append(cmd("solid.fillet", {
+        "edges": [[0.0, P["y_mid"] + P["outer_l"] / 2.0, 0.0]],
+        "radius": 1.0,
+        "name": "TubBotFillet",
+    }))
+    cmds.append(cmd("solid.chamfer", {
+        "edges": [[P["usbc_x"], P["usbc_y_wall"], P["usbc_z"] - 3.5]],
+        "distance": 0.5,
+        "name": "UsbcRimChamfer",
+    }))
+
     cmds.append(cmd("appearance.assign", {"bodies": ["BottomTub"], "color": "#e5e7eb"}))
     if standalone:
         cmds.append(cmd("body.print_face", {"body": "BottomTub", "point": [0.0, 0.0, 0.0]}))
@@ -379,6 +391,24 @@ def build_top_bezel_cmds(standalone=True):
         P["btn_x"], P["btn_y"], 3.70, 20.30, 3.20,
         "cut", targets=["TopBezel"],
     )
+
+    # 10. Ergonomic outer top fillet & 45-deg chamfers on viewing window and button bore
+    z_top = z_base + P["bezel_h"]
+    cmds.append(cmd("solid.fillet", {
+        "edges": [[0.0, P["y_mid"] + P["outer_l"] / 2.0, z_top]],
+        "radius": 1.5,
+        "name": "BezelTopFillet",
+    }))
+    cmds.append(cmd("solid.chamfer", {
+        "edges": [[0.0, 32.55, z_top]],
+        "distance": 1.2,
+        "name": "ViewWinChamfer",
+    }))
+    cmds.append(cmd("solid.chamfer", {
+        "edges": [[P["btn_x"] + 3.70, P["btn_y"], z_top]],
+        "distance": 0.5,
+        "name": "BtnRimChamfer",
+    }))
 
     cmds.append(cmd("appearance.assign", {"bodies": ["TopBezel"], "color": "#f4f5f7"}))
     if standalone:

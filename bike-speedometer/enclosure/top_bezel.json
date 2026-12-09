@@ -620,9 +620,79 @@
       "radius": "3.7",
       "height": "3.2",
       "operation": "cut"
+    },
+    {
+      "id": 27,
+      "name": "BezelTopFillet",
+      "suppressed": false,
+      "param_names": [
+        "d48"
+      ],
+      "edge_refs": [
+        {
+          "dir": [-1.0, 0.0, 0.0],
+          "min": [-28.0, -53.0, 17.149999999999995],
+          "max": [28.0, 58.0, 22.80000000000001]
+        }
+      ],
+      "edge_names": [
+        "F1:+y|F1:+z"
+      ],
+      "type": "fillet",
+      "edges": [
+        [0.0, 58.0, 22.8]
+      ],
+      "radius": "1.5",
+      "turn": "auto"
+    },
+    {
+      "id": 28,
+      "name": "ViewWinChamfer",
+      "suppressed": false,
+      "param_names": [
+        "d49"
+      ],
+      "edge_refs": [
+        {
+          "dir": [-1.0, 0.0, 0.0],
+          "min": [-28.000000000000004, -53.0, 17.149999999999995],
+          "max": [28.0, 58.0, 22.80000000000001]
+        }
+      ],
+      "edge_names": [
+        "F16:+y|F1:+z"
+      ],
+      "type": "chamfer",
+      "edges": [
+        [0.0, 32.55, 22.8]
+      ],
+      "distance": "1.2"
+    },
+    {
+      "id": 29,
+      "name": "BtnRimChamfer",
+      "suppressed": false,
+      "param_names": [
+        "d50"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 0.0],
+          "min": [-28.000000000000004, -53.0, 17.149999999999995],
+          "max": [28.0, 58.0, 22.800000000000026]
+        }
+      ],
+      "edge_names": [
+        "F1:+z|F26:side"
+      ],
+      "type": "chamfer",
+      "edges": [
+        [3.7, -44.2, 22.8]
+      ],
+      "distance": "0.5"
     }
   ],
-  "next_id": 27,
+  "next_id": 30,
   "next_component_color_index": 0,
   "print_faces": {
     "TopBezel": {
