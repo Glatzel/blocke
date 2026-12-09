@@ -28,13 +28,13 @@ EDA_DIR = BIKE_DIR / "eda"
 EDA_OUT = EDA_DIR / "output"
 ENC_OUT = ENC_DIR / "output"
 
-# Shared frozen mechanical parameters (mm) — Plan A (+3.0 mm south chin)
+# Shared frozen mechanical parameters (mm) — Compact Layout + 6-Axis IMU
 P = {
     "outer_w": 56.0,
-    "outer_l": 111.0,
-    "y_mid": 2.5,          # Y span [-53.0, +58.0]
+    "outer_l": 101.35,
+    "y_mid": -10.325,      # Y span [-61.00, +40.35]
     "corner_r": 5.0,
-    "wall": 2.8,           # Inner cavity: 50.4 x 105.4 (X: +/-25.2, Y: -50.2..+55.2)
+    "wall": 2.8,           # Inner cavity: 50.4 x 95.75 (X: +/-25.2, Y: -58.20..+37.55)
     "floor_t": 2.40,       # Flat bottom floor Z = 0.00 .. +2.40 (for 3M VHB Garmin adapter)
     "tub_h": 18.60,        # Tub rim at Z = +18.60 (total housing 22.80 mm with 604060 battery)
     "lip_h": 1.20,         # Lap joint Z = +17.40..+18.60
@@ -43,16 +43,17 @@ P = {
     "pcb_z_bot": 15.50,
     "pcb_z_top": 17.10,
     "screw_x": 24.0,
-    "screw_y_bot": -49.2,
-    "screw_y_top": 54.0,
-    "usbc_x": -14.5,
-    "usbc_y_wall": -53.0,
+    "screw_y_bot": -57.0,
+    "screw_y_top": 36.35,
+    "usbc_x_wall": -28.0,
+    "usbc_y": -25.0,
     "usbc_z": 13.90,
     "vent_x": 1.5,
     "vent_y": 28.0,
-    "btn_x": 0.0,
-    "btn_y": -44.2,
-    "gnss_y": 45.7,        # Y in [+36.2, +55.2]
+    "btn_x": 16.0,
+    "btn_y": -46.5,
+    "gnss_x": -9.5,
+    "gnss_y": -48.7,       # Y in [-58.2, -39.2] (bottom-left chin)
 }
 
 
@@ -152,61 +153,92 @@ def build_bottom_tub_cmds(standalone=True):
         )
 
     # 4. Join screwless PCB side support ledges (Z = +2.0 .. +15.50) & locating ribs (Z = +15.40 .. +17.00)
-    for tag, sx in [("L", -23.2), ("R", 23.2)]:
-        cmds.append(cmd("solid.box", {
-            "length": 4.6, "width": 70.0, "height": 13.50,
-            "center": [sx, -4.0, 2.0 + 13.50 / 2.0],
-            "operation": "join", "targets": ["BottomTub"], "name": f"PcbLedge{tag}",
-        }))
-    for tag, sx in [("L", -23.825), ("R", 23.825)]:
-        cmds.append(cmd("solid.box", {
-            "length": 3.35, "width": 70.0, "height": 1.60,
-            "center": [sx, -4.0, 15.40 + 0.80],
-            "operation": "join", "targets": ["BottomTub"], "name": f"PcbSideRib{tag}",
-        }))
-    # North locating tabs at Y = +33.15 .. +36.15 (NL fused to -X wall; NR at X=-5.5 fused to GnssCradleJoin)
+    # Left (-X) ledge split around J1 USB-C (Y in [-29.5, -20.5])
     cmds.append(cmd("solid.box", {
-        "length": 8.8, "width": 3.0, "height": 1.60,
-        "center": [-20.9, 34.65, 15.40 + 0.80],
+        "length": 4.6, "width": 49.0, "height": 13.50,
+        "center": [-23.2, 6.5, 2.0 + 13.50 / 2.0],
+        "operation": "join", "targets": ["BottomTub"], "name": "PcbLedgeL_N",
+    }))
+    cmds.append(cmd("solid.box", {
+        "length": 4.6, "width": 3.5, "height": 13.50,
+        "center": [-23.2, -33.25, 2.0 + 13.50 / 2.0],
+        "operation": "join", "targets": ["BottomTub"], "name": "PcbLedgeL_S",
+    }))
+    cmds.append(cmd("solid.box", {
+        "length": 3.35, "width": 49.0, "height": 1.60,
+        "center": [-23.825, 6.5, 15.40 + 0.80],
+        "operation": "join", "targets": ["BottomTub"], "name": "PcbSideRibL_N",
+    }))
+    cmds.append(cmd("solid.box", {
+        "length": 3.35, "width": 3.5, "height": 1.60,
+        "center": [-23.825, -33.25, 15.40 + 0.80],
+        "operation": "join", "targets": ["BottomTub"], "name": "PcbSideRibL_S",
+    }))
+    # Right (+X) ledge extended down bottom-right chin (Y in [-51.0, +31.0])
+    cmds.append(cmd("solid.box", {
+        "length": 4.6, "width": 82.0, "height": 13.50,
+        "center": [23.2, -10.0, 2.0 + 13.50 / 2.0],
+        "operation": "join", "targets": ["BottomTub"], "name": "PcbLedgeR",
+    }))
+    cmds.append(cmd("solid.box", {
+        "length": 3.35, "width": 82.0, "height": 1.60,
+        "center": [23.825, -10.0, 15.40 + 0.80],
+        "operation": "join", "targets": ["BottomTub"], "name": "PcbSideRibR",
+    }))
+    # North locating tabs fused to north inner wall (Y = +37.55)
+    cmds.append(cmd("solid.box", {
+        "length": 8.0, "width": 4.70, "height": 1.60,
+        "center": [-14.0, 35.50, 15.40 + 0.80],
         "operation": "join", "targets": ["BottomTub"], "name": "PcbTabNL",
     }))
     cmds.append(cmd("solid.box", {
-        "length": 4.0, "width": 3.0, "height": 1.60,
-        "center": [-5.5, 34.65, 15.40 + 0.80],
+        "length": 8.0, "width": 4.70, "height": 1.60,
+        "center": [14.0, 35.50, 15.40 + 0.80],
         "operation": "join", "targets": ["BottomTub"], "name": "PcbTabNR",
     }))
-    for tag, tx in [("SL", -6.0), ("SR", 10.0)]:
-        cmds.append(cmd("solid.box", {
-            "length": 4.0, "width": 2.35, "height": 1.60,
-            "center": [tx, -49.325, 15.40 + 0.80],
-            "operation": "join", "targets": ["BottomTub"], "name": f"PcbTab{tag}",
-        }))
-
-    # 5. Top Forehead GNSS Cradle Block + widened coax exit notch toward J4 (+15.5, +28.5)
+    # South locating tab on bottom-right chin fused to south inner wall (Y = -58.2)
     cmds.append(cmd("solid.box", {
-        "length": 23.0, "width": 19.7, "height": 15.50,
-        "center": [0.0, 45.65, 2.0 + 15.50 / 2.0],
+        "length": 8.0, "width": 5.35, "height": 1.60,
+        "center": [15.0, -55.825, 15.40 + 0.80],
+        "operation": "join", "targets": ["BottomTub"], "name": "PcbTabSR",
+    }))
+    # SW1 tactile switch support post (Z = +2.0 .. +15.45, backing PCB under SW1)
+    cmds.append(cmd("solid.box", {
+        "length": 10.0, "width": 8.0, "height": 13.45,
+        "center": [16.0, -46.5, 2.0 + 13.45 / 2.0],
+        "operation": "join", "targets": ["BottomTub"], "name": "Sw1SupportPost",
+    }))
+
+    # 5. Bottom-left Chin GNSS Cradle Block + coax exit notch facing +Y
+    cmds.append(cmd("solid.box", {
+        "length": 22.0, "width": 19.6, "height": 15.50,
+        "center": [P["gnss_x"], -48.7, 2.0 + 15.50 / 2.0],
         "operation": "join", "targets": ["BottomTub"], "name": "GnssCradleJoin",
     }))
     cmds.append(cmd("solid.box", {
-        "length": 19.0, "width": 19.3, "height": 3.80,
-        "center": [0.0, 45.85, 14.70 + 1.90],
+        "length": 18.8, "width": 18.8, "height": 3.80,
+        "center": [P["gnss_x"], P["gnss_y"], 14.70 + 1.90],
         "operation": "cut", "targets": ["BottomTub"], "name": "GnssPocketCut",
     }))
-    # Widened GNSS coax notch: X in [-1.5, +13.0], Y in [+35.0, +41.0], Z in [+12.5, +18.5]
+    # GNSS coax exit notch facing +Y: X in [-11.5, -7.5], Y in [-41.8, -38.6], Z in [+9.50, +18.50]
     cmds.append(cmd("solid.box", {
-        "length": 14.5, "width": 6.0, "height": 6.00,
-        "center": [5.75, 38.00, 15.50],
+        "length": 4.0, "width": 3.2, "height": 9.00,
+        "center": [P["gnss_x"], -40.2, 9.50 + 4.50],
         "operation": "cut", "targets": ["BottomTub"], "name": "GnssCoaxNotchCut",
     }))
 
-    # 6. Perimeter lap joint step on BottomTub rim
+    # 6. Perimeter lap joint step on BottomTub rim + 0.20 mm corner-boss relief under EinkGlass
     add_rounded_box(
         cmds, "TubLapStep",
         P["outer_w"] - 2.60, P["outer_l"] - 2.60, 2.20,
         0.0, P["y_mid"], P["tub_h"] - P["lip_h"], 3.7,
         op="cut", targets=["BottomTub"],
     )
+    cmds.append(cmd("solid.box", {
+        "length": 46.20, "width": 70.82, "height": 0.30,
+        "center": [0.0, 0.0, 18.55],
+        "operation": "cut", "targets": ["BottomTub"], "name": "EinkBossReliefCut",
+    }))
 
     # 7. Screw through-holes & deepened counterbores (stock M2.0 x 16 mm, seat at Z = +9.60)
     for tag, bx, by in boss_pts:
@@ -221,18 +253,18 @@ def build_bottom_tub_cmds(standalone=True):
             "cut", targets=["BottomTub"],
         )
 
-    # 8. Stepped USB-C cutout at (-14.5, -53.0, Z = +17.90)
+    # 8. Stepped USB-C cutout on left -X wall at (-28.0, -25.0, Z = +13.90)
     cmds.append(cmd("solid.box", {
-        "length": 9.6, "width": 4.5, "height": 3.8,
-        "center": [P["usbc_x"], -51.75, P["usbc_z"]],
+        "length": 4.5, "width": 9.6, "height": 3.8,
+        "center": [-26.25, P["usbc_y"], P["usbc_z"]],
         "operation": "new_body", "body_name": "Tool_UsbcInner", "name": "UsbcInnerCut",
     }))
     cmds.append(cmd("solid.fillet", {
         "edges": [
-            [P["usbc_x"] + 4.8, -51.75, P["usbc_z"] + 1.9],
-            [P["usbc_x"] - 4.8, -51.75, P["usbc_z"] + 1.9],
-            [P["usbc_x"] + 4.8, -51.75, P["usbc_z"] - 1.9],
-            [P["usbc_x"] - 4.8, -51.75, P["usbc_z"] - 1.9],
+            [-26.25, P["usbc_y"] + 4.8, P["usbc_z"] + 1.9],
+            [-26.25, P["usbc_y"] - 4.8, P["usbc_z"] + 1.9],
+            [-26.25, P["usbc_y"] + 4.8, P["usbc_z"] - 1.9],
+            [-26.25, P["usbc_y"] - 4.8, P["usbc_z"] - 1.9],
         ],
         "radius": 1.3,
         "name": "UsbcInnerFillet",
@@ -241,16 +273,16 @@ def build_bottom_tub_cmds(standalone=True):
         "target": "BottomTub", "tools": ["Tool_UsbcInner"], "operation": "cut", "name": "UsbcInnerCombine",
     }))
     cmds.append(cmd("solid.box", {
-        "length": 13.0, "width": 3.2, "height": 7.0,
-        "center": [P["usbc_x"], -52.40, P["usbc_z"]],
+        "length": 3.7, "width": 13.0, "height": 6.6,
+        "center": [-26.65, P["usbc_y"], P["usbc_z"]],
         "operation": "new_body", "body_name": "Tool_UsbcBoot", "name": "UsbcBootCut",
     }))
     cmds.append(cmd("solid.fillet", {
         "edges": [
-            [P["usbc_x"] + 6.5, -52.40, P["usbc_z"] + 3.5],
-            [P["usbc_x"] - 6.5, -52.40, P["usbc_z"] + 3.5],
-            [P["usbc_x"] + 6.5, -52.40, P["usbc_z"] - 3.5],
-            [P["usbc_x"] - 6.5, -52.40, P["usbc_z"] - 3.5],
+            [-26.65, P["usbc_y"] + 6.5, P["usbc_z"] + 3.3],
+            [-26.65, P["usbc_y"] - 6.5, P["usbc_z"] + 3.3],
+            [-26.65, P["usbc_y"] + 6.5, P["usbc_z"] - 3.3],
+            [-26.65, P["usbc_y"] - 6.5, P["usbc_z"] - 3.3],
         ],
         "radius": 2.2,
         "name": "UsbcBootFillet",
@@ -278,7 +310,7 @@ def build_bottom_tub_cmds(standalone=True):
         "name": "TubBotFillet",
     }))
     cmds.append(cmd("solid.chamfer", {
-        "edges": [[P["usbc_x"], P["usbc_y_wall"], P["usbc_z"] - 3.5]],
+        "edges": [[P["usbc_x_wall"], P["usbc_y"], P["usbc_z"] - 3.3]],
         "distance": 0.5,
         "name": "UsbcRimChamfer",
     }))
@@ -315,17 +347,17 @@ def build_top_bezel_cmds(standalone=True):
         op="cut", targets=["TopBezel"],
     )
 
-    # 3. 2x bottom-chin PCB clamping posts at (+/-15.0, -46.0)
-    for tag, px in [("PL", -15.0), ("PR", 15.0)]:
+    # 3. 2x bottom-right chin PCB clamping posts
+    for tag, px, py, rad in [("PR1", 8.5, -51.0, 1.6), ("PR2", 20.0, -40.5, 1.3)]:
         add_cyl_extrude(
             cmds, f"ClampPostSk{tag}", f"ClampPostJoin{tag}",
-            px, -46.0, 1.6, 17.15, 1.65,
+            px, py, rad, 17.15, 1.65,
             "join", targets=["TopBezel"],
         )
 
-    # 4. GDEY027T91 panel pocket (46.60 x 71.20, Z = +18.00 .. +19.60)
+    # 4. GDEY027T91 panel pocket (46.20 x 70.82, Z = +18.00 .. +19.60)
     cmds.append(cmd("solid.box", {
-        "length": 46.60, "width": 71.20, "height": 1.60,
+        "length": 46.20, "width": 70.82, "height": 1.60,
         "center": [0.0, 0.0, 18.00 + 0.80],
         "operation": "cut", "targets": ["TopBezel"], "name": "EinkPocketCut",
     }))
@@ -353,10 +385,10 @@ def build_top_bezel_cmds(standalone=True):
         op="cut", targets=["TopBezel"],
     )
 
-    # 7. Top Forehead GNSS Radome Recess
+    # 7. Bottom-left Chin GNSS Radome Recess
     cmds.append(cmd("solid.box", {
-        "length": 19.20, "width": 19.20, "height": 3.20,
-        "center": [0.0, P["gnss_y"], 18.00 + 1.60],
+        "length": 19.00, "width": 19.00, "height": 3.20,
+        "center": [P["gnss_x"], P["gnss_y"], 18.00 + 1.60],
         "operation": "cut", "targets": ["TopBezel"], "name": "GnssRadomeCut",
     }))
 
@@ -368,11 +400,23 @@ def build_top_bezel_cmds(standalone=True):
         ("TR", P["screw_x"], P["screw_y_top"]),
     ]
     for tag, bx, by in boss_pts:
-        add_cyl_extrude(
-            cmds, f"PilotSk{tag}", f"PilotCut{tag}",
-            bx, by, 0.875, 18.00, 3.80,
-            "cut", targets=["TopBezel"],
-        )
+        if tag in ("TL", "TR"):
+            add_cyl_extrude(
+                cmds, f"PilotClearSk{tag}", f"PilotClearCut{tag}",
+                bx, by, 1.05, 18.00, 1.60,
+                "cut", targets=["TopBezel"],
+            )
+            add_cyl_extrude(
+                cmds, f"PilotSk{tag}", f"PilotCut{tag}",
+                bx, by, 0.875, 19.50, 2.50,
+                "cut", targets=["TopBezel"],
+            )
+        else:
+            add_cyl_extrude(
+                cmds, f"PilotSk{tag}", f"PilotCut{tag}",
+                bx, by, 0.875, 18.00, 3.80,
+                "cut", targets=["TopBezel"],
+            )
 
     # 9. Single button cavities at (0.0, -44.2) — BtnMemCut R=5.00 mm (clear of FPC bend)
     # Membrane sits at Z = +18.70 .. +19.00 (clears SW1 plunger at Z_enc = +18.685)
@@ -412,7 +456,7 @@ def build_top_bezel_cmds(standalone=True):
 
     cmds.append(cmd("appearance.assign", {"bodies": ["TopBezel"], "color": "#f4f5f7"}))
     if standalone:
-        cmds.append(cmd("body.print_face", {"body": "TopBezel", "point": [0.0, 45.0, z_base + P["bezel_h"]]}))
+        cmds.append(cmd("body.print_face", {"body": "TopBezel", "point": [0.0, 36.30, z_base + P["bezel_h"]]}))
         cmds.append(cmd("document.inspect", {"measure": True}))
     return cmds
 
@@ -546,15 +590,14 @@ def add_eink_and_fpc_cmds(cmds):
 
 
 def add_gnss_coax_cmds(cmds):
-    """Add routed dia 1.13 mm GNSS coaxial cable from GnssActivePatch (0, +37.2, 15.45) to J4 (+15.5, +28.5, 14.20)."""
-    # Smooth 3-segment swept path:
-    # 1. Vertical/sloped drop from CoaxExit (0, 36.8, 15.45) down to Z=13.55 at (0, 36.8)
+    """Add routed dia 1.13 mm GNSS coaxial cable from GnssActivePatch (-9.5, -40.20, 15.45) to J4 (+15.5, +8.5, 14.20)."""
+    # Horizontal run at Z = +10.50 (> 1.0 mm above Battery604060 top Z=+8.90, > 2.5 mm below F.Cu parts)
     cmds.append(cmd("sketch.create", {
-        "plane": {"origin": [0.0, 0.0, 13.55], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]},
+        "plane": {"origin": [0.0, 0.0, 10.50], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]},
         "name": "CoaxRunPathSk",
     }))
     cmds.append(cmd("sketch.line", {
-        "points": [[0.0, 36.50], [9.50, 36.50], [15.50, 33.80], [15.50, 28.50]],
+        "points": [[-9.50, -39.40], [-9.50, -36.50], [15.50, -36.50], [15.50, 8.50]],
         "closed": False,
     }))
     cmds.append(cmd("sketch.fillet", {"a": "l1", "b": "l2", "radius": 2.5}))
@@ -562,7 +605,7 @@ def add_gnss_coax_cmds(cmds):
     cmds.append(cmd("sketch.finish", {}))
 
     cmds.append(cmd("sketch.create", {
-        "plane": {"origin": [0.0, 36.50, 13.55], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1]},
+        "plane": {"origin": [-9.50, -39.40, 10.50], "x_dir": [1, 0, 0], "y_dir": [0, 0, 1]},
         "name": "CoaxProfSk",
     }))
     cmds.append(cmd("sketch.circle.center", {"center": [0.0, 0.0], "radius": 0.565}))
@@ -576,18 +619,18 @@ def add_gnss_coax_cmds(cmds):
         "body_name": "GnssCoaxCable",
         "name": "CoaxRunSweep",
     }))
-    # Vertical riser at GnssActivePatch exit (0, 36.50, Z=13.55..15.45) + short bridge to CoaxExit (Y=37.20)
+    # Vertical drop riser at (-9.50, -39.40, Z=10.50..15.45) + short bridge to CoaxExit (Y=-40.20)
     cmds.append(cmd("solid.cylinder", {
-        "radius": 0.565, "height": 1.90, "base": [0.0, 36.50, 13.55], "axis": [0, 0, 1],
+        "radius": 0.565, "height": 4.95, "base": [-9.50, -39.40, 10.50], "axis": [0, 0, 1],
         "operation": "join", "targets": ["GnssCoaxCable"], "name": "CoaxAntRiser",
     }))
     cmds.append(cmd("solid.cylinder", {
-        "radius": 0.565, "height": 0.65, "base": [0.0, 36.50, 15.45], "axis": [0, 1, 0],
+        "radius": 0.565, "height": 0.80, "base": [-9.50, -40.20, 15.45], "axis": [0, 1, 0],
         "operation": "join", "targets": ["GnssCoaxCable"], "name": "CoaxAntStubJoin",
     }))
-    # Vertical U.FL plug riser at J4 (15.50, 28.50, Z=13.55..14.20)
+    # Vertical U.FL plug riser at J4 (15.50, 8.50, Z=10.50..14.20)
     cmds.append(cmd("solid.cylinder", {
-        "radius": 0.565, "height": 0.65, "base": [15.50, 28.50, 13.55], "axis": [0, 0, 1],
+        "radius": 0.565, "height": 3.70, "base": [15.50, 8.50, 10.50], "axis": [0, 0, 1],
         "operation": "join", "targets": ["GnssCoaxCable"], "name": "CoaxUflRiser",
     }))
     cmds.append(cmd("appearance.assign", {"bodies": ["GnssCoaxCable"], "color": "#1e293b"}))
@@ -600,8 +643,8 @@ def build_assembly_cmds():
     cmds.append(cmd("component.insert_design", {"path": str(ENC_DIR / "top_bezel.json"), "name": "TopBezelComp"}))
     cmds.append(cmd("component.insert_design", {"path": str(ENC_DIR / "button_cap.json"), "name": "ButtonCapComp"}))
 
-    # Insert real KiCad PCB STEP (B.Cu at Z=+17.10, F.Cu at Z=+15.50, Y_enc = Y_pcb - 48.0)
-    pcb_mat = [-1, 0, 0, 22.0, 0, 1, 0, -48.0, 0, 0, -1, 17.10, 0, 0, 0, 1]
+    # Insert real KiCad PCB STEP (B.Cu at Z=+17.10, F.Cu at Z=+15.50, Y_enc = Y_pcb - 53.0)
+    pcb_mat = [-1, 0, 0, 22.0, 0, 1, 0, -53.0, 0, 0, -1, 17.10, 0, 0, 0, 1]
     cmds.append(cmd("file.insert_step", {
         "path": str(EDA_OUT / "bike-speedometer-pcb.step"),
         "name": "KiCadPCB",
@@ -618,7 +661,7 @@ def build_assembly_cmds():
     cmds.append(cmd("component.insert_design", {
         "path": str(MODEL_DIR / "gnss_active_18x18.json"),
         "name": "GnssActivePatch",
-        "translate": [0.0, P["gnss_y"], 14.7],
+        "matrix": [-1, 0, 0, P["gnss_x"], 0, -1, 0, P["gnss_y"], 0, 0, 1, 14.7, 0, 0, 0, 1],
     }))
     cmds.append(cmd("component.insert_design", {
         "path": str(MODEL_DIR / "tempered_glass_45x66.json"),
@@ -682,7 +725,7 @@ def build_assembly_cmds():
     cmds.append(cmd("appearance.assign", {"bodies": ["BatteryWireBundle"], "color": "#dc2626"}))
 
     cmds.append(cmd("solid.box", {
-        "length": 40.0, "width": 66.0, "height": 1.50,
+        "length": 38.0, "width": 64.0, "height": 1.50,
         "center": [0.0, -1.0, 17.85],
         "operation": "new_body", "body_name": "EvaFoamPad", "name": "RefEvaFoam",
     }))

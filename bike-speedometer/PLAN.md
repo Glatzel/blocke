@@ -48,14 +48,15 @@ Rebuilt [enclosure/](enclosure/) (`bottom_tub.json`, `top_bezel.json`, `button_c
 - [x] Implement **screwless PCB clamping ribs** + `1.5 mm` EVA foam backing, stepped outer USB-C plug-boot recess (`13.0 × 7.0 mm`) for `J1`, `Ø 1.2 mm` barometer vent at `(+1.5, +28.0)`, and flat `Z = 0.00` bottom for a 3M VHB Garmin quarter-turn quick-release adapter.
 - [x] Verify clearances with multi-view + cross-section snapshots and `"closed": true` / `open_bodies_skipped: 0`.
 
-## Planned Compact Layout Revision (Next — Pending)
+## Planned Compact Layout Revision & 6-Axis IMU (Complete)
 
-Follow-up layout optimization to eliminate the `22.4 mm` top forehead and shrink the overall housing length from `111.0 mm` down to **`~100–103 mm`**:
+Completed compact layout optimization eliminating the `22.4 mm` top forehead (top bezel shrunk to `7.80 mm` matching the left/right bezels, overall housing shrunk from `111.0 mm` to **`101.35 mm`**) and adding a 6-axis IMU (`U4` `LSM6DS3TR-C`, LCSC `C967633`) on `I2C0` (`0x6A`):
 
-- [ ] **Relocate `J1` USB-C to the left (`-X`) side wall:** Move `J1` out of the bottom chin onto the `-X` side wall (preferred `Y ≈ -30` next to `TP4056`, or chin-left `Y ≈ -45`), freeing the bottom chin width for the GNSS antenna + button.
-- [ ] **Move active GNSS patch antenna into the bottom chin (`Y ≤ -39.5`):** Relocate the active GPS+BDS ceramic patch (`18×18 mm` → `~103 mm` total length, or `15×15 mm` → `~100 mm` total length) south of the e-ink FPC U-bend so the top bezel shrinks from `22.4 mm` to `~6.4 mm` (`Y_max ≈ +42.0`).
-- [ ] **Relocate `SW1` + `ButtonCap` to the bottom-right chin (`X ≈ +15.5`).**
-- [ ] **Update KiCad PCB + SolidCraft enclosure:** Cut an L-shaped (if `J1` at `Y ≈ -30`) or U-shaped (if `J1` at chin-left) clearance notch in the carrier PCB so the GNSS patch has zero copper/FR4 occlusion, relocate `SW1`/`J1`/`J4` for short coax routing, pass ERC/DRC, and re-verify 117-body SolidCraft collision checks.
+- [x] **Relocate `J1` USB-C to the left (`-X`) side wall:** Moved `J1` out of the bottom chin onto the `-X` side wall (`Y_enc = -25.0 mm` next to `TP4056`), freeing the bottom chin width for the GNSS antenna + button.
+- [x] **Move active GNSS patch antenna into the bottom-left chin (`Y_enc = -48.7 mm`):** Relocated the `18×18×6.3 mm` active GPS+BDS ceramic patch south of the e-ink FPC U-bend (`180°` Z-rotated so coax exits `+Y`), shrinking the top bezel forehead to **`7.80 mm`** (equal to the left/right bezels, `Y_max = +40.35 mm`) and overall housing to **`56.0 × 101.35 × 22.8 mm`**.
+- [x] **Relocate `SW1` + `ButtonCap` to the bottom-right chin (`X_enc = +16.0 mm, Y_enc = -46.5 mm`).**
+- [x] **Add `LSM6DS3TR-C` 6-axis IMU (`U4`, `C967633`):** Wired on shared `I2C0` (`0x6A`, `SDO/SA0 = GND`) with `100 nF` decoupling (`C24`) and an optional `1 kΩ` Wake-on-Motion series resistor (`R21`, `IMU_INT1 -> BTN_PWR` / `GPIO3`).
+- [x] **Update KiCad PCB + SolidCraft enclosure:** Cut an L-shaped **`44.0 × 86.0 mm`** outline (`aux_axis_origin = (100.0, 136.0)`) with open-left FPC slot and zero copper/FR4 over the bottom-left GNSS bay; swapped `J4`/bias-tee south of `U2` and `Q1` load switch north of `U2`; routed with `0°/45°` octilinear A* (`0` ERC errors, `0` DRC errors, `0` unconnected items, `0` missing 3D models); re-verified **120-body** SolidCraft collision checks (`0` interferences, `0` unchecked, `print_faces all_set: true`).
 
 ## Phase 3: Reusable Drivers (`driver/crates/`) (Next — Pending)
 
@@ -71,6 +72,10 @@ Create host-testable `no_std` (+ `alloc` via `mischief-api`) `embedded-hal` v1.0
    - SPI driver for `SSD1680` B&W e-ink panels (supporting `GDEY027T91` `176×264` portrait) using SPI + `DC`, `RST`, and `BUSY` pins.
    - Supports full refresh, fast partial refresh (~0.3 s), and deep sleep (`0x10`).
    - Host unit tests with mock SPI/GPIO.
+
+3. **`driver/crates/driver-lsm6ds3`**:
+   - I2C driver for ST `LSM6DS3TR-C` (`0x6A` / `0x6B`) 6-axis IMU (low-power accel/gyro + Wake-on-Motion `INT1` configuration).
+   - Host unit tests with mock I2C transactions.
 
 Verification commands (from `driver/`):
 
@@ -89,7 +94,7 @@ Create a `no_std`, host-testable crate inside `bike-speedometer/`:
 
 - **NMEA parsing:** `rax-nmea` (`Glatzel/toolbox`) parsing `RMC`, `GGA`, and `VTG` sentences.
 - **Speed:** Doppler speed over ground from `RMC`/`VTG` converted to `km/h`, with stationary jitter clamping (`< 1.5 km/h` -> `0.0 km/h`).
-- **Distance:** Equirectangular/Haversine accumulation between consecutive fixes, gated by valid fix status, `HDOP（水平精度因子） <= 2.5`, minimum moving speed, and outlier jump rejection.
+- **Distance:** Equirectangular/Haversine accumulation between consecutive fixes, gated by valid fix status, `HDOP（水平精度因子） <= 2.5`, minimum moving speed, and outlier jump rejection; optional IMU (`LSM6DS3TR-C`) stationary/auto-pause detection for instant stop response.
 - **Cumulative elevation gain (`+m`):**
   - Convert `DPS310` pressure to relative altitude change via barometric formula.
   - Apply moving-average / IIR smoothing and a hysteresis deadband（迟滞死区） (~1.0–1.5 m) to reject wind gusts and sensor noise before accumulating positive climb.
@@ -109,11 +114,11 @@ cargo nextest run -p bike-speedometer-core
 Create a standalone ESP32-C3 binary crate inside `bike-speedometer/` targeting the frozen Phase B PCB pinout and matching the repo's `riscv32imc-unknown-none-elf` toolchain (Rust `1.100.1`, `esp-hal` 1.2.3, `esp-alloc`, `mischief`, `clerk`, `pain`):
 
 - Initialize `UART1` (`GPIO20`/`GPIO21`) for `ATGM336H-5N31` NMEA stream.
-- Initialize `I2C0` (`GPIO8`/`GPIO9`) for `DPS310` barometer (`0x76`).
+- Initialize `I2C0` (`GPIO8`/`GPIO9`) for `DPS310` barometer (`0x76`) and `LSM6DS3TR-C` 6-axis IMU (`0x6A`).
 - Initialize `SPI2` (`GPIO4`/`GPIO5` + `GPIO2`/`GPIO6`/`GPIO7`/`GPIO10`) for `SSD1680` `GDEY027T91` (`GPIO10` = `EPD_BUSY`).
 - Sample `VBAT_ADC` on `GPIO1` (`ADC1_CH1`) using `esp-hal` eFuse calibration.
 - Control `AO3401A` GNSS load switch via `GPIO0` (pull UART pins low/input before cutting power to prevent back-powering).
-- Poll `GPIO3` button and configure RTC deep-sleep wakeup on `GPIO3` low level when powered off.
+- Poll `GPIO3` button and configure RTC deep-sleep wakeup on `GPIO3` low level when powered off (supporting optional `LSM6DS3TR-C` `INT1` Wake-on-Motion via `R21` `1 kΩ`).
 - Run 1 Hz partial e-ink updates with light sleep between ticks, periodic full refresh every ~60 updates and on trip clear, and automatic `LOW BAT` shutdown below `3.35 V`.
 
 Verification commands (from `bike-speedometer/`):
