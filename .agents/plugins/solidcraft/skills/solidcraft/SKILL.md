@@ -28,14 +28,19 @@ Per `solidcraft-checking` (*Kept in a repo*):
 ## 3. Common CLI Workflows
 
 - **Rebuild and export STEP/STL from a native `.json` design:**
+
   ```bash
   solidcraft-cli run --in bottom_tub.json --out output/bottom_tub.step --out output/bottom_tub.stl
   ```
+
 - **Convert or update from a command script (`{"commands": [...]}`) into a native `.json` design:**
+
   ```bash
   solidcraft-cli run build_part.json --save part.json --out output/part.step
   ```
+
 - **Render verification snapshots:**
+
   ```bash
   solidcraft-cli snapshot part.json --out shot.png --view iso --width 960 --height 720
   ```

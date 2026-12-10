@@ -17,21 +17,29 @@ The repo-local `kicad` MCP server (`kicad-mcp-kipy`) connects to a running KiCad
 Prefer `kicad-cli` for deterministic, non-interactive checks and exports:
 
 - **Schematic ERC:**
+
   ```bash
   kicad-cli sch erc --severity-all --exit-code-violations --format json -o erc.json <file.kicad_sch>
   ```
+
 - **PCB DRC:**
+
   ```bash
   kicad-cli pcb drc --severity-all --exit-code-violations --format json -o drc.json <file.kicad_pcb>
   ```
+
 - **Netlist export:**
+
   ```bash
   kicad-cli sch export netlist --format kicadxml -o netlist.xml <file.kicad_sch>
   ```
+
 - **JLCPCB manufacturing export via jobset:**
+
   ```bash
   kicad-cli jobset run -f jlcpcb.kicad_jobset <file.kicad_pro>
   ```
+
   Or run individual exporters (`kicad-cli pcb export gerbers`, `kicad-cli pcb export drill`, `kicad-cli pcb export pos`, `kicad-cli sch export bom`).
 
 ## 3. Python Scripting (`pcbnew`)

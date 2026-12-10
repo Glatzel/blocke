@@ -86,6 +86,7 @@ On ESP32-C3, **only `GPIO0`–`GPIO5` (RTC GPIOs) can wake the chip from deep sl
 PCB origin `(0, 0)` is the bottom-right reference corner of the `44.0 × 86.0 mm` bounding box (`aux_axis_origin = (100.0, 136.0)` mm in [bike-speedometer.kicad_pcb](../eda/bike-speedometer.kicad_pcb); `x_kicad = 100.0 + x_pcb`, `y_kicad = 136.0 - y_pcb`).
 
 Enclosure mapping (`F.Cu` faces `-Z` down toward battery/stem; `B.Cu` faces `+Z` up toward e-ink glass):
+
 - `X_enc = 22.0 - x_pcb` (`X_enc ∈ [-22.0, +22.0] mm`)
 - `Y_enc = y_pcb - 53.0` (`Y_enc ∈ [-53.0, +33.0] mm`)
 
