@@ -1,8 +1,5 @@
 {
-  "format": "solidcraft/81",
-  "format_pending": [
-    "obj-fan-diagonals"
-  ],
+  "format": "solidcraft/88",
   "name": "tempered_glass_45x66",
   "units": "mm",
   "params": [

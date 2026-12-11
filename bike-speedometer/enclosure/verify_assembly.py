@@ -116,7 +116,7 @@ def add_rounded_box(
             cmd(
                 "solid.combine",
                 {
-                    "target": targets[0],
+                    "target": targets[0],  # ty: ignore[not-subscriptable]
                     "tools": [tool_body],
                     "operation": op,
                     "name": f"{name_prefix}Combine",

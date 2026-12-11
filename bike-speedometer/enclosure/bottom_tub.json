@@ -1,8 +1,5 @@
 {
-  "format": "solidcraft/81",
-  "format_pending": [
-    "obj-fan-diagonals"
-  ],
+  "format": "solidcraft/88",
   "name": "bottom_tub",
   "units": "mm",
   "params": [],

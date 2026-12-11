@@ -16,6 +16,7 @@ This repository contains two independent Cargo workspaces:
   - `esp32-c3/crates/pain` — Panic handler crate (`esp-backtrace` in debug, `panic-halt` in release).
 - `model/` — Shared SolidCraft 3D component reference models.
 - `parts/` — Shared DIY reusable parts library (`lcsc-bom.csv` and `non-lcsc-bom.csv`); use the `diy-parts-library` project skill (`.agents/skills/diy-parts-library/SKILL.md`) before designing new hardware or BOMs.
+- `scripts/` — Repository maintenance scripts; `update_solidcraft.py` rewrites the SolidCraft design JSON files in the format the installed `solidcraft` CLI writes.
 
 ## Driver Conventions
 
