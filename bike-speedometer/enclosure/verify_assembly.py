@@ -1527,6 +1527,7 @@ def export_reference_models():
             [SOLIDCRAFT, "run", "--in", str(model_json), "--out", str(out_step)],
             capture_output=True,
             text=True,
+            check=True,
         )
         if r.returncode != 0:
             raise SystemExit(
@@ -1554,6 +1555,7 @@ def export_kicad_pcb_step():
         ],
         capture_output=True,
         text=True,
+        check=True,
     )
     if r.returncode != 0:
         raise SystemExit(f"FAILED kicad-cli step export:\n{r.stdout}\n{r.stderr}")
@@ -1572,7 +1574,12 @@ def run_build(tmp_dir, script_name, cmds, save_name, out_paths=()):
         args.extend(["--save", str(ENC_DIR / save_name)])
     for op in out_paths:
         args.extend(["--out", str(op)])
-    r = subprocess.run(args, capture_output=True, text=True)
+    r = subprocess.run(
+        args,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
     if r.returncode != 0:
         print(f"FAILED {script_name}:\nSTDOUT:\n{r.stdout}\nSTDERR:\n{r.stderr}")
         raise SystemExit(r.returncode)
@@ -1630,6 +1637,7 @@ def run_collision_and_clearance(tmp_dir):
         ],
         capture_output=True,
         text=True,
+        check=True,
     )
     if r.returncode != 0:
         print("COLLISION CHECK FAILED:\n", r.stderr)
