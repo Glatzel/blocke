@@ -1,0 +1,229 @@
+{
+  "format": "solidcraft/88",
+  "name": "gnss_active_18x18",
+  "units": "mm",
+  "params": [
+    {
+      "name": "patch_w",
+      "expr": "18.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "patch_t",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "pcb_t",
+      "expr": "0.8 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "shield_w",
+      "expr": "14.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "shield_t",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "rad_w",
+      "expr": "15.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "rad_t",
+      "expr": "0.02 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "coax_d",
+      "expr": "1.13 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "coax_stub",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "ShieldCanBox",
+      "suppressed": false,
+      "body_names": [
+        "ShieldCan"
+      ],
+      "requested_body_names": [
+        "ShieldCan"
+      ],
+      "param_names": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "type": "box",
+      "corner": [
+        0.0,
+        0.0,
+        "shield_t / 2"
+      ],
+      "length": "shield_w",
+      "width": "shield_w",
+      "height": "shield_t",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 2,
+      "name": "LnaPcbBox",
+      "suppressed": false,
+      "body_names": [
+        "LnaPcb"
+      ],
+      "requested_body_names": [
+        "LnaPcb"
+      ],
+      "param_names": [
+        "d4",
+        "d5",
+        "d6"
+      ],
+      "type": "box",
+      "corner": [
+        0.0,
+        0.0,
+        "shield_t + pcb_t / 2"
+      ],
+      "length": "patch_w",
+      "width": "patch_w",
+      "height": "pcb_t",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 3,
+      "name": "CeramicPatchBox",
+      "suppressed": false,
+      "body_names": [
+        "CeramicPatch"
+      ],
+      "requested_body_names": [
+        "CeramicPatch"
+      ],
+      "param_names": [
+        "d7",
+        "d8",
+        "d9"
+      ],
+      "type": "box",
+      "corner": [
+        0.0,
+        0.0,
+        "shield_t + pcb_t + (patch_t - rad_t) / 2"
+      ],
+      "length": "patch_w",
+      "width": "patch_w",
+      "height": "patch_t - rad_t",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 4,
+      "name": "RadiatingFaceBox",
+      "suppressed": false,
+      "body_names": [
+        "RadiatingFace"
+      ],
+      "requested_body_names": [
+        "RadiatingFace"
+      ],
+      "param_names": [
+        "d10",
+        "d11",
+        "d12"
+      ],
+      "type": "box",
+      "corner": [
+        0.0,
+        0.0,
+        "shield_t + pcb_t + patch_t - rad_t / 2"
+      ],
+      "length": "rad_w",
+      "width": "rad_w",
+      "height": "rad_t",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 5,
+      "name": "CoaxExitBox",
+      "suppressed": false,
+      "body_names": [
+        "CoaxExit"
+      ],
+      "requested_body_names": [
+        "CoaxExit"
+      ],
+      "param_names": [
+        "d13",
+        "d14",
+        "d15"
+      ],
+      "type": "box",
+      "corner": [
+        0.0,
+        "-shield_w / 2 - coax_stub / 2",
+        "shield_t / 2"
+      ],
+      "length": "1.2",
+      "width": "coax_stub",
+      "height": "1.1",
+      "operation": "new_body",
+      "centred": true
+    }
+  ],
+  "next_id": 6,
+  "next_component_color_index": 0,
+  "appearances": {
+    "bodies": {
+      "CeramicPatch": {
+        "name": "Custom",
+        "color": [214, 199, 169],
+        "opacity": 1.0
+      },
+      "CoaxExit": {
+        "name": "Custom",
+        "color": [38, 41, 46],
+        "opacity": 1.0
+      },
+      "LnaPcb": {
+        "name": "Custom",
+        "color": [46, 125, 50],
+        "opacity": 1.0
+      },
+      "RadiatingFace": {
+        "name": "Custom",
+        "color": [207, 214, 220],
+        "opacity": 1.0
+      },
+      "ShieldCan": {
+        "name": "Custom",
+        "color": [173, 181, 189],
+        "opacity": 1.0
+      }
+    }
+  }
+}

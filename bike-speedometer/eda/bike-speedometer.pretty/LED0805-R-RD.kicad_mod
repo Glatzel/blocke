@@ -1,0 +1,237 @@
+(footprint "LED0805-R-RD"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr ";SMD;0805;SMD,1.3x3.2mm;LED0805-R-RD;LED0805;SMD,1.3x2mm")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.SilkS")
+		(uuid "b39fe977-0b59-4e96-81e7-dd45923cd80b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LED0805-R-RD"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(uuid "c98af172-9cc6-45cd-b01e-be71d6cefbb4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4a31cbaa-9b77-49c1-9224-366ac6288917")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ea7141da-30ed-46c5-b6c0-63fdcca0610a")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.15 -0.52)
+		(end -1.85 -0.82)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "b4548282-32c4-4c2f-a9f8-2eb3749eec03")
+	)
+	(fp_line
+		(start -2.15 0.52)
+		(end -2.15 -0.52)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "1c853367-8cc0-454e-abed-70d6619928f0")
+	)
+	(fp_line
+		(start -1.85 -0.82)
+		(end -0.35 -0.82)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "af85c0d0-155a-4217-9647-93d9c77eacca")
+	)
+	(fp_line
+		(start -1.85 0.82)
+		(end -2.15 0.52)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "3074aaa8-0c00-4ffd-a06d-6a9a6f3ef82d")
+	)
+	(fp_line
+		(start -0.35 0.82)
+		(end -1.85 0.82)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "6692263a-05d6-4812-9e9c-fa91f225ca8b")
+	)
+	(fp_line
+		(start -0.3 -0.4)
+		(end -0.3 0.4)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "17f82afd-6a64-4a64-8349-196239999d0c")
+	)
+	(fp_line
+		(start -0.3 0)
+		(end 0.2 -0.45)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "e2c0c1f1-b367-42c3-b3a7-f6b5c8f27df6")
+	)
+	(fp_line
+		(start -0.3 0)
+		(end 0.2 0.45)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "3eb19cc2-b518-4005-b5e6-bb260a17e73b")
+	)
+	(fp_line
+		(start 0.2 -0.45)
+		(end 0.2 0.45)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "8ce2726c-9359-4926-befa-cd9789764f08")
+	)
+	(fp_line
+		(start 0.45 0.82)
+		(end 1.95 0.82)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "571abc02-0ce1-4bfb-bca3-564e8fdb0e0b")
+	)
+	(fp_line
+		(start 1.95 -0.82)
+		(end 0.45 -0.82)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "75e62fba-0ef8-4830-a0e3-3109ce4b3f86")
+	)
+	(fp_line
+		(start 1.95 0.82)
+		(end 1.95 -0.82)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "57e2f348-cafd-488e-a7a6-4a96d2386932")
+	)
+	(fp_line
+		(start -1 -0.625)
+		(end 1 -0.625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ccdd6eff-f6bc-492c-87da-94389eb4da49")
+	)
+	(fp_line
+		(start -1 0.625)
+		(end -1 -0.625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "da6f5acb-c1af-4f5d-a74c-41441e8d3ac0")
+	)
+	(fp_line
+		(start 1 -0.625)
+		(end 1 0.625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "9853b478-e3bb-4437-b3c3-9a1dda16e685")
+	)
+	(fp_line
+		(start 1 0.625)
+		(end -1 0.625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f1f6c92a-d271-4a0b-9336-ba1f7f3b0f1d")
+	)
+	(pad "1" smd rect
+		(at 1.0503 0 180)
+		(size 1 1.3995)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "6ccd02c2-8a50-4037-bffc-08a3b5adaa91")
+	)
+	(pad "2" smd rect
+		(at -1.0503 0 180)
+		(size 1 1.3995)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "1c930815-ca2e-40f6-a7ae-1f301dac020a")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 180)
+		)
+	)
+)

@@ -1,0 +1,118 @@
+{
+  "format": "solidcraft/88",
+  "name": "button_cap",
+  "units": "mm",
+  "params": [],
+  "features": [
+    {
+      "id": 1,
+      "name": "CapFlangeExtrude",
+      "suppressed": false,
+      "body_names": [
+        "ButtonCap"
+      ],
+      "requested_body_names": [
+        "ButtonCap"
+      ],
+      "param_names": [
+        "d1",
+        "d2"
+      ],
+      "type": "cylinder",
+      "base": [16.0, -46.5, 19.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "4.2",
+      "height": "1",
+      "operation": "new_body"
+    },
+    {
+      "id": 2,
+      "name": "CapStemExtrude",
+      "suppressed": false,
+      "param_names": [
+        "d3",
+        "d4"
+      ],
+      "participants": [
+        "ButtonCap"
+      ],
+      "type": "cylinder",
+      "base": [16.0, -46.5, 20.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "3.4",
+      "height": "3.9",
+      "operation": "join"
+    },
+    {
+      "id": 3,
+      "name": "CapTopFillet",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 0.0],
+          "min": [11.802437807583177, -50.697562192416825, 18.999999999999996],
+          "max": [20.197562192416825, -42.302437807583175, 23.900000000000002]
+        }
+      ],
+      "edge_names": [
+        "F2:side|F2:top"
+      ],
+      "type": "fillet",
+      "edges": [
+        [19.4, -46.5, 23.9]
+      ],
+      "radius": "1",
+      "turn": "auto"
+    },
+    {
+      "id": 4,
+      "name": "CapRootFillet",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 0.0],
+          "min": [11.802437807583177, -50.697562192416825, 18.999999999999996],
+          "max": [20.197562192416825, -42.302437807583175, 23.90000000000001]
+        }
+      ],
+      "edge_names": [
+        "F1:top|F2:side"
+      ],
+      "type": "fillet",
+      "edges": [
+        [19.4, -46.5, 20.0]
+      ],
+      "radius": "0.4",
+      "turn": "auto"
+    }
+  ],
+  "next_id": 5,
+  "next_component_color_index": 0,
+  "print_faces": {
+    "ButtonCap": {
+      "body": "ButtonCap",
+      "origin_feature": 1,
+      "name": "F1:bottom",
+      "point": [16.0, -46.5, 19.0],
+      "certificate": {
+        "kind": "cylinder_cap",
+        "high": false
+      }
+    }
+  },
+  "appearances": {
+    "bodies": {
+      "ButtonCap": {
+        "name": "Custom",
+        "color": [209, 213, 219],
+        "opacity": 1.0
+      }
+    }
+  }
+}

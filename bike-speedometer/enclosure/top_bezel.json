@@ -1,0 +1,752 @@
+{
+  "format": "solidcraft/88",
+  "name": "top_bezel",
+  "units": "mm",
+  "params": [],
+  "features": [
+    {
+      "id": 1,
+      "name": "BezelOuterBox",
+      "suppressed": false,
+      "body_names": [
+        "TopBezel"
+      ],
+      "requested_body_names": [
+        "TopBezel"
+      ],
+      "param_names": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "type": "box",
+      "corner": [0.0, -10.325, 20.700000000000003],
+      "length": "56",
+      "width": "101.35",
+      "height": "4.2",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 2,
+      "name": "BezelOuterFillet",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-28.0, -61.0, 18.6],
+          "max": [28.0, 40.349999999999994, 22.8]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-28.0, -61.0, 18.6],
+          "max": [28.0, 40.349999999999994, 22.8]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-28.0, -61.0, 18.6],
+          "max": [28.0, 40.349999999999994, 22.8]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-28.0, -61.0, 18.6],
+          "max": [28.0, 40.349999999999994, 22.8]
+        }
+      ],
+      "edge_names": [
+        "F1:+x|F1:+y",
+        "F1:+y|F1:-x",
+        "F1:+x|F1:-y",
+        "F1:-x|F1:-y"
+      ],
+      "type": "fillet",
+      "edges": [
+        [28.0, 40.349999999999994, 20.700000000000003],
+        [-28.0, 40.349999999999994, 20.700000000000003],
+        [28.0, -61.0, 20.700000000000003],
+        [-28.0, -61.0, 20.700000000000003]
+      ],
+      "radius": "5",
+      "turn": "auto"
+    },
+    {
+      "id": 3,
+      "name": "SkirtOuterBox",
+      "suppressed": false,
+      "body_names": [
+        "Tool_SkirtOuter"
+      ],
+      "requested_body_names": [
+        "Tool_SkirtOuter"
+      ],
+      "param_names": [
+        "d5",
+        "d6",
+        "d7"
+      ],
+      "type": "box",
+      "corner": [0.0, -10.325, 18.05],
+      "length": "52.9",
+      "width": "98.25",
+      "height": "1.3",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 4,
+      "name": "SkirtOuterFillet",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-26.45, -59.45, 17.400000000000002],
+          "max": [26.45, 38.8, 18.700000000000003]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-26.45, -59.45, 17.400000000000002],
+          "max": [26.45, 38.8, 18.700000000000003]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-26.45, -59.45, 17.400000000000002],
+          "max": [26.45, 38.8, 18.700000000000003]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-26.45, -59.45, 17.400000000000002],
+          "max": [26.45, 38.8, 18.700000000000003]
+        }
+      ],
+      "edge_names": [
+        "F3:+x|F3:+y",
+        "F3:+y|F3:-x",
+        "F3:+x|F3:-y",
+        "F3:-x|F3:-y"
+      ],
+      "type": "fillet",
+      "edges": [
+        [26.45, 38.8, 18.05],
+        [-26.45, 38.8, 18.05],
+        [26.45, -59.45, 18.05],
+        [-26.45, -59.45, 18.05]
+      ],
+      "radius": "3.45",
+      "body": "Tool_SkirtOuter",
+      "turn": "auto"
+    },
+    {
+      "id": 5,
+      "name": "SkirtOuterCombine",
+      "suppressed": false,
+      "type": "combine",
+      "target": "TopBezel",
+      "tools": [
+        "Tool_SkirtOuter"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    },
+    {
+      "id": 6,
+      "name": "SkirtInnerCutBox",
+      "suppressed": false,
+      "body_names": [
+        "Tool_SkirtInnerCut"
+      ],
+      "requested_body_names": [
+        "Tool_SkirtInnerCut"
+      ],
+      "param_names": [
+        "d9",
+        "d10",
+        "d11"
+      ],
+      "type": "box",
+      "corner": [0.0, -10.325, 18.05],
+      "length": "50.4",
+      "width": "95.75",
+      "height": "1.5",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 7,
+      "name": "SkirtInnerCutFillet",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-25.2, -58.2, 17.3],
+          "max": [25.2, 37.55, 18.8]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-25.2, -58.2, 17.3],
+          "max": [25.2, 37.55, 18.8]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-25.2, -58.2, 17.3],
+          "max": [25.2, 37.55, 18.8]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-25.2, -58.2, 17.3],
+          "max": [25.2, 37.55, 18.8]
+        }
+      ],
+      "edge_names": [
+        "F6:+x|F6:+y",
+        "F6:+y|F6:-x",
+        "F6:+x|F6:-y",
+        "F6:-x|F6:-y"
+      ],
+      "type": "fillet",
+      "edges": [
+        [25.2, 37.55, 18.05],
+        [-25.2, 37.55, 18.05],
+        [25.2, -58.2, 18.05],
+        [-25.2, -58.2, 18.05]
+      ],
+      "radius": "2.4",
+      "body": "Tool_SkirtInnerCut",
+      "turn": "auto"
+    },
+    {
+      "id": 8,
+      "name": "SkirtInnerCutCombine",
+      "suppressed": false,
+      "type": "combine",
+      "target": "TopBezel",
+      "tools": [
+        "Tool_SkirtInnerCut"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 9,
+      "name": "ClampPostJoinPR1",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14"
+      ],
+      "participants": [
+        "TopBezel"
+      ],
+      "type": "cylinder",
+      "base": [8.5, -51.0, 17.15],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "1.6",
+      "height": "1.65",
+      "operation": "join"
+    },
+    {
+      "id": 10,
+      "name": "ClampPostJoinPR2",
+      "suppressed": false,
+      "param_names": [
+        "d15",
+        "d16"
+      ],
+      "participants": [
+        "TopBezel"
+      ],
+      "type": "cylinder",
+      "base": [20.0, -40.5, 17.15],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "1.3",
+      "height": "1.65",
+      "operation": "join"
+    },
+    {
+      "id": 11,
+      "name": "EinkPocketCut",
+      "suppressed": false,
+      "param_names": [
+        "d17",
+        "d18",
+        "d19"
+      ],
+      "participants": [
+        "TopBezel"
+      ],
+      "type": "box",
+      "corner": [0.0, 0.0, 18.8],
+      "length": "46.2",
+      "width": "70.82",
+      "height": "1.6",
+      "operation": "cut",
+      "centred": true
+    },
+    {
+      "id": 12,
+      "name": "EinkFpcReliefCut",
+      "suppressed": false,
+      "param_names": [
+        "d20",
+        "d21",
+        "d22"
+      ],
+      "participants": [
+        "TopBezel"
+      ],
+      "type": "box",
+      "corner": [4.5, -36.9, 18.75],
+      "length": "23.4",
+      "width": "3.8",
+      "height": "1.5",
+      "operation": "cut",
+      "centred": true
+    },
+    {
+      "id": 13,
+      "name": "GlassPocketBox",
+      "suppressed": false,
+      "body_names": [
+        "Tool_GlassPocket"
+      ],
+      "requested_body_names": [
+        "Tool_GlassPocket"
+      ],
+      "param_names": [
+        "d23",
+        "d24",
+        "d25"
+      ],
+      "type": "box",
+      "corner": [0.0, 2.0, 19.965],
+      "length": "45.8",
+      "width": "66.8",
+      "height": "0.93",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 14,
+      "name": "GlassPocketFillet",
+      "suppressed": false,
+      "param_names": [
+        "d26"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-22.9, -31.4, 19.5],
+          "max": [22.9, 35.4, 20.43]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-22.9, -31.4, 19.5],
+          "max": [22.9, 35.4, 20.43]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-22.9, -31.4, 19.5],
+          "max": [22.9, 35.4, 20.43]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-22.9, -31.4, 19.5],
+          "max": [22.9, 35.4, 20.43]
+        }
+      ],
+      "edge_names": [
+        "F13:+x|F13:+y",
+        "F13:+y|F13:-x",
+        "F13:+x|F13:-y",
+        "F13:-x|F13:-y"
+      ],
+      "type": "fillet",
+      "edges": [
+        [22.9, 35.4, 19.965],
+        [-22.9, 35.4, 19.965],
+        [22.9, -31.4, 19.965],
+        [-22.9, -31.4, 19.965]
+      ],
+      "radius": "1.8",
+      "body": "Tool_GlassPocket",
+      "turn": "auto"
+    },
+    {
+      "id": 15,
+      "name": "GlassPocketCombine",
+      "suppressed": false,
+      "type": "combine",
+      "target": "TopBezel",
+      "tools": [
+        "Tool_GlassPocket"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 16,
+      "name": "ViewWinBox",
+      "suppressed": false,
+      "body_names": [
+        "Tool_ViewWin"
+      ],
+      "requested_body_names": [
+        "Tool_ViewWin"
+      ],
+      "param_names": [
+        "d27",
+        "d28",
+        "d29"
+      ],
+      "type": "box",
+      "corner": [0.0, 2.75, 21.5],
+      "length": "40.4",
+      "width": "59.6",
+      "height": "4",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 17,
+      "name": "ViewWinFillet",
+      "suppressed": false,
+      "param_names": [
+        "d30"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-20.2, -27.05, 19.5],
+          "max": [20.2, 32.55, 23.5]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-20.2, -27.05, 19.5],
+          "max": [20.2, 32.55, 23.5]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-20.2, -27.05, 19.5],
+          "max": [20.2, 32.55, 23.5]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-20.2, -27.05, 19.5],
+          "max": [20.2, 32.55, 23.5]
+        }
+      ],
+      "edge_names": [
+        "F16:+x|F16:+y",
+        "F16:+y|F16:-x",
+        "F16:+x|F16:-y",
+        "F16:-x|F16:-y"
+      ],
+      "type": "fillet",
+      "edges": [
+        [20.2, 32.55, 21.5],
+        [-20.2, 32.55, 21.5],
+        [20.2, -27.05, 21.5],
+        [-20.2, -27.05, 21.5]
+      ],
+      "radius": "1.5",
+      "body": "Tool_ViewWin",
+      "turn": "auto"
+    },
+    {
+      "id": 18,
+      "name": "ViewWinCombine",
+      "suppressed": false,
+      "type": "combine",
+      "target": "TopBezel",
+      "tools": [
+        "Tool_ViewWin"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 19,
+      "name": "GnssRadomeCut",
+      "suppressed": false,
+      "param_names": [
+        "d31",
+        "d32",
+        "d33"
+      ],
+      "participants": [
+        "TopBezel"
+      ],
+      "type": "box",
+      "corner": [-9.5, -48.7, 19.6],
+      "length": "19",
+      "width": "19",
+      "height": "3.2",
+      "operation": "cut",
+      "centred": true
+    },
+    {
+      "id": 20,
+      "name": "PilotCutBL",
+      "suppressed": false,
+      "param_names": [
+        "d34",
+        "d35"
+      ],
+      "participants": [
+        "TopBezel"
+      ],
+      "type": "cylinder",
+      "base": [-24.0, -57.0, 18.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "0.875",
+      "height": "3.8",
+      "operation": "cut"
+    },
+    {
+      "id": 21,
+      "name": "PilotCutBR",
+      "suppressed": false,
+      "param_names": [
+        "d36",
+        "d37"
+      ],
+      "participants": [
+        "TopBezel"
+      ],
+      "type": "cylinder",
+      "base": [24.0, -57.0, 18.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "0.875",
+      "height": "3.8",
+      "operation": "cut"
+    },
+    {
+      "id": 22,
+      "name": "PilotClearCutTL",
+      "suppressed": false,
+      "param_names": [
+        "d38",
+        "d39"
+      ],
+      "participants": [
+        "TopBezel"
+      ],
+      "type": "cylinder",
+      "base": [-24.0, 36.35, 18.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "1.05",
+      "height": "1.6",
+      "operation": "cut"
+    },
+    {
+      "id": 23,
+      "name": "PilotCutTL",
+      "suppressed": false,
+      "param_names": [
+        "d40",
+        "d41"
+      ],
+      "participants": [
+        "TopBezel"
+      ],
+      "type": "cylinder",
+      "base": [-24.0, 36.35, 19.5],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "0.875",
+      "height": "2.5",
+      "operation": "cut"
+    },
+    {
+      "id": 24,
+      "name": "PilotClearCutTR",
+      "suppressed": false,
+      "param_names": [
+        "d42",
+        "d43"
+      ],
+      "participants": [
+        "TopBezel"
+      ],
+      "type": "cylinder",
+      "base": [24.0, 36.35, 18.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "1.05",
+      "height": "1.6",
+      "operation": "cut"
+    },
+    {
+      "id": 25,
+      "name": "PilotCutTR",
+      "suppressed": false,
+      "param_names": [
+        "d44",
+        "d45"
+      ],
+      "participants": [
+        "TopBezel"
+      ],
+      "type": "cylinder",
+      "base": [24.0, 36.35, 19.5],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "0.875",
+      "height": "2.5",
+      "operation": "cut"
+    },
+    {
+      "id": 26,
+      "name": "BtnMemCut",
+      "suppressed": false,
+      "param_names": [
+        "d46",
+        "d47"
+      ],
+      "participants": [
+        "TopBezel"
+      ],
+      "type": "cylinder",
+      "base": [16.0, -46.5, 18.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "5",
+      "height": "1",
+      "operation": "cut"
+    },
+    {
+      "id": 27,
+      "name": "BtnFlangeCut",
+      "suppressed": false,
+      "param_names": [
+        "d48",
+        "d49"
+      ],
+      "participants": [
+        "TopBezel"
+      ],
+      "type": "cylinder",
+      "base": [16.0, -46.5, 18.9],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "4.4",
+      "height": "1.5",
+      "operation": "cut"
+    },
+    {
+      "id": 28,
+      "name": "BtnThruCut",
+      "suppressed": false,
+      "param_names": [
+        "d50",
+        "d51"
+      ],
+      "participants": [
+        "TopBezel"
+      ],
+      "type": "cylinder",
+      "base": [16.0, -46.5, 20.3],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "3.7",
+      "height": "3.2",
+      "operation": "cut"
+    },
+    {
+      "id": 29,
+      "name": "BezelTopFillet",
+      "suppressed": false,
+      "param_names": [
+        "d52"
+      ],
+      "edge_refs": [
+        {
+          "dir": [-1.0, 0.0, 0.0],
+          "min": [-28.0, -61.0, 17.149999999999995],
+          "max": [28.0, 40.349999999999994, 22.80000000000001]
+        }
+      ],
+      "edge_names": [
+        "F1:+y|F1:+z"
+      ],
+      "type": "fillet",
+      "edges": [
+        [0.0, 40.349999999999994, 22.8]
+      ],
+      "radius": "1.5",
+      "turn": "auto"
+    },
+    {
+      "id": 30,
+      "name": "ViewWinChamfer",
+      "suppressed": false,
+      "param_names": [
+        "d53"
+      ],
+      "edge_refs": [
+        {
+          "dir": [-1.0, 0.0, 0.0],
+          "min": [-28.0, -61.0, 17.149999999999995],
+          "max": [28.0, 40.349999999999994, 22.80000000000001]
+        }
+      ],
+      "edge_names": [
+        "F16:+y|F1:+z"
+      ],
+      "type": "chamfer",
+      "edges": [
+        [0.0, 32.55, 22.8]
+      ],
+      "distance": "1.2"
+    },
+    {
+      "id": 31,
+      "name": "BtnRimChamfer",
+      "suppressed": false,
+      "param_names": [
+        "d54"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 0.0],
+          "min": [-28.0, -61.0, 17.149999999999995],
+          "max": [28.0, 40.349999999999994, 22.800000000000033]
+        }
+      ],
+      "edge_names": [
+        "F1:+z|F28:side"
+      ],
+      "type": "chamfer",
+      "edges": [
+        [19.7, -46.5, 22.8]
+      ],
+      "distance": "0.5"
+    }
+  ],
+  "next_id": 32,
+  "next_component_color_index": 0,
+  "print_faces": {
+    "TopBezel": {
+      "body": "TopBezel",
+      "origin_feature": 1,
+      "name": "F1:+z",
+      "point": [0.0, 0.0, 22.8],
+      "certificate": {
+        "kind": "box",
+        "axis": 2,
+        "high": true
+      }
+    }
+  },
+  "appearances": {
+    "bodies": {
+      "TopBezel": {
+        "name": "Custom",
+        "color": [244, 245, 247],
+        "opacity": 1.0
+      }
+    }
+  }
+}
