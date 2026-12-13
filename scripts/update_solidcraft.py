@@ -46,7 +46,7 @@ def find_cli():
     override = os.environ.get("SOLIDCRAFT_CLI")
     if override:
         return override
-    for name in ("solidcraft", "solidcraft-cli"):
+    for name in ("solidcraft-cli", "solidcraft"):
         found = shutil.which(name)
         if found:
             return found
