@@ -1,0 +1,1075 @@
+{
+  "format": "solidcraft/88",
+  "name": "bottom_tub",
+  "units": "mm",
+  "params": [],
+  "features": [
+    {
+      "id": 1,
+      "name": "TubOuterBox",
+      "suppressed": false,
+      "body_names": [
+        "BottomTub"
+      ],
+      "requested_body_names": [
+        "BottomTub"
+      ],
+      "param_names": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "type": "box",
+      "corner": [0.0, -10.325, 9.3],
+      "length": "56",
+      "width": "101.35",
+      "height": "18.6",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 2,
+      "name": "TubOuterFillet",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-28.0, -61.0, 0.0],
+          "max": [28.0, 40.349999999999994, 18.6]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-28.0, -61.0, 0.0],
+          "max": [28.0, 40.349999999999994, 18.6]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-28.0, -61.0, 0.0],
+          "max": [28.0, 40.349999999999994, 18.6]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-28.0, -61.0, 0.0],
+          "max": [28.0, 40.349999999999994, 18.6]
+        }
+      ],
+      "edge_names": [
+        "F1:+x|F1:+y",
+        "F1:+y|F1:-x",
+        "F1:+x|F1:-y",
+        "F1:-x|F1:-y"
+      ],
+      "type": "fillet",
+      "edges": [
+        [28.0, 40.349999999999994, 9.3],
+        [-28.0, 40.349999999999994, 9.3],
+        [28.0, -61.0, 9.3],
+        [-28.0, -61.0, 9.3]
+      ],
+      "radius": "5",
+      "turn": "auto"
+    },
+    {
+      "id": 3,
+      "name": "TubCavityBox",
+      "suppressed": false,
+      "body_names": [
+        "Tool_TubCavity"
+      ],
+      "requested_body_names": [
+        "Tool_TubCavity"
+      ],
+      "param_names": [
+        "d5",
+        "d6",
+        "d7"
+      ],
+      "type": "box",
+      "corner": [0.0, -10.325, 11.0],
+      "length": "50.4",
+      "width": "95.75",
+      "height": "17.2",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 4,
+      "name": "TubCavityFillet",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-25.2, -58.2, 2.4000000000000004],
+          "max": [25.2, 37.55, 19.6]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-25.2, -58.2, 2.4000000000000004],
+          "max": [25.2, 37.55, 19.6]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-25.2, -58.2, 2.4000000000000004],
+          "max": [25.2, 37.55, 19.6]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-25.2, -58.2, 2.4000000000000004],
+          "max": [25.2, 37.55, 19.6]
+        }
+      ],
+      "edge_names": [
+        "F3:+x|F3:+y",
+        "F3:+y|F3:-x",
+        "F3:+x|F3:-y",
+        "F3:-x|F3:-y"
+      ],
+      "type": "fillet",
+      "edges": [
+        [25.2, 37.55, 11.0],
+        [-25.2, 37.55, 11.0],
+        [25.2, -58.2, 11.0],
+        [-25.2, -58.2, 11.0]
+      ],
+      "radius": "2.4",
+      "body": "Tool_TubCavity",
+      "turn": "auto"
+    },
+    {
+      "id": 5,
+      "name": "TubCavityCombine",
+      "suppressed": false,
+      "type": "combine",
+      "target": "BottomTub",
+      "tools": [
+        "Tool_TubCavity"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 6,
+      "name": "BossLowerBL",
+      "suppressed": false,
+      "param_names": [
+        "d9",
+        "d10"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [-24.0, -57.0, 0.5],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "3.2",
+      "height": "7.1",
+      "operation": "join"
+    },
+    {
+      "id": 7,
+      "name": "BossUpperBL",
+      "suppressed": false,
+      "param_names": [
+        "d11",
+        "d12"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [-24.0, -57.0, 7.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "2.3",
+      "height": "11.6",
+      "operation": "join"
+    },
+    {
+      "id": 8,
+      "name": "BossLowerBR",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [24.0, -57.0, 0.5],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "3.2",
+      "height": "7.1",
+      "operation": "join"
+    },
+    {
+      "id": 9,
+      "name": "BossUpperBR",
+      "suppressed": false,
+      "param_names": [
+        "d15",
+        "d16"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [24.0, -57.0, 7.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "2.3",
+      "height": "11.6",
+      "operation": "join"
+    },
+    {
+      "id": 10,
+      "name": "BossLowerTL",
+      "suppressed": false,
+      "param_names": [
+        "d17",
+        "d18"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [-24.0, 36.35, 0.5],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "3.2",
+      "height": "7.1",
+      "operation": "join"
+    },
+    {
+      "id": 11,
+      "name": "BossUpperTL",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [-24.0, 36.35, 7.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "2.3",
+      "height": "11.6",
+      "operation": "join"
+    },
+    {
+      "id": 12,
+      "name": "BossLowerTR",
+      "suppressed": false,
+      "param_names": [
+        "d21",
+        "d22"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [24.0, 36.35, 0.5],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "3.2",
+      "height": "7.1",
+      "operation": "join"
+    },
+    {
+      "id": 13,
+      "name": "BossUpperTR",
+      "suppressed": false,
+      "param_names": [
+        "d23",
+        "d24"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [24.0, 36.35, 7.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "2.3",
+      "height": "11.6",
+      "operation": "join"
+    },
+    {
+      "id": 14,
+      "name": "PcbLedgeL_N",
+      "suppressed": false,
+      "param_names": [
+        "d25",
+        "d26",
+        "d27"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "box",
+      "corner": [-23.2, 6.5, 8.75],
+      "length": "4.6",
+      "width": "49",
+      "height": "13.5",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 15,
+      "name": "PcbLedgeL_S",
+      "suppressed": false,
+      "param_names": [
+        "d28",
+        "d29",
+        "d30"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "box",
+      "corner": [-23.2, -33.25, 8.75],
+      "length": "4.6",
+      "width": "3.5",
+      "height": "13.5",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 16,
+      "name": "PcbSideRibL_N",
+      "suppressed": false,
+      "param_names": [
+        "d31",
+        "d32",
+        "d33"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "box",
+      "corner": [-23.825, 6.5, 16.2],
+      "length": "3.35",
+      "width": "49",
+      "height": "1.6",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 17,
+      "name": "PcbSideRibL_S",
+      "suppressed": false,
+      "param_names": [
+        "d34",
+        "d35",
+        "d36"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "box",
+      "corner": [-23.825, -33.25, 16.2],
+      "length": "3.35",
+      "width": "3.5",
+      "height": "1.6",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 18,
+      "name": "PcbLedgeR",
+      "suppressed": false,
+      "param_names": [
+        "d37",
+        "d38",
+        "d39"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "box",
+      "corner": [23.2, -10.0, 8.75],
+      "length": "4.6",
+      "width": "82",
+      "height": "13.5",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 19,
+      "name": "PcbSideRibR",
+      "suppressed": false,
+      "param_names": [
+        "d40",
+        "d41",
+        "d42"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "box",
+      "corner": [23.825, -10.0, 16.2],
+      "length": "3.35",
+      "width": "82",
+      "height": "1.6",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 20,
+      "name": "PcbTabNL",
+      "suppressed": false,
+      "param_names": [
+        "d43",
+        "d44",
+        "d45"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "box",
+      "corner": [-14.0, 35.5, 16.2],
+      "length": "8",
+      "width": "4.7",
+      "height": "1.6",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 21,
+      "name": "PcbTabNR",
+      "suppressed": false,
+      "param_names": [
+        "d46",
+        "d47",
+        "d48"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "box",
+      "corner": [14.0, 35.5, 16.2],
+      "length": "8",
+      "width": "4.7",
+      "height": "1.6",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 22,
+      "name": "PcbTabSR",
+      "suppressed": false,
+      "param_names": [
+        "d49",
+        "d50",
+        "d51"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "box",
+      "corner": [15.0, -55.825, 16.2],
+      "length": "8",
+      "width": "5.35",
+      "height": "1.6",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 23,
+      "name": "Sw1SupportPost",
+      "suppressed": false,
+      "param_names": [
+        "d52",
+        "d53",
+        "d54"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "box",
+      "corner": [16.0, -46.5, 8.725],
+      "length": "10",
+      "width": "8",
+      "height": "13.45",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 24,
+      "name": "GnssCradleJoin",
+      "suppressed": false,
+      "param_names": [
+        "d55",
+        "d56",
+        "d57"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "box",
+      "corner": [-9.5, -48.7, 9.75],
+      "length": "22",
+      "width": "19.6",
+      "height": "15.5",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 25,
+      "name": "GnssPocketCut",
+      "suppressed": false,
+      "param_names": [
+        "d58",
+        "d59",
+        "d60"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "box",
+      "corner": [-9.5, -48.7, 16.599999999999998],
+      "length": "18.8",
+      "width": "18.8",
+      "height": "3.8",
+      "operation": "cut",
+      "centred": true
+    },
+    {
+      "id": 26,
+      "name": "GnssCoaxNotchCut",
+      "suppressed": false,
+      "param_names": [
+        "d61",
+        "d62",
+        "d63"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "box",
+      "corner": [-9.5, -40.2, 14.0],
+      "length": "4",
+      "width": "3.2",
+      "height": "9",
+      "operation": "cut",
+      "centred": true
+    },
+    {
+      "id": 27,
+      "name": "TubLapStepBox",
+      "suppressed": false,
+      "body_names": [
+        "Tool_TubLapStep"
+      ],
+      "requested_body_names": [
+        "Tool_TubLapStep"
+      ],
+      "param_names": [
+        "d64",
+        "d65",
+        "d66"
+      ],
+      "type": "box",
+      "corner": [0.0, -10.325, 18.500000000000004],
+      "length": "53.4",
+      "width": "98.75",
+      "height": "2.2",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 28,
+      "name": "TubLapStepFillet",
+      "suppressed": false,
+      "param_names": [
+        "d67"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-26.7, -59.7, 17.400000000000002],
+          "max": [26.7, 39.05, 19.6]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-26.7, -59.7, 17.400000000000002],
+          "max": [26.7, 39.05, 19.6]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-26.7, -59.7, 17.400000000000002],
+          "max": [26.7, 39.05, 19.6]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-26.7, -59.7, 17.400000000000002],
+          "max": [26.7, 39.05, 19.6]
+        }
+      ],
+      "edge_names": [
+        "F27:+x|F27:+y",
+        "F27:+y|F27:-x",
+        "F27:+x|F27:-y",
+        "F27:-x|F27:-y"
+      ],
+      "type": "fillet",
+      "edges": [
+        [26.7, 39.05, 18.500000000000004],
+        [-26.7, 39.05, 18.500000000000004],
+        [26.7, -59.7, 18.500000000000004],
+        [-26.7, -59.7, 18.500000000000004]
+      ],
+      "radius": "3.7",
+      "body": "Tool_TubLapStep",
+      "turn": "auto"
+    },
+    {
+      "id": 29,
+      "name": "TubLapStepCombine",
+      "suppressed": false,
+      "type": "combine",
+      "target": "BottomTub",
+      "tools": [
+        "Tool_TubLapStep"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 30,
+      "name": "EinkBossReliefCut",
+      "suppressed": false,
+      "param_names": [
+        "d68",
+        "d69",
+        "d70"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "box",
+      "corner": [0.0, 0.0, 18.55],
+      "length": "46.2",
+      "width": "70.82",
+      "height": "0.3",
+      "operation": "cut",
+      "centred": true
+    },
+    {
+      "id": 31,
+      "name": "ThruCutBL",
+      "suppressed": false,
+      "param_names": [
+        "d71",
+        "d72"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [-24.0, -57.0, 5.6],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "1.15",
+      "height": "14",
+      "operation": "cut"
+    },
+    {
+      "id": 32,
+      "name": "CbCutBL",
+      "suppressed": false,
+      "param_names": [
+        "d73",
+        "d74"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [-24.0, -57.0, -0.4],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "2.1",
+      "height": "6",
+      "operation": "cut"
+    },
+    {
+      "id": 33,
+      "name": "ThruCutBR",
+      "suppressed": false,
+      "param_names": [
+        "d75",
+        "d76"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [24.0, -57.0, 5.6],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "1.15",
+      "height": "14",
+      "operation": "cut"
+    },
+    {
+      "id": 34,
+      "name": "CbCutBR",
+      "suppressed": false,
+      "param_names": [
+        "d77",
+        "d78"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [24.0, -57.0, -0.4],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "2.1",
+      "height": "6",
+      "operation": "cut"
+    },
+    {
+      "id": 35,
+      "name": "ThruCutTL",
+      "suppressed": false,
+      "param_names": [
+        "d79",
+        "d80"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [-24.0, 36.35, 5.6],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "1.15",
+      "height": "14",
+      "operation": "cut"
+    },
+    {
+      "id": 36,
+      "name": "CbCutTL",
+      "suppressed": false,
+      "param_names": [
+        "d81",
+        "d82"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [-24.0, 36.35, -0.4],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "2.1",
+      "height": "6",
+      "operation": "cut"
+    },
+    {
+      "id": 37,
+      "name": "ThruCutTR",
+      "suppressed": false,
+      "param_names": [
+        "d83",
+        "d84"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [24.0, 36.35, 5.6],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "1.15",
+      "height": "14",
+      "operation": "cut"
+    },
+    {
+      "id": 38,
+      "name": "CbCutTR",
+      "suppressed": false,
+      "param_names": [
+        "d85",
+        "d86"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [24.0, 36.35, -0.4],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "2.1",
+      "height": "6",
+      "operation": "cut"
+    },
+    {
+      "id": 39,
+      "name": "UsbcInnerCut",
+      "suppressed": false,
+      "body_names": [
+        "Tool_UsbcInner"
+      ],
+      "requested_body_names": [
+        "Tool_UsbcInner"
+      ],
+      "param_names": [
+        "d87",
+        "d88",
+        "d89"
+      ],
+      "type": "box",
+      "corner": [-26.25, -25.0, 13.9],
+      "length": "4.5",
+      "width": "9.6",
+      "height": "3.8",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 40,
+      "name": "UsbcInnerFillet",
+      "suppressed": false,
+      "param_names": [
+        "d90"
+      ],
+      "edge_refs": [
+        {
+          "dir": [-1.0, 0.0, 0.0],
+          "min": [-28.5, -29.8, 12.0],
+          "max": [-24.0, -20.200000000000003, 15.8]
+        },
+        {
+          "dir": [1.0, 0.0, 0.0],
+          "min": [-28.5, -29.8, 12.0],
+          "max": [-24.0, -20.200000000000003, 15.8]
+        },
+        {
+          "dir": [-1.0, 0.0, 0.0],
+          "min": [-28.5, -29.8, 12.0],
+          "max": [-24.0, -20.200000000000003, 15.8]
+        },
+        {
+          "dir": [1.0, 0.0, 0.0],
+          "min": [-28.5, -29.8, 12.0],
+          "max": [-24.0, -20.200000000000003, 15.8]
+        }
+      ],
+      "edge_names": [
+        "F39:+y|F39:+z",
+        "F39:+z|F39:-y",
+        "F39:+y|F39:-z",
+        "F39:-y|F39:-z"
+      ],
+      "type": "fillet",
+      "edges": [
+        [-26.25, -20.2, 15.8],
+        [-26.25, -29.8, 15.8],
+        [-26.25, -20.2, 12.0],
+        [-26.25, -29.8, 12.0]
+      ],
+      "radius": "1.3",
+      "body": "Tool_UsbcInner",
+      "turn": "auto"
+    },
+    {
+      "id": 41,
+      "name": "UsbcInnerCombine",
+      "suppressed": false,
+      "type": "combine",
+      "target": "BottomTub",
+      "tools": [
+        "Tool_UsbcInner"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 42,
+      "name": "UsbcBootCut",
+      "suppressed": false,
+      "body_names": [
+        "Tool_UsbcBoot"
+      ],
+      "requested_body_names": [
+        "Tool_UsbcBoot"
+      ],
+      "param_names": [
+        "d91",
+        "d92",
+        "d93"
+      ],
+      "type": "box",
+      "corner": [-26.65, -25.0, 13.9],
+      "length": "3.7",
+      "width": "13",
+      "height": "6.6",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 43,
+      "name": "UsbcBootFillet",
+      "suppressed": false,
+      "param_names": [
+        "d94"
+      ],
+      "edge_refs": [
+        {
+          "dir": [-1.0, 0.0, 0.0],
+          "min": [-28.5, -31.5, 10.600000000000001],
+          "max": [-24.8, -18.5, 17.200000000000003]
+        },
+        {
+          "dir": [1.0, 0.0, 0.0],
+          "min": [-28.5, -31.5, 10.600000000000001],
+          "max": [-24.8, -18.5, 17.200000000000003]
+        },
+        {
+          "dir": [-1.0, 0.0, 0.0],
+          "min": [-28.5, -31.5, 10.600000000000001],
+          "max": [-24.8, -18.5, 17.200000000000003]
+        },
+        {
+          "dir": [1.0, 0.0, 0.0],
+          "min": [-28.5, -31.5, 10.600000000000001],
+          "max": [-24.8, -18.5, 17.200000000000003]
+        }
+      ],
+      "edge_names": [
+        "F42:+y|F42:+z",
+        "F42:+z|F42:-y",
+        "F42:+y|F42:-z",
+        "F42:-y|F42:-z"
+      ],
+      "type": "fillet",
+      "edges": [
+        [-26.65, -18.5, 17.2],
+        [-26.65, -31.5, 17.2],
+        [-26.65, -18.5, 10.600000000000001],
+        [-26.65, -31.5, 10.600000000000001]
+      ],
+      "radius": "2.2",
+      "body": "Tool_UsbcBoot",
+      "turn": "auto"
+    },
+    {
+      "id": 44,
+      "name": "UsbcBootCombine",
+      "suppressed": false,
+      "type": "combine",
+      "target": "BottomTub",
+      "tools": [
+        "Tool_UsbcBoot"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 45,
+      "name": "VentCut",
+      "suppressed": false,
+      "param_names": [
+        "d95",
+        "d96"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [1.5, 28.0, -0.4],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "0.6",
+      "height": "3.4",
+      "operation": "cut"
+    },
+    {
+      "id": 46,
+      "name": "EptfeRecessCut",
+      "suppressed": false,
+      "param_names": [
+        "d97",
+        "d98"
+      ],
+      "participants": [
+        "BottomTub"
+      ],
+      "type": "cylinder",
+      "base": [1.5, 28.0, 2.1],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "4.5",
+      "height": "0.4",
+      "operation": "cut"
+    },
+    {
+      "id": 47,
+      "name": "TubBotFillet",
+      "suppressed": false,
+      "param_names": [
+        "d99"
+      ],
+      "edge_refs": [
+        {
+          "dir": [-1.0, 0.0, 0.0],
+          "min": [-28.000000000000007, -61.0, 0.0],
+          "max": [28.0, 40.349999999999994, 18.6]
+        }
+      ],
+      "edge_names": [
+        "F1:+y|F1:-z"
+      ],
+      "type": "fillet",
+      "edges": [
+        [0.0, 40.349999999999994, 0.0]
+      ],
+      "radius": "1",
+      "turn": "auto"
+    },
+    {
+      "id": 48,
+      "name": "UsbcRimChamfer",
+      "suppressed": false,
+      "param_names": [
+        "d100"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, -1.0, 0.0],
+          "min": [-28.000000000000007, -61.0, 0.0],
+          "max": [28.0, 40.349999999999994, 18.6]
+        }
+      ],
+      "edge_names": [
+        "F1:-x|F42:-z"
+      ],
+      "type": "chamfer",
+      "edges": [
+        [-28.0, -25.0, 10.600000000000001]
+      ],
+      "distance": "0.5"
+    }
+  ],
+  "next_id": 49,
+  "next_component_color_index": 0,
+  "print_faces": {
+    "BottomTub": {
+      "body": "BottomTub",
+      "origin_feature": 1,
+      "name": "F1:-z",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "box",
+        "axis": 2,
+        "high": false
+      }
+    }
+  },
+  "appearances": {
+    "bodies": {
+      "BottomTub": {
+        "name": "Custom",
+        "color": [229, 231, 235],
+        "opacity": 1.0
+      }
+    }
+  }
+}

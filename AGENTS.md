@@ -14,6 +14,10 @@ This repository contains two independent Cargo workspaces:
   - `esp32-c3/crates/esp32-c3-zero-example` — Standalone hardware example binaries (`src/bin/*.rs`).
   - `esp32-c3/crates/hygrothermograph` — SHT40 + 16x2 I2C LCD hygrothermograph with light sleep.
   - `esp32-c3/crates/pain` — Panic handler crate (`esp-backtrace` in debug, `panic-halt` in release).
+- `bike-speedometer/` — **(Paused)** GPS + barometer bicycle speedometer hardware/enclosure design (paused because e-ink is not a suitable display choice; preserved for future revisit).
+- `model/` — Shared SolidCraft 3D component reference models.
+- `parts/` — Shared DIY reusable parts library (`lcsc-bom.csv` and `non-lcsc-bom.csv`); use the `diy-parts-library` project skill (`.agents/skills/diy-parts-library/SKILL.md`) before designing new hardware or BOMs.
+- `scripts/` — Repository maintenance scripts; `update_solidcraft.py` validates and updates SolidCraft design JSON files using the installed `solidcraft` CLI.
 
 ## Driver Conventions
 

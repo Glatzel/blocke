@@ -1,0 +1,70 @@
+{
+  "format": "solidcraft/88",
+  "name": "atgm336h_5n31",
+  "units": "mm",
+  "params": [],
+  "features": [
+    {
+      "id": 1,
+      "name": "GnssPcbBox",
+      "suppressed": false,
+      "body_names": [
+        "GnssPcb"
+      ],
+      "requested_body_names": [
+        "GnssPcb"
+      ],
+      "param_names": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "type": "box",
+      "corner": [0.0, 0.0, 0.3],
+      "length": "10.1",
+      "width": "9.7",
+      "height": "0.6",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 2,
+      "name": "GnssShieldBox",
+      "suppressed": false,
+      "body_names": [
+        "GnssShield"
+      ],
+      "requested_body_names": [
+        "GnssShield"
+      ],
+      "param_names": [
+        "d4",
+        "d5",
+        "d6"
+      ],
+      "type": "box",
+      "corner": [0.0, 0.0, 1.5],
+      "length": "9.5",
+      "width": "9.1",
+      "height": "1.8",
+      "operation": "new_body",
+      "centred": true
+    }
+  ],
+  "next_id": 3,
+  "next_component_color_index": 0,
+  "appearances": {
+    "bodies": {
+      "GnssPcb": {
+        "name": "Custom",
+        "color": [22, 101, 52],
+        "opacity": 1.0
+      },
+      "GnssShield": {
+        "name": "Custom",
+        "color": [203, 213, 225],
+        "opacity": 1.0
+      }
+    }
+  }
+}

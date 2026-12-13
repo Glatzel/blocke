@@ -1,0 +1,279 @@
+{
+  "format": "solidcraft/88",
+  "name": "esp32_c3_zero",
+  "units": "mm",
+  "params": [
+    {
+      "name": "pcb_w",
+      "expr": "18.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "pcb_l",
+      "expr": "23.5 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "pcb_t",
+      "expr": "1.6 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "usbc_w",
+      "expr": "9.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "usbc_l",
+      "expr": "7.4 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "usbc_h",
+      "expr": "3.2 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "usbc_overhang",
+      "expr": "1.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "ant_w",
+      "expr": "5.2 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "ant_l",
+      "expr": "2.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "ant_h",
+      "expr": "1.2 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "mcu_w",
+      "expr": "5.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "mcu_h",
+      "expr": "0.9 mm",
+      "unit": "mm",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "ZeroPcbBox",
+      "suppressed": false,
+      "body_names": [
+        "ZeroPcb"
+      ],
+      "requested_body_names": [
+        "ZeroPcb"
+      ],
+      "param_names": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "type": "box",
+      "corner": [
+        0.0,
+        0.0,
+        "pcb_t / 2"
+      ],
+      "length": "pcb_w",
+      "width": "pcb_l",
+      "height": "pcb_t",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 2,
+      "name": "UsbCBox",
+      "suppressed": false,
+      "body_names": [
+        "UsbC"
+      ],
+      "requested_body_names": [
+        "UsbC"
+      ],
+      "param_names": [
+        "d4",
+        "d5",
+        "d6"
+      ],
+      "type": "box",
+      "corner": [
+        0.0,
+        "pcb_l / 2 + usbc_overhang - usbc_l / 2",
+        "pcb_t + usbc_h / 2"
+      ],
+      "length": "usbc_w",
+      "width": "usbc_l",
+      "height": "usbc_h",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 3,
+      "name": "CeramicAntennaBox",
+      "suppressed": false,
+      "body_names": [
+        "CeramicAntenna"
+      ],
+      "requested_body_names": [
+        "CeramicAntenna"
+      ],
+      "param_names": [
+        "d7",
+        "d8",
+        "d9"
+      ],
+      "type": "box",
+      "corner": [
+        0.0,
+        "-pcb_l / 2 + 1.5",
+        "pcb_t + ant_h / 2"
+      ],
+      "length": "ant_w",
+      "width": "ant_l",
+      "height": "ant_h",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 4,
+      "name": "Esp32IcBox",
+      "suppressed": false,
+      "body_names": [
+        "Esp32Ic"
+      ],
+      "requested_body_names": [
+        "Esp32Ic"
+      ],
+      "param_names": [
+        "d10",
+        "d11",
+        "d12"
+      ],
+      "type": "box",
+      "corner": [
+        0.0,
+        -1.5,
+        "pcb_t + mcu_h / 2"
+      ],
+      "length": "mcu_w",
+      "width": "mcu_w",
+      "height": "mcu_h",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 5,
+      "name": "BtnBootBox",
+      "suppressed": false,
+      "body_names": [
+        "BtnBoot"
+      ],
+      "requested_body_names": [
+        "BtnBoot"
+      ],
+      "param_names": [
+        "d13",
+        "d14",
+        "d15"
+      ],
+      "type": "box",
+      "corner": [
+        -5.0,
+        4.0,
+        "pcb_t + 0.6"
+      ],
+      "length": "3",
+      "width": "2",
+      "height": "1.2",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 6,
+      "name": "BtnResetBox",
+      "suppressed": false,
+      "body_names": [
+        "BtnReset"
+      ],
+      "requested_body_names": [
+        "BtnReset"
+      ],
+      "param_names": [
+        "d16",
+        "d17",
+        "d18"
+      ],
+      "type": "box",
+      "corner": [
+        5.0,
+        4.0,
+        "pcb_t + 0.6"
+      ],
+      "length": "3",
+      "width": "2",
+      "height": "1.2",
+      "operation": "new_body",
+      "centred": true
+    }
+  ],
+  "next_id": 7,
+  "next_component_color_index": 0,
+  "appearances": {
+    "bodies": {
+      "BtnBoot": {
+        "name": "Custom",
+        "color": [216, 221, 226],
+        "opacity": 1.0
+      },
+      "BtnReset": {
+        "name": "Custom",
+        "color": [216, 221, 226],
+        "opacity": 1.0
+      },
+      "CeramicAntenna": {
+        "name": "Custom",
+        "color": [230, 223, 213],
+        "opacity": 1.0
+      },
+      "Esp32Ic": {
+        "name": "Custom",
+        "color": [44, 48, 54],
+        "opacity": 1.0
+      },
+      "UsbC": {
+        "name": "Custom",
+        "color": [173, 181, 189],
+        "opacity": 1.0
+      },
+      "ZeroPcb": {
+        "name": "Custom",
+        "color": [30, 77, 140],
+        "opacity": 1.0
+      }
+    }
+  }
+}

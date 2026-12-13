@@ -1,0 +1,267 @@
+{
+  "format": "solidcraft/88",
+  "name": "tempered_glass_45x66",
+  "units": "mm",
+  "params": [
+    {
+      "name": "glass_w",
+      "expr": "45.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "glass_h",
+      "expr": "66.0 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "glass_t",
+      "expr": "0.33 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "corner_r",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "d1",
+      "expr": "glass_h",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d2",
+      "expr": "glass_w",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "GlassSketch",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-22.5, -33.0],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [22.5, -33.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [22.5, 33.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [-22.5, 33.0],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 1,
+            "b": 3,
+            "construction": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 2,
+            "b": 4,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "midpoint",
+            "p": 5,
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "coincident",
+            "p": 0,
+            "q": 5
+          },
+          {
+            "id": "k7",
+            "type": "length",
+            "l": 1,
+            "value": 66.0,
+            "param": "d1"
+          },
+          {
+            "id": "k8",
+            "type": "length",
+            "l": 0,
+            "value": 45.0,
+            "param": "d2"
+          }
+        ],
+        "counters": {
+          "k": 8,
+          "l": 6,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "TemperedGlassExtrude",
+      "suppressed": false,
+      "body_names": [
+        "TemperedGlass"
+      ],
+      "requested_body_names": [
+        "TemperedGlass"
+      ],
+      "param_names": [
+        "d3"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "glass_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "CornerFillets",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-22.5, -33.0, 0.0],
+          "max": [22.5, 33.0, 0.33]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-22.5, -33.0, 0.0],
+          "max": [22.5, 33.0, 0.33]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-22.5, -33.0, 0.0],
+          "max": [22.5, 33.0, 0.33]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-22.5, -33.0, 0.0],
+          "max": [22.5, 33.0, 0.33]
+        }
+      ],
+      "edge_names": [
+        "F2:side:l2|F2:side:l3",
+        "F2:side:l3|F2:side:l4",
+        "F2:side:l1|F2:side:l2",
+        "F2:side:l1|F2:side:l4"
+      ],
+      "type": "fillet",
+      "edges": [
+        [22.5, 33.0, 0.165],
+        [-22.5, 33.0, 0.165],
+        [22.5, -33.0, 0.165],
+        [-22.5, -33.0, 0.165]
+      ],
+      "radius": "corner_r",
+      "turn": "auto"
+    }
+  ],
+  "next_id": 4,
+  "next_component_color_index": 0,
+  "appearances": {
+    "bodies": {
+      "TemperedGlass": {
+        "name": "Custom",
+        "color": [207, 232, 247],
+        "opacity": 1.0
+      }
+    }
+  }
+}

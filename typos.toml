@@ -1,1 +1,5 @@
-files.extend-exclude = ["*.svg"]
+[files]
+extend-exclude = ["*.svg"]
+
+[default.extend-identifiers]
+THT = "THT"
