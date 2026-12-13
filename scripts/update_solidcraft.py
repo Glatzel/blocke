@@ -1,8 +1,7 @@
-#!/usr/bin/env python3
-"""Update SolidCraft design JSON files to the format the installed CLI writes.
+"""Validate and update SolidCraft design JSON files.
 
 SolidCraft keeps a design as plain-text JSON tagged with the version of the
-format it was written in, for example ``"format": "solidcraft/81"``, and a
+format it was written in, for example ``"format": "solidcraft/88"``, and a
 design from an older build may also list migrations in ``format_pending``.
 Opening such a design and saving it again rewrites it in the current format;
 the CLI writes nothing when a feature fails to rebuild, so a failed update
@@ -13,16 +12,19 @@ to use another binary, such as one from a project environment.
 
 Usage::
 
-    python scripts/update_solidcraft.py                 # update every design
-    python scripts/update_solidcraft.py --check         # report, exit 1 if stale
-    python scripts/update_solidcraft.py --dry-run       # list what would change
-    python scripts/update_solidcraft.py model           # only the paths given
+    python scripts/update_solidcraft.py                  # update stale designs
+    python scripts/update_solidcraft.py --check          # exit 1 if stale/invalid
+    python scripts/update_solidcraft.py --dry-run        # preview stale updates
+    python scripts/update_solidcraft.py --validate model # eval & check geometry
+    python scripts/update_solidcraft.py --keep-bak       # keep SolidCraft .bak
 """
 
 import argparse
 import json
+import ntpath
 import os
 import pathlib
+import posixpath
 import shutil
 import subprocess
 import sys
@@ -54,13 +56,20 @@ def find_cli():
 
 
 def read_design(path):
-    """Return the JSON object in ``path``, or None when it is not readable JSON."""
+    """Return ``(design, error)`` for ``path``."""
     try:
         with path.open(encoding="utf-8") as handle:
             design = json.load(handle)
-    except (OSError, ValueError):
-        return None
-    return design if isinstance(design, dict) else None
+    except OSError as exc:
+        return None, f"could not read file: {exc}"
+    except ValueError as exc:
+        return None, f"invalid JSON: {exc}"
+    if not isinstance(design, dict):
+        return None, "top-level JSON value is not an object"
+    if format_version(design) is None:
+        raw = design.get(FORMAT_KEY)
+        return None, f"missing or invalid {FORMAT_KEY!r} header ({raw!r})"
+    return design, None
 
 
 def format_version(design):
@@ -87,9 +96,11 @@ def walk_designs(target):
                 yield pathlib.Path(root) / name
 
 
-def iter_designs(targets):
-    """Yield ``(path, design)`` for each design file in ``targets``, without repeats."""
+def discover_designs(targets):
+    """Return ``(designs, invalid)`` for all ``*.json`` files in ``targets``."""
     seen = set()
+    designs = []
+    invalid = []
     for target in targets:
         if target.is_file():
             candidates = [target]
@@ -101,11 +112,52 @@ def iter_designs(targets):
             resolved = path.resolve()
             if resolved in seen:
                 continue
-            design = read_design(path)
-            if format_version(design) is None:
-                continue
             seen.add(resolved)
-            yield path, design
+            design, error = read_design(path)
+            if error is not None:
+                invalid.append((path, error))
+            else:
+                designs.append((path, design))
+    return designs, invalid
+
+
+def sort_by_links(designs):
+    """Order referenced designs before assemblies that link to them."""
+    by_resolved = {path.resolve(): (path, design) for path, design in designs}
+    deps = {}
+    for resolved, (path, design) in by_resolved.items():
+        links = design.get("links")
+        linked = set()
+        if isinstance(links, dict):
+            for entry in links.values():
+                if not isinstance(entry, dict):
+                    continue
+                rel = entry.get("path")
+                if not isinstance(rel, str) or not rel:
+                    continue
+                candidate = (path.parent / rel).resolve()
+                if candidate in by_resolved and candidate != resolved:
+                    linked.add(candidate)
+        deps[resolved] = linked
+
+    ordered = []
+    state = {}
+
+    def visit(node):
+        mark = state.get(node)
+        if mark == 2:
+            return
+        if mark == 1:
+            return
+        state[node] = 1
+        for dep in sorted(deps[node], key=lambda p: display_path(p)):
+            visit(dep)
+        state[node] = 2
+        ordered.append(by_resolved[node])
+
+    for node in sorted(by_resolved, key=lambda p: display_path(p)):
+        visit(node)
+    return ordered
 
 
 def display_path(path):
@@ -125,28 +177,36 @@ def current_format(cli):
             check=False,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
         if result.returncode != 0:
             detail = (result.stderr or result.stdout).strip()
             raise SystemExit(f"could not ask {cli} which format it writes:\n{detail}")
-        version = format_version(read_design(probe))
-        if version is None:
-            raise SystemExit(f"{cli} wrote a design with no readable {FORMAT_KEY}")
-        return version
+        design, error = read_design(probe)
+        if error is not None:
+            raise SystemExit(f"{cli} wrote an unreadable probe design: {error}")
+        return format_version(design)
 
 
-def update(cli, path):
+def update(cli, path, keep_bak=False):
     """Re-save one design in place, returning an error message or None."""
+    bak = path.with_name(path.name + ".bak")
+    bak_existed = bak.exists()
     result = subprocess.run(
         [cli, "run", "--in", str(path), "--save", str(path), "--quiet"],
         check=False,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     if result.returncode != 0:
         detail = (result.stderr or result.stdout).strip()
         return detail or f"{cli} exited with {result.returncode}"
     ensure_final_newline(path)
+    if not keep_bak and not bak_existed and bak.exists():
+        bak.unlink()
     return None
 
 
@@ -168,93 +228,217 @@ def classify(design, version):
     return "current"
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(
-        description="Update SolidCraft design JSON files to the current format.",
+def is_absolute_link(link_path):
+    """Return True if ``link_path`` is an absolute POSIX or Windows path."""
+    return (
+        posixpath.isabs(link_path)
+        or ntpath.isabs(link_path)
+        or (len(link_path) >= 2 and link_path[1] == ":" and link_path[0].isalpha())
     )
-    parser.add_argument(
-        "paths",
-        nargs="*",
-        help=(
-            "design files or folders to update (default: model and "
-            "bike-speedometer/enclosure)"
-        ),
-    )
-    parser.add_argument(
-        "--check",
-        action="store_true",
-        help="report designs that are not current and exit 1, writing nothing",
-    )
-    parser.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="list the designs that would be updated, writing nothing",
-    )
-    args = parser.parse_args(argv)
 
-    cli = find_cli()
-    version = current_format(cli)
-    targets = [pathlib.Path(p) for p in args.paths] or [
-        REPO_ROOT / target for target in DEFAULT_TARGETS
+
+def check_link_paths(design):
+    """Return error strings for any absolute paths in ``design['links']``."""
+    links = design.get("links")
+    if not isinstance(links, dict):
+        return []
+    errors = []
+    for key, entry in links.items():
+        if not isinstance(entry, dict):
+            continue
+        link_path = entry.get("path")
+        if isinstance(link_path, str) and is_absolute_link(link_path):
+            errors.append(f"link {key!r} uses absolute path {link_path!r}")
+    return errors
+
+
+def eval_design(cli, path, allow_warnings=False):
+    """Run ``solidcraft eval`` on ``path`` and return ``(body_count, errors)``."""
+    result = subprocess.run(
+        [cli, "eval", "--in", str(path)],
+        check=False,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    if result.returncode != 0:
+        detail = (result.stderr or result.stdout).strip()
+        return 0, [detail or f"{cli} eval exited with {result.returncode}"]
+    try:
+        report = json.loads(result.stdout)
+    except ValueError as exc:
+        return 0, [f"could not parse eval output: {exc}"]
+
+    errors = []
+    body_count = report.get("body_count", 0)
+    if body_count < 1:
+        errors.append(f"expected at least 1 body, got {body_count}")
+    open_skipped = (report.get("total") or {}).get("open_bodies_skipped", 0)
+    if open_skipped:
+        errors.append(f"open_bodies_skipped={open_skipped}")
+    open_bodies = [
+        body.get("name", "<unnamed>")
+        for body in report.get("bodies", [])
+        if not body.get("closed")
     ]
+    if open_bodies:
+        errors.append(f"open body/bodies: {', '.join(open_bodies)}")
+    for item in report.get("timeline", []):
+        name = item.get("name", "<unnamed>")
+        if item.get("error"):
+            errors.append(f"feature {name} error: {item['error']}")
+        if not allow_warnings and item.get("warning"):
+            errors.append(f"feature {name} warning: {item['warning']}")
+    return body_count, errors
 
-    total = 0
+
+def print_invalid(invalid):
+    """Print invalid design discovery errors to stderr."""
+    for path, reason in invalid:
+        print(f"invalid {display_path(path)}\n        {reason}", file=sys.stderr)
+
+
+def run_check_or_dry_run(designs, invalid, version, check_mode):
+    """Report format status without modifying files."""
     stale = []
     newer = []
-    for path, design in iter_designs(targets):
-        total += 1
+    for path, design in designs:
         state = classify(design, version)
         if state == "stale":
             stale.append((path, design))
         elif state == "newer":
             newer.append((path, design))
 
-    if args.check or args.dry_run:
-        for path, design in stale:
-            pending = design.get("format_pending") or []
-            detail = f"solidcraft/{format_version(design)} -> solidcraft/{version}"
-            if pending:
-                detail += f", pending: {', '.join(pending)}"
-            print(f"stale   {display_path(path)}  ({detail})")
-        for path, design in newer:
-            print(
-                f"newer   {display_path(path)}  (solidcraft/"
-                f"{format_version(design)} is newer than this CLI's solidcraft/{version})"
-            )
-        if stale or newer:
-            current = total - len(stale) - len(newer)
-            print(
-                f"\n{len(stale)} of {total} design(s) need updating"
-                f" ({current} current, {len(newer)} newer)."
-            )
-            return 1
-        print(f"\nAll {total} design(s) are at solidcraft/{version}.")
-        return 0
-
-    failures = []
-    updated = 0
     for path, design in stale:
+        pending = design.get("format_pending") or []
+        detail = f"solidcraft/{format_version(design)} -> solidcraft/{version}"
+        if pending:
+            detail += f", pending: {', '.join(pending)}"
+        print(f"stale   {display_path(path)}  ({detail})")
+    for path, design in newer:
+        print(
+            f"newer   {display_path(path)}  (solidcraft/{format_version(design)} "
+            f"is newer than this CLI's solidcraft/{version})"
+        )
+    print_invalid(invalid)
+
+    total = len(designs)
+    if invalid or newer or (check_mode and stale):
+        current = total - len(stale) - len(newer)
+        print(
+            f"\n{len(stale)} of {total} design(s) need updating"
+            f" ({current} current, {len(newer)} newer, {len(invalid)} invalid)."
+        )
+        return 1
+    if stale:
+        current = total - len(stale)
+        print(
+            f"\nDry run: {len(stale)} of {total} design(s) would be updated"
+            f" ({current} already current)."
+        )
+        return 0
+    print(f"\nAll {total} design(s) are at solidcraft/{version}.")
+    return 0
+
+
+def run_validate(cli, designs, invalid, version, check_mode, allow_warnings):
+    """Evaluate all designs without modifying files and enforce geometry checks."""
+    print_invalid(invalid)
+    failures = [(display_path(path), [reason]) for path, reason in invalid]
+    stale_count = 0
+
+    for path, design in designs:
         label = display_path(path)
+        file_ver = format_version(design)
+        state = classify(design, version)
+        errors = []
+
+        if state == "newer":
+            errors.append(
+                f"solidcraft/{file_ver} is newer than this CLI's solidcraft/{version}"
+            )
+        elif state == "stale":
+            stale_count += 1
+            if check_mode:
+                pending = design.get("format_pending") or []
+                detail = f"stale format solidcraft/{file_ver} -> solidcraft/{version}"
+                if pending:
+                    detail += f" (pending: {', '.join(pending)})"
+                errors.append(detail)
+
+        errors.extend(check_link_paths(design))
+        body_count, eval_errors = eval_design(cli, path, allow_warnings=allow_warnings)
+        errors.extend(eval_errors)
+
+        if errors:
+            failures.append((label, errors))
+            continue
+
+        note = ""
+        if state == "stale":
+            note = f"; CLI writes solidcraft/{version}"
+        print(
+            f"ok      {label}  (solidcraft/{file_ver}, {body_count} bodies, closed{note})"
+        )
+
+    for label, errors in failures:
+        joined = "\n        ".join(errors)
+        print(f"failed  {label}\n        {joined}", file=sys.stderr)
+
+    total = len(designs) + len(invalid)
+    if failures:
+        print(
+            f"\nValidation failed for {len(failures)} of {total} design(s).",
+            file=sys.stderr,
+        )
+        return 1
+    suffix = f" ({stale_count} older format)" if stale_count else ""
+    print(f"\nValidated {len(designs)} design(s) successfully{suffix}.")
+    return 0
+
+
+def run_update(cli, designs, invalid, version, keep_bak):
+    """Rewrite stale designs in place using the installed CLI."""
+    print_invalid(invalid)
+    failures = [(display_path(path), reason) for path, reason in invalid]
+    updated = 0
+    stale_count = 0
+
+    for path, design in designs:
+        state = classify(design, version)
+        if state == "current":
+            continue
+        label = display_path(path)
+        if state == "newer":
+            msg = (
+                f"solidcraft/{format_version(design)} is newer than "
+                f"solidcraft/{version}: update the CLI to rewrite it"
+            )
+            failures.append((label, msg))
+            continue
+
+        stale_count += 1
         before = format_version(design)
-        error = update(cli, path)
+        error = update(cli, path, keep_bak=keep_bak)
         if error:
             failures.append((label, error))
             continue
-        written = format_version(read_design(path))
-        if written != version:
-            failures.append(
-                (label, f"expected solidcraft/{version}, file has solidcraft/{written}")
+        reloaded, read_err = read_design(path)
+        if read_err is not None:
+            failures.append((label, f"post-update read failed: {read_err}"))
+            continue
+        if classify(reloaded, version) != "current":
+            written = format_version(reloaded)
+            pending = reloaded.get("format_pending") or []
+            msg = (
+                f"expected clean solidcraft/{version}, got solidcraft/{written}"
+                f" (pending={pending})"
             )
+            failures.append((label, msg))
             continue
         updated += 1
         print(f"update  {label}  (solidcraft/{before} -> solidcraft/{version})")
-
-    for path, design in newer:
-        error = (
-            f"solidcraft/{format_version(design)} is newer than "
-            f"solidcraft/{version}: update the CLI to rewrite it"
-        )
-        failures.append((display_path(path), error))
 
     for label, error in failures:
         print(f"failed  {label}\n        {error}", file=sys.stderr)
@@ -266,15 +450,80 @@ def main(argv=None):
         )
         return 1
 
-    current = total - len(stale)
-    if not stale:
-        print(f"All {total} design(s) are at solidcraft/{version}.")
+    current = len(designs) - stale_count
+    if stale_count == 0:
+        print(f"All {len(designs)} design(s) are at solidcraft/{version}.")
     else:
         print(
             f"\nUpdated {updated} design(s) to solidcraft/{version}"
             f" ({current} already current)."
         )
     return 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Validate and update SolidCraft design JSON files.",
+    )
+    parser.add_argument(
+        "paths",
+        nargs="*",
+        help=(
+            "design files or folders to inspect (default: model and "
+            "bike-speedometer/enclosure)"
+        ),
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="exit 1 if any design is stale, newer, or invalid, writing nothing",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="list stale designs that would be updated, writing nothing",
+    )
+    parser.add_argument(
+        "--validate",
+        action="store_true",
+        help="evaluate designs and verify closed bodies, no errors/warnings, and relative links",
+    )
+    parser.add_argument(
+        "--allow-warnings",
+        action="store_true",
+        help="allow timeline feature warnings during --validate",
+    )
+    parser.add_argument(
+        "--keep-bak",
+        action="store_true",
+        help="preserve newly created *.json.bak files when updating designs",
+    )
+    args = parser.parse_args(argv)
+
+    targets = [pathlib.Path(p) for p in args.paths] or [
+        REPO_ROOT / target for target in DEFAULT_TARGETS
+    ]
+    designs, invalid = discover_designs(targets)
+    if not designs and not invalid:
+        print("No SolidCraft design JSON files found.", file=sys.stderr)
+        return 1
+
+    designs = sort_by_links(designs)
+    cli = find_cli()
+    version = current_format(cli)
+
+    if args.validate:
+        return run_validate(
+            cli,
+            designs,
+            invalid,
+            version,
+            check_mode=args.check,
+            allow_warnings=args.allow_warnings,
+        )
+    if args.check or args.dry_run:
+        return run_check_or_dry_run(designs, invalid, version, check_mode=args.check)
+    return run_update(cli, designs, invalid, version, keep_bak=args.keep_bak)
 
 
 if __name__ == "__main__":

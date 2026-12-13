@@ -924,7 +924,13 @@ def build_button_cap_cmds(standalone=True):
 
 
 def add_eink_and_fpc_cmds(cmds):
-    """Add strict GDEY027T91 panel (recessed ActiveArea) + folded 3D 24-pin FPC into J2."""
+    """Add GDEY027T91 panel and folded 3D 24-pin FPC commands.
+
+    Parameters
+    ----------
+    cmds : list
+        Command list to append SolidCraft commands to.
+    """
     # 1. GlassSubstrate: 45.80 x 70.42 x 0.50 mm, Z = +18.60 .. +19.10
     cmds.append(
         cmd(
@@ -1141,7 +1147,13 @@ def add_eink_and_fpc_cmds(cmds):
 
 
 def add_gnss_coax_cmds(cmds):
-    """Add routed dia 1.13 mm GNSS coaxial cable from GnssActivePatch (-9.5, -40.20, 15.45) to J4 (+15.5, +8.5, 14.20)."""
+    """Add routed 1.13 mm GNSS coaxial cable commands from patch to J4.
+
+    Parameters
+    ----------
+    cmds : list
+        Command list to append SolidCraft commands to.
+    """
     # Horizontal run at Z = +10.50 (> 1.0 mm above Battery604060 top Z=+8.90, > 2.5 mm below F.Cu parts)
     cmds.append(
         cmd(
@@ -1594,7 +1606,13 @@ def run_build(tmp_dir, script_name, cmds, save_name, out_paths=()):
 
 
 def make_assembly_paths_relative(asm_path: pathlib.Path):
-    """Ensure no machine-specific absolute paths are stored in assembly.json."""
+    """Ensure no machine-specific absolute paths are stored in assembly.json.
+
+    Parameters
+    ----------
+    asm_path : pathlib.Path
+        Path to the saved ``assembly.json`` file to rewrite in place.
+    """
     txt = asm_path.read_text(encoding="utf-8")
     replacements = [
         (str(ENC_DIR).replace("\\", "\\\\") + "\\\\", ""),

@@ -1,5 +1,7 @@
 # bike-speedometer
 
+> **Status: Paused** — This project is currently paused because e-ink is not a proper display choice for a bicycle speedometer. We will return to it in the future with a more suitable display technology; the KiCad 10 PCB, SolidCraft enclosure, and docs are preserved here as a reference snapshot.
+
 Waterproof, portrait stem-mounted GPS + barometer e-ink bicycle speedometer built on a Waveshare `ESP32-C3-Zero` carrier PCB (KiCad 10 / JLCPCB, `10×10 cm` hot-plate reflow friendly without a stencil).
 
 ## Design Goals

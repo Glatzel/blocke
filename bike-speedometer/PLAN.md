@@ -1,5 +1,7 @@
 # Implementation Plan
 
+> **Status: Paused** — Project paused because e-ink is not a proper display choice for a bicycle speedometer. Hardware and enclosure designs from Phases A–C and the compact IMU revision are preserved as a snapshot until we revisit with a different display technology.
+
 Plan for the waterproof portrait stem-mounted GPS + barometer e-ink bicycle speedometer.
 
 ## Phase 1: Worktree, Design Docs & Agent Setup (Complete)
@@ -58,7 +60,7 @@ Completed compact layout optimization eliminating the `22.4 mm` top forehead (to
 - [x] **Add `LSM6DS3TR-C` 6-axis IMU (`U4`, `C967633`):** Wired on shared `I2C0` (`0x6A`, `SDO/SA0 = GND`) with `100 nF` decoupling (`C24`) and an optional `1 kΩ` Wake-on-Motion series resistor (`R21`, `IMU_INT1 -> BTN_PWR` / `GPIO3`).
 - [x] **Update KiCad PCB + SolidCraft enclosure:** Cut an L-shaped **`44.0 × 86.0 mm`** outline (`aux_axis_origin = (100.0, 136.0)`) with open-left FPC slot and zero copper/FR4 over the bottom-left GNSS bay; swapped `J4`/bias-tee south of `U2` and `Q1` load switch north of `U2`; routed with `0°/45°` octilinear A* (`0` ERC errors, `0` DRC errors, `0` unconnected items, `0` missing 3D models); re-verified **120-body** SolidCraft collision checks (`0` interferences, `0` unchecked, `print_faces all_set: true`).
 
-## Phase 3: Reusable Drivers (`driver/crates/`) (Next — Pending)
+## Phase 3: Reusable Drivers (`driver/crates/`) (Paused)
 
 Create host-testable `no_std` (+ `alloc` via `mischief-api`) `embedded-hal` v1.0 drivers in the root `driver/` workspace, supporting `async` and `defmt` feature flags:
 

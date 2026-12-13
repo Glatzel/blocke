@@ -30,6 +30,7 @@ jobs:
     outputs:
       changed-driver: ${{ steps.main.outputs.driver_any_changed }}
       changed-esp32-c3: ${{ steps.main.outputs.esp32-c3_any_changed }}
+      changed-model: ${{ steps.main.outputs.model_any_changed }}
     runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -44,6 +45,10 @@ jobs:
               - ./.github/**
             esp32-c3:
               - ./esp32-c3/**
+              - ./.github/**
+            model:
+              - ./model/**
+              - ./scripts/update_solidcraft.py
               - ./.github/**
 
   build-esp32-c3:
@@ -109,9 +114,27 @@ jobs:
       - uses: Glatzel/template/.github/actions/common/codecov@4df70fbfbb3722e4fa100df5e2d9cb1271f4f14c # v2026.12.2
         if: ${{ !cancelled() }}
 
+  check-model:
+    needs: changed
+    if: ${{ needs.changed.outputs.changed-model != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
+        with:
+          run-install: false
+      - name: Validate SolidCraft models
+        run: >-
+          pixi exec
+          --channel https://prefix.dev/glatzel
+          --channel conda-forge
+          --spec solidcraft
+          --
+          python3 scripts/update_solidcraft.py --validate model
+
   check-point:
     if: ( cancelled() || failure() ) && github.event_name == 'pull_request'
-    needs: [ lefthook, test-driver, build-esp32-c3, clippy-esp32-c3, changed]
+    needs: [ lefthook, test-driver, build-esp32-c3, clippy-esp32-c3, check-model, changed]
     runs-on: ubuntu-slim
     steps:
       - run: exit 1
