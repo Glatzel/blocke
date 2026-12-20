@@ -1,0 +1,12 @@
+[workspace]
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64", "osx-arm64"]
+
+[dependencies]
+python = ">=3.11"
+
+[tasks]
+fetch-fonts = "python ui/scripts/fetch_fonts.py"
+gen-ui = "python ui/scripts/generate_ui.py"
+export-frames = "python ui/scripts/generate_ui.py --export-frames ui-test/frames"
+build-enclosure = "python enclosure/scripts/build_enclosure.py"

@@ -1,6 +1,9 @@
 [workspace]
 resolver = "3"
-members = ["./crates/*"]
+members = [
+  "./crates/*",
+  "../hygrothermograph-calendar/ui-test",
+]
 
 [workspace.package]
 edition = "2024"
@@ -9,6 +12,7 @@ edition = "2024"
 clerk = { git = "https://github.com/Glatzel/toolbox", tag = "v2026.12.0" }
 driver-i2c-char-lcd = { path = "../driver/crates/driver-i2c-char-lcd" }
 driver-sht4x = { path = "../driver/crates/driver-sht4x" }
+driver-ssd1680 = { path = "../driver/crates/driver-ssd1680" }
 mischief = { git = "https://github.com/Glatzel/toolbox", tag = "v2026.12.0", default-features = false, features = ["macros"] }
 pain = { path = "./crates/pain" }
 
