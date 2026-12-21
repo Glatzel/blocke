@@ -3384,32 +3384,12 @@
     },
     {
       "id": 34,
-      "name": "GlassRibR",
+      "name": "GlassRibB",
       "suppressed": false,
       "param_names": [
         "d49",
         "d50",
         "d51"
-      ],
-      "participants": [
-        "FrontShell"
-      ],
-      "type": "box",
-      "corner": [30.65, 2.255, 31.0],
-      "length": "0.7",
-      "width": "0.71",
-      "height": "47.199999999999996",
-      "operation": "join",
-      "centred": true
-    },
-    {
-      "id": 35,
-      "name": "GlassRibB",
-      "suppressed": false,
-      "param_names": [
-        "d52",
-        "d53",
-        "d54"
       ],
       "participants": [
         "FrontShell"
@@ -3423,8 +3403,28 @@
       "centred": true
     },
     {
-      "id": 36,
+      "id": 35,
       "name": "GlassRibT",
+      "suppressed": false,
+      "param_names": [
+        "d52",
+        "d53",
+        "d54"
+      ],
+      "participants": [
+        "FrontShell"
+      ],
+      "type": "box",
+      "corner": [-3.6, 2.255, 54.25],
+      "length": "67.8",
+      "width": "0.71",
+      "height": "0.7",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 36,
+      "name": "GlassRibR",
       "suppressed": false,
       "param_names": [
         "d55",
@@ -3435,10 +3435,10 @@
         "FrontShell"
       ],
       "type": "box",
-      "corner": [-3.6, 2.255, 54.25],
-      "length": "67.8",
-      "width": "0.71",
-      "height": "0.7",
+      "corner": [30.65, 2.16, 44.5],
+      "length": "0.7",
+      "width": "0.52",
+      "height": "12",
       "operation": "join",
       "centred": true
     },
@@ -5578,46 +5578,6 @@
     },
     {
       "id": 55,
-      "name": "BtnPcbFloorPad_1",
-      "suppressed": false,
-      "param_names": [
-        "d92",
-        "d93",
-        "d94"
-      ],
-      "participants": [
-        "FrontShell"
-      ],
-      "type": "box",
-      "corner": [9.5, 7.3999999999999995, 2.59],
-      "length": "7",
-      "width": "1.6",
-      "height": "0.58",
-      "operation": "join",
-      "centred": true
-    },
-    {
-      "id": 56,
-      "name": "BtnPcbFloorPad_2",
-      "suppressed": false,
-      "param_names": [
-        "d95",
-        "d96",
-        "d97"
-      ],
-      "participants": [
-        "FrontShell"
-      ],
-      "type": "box",
-      "corner": [25.0, 7.3999999999999995, 2.59],
-      "length": "7",
-      "width": "1.6",
-      "height": "0.58",
-      "operation": "join",
-      "centred": true
-    },
-    {
-      "id": 57,
       "name": "UsbCInnerCut_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -6078,15 +6038,15 @@
       }
     },
     {
-      "id": 58,
+      "id": 56,
       "name": "UsbCInnerCut",
       "suppressed": false,
       "param_names": [
-        "d98"
+        "d92"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 57,
+      "sketch": 55,
       "profiles": {
         "type": "all"
       },
@@ -6101,7 +6061,7 @@
       ]
     },
     {
-      "id": 59,
+      "id": 57,
       "name": "UsbCRecessCut_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -6562,15 +6522,15 @@
       }
     },
     {
-      "id": 60,
+      "id": 58,
       "name": "UsbCRecessCut",
       "suppressed": false,
       "param_names": [
-        "d99"
+        "d93"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 59,
+      "sketch": 57,
       "profiles": {
         "type": "all"
       },
@@ -6585,7 +6545,7 @@
       ]
     },
     {
-      "id": 61,
+      "id": 59,
       "name": "Vents_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -8342,15 +8302,15 @@
       }
     },
     {
-      "id": 62,
+      "id": 60,
       "name": "VentsCut",
       "suppressed": false,
       "param_names": [
-        "d100"
+        "d94"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 61,
+      "sketch": 59,
       "profiles": {
         "type": "all"
       },
@@ -8365,7 +8325,7 @@
       ]
     }
   ],
-  "next_id": 63,
+  "next_id": 61,
   "next_component_color_index": 0,
   "appearances": {
     "bodies": {

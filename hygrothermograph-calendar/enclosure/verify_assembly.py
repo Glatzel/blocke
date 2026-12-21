@@ -346,7 +346,6 @@ def build_front_shell_cmds() -> list[dict]:
     gw_in, gh_in, t1 = 67.80, 45.80, 0.70
     for rname, lx, hz, cx_r, cz_r in (
         ("GlassRibL", t1, gh_in + 2.0 * t1, gcx - gw_in / 2.0 - t1 / 2.0, gcz),
-        ("GlassRibR", t1, gh_in + 2.0 * t1, gcx + gw_in / 2.0 + t1 / 2.0, gcz),
         ("GlassRibB", gw_in, t1, gcx, gcz - gh_in / 2.0 - t1 / 2.0),
         ("GlassRibT", gw_in, t1, gcx, gcz + gh_in / 2.0 + t1 / 2.0),
     ):
@@ -355,6 +354,13 @@ def build_front_shell_cmds() -> list[dict]:
             "center": [round(cx_r, 3), round((1.90 + Y_GLASS_1) / 2.0, 3), round(cz_r, 3)],
             "operation": "join", "targets": ["FrontShell"], "name": rname,
         }))
+    # FPC-side right glass locating tab: low-profile (Y<=2.42, >=0.215 mm clear of PS/gel) & upper-right only
+    # (Z in [38.50, 50.50], completely clear of bottom-right PS tab & CogIc!)
+    cmds.append(cmd("solid.box", {
+        "length": t1, "width": 2.42 - 1.90, "height": 12.00,
+        "center": [round(gcx + gw_in / 2.0 + t1 / 2.0, 3), round((1.90 + 2.42) / 2.0, 3), 44.50],
+        "operation": "join", "targets": ["FrontShell"], "name": "GlassRibR",
+    }))
 
     # Step 2: Screen locating ribs (71.42 x 46.80 mm, +0.50 mm/side around 70.42 x 45.80 TFT glass)
     #         Y in [1.90, 3.65], segmented to clear PCB standoffs and fully open across FPC/COG right side!
@@ -406,13 +412,7 @@ def build_front_shell_cmds() -> list[dict]:
             "operation": "join", "targets": ["FrontShell"], "name": f"BtnStopPillar_{i}",
         }))
 
-    #    - Bottom-floor PCB support pads directly under TC-1102N buttons (in-plane -Z force -> base floor!)
-    for i, bx in enumerate(P["btn_xs"], 1):
-        cmds.append(cmd("solid.box", {
-            "length": 7.00, "width": 1.60, "height": 0.58,
-            "center": [bx, (Y_BCU + Y_FCU) / 2.0, 2.59],  # Z in [2.30, 2.88], 0.02 mm clear of PCB Z=2.90
-            "operation": "join", "targets": ["FrontShell"], "name": f"BtnPcbFloorPad_{i}",
-        }))
+    #    - Bottom-floor PCB support pads removed (v7.2): 0.50 mm clearance beneath PCB prevents tolerance binding.
 
     # 10. Left-wall (-X=-45.0) upper USB-C opening aligned with J1
     add_extrude_yz(
