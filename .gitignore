@@ -44,11 +44,18 @@ bike-speedometer/**/*.drl
 # hygrothermograph-calendar generated preview images, exported bins, CAD outputs & downloaded fonts
 hygrothermograph-calendar/.pixi/
 hygrothermograph-calendar/eda/output/
+hygrothermograph-calendar/production/
+hygrothermograph-calendar/eda/**/production/
+hygrothermograph-calendar/eda/**/jlcpcb/
+hygrothermograph-calendar/eda/**/gerber*/
 hygrothermograph-calendar/**/*.bin
 hygrothermograph-calendar/**/*.png
 hygrothermograph-calendar/**/*.step
 hygrothermograph-calendar/**/*.stl
 hygrothermograph-calendar/**/*.3mf
+hygrothermograph-calendar/**/*.zip
+hygrothermograph-calendar/**/*.gbr
+hygrothermograph-calendar/**/*.drl
 hygrothermograph-calendar/enclosure/output/
 hygrothermograph-calendar/ui/fonts/
 

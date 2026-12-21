@@ -309,9 +309,22 @@ def build_front_shell_cmds() -> list[dict]:
     )
 
     # 4. 4x FULL-LENGTH continuous rear-cover corner pillars (Y=1.80..26.78, 0 deg overhang!)
+    #    Join a solid corner fill web RearBossWeb_i behind each cylindrical boss into the outer corner
+    #    so the sharp InnerCav corner (hypot=3.041 mm > r=2.90 mm) leaves ZERO triangular printing void.
     rc_len = lap_y - 1.80
     for i, (rx, rz) in enumerate(P["rc_xz"], 1):
         add_cyl(cmds, f"RearBoss_{i}", rx, 1.80, rz, P["rc_boss_r"], rc_len, [0, 1, 0], "join", ["FrontShell"])
+        sx = -1.0 if rx < 0 else 1.0
+        sz = -1.0 if rz < P["outer_h"] / 2.0 else 1.0
+        x_wall = sx * 43.20
+        z_wall = 1.80 if sz < 0 else 60.20
+        cmds.append(cmd("solid.box", {
+            "length": round(abs(x_wall - rx), 3),
+            "width": round(rc_len, 3),
+            "height": round(abs(z_wall - rz), 3),
+            "center": [round((rx + x_wall) / 2.0, 3), round((1.80 + lap_y) / 2.0, 3), round((rz + z_wall) / 2.0, 3)],
+            "operation": "join", "targets": ["FrontShell"], "name": f"RearBossWeb_{i}",
+        }))
         add_cyl(cmds, f"RearInsHole_{i}", rx, lap_y - 5.05, rz, 1.425, 5.15, [0, 1, 0], "cut", ["FrontShell"])
 
     # 5. 4x FULL-LENGTH continuous PCB standoff pillars (Y=1.80..6.58)
@@ -892,15 +905,7 @@ def build_t9000_ring_cmds() -> list[dict]:
     return cmds
 
 
-def wrap_kicad_step(tmp_dir: Path, step_path: Path, wrapper_path: Path) -> None:
-    """Import real KiCad STEP at identity into a wrapper .json (avoids SolidCraft 0.68 shared-instance bug)."""
-    run_build(tmp_dir, "pcb_step_wrap", [
-        cmd("file.insert_step", {"path": str(step_path), "name": "KiCadPcbStep"}),
-        cmd("file.save", {"path": str(wrapper_path), "format": "json", "linked_bodies": False, "cache": False, "overwrite": True}),
-    ], None, [])
-
-
-def build_assembly_cmds(pcb_step: Path, pcb_comp: Path, epd_bent: Path, t9000: Path) -> list[dict]:
+def build_assembly_cmds(kicad_step: Path, pcb_comp: Path, epd_bent: Path, t9000: Path) -> list[dict]:
     t_glass = [
         0.0, -1.0, 0.0, P["glass_cx"],
         0.0, 0.0, -1.0, Y_GLASS_1,
@@ -920,10 +925,17 @@ def build_assembly_cmds(pcb_step: Path, pcb_comp: Path, epd_bent: Path, t9000: P
         cmd("component.insert_design", {"path": str(ENC_DIR / "rear_cover.json"), "name": "RearCoverComp"}),
         cmd("component.insert_design", {"path": str(ENC_DIR / "button_caps.json"), "name": "ButtonCapsComp"}),
         cmd("component.insert_design", {"path": str(t9000), "name": "T9000BondComp"}),
+        cmd("component.break_link", {"component": "T9000BondComp"}),
         cmd("component.insert_design", {"path": str(MODEL_DIR / "tempered_glass_45x67.json"), "name": "TemperedGlassComp", "matrix": t_glass}),
         cmd("component.insert_design", {"path": str(epd_bent), "name": "EinkPanelBentComp"}),
-        cmd("component.insert_design", {"path": str(pcb_step), "name": "PcbRealStepComp", "matrix": t_pcb}),
+        cmd("component.break_link", {"component": "EinkPanelBentComp"}),
+        # Insert real KiCad STEP at identity and move the occurrence (avoids SolidCraft 0.68 shared-instance bug
+        # AND keeps a clean 1-level relative link directly to ../eda/output/hygrothermograph-calendar.step!)
+        cmd("file.insert_step", {"path": str(kicad_step), "name": "PcbRealStepComp"}),
+        cmd("occurrence.ground", {"occurrence": "PcbRealStepComp:1", "grounded": False}),
+        cmd("occurrence.move", {"occurrence": "PcbRealStepComp:1", "matrix": t_pcb}),
         cmd("component.insert_design", {"path": str(pcb_comp), "name": "PcbCompanionsComp"}),
+        cmd("component.break_link", {"component": "PcbCompanionsComp"}),
     ]
 
     # 2x 3M VHB 4905 acrylic foam tape strips (10 x 40 x 0.46 mm) bonding battery directly to RearCover
@@ -1019,6 +1031,64 @@ def eval_closed(path: Path) -> None:
         raise RuntimeError(f"open_bodies_skipped={d['open_bodies_skipped']}")
 
 
+def verify_assembly_links_and_bounds(tmp_dir: Path) -> None:
+    expected_links = {
+        "front_shell.json",
+        "rear_cover.json",
+        "button_caps.json",
+        "../../model/tempered_glass_45x67.json",
+        "../eda/output/hygrothermograph-calendar.step",
+    }
+    asm_path = ENC_DIR / "assembly.json"
+    chk = tmp_dir / "chk_links.json"
+    chk.write_text(json.dumps({"commands": [
+        cmd("component.links", {}),
+    ]}, indent=2), encoding="utf-8")
+    r = subprocess.run(["solidcraft", "run", str(chk), "--in", str(asm_path), "--results"], capture_output=True, text=True, check=True)
+    links = json.loads(r.stdout)[0].get("links", [])
+    print(f"\n=== ASSEMBLY LINKS REPORT ({len(links)} links) ===")
+    actual_paths: set[str] = set()
+    for lk in links:
+        norm = lk["path"].replace("\\", "/")
+        actual_paths.add(norm)
+        print(f"  LINK: {lk['name']} -> {norm} (found={lk['found']}, changed={lk['changed']})")
+        if not lk["found"] or lk["changed"]:
+            raise RuntimeError(f"Bad assembly link {lk['name']}: found={lk['found']} changed={lk['changed']} path={norm}")
+        if "output/" in norm and not norm.startswith("../eda/output/"):
+            raise RuntimeError(f"Disallowed enclosure output link in assembly.json: {norm}")
+        resolved = (ENC_DIR / norm).resolve()
+        if resolved.suffix == ".json":
+            sub_data = json.loads(resolved.read_text(encoding="utf-8"))
+            if sub_data.get("links"):
+                raise RuntimeError(f"Unexpected nested links inside {norm}: {list(sub_data['links'].keys())}")
+    if actual_paths != expected_links:
+        raise RuntimeError(f"Unexpected link set: actual={sorted(actual_paths)} expected={sorted(expected_links)}")
+
+    ev_r = subprocess.run(["solidcraft", "eval", "--in", str(asm_path)], capture_output=True, text=True, check=True)
+    ev = json.loads(ev_r.stdout)
+    bodies = ev.get("bodies", [])
+    open_skipped = (ev.get("total") or {}).get("open_bodies_skipped", 0)
+    print(f"=== ASSEMBLY BOUNDS CHECK ({len(bodies)} bodies, open_bodies_skipped={open_skipped}) ===")
+    if len(bodies) != 130:
+        raise RuntimeError(f"Expected 130 bodies in assembly.json, got {len(bodies)}")
+    if open_skipped != 0:
+        raise RuntimeError(f"open_bodies_skipped={open_skipped}")
+    oob: list[str] = []
+    for b in bodies:
+        if b.get("closed") is not True:
+            raise RuntimeError(f"Non-closed body in assembly.json: {b['name']}")
+        bmin, bmax = b["bbox"]["min"], b["bbox"]["max"]
+        if (
+            bmin[0] < -46.0 or bmax[0] > 46.0
+            or bmin[1] < -1.0 or bmax[1] > 31.0
+            or bmin[2] < -1.0 or bmax[2] > 64.0
+        ):
+            oob.append(f"{b['name']} min={[round(v, 2) for v in bmin]} max={[round(v, 2) for v in bmax]}")
+    if oob:
+        raise RuntimeError("Out-of-bounds body(ies) in assembly.json:\n  " + "\n  ".join(oob))
+    print("  All 130 bodies closed and strictly inside enclosure envelope.")
+
+
 def check_collision(tmp_dir: Path) -> None:
     chk = tmp_dir / "chk.json"
     chk.write_text(json.dumps({"commands": [
@@ -1040,12 +1110,13 @@ def main() -> None:
         run_build(tmp, "front_shell", build_front_shell_cmds(), ENC_DIR / "front_shell.json", [ENC_OUT / "front_shell.step", ENC_OUT / "front_shell.stl"])
         run_build(tmp, "rear_cover", build_rear_cover_cmds(), ENC_DIR / "rear_cover.json", [ENC_OUT / "rear_cover.step", ENC_OUT / "rear_cover.stl"])
         run_build(tmp, "button_caps", build_button_caps_cmds(), ENC_DIR / "button_caps.json", [ENC_OUT / "button_caps.step", ENC_OUT / "button_caps.stl"])
-        pcb_step_wrap = ENC_OUT / "pcb_step.json"
-        pcb_comp = ENC_OUT / "pcb_companions.json"
-        epd_bent = ENC_OUT / "gdey027t91_bent.json"
-        t9000 = ENC_OUT / "t9000_bond_ring.json"
+        # Build assembly-only helper designs in temp dir and embed via component.break_link (no output/*.json links!)
+        pcb_comp = tmp / "pcb_companions.json"
+        epd_bent = tmp / "gdey027t91_bent.json"
+        t9000 = tmp / "t9000_bond_ring.json"
         kicad_step = PROJ_DIR / "eda" / "output" / "hygrothermograph-calendar.step"
-        wrap_kicad_step(tmp, kicad_step, pcb_step_wrap)
+        if not kicad_step.exists():
+            raise FileNotFoundError(f"Missing KiCad STEP: {kicad_step}")
         run_build(tmp, "pcb_companions", build_pcb_companions_cmds(), pcb_comp, [])
         run_build(tmp, "gdey027t91_bent", build_epd_bent_cmds(), epd_bent, [])
         run_build(tmp, "t9000_bond_ring", build_t9000_ring_cmds(), t9000, [])
@@ -1053,7 +1124,8 @@ def main() -> None:
         eval_closed(ENC_DIR / "rear_cover.json")
         eval_closed(ENC_DIR / "button_caps.json")
         eval_closed(epd_bent)
-        run_build(tmp, "assembly", build_assembly_cmds(pcb_step_wrap, pcb_comp, epd_bent, t9000), None, [ENC_OUT / "assembly.step"])
+        run_build(tmp, "assembly", build_assembly_cmds(kicad_step, pcb_comp, epd_bent, t9000), None, [ENC_OUT / "assembly.step"])
+        verify_assembly_links_and_bounds(tmp)
         check_collision(tmp)
 
 

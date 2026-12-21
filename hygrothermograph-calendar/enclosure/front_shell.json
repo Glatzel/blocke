@@ -688,11 +688,31 @@
     },
     {
       "id": 9,
-      "name": "RearInsHole_1",
+      "name": "RearBossWeb_1",
       "suppressed": false,
       "param_names": [
         "d13",
-        "d14"
+        "d14",
+        "d15"
+      ],
+      "participants": [
+        "FrontShell"
+      ],
+      "type": "box",
+      "corner": [-41.85, 14.29, 3.2],
+      "length": "2.7",
+      "width": "24.98",
+      "height": "2.8",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 10,
+      "name": "RearInsHole_1",
+      "suppressed": false,
+      "param_names": [
+        "d16",
+        "d17"
       ],
       "participants": [
         "FrontShell"
@@ -706,12 +726,12 @@
       "operation": "cut"
     },
     {
-      "id": 10,
+      "id": 11,
       "name": "RearBoss_2",
       "suppressed": false,
       "param_names": [
-        "d15",
-        "d16"
+        "d18",
+        "d19"
       ],
       "participants": [
         "FrontShell"
@@ -724,12 +744,32 @@
       "operation": "join"
     },
     {
-      "id": 11,
+      "id": 12,
+      "name": "RearBossWeb_2",
+      "suppressed": false,
+      "param_names": [
+        "d20",
+        "d21",
+        "d22"
+      ],
+      "participants": [
+        "FrontShell"
+      ],
+      "type": "box",
+      "corner": [-41.85, 14.29, 58.8],
+      "length": "2.7",
+      "width": "24.98",
+      "height": "2.8",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 13,
       "name": "RearInsHole_2",
       "suppressed": false,
       "param_names": [
-        "d17",
-        "d18"
+        "d23",
+        "d24"
       ],
       "participants": [
         "FrontShell"
@@ -743,12 +783,12 @@
       "operation": "cut"
     },
     {
-      "id": 12,
+      "id": 14,
       "name": "RearBoss_3",
       "suppressed": false,
       "param_names": [
-        "d19",
-        "d20"
+        "d25",
+        "d26"
       ],
       "participants": [
         "FrontShell"
@@ -761,12 +801,32 @@
       "operation": "join"
     },
     {
-      "id": 13,
+      "id": 15,
+      "name": "RearBossWeb_3",
+      "suppressed": false,
+      "param_names": [
+        "d27",
+        "d28",
+        "d29"
+      ],
+      "participants": [
+        "FrontShell"
+      ],
+      "type": "box",
+      "corner": [41.85, 14.29, 3.2],
+      "length": "2.7",
+      "width": "24.98",
+      "height": "2.8",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 16,
       "name": "RearInsHole_3",
       "suppressed": false,
       "param_names": [
-        "d21",
-        "d22"
+        "d30",
+        "d31"
       ],
       "participants": [
         "FrontShell"
@@ -780,12 +840,12 @@
       "operation": "cut"
     },
     {
-      "id": 14,
+      "id": 17,
       "name": "RearBoss_4",
       "suppressed": false,
       "param_names": [
-        "d23",
-        "d24"
+        "d32",
+        "d33"
       ],
       "participants": [
         "FrontShell"
@@ -798,12 +858,32 @@
       "operation": "join"
     },
     {
-      "id": 15,
+      "id": 18,
+      "name": "RearBossWeb_4",
+      "suppressed": false,
+      "param_names": [
+        "d34",
+        "d35",
+        "d36"
+      ],
+      "participants": [
+        "FrontShell"
+      ],
+      "type": "box",
+      "corner": [41.85, 14.29, 58.8],
+      "length": "2.7",
+      "width": "24.98",
+      "height": "2.8",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 19,
       "name": "RearInsHole_4",
       "suppressed": false,
       "param_names": [
-        "d25",
-        "d26"
+        "d37",
+        "d38"
       ],
       "participants": [
         "FrontShell"
@@ -817,12 +897,12 @@
       "operation": "cut"
     },
     {
-      "id": 16,
+      "id": 20,
       "name": "PcbBoss_1",
       "suppressed": false,
       "param_names": [
-        "d27",
-        "d28"
+        "d39",
+        "d40"
       ],
       "participants": [
         "FrontShell"
@@ -835,12 +915,12 @@
       "operation": "join"
     },
     {
-      "id": 17,
+      "id": 21,
       "name": "PcbInsHole_1",
       "suppressed": false,
       "param_names": [
-        "d29",
-        "d30"
+        "d41",
+        "d42"
       ],
       "participants": [
         "FrontShell"
@@ -854,12 +934,12 @@
       "operation": "cut"
     },
     {
-      "id": 18,
+      "id": 22,
       "name": "PcbBoss_2",
       "suppressed": false,
       "param_names": [
-        "d31",
-        "d32"
+        "d43",
+        "d44"
       ],
       "participants": [
         "FrontShell"
@@ -872,12 +952,12 @@
       "operation": "join"
     },
     {
-      "id": 19,
+      "id": 23,
       "name": "PcbInsHole_2",
       "suppressed": false,
       "param_names": [
-        "d33",
-        "d34"
+        "d45",
+        "d46"
       ],
       "participants": [
         "FrontShell"
@@ -891,12 +971,12 @@
       "operation": "cut"
     },
     {
-      "id": 20,
+      "id": 24,
       "name": "PcbBoss_3",
       "suppressed": false,
       "param_names": [
-        "d35",
-        "d36"
+        "d47",
+        "d48"
       ],
       "participants": [
         "FrontShell"
@@ -909,12 +989,12 @@
       "operation": "join"
     },
     {
-      "id": 21,
+      "id": 25,
       "name": "PcbInsHole_3",
       "suppressed": false,
       "param_names": [
-        "d37",
-        "d38"
+        "d49",
+        "d50"
       ],
       "participants": [
         "FrontShell"
@@ -928,12 +1008,12 @@
       "operation": "cut"
     },
     {
-      "id": 22,
+      "id": 26,
       "name": "PcbBoss_4",
       "suppressed": false,
       "param_names": [
-        "d39",
-        "d40"
+        "d51",
+        "d52"
       ],
       "participants": [
         "FrontShell"
@@ -946,12 +1026,12 @@
       "operation": "join"
     },
     {
-      "id": 23,
+      "id": 27,
       "name": "PcbInsHole_4",
       "suppressed": false,
       "param_names": [
-        "d41",
-        "d42"
+        "d53",
+        "d54"
       ],
       "participants": [
         "FrontShell"
@@ -965,12 +1045,12 @@
       "operation": "cut"
     },
     {
-      "id": 24,
+      "id": 28,
       "name": "PcbBoss_5",
       "suppressed": false,
       "param_names": [
-        "d43",
-        "d44"
+        "d55",
+        "d56"
       ],
       "participants": [
         "FrontShell"
@@ -983,12 +1063,12 @@
       "operation": "join"
     },
     {
-      "id": 25,
+      "id": 29,
       "name": "PcbInsHole_5",
       "suppressed": false,
       "param_names": [
-        "d45",
-        "d46"
+        "d57",
+        "d58"
       ],
       "participants": [
         "FrontShell"
@@ -1002,12 +1082,12 @@
       "operation": "cut"
     },
     {
-      "id": 26,
+      "id": 30,
       "name": "PcbBoss_6",
       "suppressed": false,
       "param_names": [
-        "d47",
-        "d48"
+        "d59",
+        "d60"
       ],
       "participants": [
         "FrontShell"
@@ -1020,12 +1100,12 @@
       "operation": "join"
     },
     {
-      "id": 27,
+      "id": 31,
       "name": "PcbInsHole_6",
       "suppressed": false,
       "param_names": [
-        "d49",
-        "d50"
+        "d61",
+        "d62"
       ],
       "participants": [
         "FrontShell"
@@ -1039,7 +1119,7 @@
       "operation": "cut"
     },
     {
-      "id": 28,
+      "id": 32,
       "name": "T9000GrooveOuter_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -1500,15 +1580,15 @@
       }
     },
     {
-      "id": 29,
+      "id": 33,
       "name": "T9000GrooveOuter",
       "suppressed": false,
       "param_names": [
-        "d51"
+        "d63"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 28,
+      "sketch": 32,
       "profiles": {
         "type": "all"
       },
@@ -1523,7 +1603,7 @@
       ]
     },
     {
-      "id": 30,
+      "id": 34,
       "name": "T9000GrooveIsland_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -1984,14 +2064,14 @@
       }
     },
     {
-      "id": 31,
+      "id": 35,
       "name": "T9000GrooveIsland",
       "suppressed": false,
       "param_names": [
-        "d52"
+        "d64"
       ],
       "type": "extrude",
-      "sketch": 30,
+      "sketch": 34,
       "profiles": {
         "type": "all"
       },
@@ -2006,7 +2086,7 @@
       ]
     },
     {
-      "id": 32,
+      "id": 36,
       "name": "ViewWin_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -2467,15 +2547,15 @@
       }
     },
     {
-      "id": 33,
+      "id": 37,
       "name": "ViewWin",
       "suppressed": false,
       "param_names": [
-        "d53"
+        "d65"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 32,
+      "sketch": 36,
       "profiles": {
         "type": "all"
       },
@@ -2490,7 +2570,7 @@
       ]
     },
     {
-      "id": 34,
+      "id": 38,
       "name": "WinChamfOut_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -2951,7 +3031,7 @@
       }
     },
     {
-      "id": 35,
+      "id": 39,
       "name": "WinChamfIn_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -3412,20 +3492,20 @@
       }
     },
     {
-      "id": 36,
+      "id": 40,
       "name": "ViewWinChamf45",
       "suppressed": false,
       "name_kept_by": [],
       "type": "loft",
       "sections": [
         {
-          "sketch": 34,
+          "sketch": 38,
           "profiles": {
             "type": "all"
           }
         },
         {
-          "sketch": 35,
+          "sketch": 39,
           "profiles": {
             "type": "all"
           }
@@ -3437,13 +3517,13 @@
       ]
     },
     {
-      "id": 37,
+      "id": 41,
       "name": "GlassRibL",
       "suppressed": false,
       "param_names": [
-        "d54",
-        "d55",
-        "d56"
+        "d66",
+        "d67",
+        "d68"
       ],
       "participants": [
         "FrontShell"
@@ -3457,13 +3537,13 @@
       "centred": true
     },
     {
-      "id": 38,
+      "id": 42,
       "name": "GlassRibB",
       "suppressed": false,
       "param_names": [
-        "d57",
-        "d58",
-        "d59"
+        "d69",
+        "d70",
+        "d71"
       ],
       "participants": [
         "FrontShell"
@@ -3477,13 +3557,13 @@
       "centred": true
     },
     {
-      "id": 39,
+      "id": 43,
       "name": "GlassRibT",
       "suppressed": false,
       "param_names": [
-        "d60",
-        "d61",
-        "d62"
+        "d72",
+        "d73",
+        "d74"
       ],
       "participants": [
         "FrontShell"
@@ -3497,13 +3577,13 @@
       "centred": true
     },
     {
-      "id": 40,
+      "id": 44,
       "name": "GlassRibR",
       "suppressed": false,
       "param_names": [
-        "d63",
-        "d64",
-        "d65"
+        "d75",
+        "d76",
+        "d77"
       ],
       "participants": [
         "FrontShell"
@@ -3517,13 +3597,13 @@
       "centred": true
     },
     {
-      "id": 41,
+      "id": 45,
       "name": "EpdRibBL",
       "suppressed": false,
       "param_names": [
-        "d66",
-        "d67",
-        "d68"
+        "d78",
+        "d79",
+        "d80"
       ],
       "participants": [
         "FrontShell"
@@ -3537,13 +3617,13 @@
       "centred": true
     },
     {
-      "id": 42,
+      "id": 46,
       "name": "EpdRibBR",
       "suppressed": false,
       "param_names": [
-        "d69",
-        "d70",
-        "d71"
+        "d81",
+        "d82",
+        "d83"
       ],
       "participants": [
         "FrontShell"
@@ -3557,13 +3637,13 @@
       "centred": true
     },
     {
-      "id": 43,
+      "id": 47,
       "name": "EpdRibTL",
       "suppressed": false,
       "param_names": [
-        "d72",
-        "d73",
-        "d74"
+        "d84",
+        "d85",
+        "d86"
       ],
       "participants": [
         "FrontShell"
@@ -3577,13 +3657,13 @@
       "centred": true
     },
     {
-      "id": 44,
+      "id": 48,
       "name": "EpdRibTR",
       "suppressed": false,
       "param_names": [
-        "d75",
-        "d76",
-        "d77"
+        "d87",
+        "d88",
+        "d89"
       ],
       "participants": [
         "FrontShell"
@@ -3597,13 +3677,13 @@
       "centred": true
     },
     {
-      "id": 45,
+      "id": 49,
       "name": "EpdRibL",
       "suppressed": false,
       "param_names": [
-        "d78",
-        "d79",
-        "d80"
+        "d90",
+        "d91",
+        "d92"
       ],
       "participants": [
         "FrontShell"
@@ -3617,13 +3697,13 @@
       "centred": true
     },
     {
-      "id": 46,
+      "id": 50,
       "name": "EpdRibRB",
       "suppressed": false,
       "param_names": [
-        "d81",
-        "d82",
-        "d83"
+        "d93",
+        "d94",
+        "d95"
       ],
       "participants": [
         "FrontShell"
@@ -3637,13 +3717,13 @@
       "centred": true
     },
     {
-      "id": 47,
+      "id": 51,
       "name": "EpdRibRT",
       "suppressed": false,
       "param_names": [
-        "d84",
-        "d85",
-        "d86"
+        "d96",
+        "d97",
+        "d98"
       ],
       "participants": [
         "FrontShell"
@@ -3657,7 +3737,7 @@
       "centred": true
     },
     {
-      "id": 48,
+      "id": 52,
       "name": "BtnCollar_1_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -4118,14 +4198,14 @@
       }
     },
     {
-      "id": 49,
+      "id": 53,
       "name": "BtnCollar_1",
       "suppressed": false,
       "param_names": [
-        "d87"
+        "d99"
       ],
       "type": "extrude",
-      "sketch": 48,
+      "sketch": 52,
       "profiles": {
         "type": "all"
       },
@@ -4140,13 +4220,13 @@
       ]
     },
     {
-      "id": 50,
+      "id": 54,
       "name": "BtnCollarGusset_1",
       "suppressed": false,
       "param_names": [
-        "d88",
-        "d89",
-        "d90"
+        "d100",
+        "d101",
+        "d102"
       ],
       "participants": [
         "FrontShell"
@@ -4160,7 +4240,7 @@
       "centred": true
     },
     {
-      "id": 51,
+      "id": 55,
       "name": "BtnCut_1_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -4621,15 +4701,15 @@
       }
     },
     {
-      "id": 52,
+      "id": 56,
       "name": "BtnCut_1",
       "suppressed": false,
       "param_names": [
-        "d91"
+        "d103"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 51,
+      "sketch": 55,
       "profiles": {
         "type": "all"
       },
@@ -4644,7 +4724,7 @@
       ]
     },
     {
-      "id": 53,
+      "id": 57,
       "name": "BtnCollar_2_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -5105,14 +5185,14 @@
       }
     },
     {
-      "id": 54,
+      "id": 58,
       "name": "BtnCollar_2",
       "suppressed": false,
       "param_names": [
-        "d92"
+        "d104"
       ],
       "type": "extrude",
-      "sketch": 53,
+      "sketch": 57,
       "profiles": {
         "type": "all"
       },
@@ -5127,13 +5207,13 @@
       ]
     },
     {
-      "id": 55,
+      "id": 59,
       "name": "BtnCollarGusset_2",
       "suppressed": false,
       "param_names": [
-        "d93",
-        "d94",
-        "d95"
+        "d105",
+        "d106",
+        "d107"
       ],
       "participants": [
         "FrontShell"
@@ -5147,7 +5227,7 @@
       "centred": true
     },
     {
-      "id": 56,
+      "id": 60,
       "name": "BtnCut_2_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -5608,15 +5688,15 @@
       }
     },
     {
-      "id": 57,
+      "id": 61,
       "name": "BtnCut_2",
       "suppressed": false,
       "param_names": [
-        "d96"
+        "d108"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 56,
+      "sketch": 60,
       "profiles": {
         "type": "all"
       },
@@ -5631,13 +5711,13 @@
       ]
     },
     {
-      "id": 58,
+      "id": 62,
       "name": "BtnStopPillar_1",
       "suppressed": false,
       "param_names": [
-        "d97",
-        "d98",
-        "d99"
+        "d109",
+        "d110",
+        "d111"
       ],
       "participants": [
         "FrontShell"
@@ -5651,13 +5731,13 @@
       "centred": true
     },
     {
-      "id": 59,
+      "id": 63,
       "name": "BtnStopPillar_2",
       "suppressed": false,
       "param_names": [
-        "d100",
-        "d101",
-        "d102"
+        "d112",
+        "d113",
+        "d114"
       ],
       "participants": [
         "FrontShell"
@@ -5671,13 +5751,13 @@
       "centred": true
     },
     {
-      "id": 60,
+      "id": 64,
       "name": "BtnStopPillar_3",
       "suppressed": false,
       "param_names": [
-        "d103",
-        "d104",
-        "d105"
+        "d115",
+        "d116",
+        "d117"
       ],
       "participants": [
         "FrontShell"
@@ -5691,7 +5771,7 @@
       "centred": true
     },
     {
-      "id": 61,
+      "id": 65,
       "name": "UsbCInnerCut_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -6152,15 +6232,15 @@
       }
     },
     {
-      "id": 62,
+      "id": 66,
       "name": "UsbCInnerCut",
       "suppressed": false,
       "param_names": [
-        "d106"
+        "d118"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 61,
+      "sketch": 65,
       "profiles": {
         "type": "all"
       },
@@ -6175,7 +6255,7 @@
       ]
     },
     {
-      "id": 63,
+      "id": 67,
       "name": "UsbCRecessCut_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -6636,15 +6716,15 @@
       }
     },
     {
-      "id": 64,
+      "id": 68,
       "name": "UsbCRecessCut",
       "suppressed": false,
       "param_names": [
-        "d107"
+        "d119"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 63,
+      "sketch": 67,
       "profiles": {
         "type": "all"
       },
@@ -6659,7 +6739,7 @@
       ]
     },
     {
-      "id": 65,
+      "id": 69,
       "name": "Vents_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -8416,15 +8496,15 @@
       }
     },
     {
-      "id": 66,
+      "id": 70,
       "name": "VentsCut",
       "suppressed": false,
       "param_names": [
-        "d108"
+        "d120"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 65,
+      "sketch": 69,
       "profiles": {
         "type": "all"
       },
@@ -8439,7 +8519,7 @@
       ]
     }
   ],
-  "next_id": 67,
+  "next_id": 71,
   "next_component_color_index": 0,
   "appearances": {
     "bodies": {
