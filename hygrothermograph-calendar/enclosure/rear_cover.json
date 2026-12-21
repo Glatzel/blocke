@@ -1,0 +1,742 @@
+{
+  "format": "solidcraft/96",
+  "name": "rear_cover",
+  "units": "mm",
+  "params": [],
+  "features": [
+    {
+      "id": 1,
+      "name": "RearCover_Sk",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "custom",
+        "plane": {
+          "origin": [0.0, 27.9, 0.0],
+          "x_dir": [1.0, 0.0, 0.0],
+          "y_dir": [-0.0, 0.0, 1.0]
+        }
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [44.8, 1.6],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [45.3072, 1.65],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [45.795, 1.7979],
+            "fixed": false
+          },
+          {
+            "id": "l3.end",
+            "pos": [46.2445, 2.0382],
+            "fixed": false
+          },
+          {
+            "id": "l4.end",
+            "pos": [46.6385, 2.3615],
+            "fixed": false
+          },
+          {
+            "id": "l5.end",
+            "pos": [46.9618, 2.7555],
+            "fixed": false
+          },
+          {
+            "id": "l6.end",
+            "pos": [47.2021, 3.205],
+            "fixed": false
+          },
+          {
+            "id": "l7.end",
+            "pos": [47.35, 3.6928],
+            "fixed": false
+          },
+          {
+            "id": "l8.end",
+            "pos": [47.4, 4.2],
+            "fixed": false
+          },
+          {
+            "id": "l9.end",
+            "pos": [47.4, 57.8],
+            "fixed": false
+          },
+          {
+            "id": "l10.end",
+            "pos": [47.35, 58.3072],
+            "fixed": false
+          },
+          {
+            "id": "l11.end",
+            "pos": [47.2021, 58.795],
+            "fixed": false
+          },
+          {
+            "id": "l12.end",
+            "pos": [46.9618, 59.2445],
+            "fixed": false
+          },
+          {
+            "id": "l13.end",
+            "pos": [46.6385, 59.6385],
+            "fixed": false
+          },
+          {
+            "id": "l14.end",
+            "pos": [46.2445, 59.9618],
+            "fixed": false
+          },
+          {
+            "id": "l15.end",
+            "pos": [45.795, 60.2021],
+            "fixed": false
+          },
+          {
+            "id": "l16.end",
+            "pos": [45.3072, 60.35],
+            "fixed": false
+          },
+          {
+            "id": "l17.end",
+            "pos": [44.8, 60.4],
+            "fixed": false
+          },
+          {
+            "id": "l18.end",
+            "pos": [-44.8, 60.4],
+            "fixed": false
+          },
+          {
+            "id": "l19.end",
+            "pos": [-45.3072, 60.35],
+            "fixed": false
+          },
+          {
+            "id": "l20.end",
+            "pos": [-45.795, 60.2021],
+            "fixed": false
+          },
+          {
+            "id": "l21.end",
+            "pos": [-46.2445, 59.9618],
+            "fixed": false
+          },
+          {
+            "id": "l22.end",
+            "pos": [-46.6385, 59.6385],
+            "fixed": false
+          },
+          {
+            "id": "l23.end",
+            "pos": [-46.9618, 59.2445],
+            "fixed": false
+          },
+          {
+            "id": "l24.end",
+            "pos": [-47.2021, 58.795],
+            "fixed": false
+          },
+          {
+            "id": "l25.end",
+            "pos": [-47.35, 58.3072],
+            "fixed": false
+          },
+          {
+            "id": "l26.end",
+            "pos": [-47.4, 57.8],
+            "fixed": false
+          },
+          {
+            "id": "l27.end",
+            "pos": [-47.4, 4.2],
+            "fixed": false
+          },
+          {
+            "id": "l28.end",
+            "pos": [-47.35, 3.6928],
+            "fixed": false
+          },
+          {
+            "id": "l29.end",
+            "pos": [-47.2021, 3.205],
+            "fixed": false
+          },
+          {
+            "id": "l30.end",
+            "pos": [-46.9618, 2.7555],
+            "fixed": false
+          },
+          {
+            "id": "l31.end",
+            "pos": [-46.6385, 2.3615],
+            "fixed": false
+          },
+          {
+            "id": "l32.end",
+            "pos": [-46.2445, 2.0382],
+            "fixed": false
+          },
+          {
+            "id": "l33.end",
+            "pos": [-45.795, 1.7979],
+            "fixed": false
+          },
+          {
+            "id": "l34.end",
+            "pos": [-45.3072, 1.65],
+            "fixed": false
+          },
+          {
+            "id": "l35.end",
+            "pos": [-44.8, 1.6],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l10",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false
+          },
+          {
+            "id": "l11",
+            "type": "line",
+            "a": 11,
+            "b": 12,
+            "construction": false
+          },
+          {
+            "id": "l12",
+            "type": "line",
+            "a": 12,
+            "b": 13,
+            "construction": false
+          },
+          {
+            "id": "l13",
+            "type": "line",
+            "a": 13,
+            "b": 14,
+            "construction": false
+          },
+          {
+            "id": "l14",
+            "type": "line",
+            "a": 14,
+            "b": 15,
+            "construction": false
+          },
+          {
+            "id": "l15",
+            "type": "line",
+            "a": 15,
+            "b": 16,
+            "construction": false
+          },
+          {
+            "id": "l16",
+            "type": "line",
+            "a": 16,
+            "b": 17,
+            "construction": false
+          },
+          {
+            "id": "l17",
+            "type": "line",
+            "a": 17,
+            "b": 18,
+            "construction": false
+          },
+          {
+            "id": "l18",
+            "type": "line",
+            "a": 18,
+            "b": 19,
+            "construction": false
+          },
+          {
+            "id": "l19",
+            "type": "line",
+            "a": 19,
+            "b": 20,
+            "construction": false
+          },
+          {
+            "id": "l20",
+            "type": "line",
+            "a": 20,
+            "b": 21,
+            "construction": false
+          },
+          {
+            "id": "l21",
+            "type": "line",
+            "a": 21,
+            "b": 22,
+            "construction": false
+          },
+          {
+            "id": "l22",
+            "type": "line",
+            "a": 22,
+            "b": 23,
+            "construction": false
+          },
+          {
+            "id": "l23",
+            "type": "line",
+            "a": 23,
+            "b": 24,
+            "construction": false
+          },
+          {
+            "id": "l24",
+            "type": "line",
+            "a": 24,
+            "b": 25,
+            "construction": false
+          },
+          {
+            "id": "l25",
+            "type": "line",
+            "a": 25,
+            "b": 26,
+            "construction": false
+          },
+          {
+            "id": "l26",
+            "type": "line",
+            "a": 26,
+            "b": 27,
+            "construction": false
+          },
+          {
+            "id": "l27",
+            "type": "line",
+            "a": 27,
+            "b": 28,
+            "construction": false
+          },
+          {
+            "id": "l28",
+            "type": "line",
+            "a": 28,
+            "b": 29,
+            "construction": false
+          },
+          {
+            "id": "l29",
+            "type": "line",
+            "a": 29,
+            "b": 30,
+            "construction": false
+          },
+          {
+            "id": "l30",
+            "type": "line",
+            "a": 30,
+            "b": 31,
+            "construction": false
+          },
+          {
+            "id": "l31",
+            "type": "line",
+            "a": 31,
+            "b": 32,
+            "construction": false
+          },
+          {
+            "id": "l32",
+            "type": "line",
+            "a": 32,
+            "b": 33,
+            "construction": false
+          },
+          {
+            "id": "l33",
+            "type": "line",
+            "a": 33,
+            "b": 34,
+            "construction": false
+          },
+          {
+            "id": "l34",
+            "type": "line",
+            "a": 34,
+            "b": 35,
+            "construction": false
+          },
+          {
+            "id": "l35",
+            "type": "line",
+            "a": 35,
+            "b": 36,
+            "construction": false
+          },
+          {
+            "id": "l36",
+            "type": "line",
+            "a": 36,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 36
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "RearCover",
+      "suppressed": false,
+      "body_names": [
+        "RearCover"
+      ],
+      "requested_body_names": [
+        "RearCover"
+      ],
+      "param_names": [
+        "d1"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "3",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "ThermalBaffleVert",
+      "suppressed": false,
+      "param_names": [
+        "d2",
+        "d3",
+        "d4"
+      ],
+      "participants": [
+        "RearCover"
+      ],
+      "type": "box",
+      "corner": [-29.2, 20.225, 22.25],
+      "length": "1.6",
+      "width": "15.45",
+      "height": "21.5",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 4,
+      "name": "ThermalBaffleTop",
+      "suppressed": false,
+      "param_names": [
+        "d5",
+        "d6",
+        "d7"
+      ],
+      "participants": [
+        "RearCover"
+      ],
+      "type": "box",
+      "corner": [-37.1, 20.225, 33.8],
+      "length": "17.4",
+      "width": "15.45",
+      "height": "1.6",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 5,
+      "name": "BatRetBot",
+      "suppressed": false,
+      "param_names": [
+        "d8",
+        "d9",
+        "d10"
+      ],
+      "participants": [
+        "RearCover"
+      ],
+      "type": "box",
+      "corner": [11.0, 26.174999999999997, 9.3],
+      "length": "60",
+      "width": "3.5500000000000007",
+      "height": "1",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 6,
+      "name": "BatRetTop",
+      "suppressed": false,
+      "param_names": [
+        "d11",
+        "d12",
+        "d13"
+      ],
+      "participants": [
+        "RearCover"
+      ],
+      "type": "box",
+      "corner": [11.0, 26.174999999999997, 52.7],
+      "length": "60",
+      "width": "3.5500000000000007",
+      "height": "1",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 7,
+      "name": "RcCB_1",
+      "suppressed": false,
+      "param_names": [
+        "d14",
+        "d15"
+      ],
+      "participants": [
+        "RearCover"
+      ],
+      "name_kept_by": [],
+      "type": "cylinder",
+      "base": [-44.5, 28.9, 4.6],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "2.2",
+      "height": "2.2",
+      "operation": "cut"
+    },
+    {
+      "id": 8,
+      "name": "RcThru_1",
+      "suppressed": false,
+      "param_names": [
+        "d16",
+        "d17"
+      ],
+      "participants": [
+        "RearCover"
+      ],
+      "name_kept_by": [],
+      "type": "cylinder",
+      "base": [-44.5, 27.7, 4.6],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "1.15",
+      "height": "3.4",
+      "operation": "cut"
+    },
+    {
+      "id": 9,
+      "name": "RcCB_2",
+      "suppressed": false,
+      "param_names": [
+        "d18",
+        "d19"
+      ],
+      "participants": [
+        "RearCover"
+      ],
+      "name_kept_by": [],
+      "type": "cylinder",
+      "base": [-44.5, 28.9, 57.4],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "2.2",
+      "height": "2.2",
+      "operation": "cut"
+    },
+    {
+      "id": 10,
+      "name": "RcThru_2",
+      "suppressed": false,
+      "param_names": [
+        "d20",
+        "d21"
+      ],
+      "participants": [
+        "RearCover"
+      ],
+      "name_kept_by": [],
+      "type": "cylinder",
+      "base": [-44.5, 27.7, 57.4],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "1.15",
+      "height": "3.4",
+      "operation": "cut"
+    },
+    {
+      "id": 11,
+      "name": "RcCB_3",
+      "suppressed": false,
+      "param_names": [
+        "d22",
+        "d23"
+      ],
+      "participants": [
+        "RearCover"
+      ],
+      "name_kept_by": [],
+      "type": "cylinder",
+      "base": [44.5, 28.9, 4.6],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "2.2",
+      "height": "2.2",
+      "operation": "cut"
+    },
+    {
+      "id": 12,
+      "name": "RcThru_3",
+      "suppressed": false,
+      "param_names": [
+        "d24",
+        "d25"
+      ],
+      "participants": [
+        "RearCover"
+      ],
+      "name_kept_by": [],
+      "type": "cylinder",
+      "base": [44.5, 27.7, 4.6],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "1.15",
+      "height": "3.4",
+      "operation": "cut"
+    },
+    {
+      "id": 13,
+      "name": "RcCB_4",
+      "suppressed": false,
+      "param_names": [
+        "d26",
+        "d27"
+      ],
+      "participants": [
+        "RearCover"
+      ],
+      "name_kept_by": [],
+      "type": "cylinder",
+      "base": [44.5, 28.9, 57.4],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "2.2",
+      "height": "2.2",
+      "operation": "cut"
+    },
+    {
+      "id": 14,
+      "name": "RcThru_4",
+      "suppressed": false,
+      "param_names": [
+        "d28",
+        "d29"
+      ],
+      "participants": [
+        "RearCover"
+      ],
+      "name_kept_by": [],
+      "type": "cylinder",
+      "base": [44.5, 27.7, 57.4],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "1.15",
+      "height": "3.4",
+      "operation": "cut"
+    }
+  ],
+  "next_id": 15,
+  "next_component_color_index": 0,
+  "appearances": {
+    "bodies": {
+      "RearCover": {
+        "name": "Custom",
+        "color": [229, 231, 235],
+        "opacity": 1.0,
+        "pbr": {
+          "metallic": 0.0,
+          "roughness": 0.62,
+          "dielectric_ior": 1.5
+        }
+      }
+    }
+  }
+}

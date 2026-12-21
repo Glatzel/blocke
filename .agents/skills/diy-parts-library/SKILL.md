@@ -29,8 +29,13 @@ Before selecting parts or drawing schematics, PCBs, or enclosures for any hardwa
      - `M2` (compact enclosures): `M2x6`, `M2x8`, `M2x12`, `M2x16` + `M2x4x3.2` dual-diagonal inserts (`dia 2.85 x 4.8 mm` boss holes) + `M2` hex nuts.
      - `M3` (desktop/structural builds): `M3x8`, `M3x12`, `M3x16`, `M3x20` + `M3x5x5.0` dual-diagonal inserts (`dia 4.5 x 6.0 mm` boss holes) + `M3` hex nuts + `M3x7x1` PA66 nylon flat washers.
    - MCU: Prefer `ESP32-C3 SuperMini` (lower-cost default for new DIY projects) or `Waveshare ESP32-C3-Zero` (3D envelope in `model/esp32_c3_zero.json`) when their GPIO/memory/radio specs fit the project.
-3. **Hot-plate DIY constraints:** Target a `10x10 cm` hot plate with no stencil. Keep main passives `0805`, favor single-sided `F.Cu` SMD assembly, avoid `0402` or fine-pitch BGAs unless electrically mandatory, and reserve through-hole footprints for high-stress mechanical components (such as `EC11` encoders) soldered by hand after reflow.
-4. **Split project BOMs by stock status:** Whenever presenting or exporting a project BOM, clearly separate:
+3. **Single-board & JLCPCB cost constraints:**
+   - Default to a **single 2-layer PCB `≤ 100 × 100 mm`** (standard `1.6 mm` FR4, green soldermask, HASL) to fit JLCPCB's free coupon tier and avoid doubling PCB fabrication/shipping cost.
+   - Avoid secondary button/sensor sub-boards and inter-board jumper wires; place front-facing SMD switches or right-angle switches directly on the main PCB.
+   - Do not duplicate passives already populated on breakout modules (e.g. `GY-SHT40` already includes I2C pull-ups and decoupling capacitors).
+   - Reuse stocked fastener sizes (e.g. keep all screws `M2` when only `M2` is stocked) before introducing new sizes.
+4. **Hot-plate DIY soldering constraints:** Target a `10x10 cm` hot plate with no stencil. Keep main passives `0805`, favor single-sided `F.Cu` SMD hot-plate reflow, avoid `0402` or fine-pitch BGAs unless electrically mandatory. When a PCB doubles as a flat screen backplate and a few parts must sit on `B.Cu` (e.g. a ZIF connector and front SMD buttons), keep `B.Cu` strictly hand-soldered with **`≥ 2.5–3.0 mm` iron drag-solder clearance**, and use castellated/SMD pads for modules (`ESP32-C3 SuperMini`, `GY-SHT40`) so no THT pins protrude beneath the display glass.
+5. **Split project BOMs by stock status:** Whenever presenting or exporting a project BOM, clearly separate:
    - **In-stock reusable parts** (already covered by `parts/`), and
    - **Project-specific parts to buy** (new sensors, displays, batteries, custom connectors, or special screw lengths).
-5. **Keep `parts/` curated:** Only add a newly chosen component to `parts/` if it is expected to be reused across multiple future projects, and always verify its live LCSC `C#` code before adding it to `parts/lcsc-bom.csv`.
+6. **Keep `parts/` curated:** Only add a newly chosen component to `parts/` if it is expected to be reused across multiple future projects, and always verify its live LCSC `C#` code before adding it to `parts/lcsc-bom.csv`.

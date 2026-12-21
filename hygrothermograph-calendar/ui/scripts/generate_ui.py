@@ -746,14 +746,6 @@ def draw_weather_med_overcast(cv: Canvas, ox: int, oy: int) -> None:
     draw_cloud_base(cv, ox - 1, oy + 6, 28)
 
 
-def draw_page_dots(cv: Canvas, xs: list[int], cy: int, active_idx: int, fg: int = 1) -> None:
-    for i, x in enumerate(xs):
-        if i == active_idx:
-            cv.circle_fill(x, cy, 3, fg)
-        else:
-            cv.circle_stroke(x, cy, 2.5, 1, fg)
-
-
 def draw_qr(cv: Canvas, ox: int, oy: int, payload: str) -> None:
     m = generate_qr_matrix(payload)
     size = len(m)
@@ -768,54 +760,72 @@ def draw_qr(cv: Canvas, ox: int, oy: int, payload: str) -> None:
                 cv.rect(ox + (c + quiet) * scale, oy + (r + quiet) * scale, scale, scale, 1)
 
 
-def build_home(f12: BitmapFont, f16: BitmapFont, has_rain: bool) -> Canvas:
+def build_home(f12: BitmapFont, f16: BitmapFont, has_rain: bool, solar_term: str | None = None) -> Canvas:
+    """Locked Home Scheme B: weather forecast on top, oversized temp/humidity bottom-left,
+    desk-calendar date/weekday/lunar/(optional solar term) bottom-right. No page dots."""
     cv = Canvas(264, 176)
-    cv.text(f16, "12月20日", 5, 22, 1, "left", True)
-    cv.round_rect(75, 6, 30, 18, 2, 1)
-    cv.text(f12, "周日", 90, 19, 0, "center")
-    cv.text(f16, "农历冬月十二", 112, 22, 1, "left")
-    draw_battery_icon(cv, 234, 9, 3, 1)
-    cv.rect(0, 30, 264, 2, 1)
 
-    end_t = cv.solid_number("23.5", 6, 39, 32, 68, 9, 4, 8, 2, 1)
-    draw_big_celsius(cv, end_t + 4, 40)
-    cv.dashed_h_line(8, 150, 114, 3, 3, 1, 1)
-
-    draw_droplet_large(cv, 18, 145)
-    end_h = cv.solid_number("58", 35, 121, 31, 48, 8, 6, 8, 2, 1)
-    draw_big_percent(cv, end_h + 7, 145, 20)
-    cv.rect(158, 36, 2, 134, 1)
-
+    # Top bar (y=0..38): weather icon + bold condition + range + precip alert pill + battery
     if has_rain:
-        draw_weather_big_rain(cv, 191, 40)
-        cv.text(f16, "小雨", 211, 92, 1, "center", True)
-        cv.text(f16, "12~19℃", 211, 114, 1, "center")
-        cv.round_rect(163, 128, 96, 24, 3, 1)
-        draw_umbrella_small(cv, 171, 135, 0)
-        cv.text(f12, "1时后小雨", 221, 144, 0, "center")
+        draw_weather_med_rain(cv, 3, 7)
+        cv.text(f16, "小雨", 35, 25, 1, "left", True)
+        cv.text(f16, "12~19℃", 71, 25, 1, "left", True)
+        cv.round_rect(133, 6, 98, 24, 3, 1)
+        draw_umbrella_small(cv, 139, 13, 0)
+        cv.text(f12, "1时后小雨", 190, 22, 0, "center")
     else:
-        draw_weather_big_cloudy(cv, 191, 39)
-        cv.text(f16, "多云", 211, 92, 1, "center", True)
-        cv.text(f16, "11~20℃", 211, 114, 1, "center")
-        cv.round_rect_stroke(163, 128, 96, 24, 3, 1, 1)
-        cv.text(f12, "近期无降水", 211, 144, 1, "center")
+        draw_weather_med_cloudy(cv, 3, 6)
+        cv.text(f16, "多云", 35, 25, 1, "left", True)
+        cv.text(f16, "11~20℃", 71, 25, 1, "left", True)
+        cv.round_rect_stroke(133, 6, 98, 24, 3, 1, 1)
+        cv.text(f12, "近期无降水", 182, 22, 1, "center")
 
-    draw_page_dots(cv, [195, 206, 217, 228], 166, 0, 1)
+    draw_battery_icon(cv, 236, 12, 3, 1)
+    cv.rect(0, 35, 264, 2, 1)
+
+    # Bottom-left (x=0..162, y=37..175): maximized temp & humidity filling available height
+    end_t = cv.solid_number("23.5", 4, 42, 34, 70, 9, 4, 8, 2, 1)
+    draw_big_celsius(cv, end_t + 4, 43)
+    cv.dashed_h_line(4, 156, 118, 3, 3, 1, 1)
+
+    draw_droplet_large(cv, 17, 149)
+    end_h = cv.solid_number("58", 35, 123, 36, 50, 9, 8, 8, 2, 1)
+    draw_big_percent(cv, end_h + 7, 149, 20)
+
+    # Vertical divider
+    cv.rect(162, 39, 2, 135, 1)
+
+    # Bottom-right (x=164..263, y=37..175): large desk-calendar date + weekday + lunar + solar term
+    cx = 214
+    cv.text(f16, "12月", cx, 55, 1, "center", True)
+    cv.solid_number("20", cx - 32, 60, 28, 42, 8, 8, 6, 2, 1)
+
+    if solar_term:
+        cv.round_rect(cx - 46, 108, 44, 22, 3, 1)
+        cv.text(f16, "周日", cx - 24, 125, 0, "center")
+        cv.round_rect_stroke(cx + 2, 108, 44, 22, 3, 2, 1)
+        cv.text(f16, solar_term, cx + 24, 125, 1, "center", True)
+        cv.text(f16, "冬月十二", cx, 155, 1, "center", True)
+        cv.text(f12, "丙午年 2026", cx, 171, 1, "center")
+    else:
+        cv.round_rect(cx - 28, 109, 56, 23, 3, 1)
+        cv.text(f16, "周日", cx, 126, 0, "center")
+        cv.text(f16, "冬月十二", cx, 154, 1, "center", True)
+        cv.text(f12, "丙午年 2026", cx, 171, 1, "center")
     return cv
 
 
 def build_calendar(f16: BitmapFont) -> Canvas:
     cv = Canvas(264, 176)
-    cv.text(f16, "2026年12月", 5, 18, 1, "left", True)
-    cv.text(f16, "丙午马年", 110, 18)
-    draw_page_dots(cv, [218, 229, 240, 251], 12, 1, 1)
+    cv.text(f16, "2026年12月", 4, 18, 1, "left", True)
+    cv.text(f16, "丙午马年", 260, 18, 1, "right", True)
 
-    cv.round_rect(4, 23, 256, 20, 2, 1)
-    cols = [24, 60, 96, 132, 168, 204, 240]
+    cv.round_rect(2, 22, 260, 21, 2, 1)
+    cols = [20, 57, 94, 132, 170, 207, 244]
     for i, d in enumerate(["一", "二", "三", "四", "五", "六", "日"]):
-        cv.text(f16, d, cols[i], 39, 0, "center")
+        cv.text(f16, d, cols[i], 39, 0, "center", True)
     for y in (63, 84, 105, 126):
-        cv.dashed_h_line(6, 258, y, 2, 3, 1, 1)
+        cv.dashed_h_line(4, 260, y, 2, 3, 1, 1)
 
     weeks = [
         [None, 1, 2, 3, 4, 5, 6],
@@ -824,57 +834,55 @@ def build_calendar(f16: BitmapFont) -> Canvas:
         [21, 22, 23, 24, 25, 26, 27],
         [28, 29, 30, 31, None, None, None],
     ]
-    row_base = [58, 79, 100, 121, 142]
+    row_base = [59, 80, 101, 122, 143]
     for r, wk in enumerate(weeks):
         for c, day in enumerate(wk):
             if day is None:
                 continue
             if day == 20:
-                cv.round_rect(cols[c] - 14, row_base[r] - 15, 28, 18, 3, 1)
-                cv.text(f16, str(day), cols[c], row_base[r], 0, "center")
+                cv.round_rect(cols[c] - 15, row_base[r] - 15, 30, 19, 3, 1)
+                cv.text(f16, str(day), cols[c], row_base[r], 0, "center", True)
             else:
-                cv.text(f16, str(day), cols[c], row_base[r], 1, "center")
+                cv.text(f16, str(day), cols[c], row_base[r], 1, "center", True)
                 if day == 22:
-                    cv.rect(cols[c] - 10, row_base[r] + 2, 20, 2, 1)
+                    cv.rect(cols[c] - 11, row_base[r] + 2, 22, 2, 1)
 
-    cv.rect(0, 148, 264, 2, 1)
-    cv.text(f16, "今日:农历冬月十二", 5, 169)
-    cv.round_rect_stroke(158, 153, 102, 20, 2, 1, 1)
-    cv.rect(164, 162, 8, 2, 1)
-    cv.text(f16, "22日 冬至", 176, 169)
+    cv.rect(0, 149, 264, 2, 1)
+    cv.text(f16, "农历冬月十二", 4, 170, 1, "left", True)
+    cv.round_rect_stroke(148, 153, 112, 21, 2, 2, 1)
+    cv.text(f16, "22日 冬至", 204, 170, 1, "center", True)
     return cv
 
 
 def build_forecast(f12: BitmapFont, f16: BitmapFont) -> Canvas:
     cv = Canvas(264, 176)
-    cv.text(f16, "未来4天预报", 5, 18, 1, "left", True)
-    cv.rect(118, 12, 18, 2, 1)
-    cv.circle_fill(127, 13, 3, 1)
-    cv.text(f12, "高", 139, 17)
-    cv.rect(158, 12, 5, 2, 1)
-    cv.rect(171, 12, 5, 2, 1)
-    cv.circle_stroke(167, 13, 3, 1, 1)
-    cv.text(f12, "低", 180, 17)
-    draw_page_dots(cv, [218, 229, 240, 251], 12, 2, 1)
+    cv.text(f16, "未来4天预报", 4, 19, 1, "left", True)
+    cv.rect(162, 12, 18, 2, 1)
+    cv.circle_fill(171, 13, 3, 1)
+    cv.text(f16, "高", 183, 19, 1, "left", True)
+    cv.rect(210, 12, 5, 2, 1)
+    cv.rect(223, 12, 5, 2, 1)
+    cv.circle_stroke(219, 13, 3, 1, 1)
+    cv.text(f16, "低", 232, 19, 1, "left", True)
     cv.rect(0, 24, 264, 2, 1)
 
-    cols = [36, 99, 162, 225]
-    for x in (67, 130, 193):
+    cols = [33, 99, 165, 231]
+    for x in (66, 132, 198):
         cv.dashed_v_line(x, 28, 95, 2, 3, 1, 1)
 
-    cv.round_rect(12, 28, 48, 19, 2, 1)
-    cv.text(f16, "今天", cols[0], 43, 0, "center")
-    cv.text(f16, "周一", cols[1], 43, 1, "center")
-    cv.text(f16, "周二", cols[2], 43, 1, "center")
-    cv.text(f16, "周三", cols[3], 43, 1, "center")
+    cv.round_rect(6, 28, 54, 20, 2, 1)
+    cv.text(f16, "今天", cols[0], 44, 0, "center", True)
+    cv.text(f16, "周一", cols[1], 44, 1, "center", True)
+    cv.text(f16, "周二", cols[2], 44, 1, "center", True)
+    cv.text(f16, "周三", cols[3], 44, 1, "center", True)
 
-    draw_weather_med_rain(cv, cols[0] - 14, 51)
-    draw_weather_med_cloudy(cv, cols[1] - 14, 51)
-    draw_weather_med_sun(cv, cols[2] - 14, 51)
-    draw_weather_med_overcast(cv, cols[3] - 14, 51)
+    draw_weather_med_rain(cv, cols[0] - 14, 52)
+    draw_weather_med_cloudy(cv, cols[1] - 14, 52)
+    draw_weather_med_sun(cv, cols[2] - 14, 52)
+    draw_weather_med_overcast(cv, cols[3] - 14, 52)
 
     for i, w in enumerate(["小雨", "多云", "晴", "阴"]):
-        cv.text(f16, w, cols[i], 91, 1, "center", True)
+        cv.text(f16, w, cols[i], 93, 1, "center", True)
 
     highs = [19, 17, 20, 16]
     lows = [12, 9, 10, 8]
@@ -886,40 +894,40 @@ def build_forecast(f12: BitmapFont, f16: BitmapFont) -> Canvas:
     for i, t in enumerate(highs):
         y = y_of(t)
         cv.circle_fill(cols[i], y, 3.5, 1)
-        cv.text(f16, f"{t}°", cols[i] + 3, y - 6, 1, "center")
+        cv.text(f16, f"{t}°", cols[i] + 3, y - 6, 1, "center", True)
     for i, t in enumerate(lows):
         y = y_of(t)
         cv.circle_fill(cols[i], y, 3.5, 0)
         cv.circle_stroke(cols[i], y, 3.5, 1.5, 1)
-        cv.text(f16, f"{t}°", cols[i] + 3, y + 18, 1, "center")
+        cv.text(f16, f"{t}°", cols[i] + 3, y + 19, 1, "center", True)
     return cv
 
 
 def build_wifi(f12: BitmapFont, f16: BitmapFont) -> Canvas:
     cv = Canvas(264, 176)
     draw_wifi_icon(cv, 15, 14, 1)
-    cv.text(f16, "无线网络配网", 29, 19)
-    draw_page_dots(cv, [218, 229, 240, 251], 13, 3, 1)
-    cv.rect(0, 24, 264, 2, 1)
+    cv.text(f16, "无线网络配网", 29, 20, 1, "left", True)
+    cv.text(f12, "请家人协助", 260, 18, 1, "right")
+    cv.rect(0, 25, 264, 2, 1)
 
-    draw_qr(cv, 10, 33, "WIFI:T:WPA;S:暖居;P:12345678;;")
-    cv.text(f12, "扫码自动连接热点", 65, 161, 1, "center")
+    draw_qr(cv, 6, 33, "WIFI:T:WPA;S:暖居;P:12345678;;")
+    cv.text(f16, "扫码连接热点", 61, 166, 1, "center", True)
 
-    cv.round_rect_stroke(129, 33, 128, 30, 3, 1, 1)
-    draw_thermometer_small(cv, 139, 48)
-    cv.text(f16, "23.5℃", 147, 54)
-    cv.dashed_v_line(205, 39, 57, 2, 2, 1, 1)
-    draw_droplet_small(cv, 214, 48)
-    cv.text(f16, "58%", 222, 54)
+    cv.round_rect_stroke(125, 33, 134, 30, 3, 1, 1)
+    draw_thermometer_small(cv, 136, 48)
+    cv.text(f16, "23.5℃", 144, 54, 1, "left", True)
+    cv.dashed_v_line(203, 39, 57, 2, 2, 1, 1)
+    draw_droplet_small(cv, 212, 48)
+    cv.text(f16, "58%", 220, 54, 1, "left", True)
 
-    cv.round_rect(129, 70, 128, 21, 3, 1)
-    cv.circle_fill(150, 80, 2.5, 0)
-    cv.text(f12, "等待手机配网", 160, 85, 0, "left")
+    cv.round_rect(125, 69, 134, 23, 3, 1)
+    cv.circle_fill(142, 80, 2.5, 0)
+    cv.text(f16, "等待手机配网", 150, 86, 0, "left")
 
-    cv.text(f12, "1.热点：暖居", 130, 111)
-    cv.text(f12, "2.密码：12345678", 130, 128)
-    cv.text(f12, "3.访问：192.168.4.1", 130, 145)
-    cv.text(f12, "配网后自动校时返回", 130, 164)
+    cv.text(f12, "1.热点：暖居", 126, 111)
+    cv.text(f12, "2.密码：12345678", 126, 129)
+    cv.text(f12, "3.打开：192.168.4.1", 126, 147)
+    cv.text(f12, "配网后自动校时返回主页", 126, 166)
     return cv
 
 
@@ -941,8 +949,8 @@ def main() -> None:
     print(f"Loaded F12 ({len(f12.glyphs)} glyphs) & F16 ({len(f16.glyphs)} glyphs)")
 
     items = [
-        ("01-home-rain.svg", "主页（有降水）— 264×176 点阵像素版", build_home(f12, f16, True)),
-        ("02-home-clear.svg", "主页（无降水）— 264×176 点阵像素版", build_home(f12, f16, False)),
+        ("01-home-rain.svg", "主页（有降水+节气）— 264×176 点阵像素版", build_home(f12, f16, True, "冬至")),
+        ("02-home-clear.svg", "主页（无降水，无节气）— 264×176 点阵像素版", build_home(f12, f16, False, None)),
         ("03-calendar.svg", "副一屏：月历 — 264×176 点阵像素版", build_calendar(f16)),
         ("04-forecast.svg", "副二屏：未来4天预报 — 264×176 点阵像素版", build_forecast(f12, f16)),
         ("05-wifi.svg", "副三屏：无线网络配网 — 264×176 点阵像素版", build_wifi(f12, f16)),
@@ -996,10 +1004,10 @@ def main() -> None:
         f'    <rect x="0" y="{header_h}" width="{cell_w}" height="{cell_h}" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1"/>\n'
         f'    <g font-size="12" fill="#222222">\n'
         f'      <text x="12" y="{header_h + 26}" font-weight="700">全部按 1:1 输出（264×176 / 屏）</text>\n'
-        f'      <text x="12" y="{header_h + 52}">• 主屏已移除无线图标/风力/舒适度</text>\n'
-        f'      <text x="12" y="{header_h + 76}">• 温湿度：实心连贯方体数码字</text>\n'
-        f'      <text x="12" y="{header_h + 100}">• 中文：缝合像素 12 / Unifont 16</text>\n'
-        f'      <text x="12" y="{header_h + 124}">• 二维码：版本 3-M，每格 3×3 像素</text>\n'
+        f'      <text x="12" y="{header_h + 52}">• 已固定方案 B，取消全部四点页码</text>\n'
+        f'      <text x="12" y="{header_h + 76}">• 首页右下支持当日节气高亮徽章</text>\n'
+        f'      <text x="12" y="{header_h + 100}">• 温度 70px / 湿度 50px / 日期 42px</text>\n'
+        f'      <text x="12" y="{header_h + 124}">• 中文优先 Unifont 16 加粗大字号</text>\n'
         f'      <text x="12" y="{header_h + 152}" fill="#555555">可由 pixi run gen-ui 完整复现</text>\n'
         f"    </g>\n"
         "  </g>\n"

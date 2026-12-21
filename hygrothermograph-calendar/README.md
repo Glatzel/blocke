@@ -7,8 +7,8 @@
 | 模块 | 选型 | 说明 |
 | :--- | :--- | :--- |
 | **屏幕** | 大连佳显 `GDEY027T91`（2.7" `264×176` 黑白裸屏，`SSD1680`） | 已有 2 块；横屏使用，有效显示区 `57.29 × 38.19 mm`（外形 `70.42 × 45.80 × 1.00 mm`），参考 [../model/gdey027t91.json](../model/gdey027t91.json) |
-| **主控** | Waveshare `ESP32-C3-Zero` | 实机已选定（见 [../model/esp32_c3_zero.json](../model/esp32_c3_zero.json)），4 MB Flash，板载 `ME6217C33M5G` 3.3 V LDO，USB-C |
-| **传感器** | Sensirion `SHT40` | 可直接复用仓库内 [../driver/crates/driver-sht4x](../driver/crates/driver-sht4x) |
+| **主控** | 正式 PCB：**`ESP32-C3 SuperMini`**（`22.52×18.0 mm`, `2×8P`）；当前固件测试：Waveshare `ESP32-C3-Zero` | 正式板用 `GPIO20/21` 接 `GY-SHT40`、`GPIO0/1` 接双唤醒按键；原型测试板见 [../model/esp32_c3_zero.json](../model/esp32_c3_zero.json) |
+| **传感器** | **`GY-SHT40`** 模块（`13.0 × 12.0 mm`，左侧 4 针：`VIN / GND / SCL / SDA`） | 直接复用仓库内 [../driver/crates/driver-sht4x](../driver/crates/driver-sht4x) |
 
 ## `GDEY027T91` 适老性评估（诚实结论）
 
@@ -65,26 +65,34 @@ cd esp32-c3
 cargo run --bin ssd1680
 ```
 
-## 外壳与供电方案（`enclosure/`）
+## 外壳、PCB 与文档清单（v2.0 平直扁盒 + 单块 PCB）
 
-- **交互：** 顶部两枚大号防误触实体按键（左：`日历`，右：`预报`）——短按切换对应副屏，再按或闲置 `X` 秒（建议 `30–60 s`）自动回主页；**同时长按两键 3 秒** 进入副三屏无线网络配网，避免老人误触。
-- **电源：** 底部后方横放单节 **`18650` 电池盒（`76 × 21 × 19 mm`）**，压低重心防止按顶部按键后仰；按每 15–30 min 唤醒刷新估算，保守续航可达 **6–12 个月**。
-- **充电与安全：** 后盖中下部开 `USB-C` 充电口（`10.0 × 4.0 mm`），复用库存 `TYPE-C-31-M-17` + `TP4056` + `10 kΩ NTC`（`0–45°C`）+ `LM66100DCKR`，建议配带保护板 `18650` 电芯。
-- **热隔离：** `SHT40` 透气格栅开在左侧壁 `Z = 26–38 mm`（避开下方 `18650` 仓与 `TP4056` 发热区）。
-- **结构件（SolidCraft 原生 `.json`，均为 `closed=true`、`shells=1`）：**
-  - [enclosure/main_shell.json](enclosure/main_shell.json) — `68°` 倾角主壳（`90.0 × 46.0 × 63.5 mm`，`4× M3×5×5.0` 热熔螺母柱）
-  - [enclosure/back_plate.json](enclosure/back_plate.json) — 后盖（含 `USB-C` 口与 `4× M3` 过孔）
-  - [enclosure/button_caps.json](enclosure/button_caps.json) — 2 枚防脱落带裙边大号键帽
-  - [enclosure/assembly_preview.json](enclosure/assembly_preview.json) — 含 `18650` 电池盒包络的装配预览
+- **物料清单（分立创 / 额外购买 / 库存复用）：** [docs/bom.md](docs/bom.md)
+- **手工装配指南：** [docs/assembly.zh-CN.md](docs/assembly.zh-CN.md)
+- **UI 流程与状态图：** [docs/ui-flows.md](docs/ui-flows.md)
+- **KiCad 10 原理图与单块双层 PCB（`eda/`）：**
+  - [hygrothermograph-calendar.kicad_sch](eda/hygrothermograph-calendar.kicad_sch) / [hygrothermograph-calendar.kicad_pcb](eda/hygrothermograph-calendar.kicad_pcb)（`86.0 × 56.0 mm`，**仅 1 块板、零飞线**）
+  - 集成 `ESP32-C3 SuperMini` + `GY-SHT40`（`13×12 mm` 左 4 针 `VIN/GND/SCL/SDA`）+ 2 颗 `TC-1102N` 90° 机械开关 + **`DW01A`+`FS8205A` 裸电芯保护** + **`AO3401A` 防反接** + `TP4056` (`500 mA`+NTC) + `LM66100` + `J2` 上接式 24P ZIF
+- **电源：** 底部横放 **常规无焊 `18650` 弹簧电池盒（`76.0 × 20.8 × 19.0 mm`）** + 标准 **`65.0 mm` 平头裸电芯**（保护与防反接已集成于主 PCB）。
+- **屏幕 4 层保护结构（由外到内）：** 相机钢化膜（`66.0×45.0×0.33 mm`，`3M VHB 4905` 固定，已移除 `B-7000`）→ `GDEY027T91` 裸屏（`70.42×45.80×1.00 mm`，视窗居中）→ `1.0 mm` 黑色 EVA 缓冲泡棉 → `1.8 mm` 3D 打印 `ScreenBackplate`。
+- **官方 FPC 弯折合规（参照大连佳显 [news/69.html](https://www.good-display.cn/news/69.html)）：** 玻璃边缘留 **`1.50 mm` 平直安全段** + **`R = 4.25 mm` 平滑 180° 半圆 U 弯**（`>30×` 排线厚度），总长 `23.4 mm ≤ 24.0 mm`。
+- **全 `M2` 紧固与零凸出平背：** `4× M2×16` 深沉头合壳（背面 100% 平整，可自加桌面支架/磁铁）+ `4× M2×6` 主板 + `4× M2×6` 屏幕背板 + `12× M2×4×3.2` 铜热熔螺母（无需 `M3`）。
+- **SolidCraft 1:1 装配与零干涉校验（`enclosure/`）：**
+  - [enclosure/bottom_tub.json](enclosure/bottom_tub.json) — 后壳体（`98.0 × 66.0 × 27.2 mm`，`R5` 圆角 + `1.0 mm` 底倒角 + 子母口 + 左侧 5 条 `GY-SHT40` 透气格栅 + 底边 USB-C）
+  - [enclosure/top_bezel.json](enclosure/top_bezel.json) — 前壳面板（`R1.8` 圆润前倒角 + `0.8 mm` 视窗倒角 + 子母口裙边）
+  - [enclosure/screen_backplate.json](enclosure/screen_backplate.json) — 3D 打印屏幕保护背板（右侧圆弧 FPC 出线缺口）
+  - [enclosure/button_caps.json](enclosure/button_caps.json) — 2 枚独立防脱落顶置大键帽（直压 `TC-1102N`）
+  - [enclosure/assembly.json](enclosure/assembly.json) — 完整 1:1 总装（含真实 KiCad PCB STEP 与 24P FPC U 弯）
+  - 构建校验脚本：[enclosure/verify_assembly.py](enclosure/verify_assembly.py)（`pixi run build-enclosure`）
 
-### “尽量让它合适”的 6 个设计策略
+### UI 设计（已固定方案 B，取消全部四点页码）
 
-1. **横屏 3:2 布局**：中文日期、星期、农历、温湿度和月历 7 列在横屏下最舒展。
-2. **一屏一主题，严格分屏**：主页绝不硬塞月历或多天曲线；统一用 4 枚页码圆点（`● ○ ○ ○`）指示当前页面。
-3. **纯 1-bit 黑白高对比**：禁用浅灰细字；用**反白黑底胶囊**突出星期/今日/降水预警/连接状态，用**实线+实心圆 vs 虚线+空心圆**区分高温/低温。
-4. **极简主页，只保留老人最关心的信息**：移除主页的无线网络图标（无网/掉线时直接自动跳转副三屏配网）、风力描述与舒适度标签；把省下的空间用来放大湿度（`42 px`）并增加留白。
-5. **降水提醒合并进天气栏**：紧凑黑底胶囊（`1时后小雨` / `近期无降水`）紧跟天气图标与温差，视觉动线最集中。
-6. **配网屏面向晚辈，后续外壳建议配斜立支架**：配网屏保留实时温湿度条、真实二维码与 `1-2-3` 步骤（含 `192.168.4.1`）；整机建议搭配**倾角 65° ~ 70° 的桌面支架**与大号实体按键 / `EC11` 旋钮。
+1. **已固定方案 B**：顶部横向显示天气预报与电量，左下超大室内温湿度（温度 `70 px` / 湿度 `50 px`），右下台历式显示日期（`42 px`）/ 星期 / 农历 / **当日节气高亮徽章（若有）**。
+2. **取消全部四点页码指示**：把宝贵的像素空间彻底让给字号与留白。
+3. **纯 1-bit 黑白高对比 & 全屏最大化字号**：充分利用 `264 × 176` 每一个像素，中文优先 `Unifont 16` 加粗显示。
+4. **横屏 3:2 布局**：中文日期、星期、农历、温湿度和月历 7 列在横屏下最舒展。
+5. **降水提醒合并进顶部天气栏**：紧凑黑底反白胶囊（`1时后小雨`）或白底黑框胶囊（`近期无降水`）。
+6. **配网屏面向晚辈**：保留实时温湿度条、真实二维码与 `1-2-3` 步骤（含 `192.168.4.1`）。
 
 ## 界面设计清单（`ui/`）与流程图表（`docs/`）
 
