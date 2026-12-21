@@ -902,7 +902,7 @@
         "FrontShell"
       ],
       "type": "cylinder",
-      "base": [34.5, 1.8, 5.0],
+      "base": [29.5, 1.8, 5.0],
       "axis": [0.0, 1.0, 0.0],
       "radius": "2.15",
       "height": "4.78",
@@ -921,7 +921,7 @@
       ],
       "name_kept_by": [],
       "type": "cylinder",
-      "base": [34.5, 1.75, 5.0],
+      "base": [29.5, 1.75, 5.0],
       "axis": [0.0, 1.0, 0.0],
       "radius": "1.425",
       "height": "4.9",
@@ -939,7 +939,7 @@
         "FrontShell"
       ],
       "type": "cylinder",
-      "base": [34.5, 1.8, 57.0],
+      "base": [29.8, 1.8, 57.0],
       "axis": [0.0, 1.0, 0.0],
       "radius": "2.15",
       "height": "4.78",
@@ -958,7 +958,7 @@
       ],
       "name_kept_by": [],
       "type": "cylinder",
-      "base": [34.5, 1.75, 57.0],
+      "base": [29.8, 1.75, 57.0],
       "axis": [0.0, 1.0, 0.0],
       "radius": "1.425",
       "height": "4.9",
@@ -966,6 +966,80 @@
     },
     {
       "id": 24,
+      "name": "PcbBoss_5",
+      "suppressed": false,
+      "param_names": [
+        "d43",
+        "d44"
+      ],
+      "participants": [
+        "FrontShell"
+      ],
+      "type": "cylinder",
+      "base": [-5.5, 1.8, 57.0],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "2.15",
+      "height": "4.78",
+      "operation": "join"
+    },
+    {
+      "id": 25,
+      "name": "PcbInsHole_5",
+      "suppressed": false,
+      "param_names": [
+        "d45",
+        "d46"
+      ],
+      "participants": [
+        "FrontShell"
+      ],
+      "name_kept_by": [],
+      "type": "cylinder",
+      "base": [-5.5, 1.75, 57.0],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "1.425",
+      "height": "4.9",
+      "operation": "cut"
+    },
+    {
+      "id": 26,
+      "name": "PcbBoss_6",
+      "suppressed": false,
+      "param_names": [
+        "d47",
+        "d48"
+      ],
+      "participants": [
+        "FrontShell"
+      ],
+      "type": "cylinder",
+      "base": [-5.5, 1.8, 5.0],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "2.15",
+      "height": "4.78",
+      "operation": "join"
+    },
+    {
+      "id": 27,
+      "name": "PcbInsHole_6",
+      "suppressed": false,
+      "param_names": [
+        "d49",
+        "d50"
+      ],
+      "participants": [
+        "FrontShell"
+      ],
+      "name_kept_by": [],
+      "type": "cylinder",
+      "base": [-5.5, 1.75, 5.0],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "1.425",
+      "height": "4.9",
+      "operation": "cut"
+    },
+    {
+      "id": 28,
       "name": "T9000GrooveOuter_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -1426,15 +1500,15 @@
       }
     },
     {
-      "id": 25,
+      "id": 29,
       "name": "T9000GrooveOuter",
       "suppressed": false,
       "param_names": [
-        "d43"
+        "d51"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 24,
+      "sketch": 28,
       "profiles": {
         "type": "all"
       },
@@ -1449,7 +1523,7 @@
       ]
     },
     {
-      "id": 26,
+      "id": 30,
       "name": "T9000GrooveIsland_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -1910,14 +1984,14 @@
       }
     },
     {
-      "id": 27,
+      "id": 31,
       "name": "T9000GrooveIsland",
       "suppressed": false,
       "param_names": [
-        "d44"
+        "d52"
       ],
       "type": "extrude",
-      "sketch": 26,
+      "sketch": 30,
       "profiles": {
         "type": "all"
       },
@@ -1932,7 +2006,7 @@
       ]
     },
     {
-      "id": 28,
+      "id": 32,
       "name": "ViewWin_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -2393,15 +2467,15 @@
       }
     },
     {
-      "id": 29,
+      "id": 33,
       "name": "ViewWin",
       "suppressed": false,
       "param_names": [
-        "d45"
+        "d53"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 28,
+      "sketch": 32,
       "profiles": {
         "type": "all"
       },
@@ -2416,7 +2490,7 @@
       ]
     },
     {
-      "id": 30,
+      "id": 34,
       "name": "WinChamfOut_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -2877,7 +2951,7 @@
       }
     },
     {
-      "id": 31,
+      "id": 35,
       "name": "WinChamfIn_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -3338,20 +3412,20 @@
       }
     },
     {
-      "id": 32,
+      "id": 36,
       "name": "ViewWinChamf45",
       "suppressed": false,
       "name_kept_by": [],
       "type": "loft",
       "sections": [
         {
-          "sketch": 30,
+          "sketch": 34,
           "profiles": {
             "type": "all"
           }
         },
         {
-          "sketch": 31,
+          "sketch": 35,
           "profiles": {
             "type": "all"
           }
@@ -3363,13 +3437,13 @@
       ]
     },
     {
-      "id": 33,
+      "id": 37,
       "name": "GlassRibL",
       "suppressed": false,
       "param_names": [
-        "d46",
-        "d47",
-        "d48"
+        "d54",
+        "d55",
+        "d56"
       ],
       "participants": [
         "FrontShell"
@@ -3383,13 +3457,13 @@
       "centred": true
     },
     {
-      "id": 34,
+      "id": 38,
       "name": "GlassRibB",
       "suppressed": false,
       "param_names": [
-        "d49",
-        "d50",
-        "d51"
+        "d57",
+        "d58",
+        "d59"
       ],
       "participants": [
         "FrontShell"
@@ -3403,13 +3477,13 @@
       "centred": true
     },
     {
-      "id": 35,
+      "id": 39,
       "name": "GlassRibT",
       "suppressed": false,
       "param_names": [
-        "d52",
-        "d53",
-        "d54"
+        "d60",
+        "d61",
+        "d62"
       ],
       "participants": [
         "FrontShell"
@@ -3423,13 +3497,13 @@
       "centred": true
     },
     {
-      "id": 36,
+      "id": 40,
       "name": "GlassRibR",
       "suppressed": false,
       "param_names": [
-        "d55",
-        "d56",
-        "d57"
+        "d63",
+        "d64",
+        "d65"
       ],
       "participants": [
         "FrontShell"
@@ -3443,53 +3517,93 @@
       "centred": true
     },
     {
-      "id": 37,
-      "name": "EpdRibB",
+      "id": 41,
+      "name": "EpdRibBL",
       "suppressed": false,
       "param_names": [
-        "d58",
-        "d59",
-        "d60"
+        "d66",
+        "d67",
+        "d68"
       ],
       "participants": [
         "FrontShell"
       ],
       "type": "box",
-      "corner": [0.0, 2.775, 7.1],
-      "length": "48",
+      "corner": [-16.5, 2.775, 7.1],
+      "length": "15",
       "width": "1.75",
       "height": "1",
       "operation": "join",
       "centred": true
     },
     {
-      "id": 38,
-      "name": "EpdRibT",
+      "id": 42,
+      "name": "EpdRibBR",
       "suppressed": false,
       "param_names": [
-        "d61",
-        "d62",
-        "d63"
+        "d69",
+        "d70",
+        "d71"
       ],
       "participants": [
         "FrontShell"
       ],
       "type": "box",
-      "corner": [0.0, 2.775, 54.9],
-      "length": "48",
+      "corner": [11.25, 2.775, 7.1],
+      "length": "25.5",
       "width": "1.75",
       "height": "1",
       "operation": "join",
       "centred": true
     },
     {
-      "id": 39,
+      "id": 43,
+      "name": "EpdRibTL",
+      "suppressed": false,
+      "param_names": [
+        "d72",
+        "d73",
+        "d74"
+      ],
+      "participants": [
+        "FrontShell"
+      ],
+      "type": "box",
+      "corner": [-16.5, 2.775, 54.9],
+      "length": "15",
+      "width": "1.75",
+      "height": "1",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 44,
+      "name": "EpdRibTR",
+      "suppressed": false,
+      "param_names": [
+        "d75",
+        "d76",
+        "d77"
+      ],
+      "participants": [
+        "FrontShell"
+      ],
+      "type": "box",
+      "corner": [11.25, 2.775, 54.9],
+      "length": "25.5",
+      "width": "1.75",
+      "height": "1",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 45,
       "name": "EpdRibL",
       "suppressed": false,
       "param_names": [
-        "d64",
-        "d65",
-        "d66"
+        "d78",
+        "d79",
+        "d80"
       ],
       "participants": [
         "FrontShell"
@@ -3503,13 +3617,13 @@
       "centred": true
     },
     {
-      "id": 40,
+      "id": 46,
       "name": "EpdRibRB",
       "suppressed": false,
       "param_names": [
-        "d67",
-        "d68",
-        "d69"
+        "d81",
+        "d82",
+        "d83"
       ],
       "participants": [
         "FrontShell"
@@ -3523,13 +3637,13 @@
       "centred": true
     },
     {
-      "id": 41,
+      "id": 47,
       "name": "EpdRibRT",
       "suppressed": false,
       "param_names": [
-        "d70",
-        "d71",
-        "d72"
+        "d84",
+        "d85",
+        "d86"
       ],
       "participants": [
         "FrontShell"
@@ -3543,7 +3657,7 @@
       "centred": true
     },
     {
-      "id": 42,
+      "id": 48,
       "name": "BtnCollar_1_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -3564,182 +3678,182 @@
           },
           {
             "id": "l1.start",
-            "pos": [13.9, 5.2],
+            "pos": [8.9, 5.2],
             "fixed": false
           },
           {
             "id": "l1.end",
-            "pos": [14.4072, 5.25],
+            "pos": [9.4072, 5.25],
             "fixed": false
           },
           {
             "id": "l2.end",
-            "pos": [14.895, 5.3979],
+            "pos": [9.895, 5.3979],
             "fixed": false
           },
           {
             "id": "l3.end",
-            "pos": [15.3445, 5.6382],
+            "pos": [10.3445, 5.6382],
             "fixed": false
           },
           {
             "id": "l4.end",
-            "pos": [15.7385, 5.9615],
+            "pos": [10.7385, 5.9615],
             "fixed": false
           },
           {
             "id": "l5.end",
-            "pos": [16.0618, 6.3555],
+            "pos": [11.0618, 6.3555],
             "fixed": false
           },
           {
             "id": "l6.end",
-            "pos": [16.3021, 6.805],
+            "pos": [11.3021, 6.805],
             "fixed": false
           },
           {
             "id": "l7.end",
-            "pos": [16.45, 7.2928],
+            "pos": [11.45, 7.2928],
             "fixed": false
           },
           {
             "id": "l8.end",
-            "pos": [16.5, 7.8],
+            "pos": [11.5, 7.8],
             "fixed": false
           },
           {
             "id": "l9.end",
-            "pos": [16.5, 12.4],
+            "pos": [11.5, 12.4],
             "fixed": false
           },
           {
             "id": "l10.end",
-            "pos": [16.45, 12.9072],
+            "pos": [11.45, 12.9072],
             "fixed": false
           },
           {
             "id": "l11.end",
-            "pos": [16.3021, 13.395],
+            "pos": [11.3021, 13.395],
             "fixed": false
           },
           {
             "id": "l12.end",
-            "pos": [16.0618, 13.8445],
+            "pos": [11.0618, 13.8445],
             "fixed": false
           },
           {
             "id": "l13.end",
-            "pos": [15.7385, 14.2385],
+            "pos": [10.7385, 14.2385],
             "fixed": false
           },
           {
             "id": "l14.end",
-            "pos": [15.3445, 14.5618],
+            "pos": [10.3445, 14.5618],
             "fixed": false
           },
           {
             "id": "l15.end",
-            "pos": [14.895, 14.8021],
+            "pos": [9.895, 14.8021],
             "fixed": false
           },
           {
             "id": "l16.end",
-            "pos": [14.4072, 14.95],
+            "pos": [9.4072, 14.95],
             "fixed": false
           },
           {
             "id": "l17.end",
-            "pos": [13.9, 15.0],
+            "pos": [8.9, 15.0],
             "fixed": false
           },
           {
             "id": "l18.end",
-            "pos": [5.1, 15.0],
+            "pos": [0.1, 15.0],
             "fixed": false
           },
           {
             "id": "l19.end",
-            "pos": [4.5928, 14.95],
+            "pos": [-0.4072, 14.95],
             "fixed": false
           },
           {
             "id": "l20.end",
-            "pos": [4.105, 14.8021],
+            "pos": [-0.895, 14.8021],
             "fixed": false
           },
           {
             "id": "l21.end",
-            "pos": [3.6555, 14.5618],
+            "pos": [-1.3445, 14.5618],
             "fixed": false
           },
           {
             "id": "l22.end",
-            "pos": [3.2615, 14.2385],
+            "pos": [-1.7385, 14.2385],
             "fixed": false
           },
           {
             "id": "l23.end",
-            "pos": [2.9382, 13.8445],
+            "pos": [-2.0618, 13.8445],
             "fixed": false
           },
           {
             "id": "l24.end",
-            "pos": [2.6979, 13.395],
+            "pos": [-2.3021, 13.395],
             "fixed": false
           },
           {
             "id": "l25.end",
-            "pos": [2.55, 12.9072],
+            "pos": [-2.45, 12.9072],
             "fixed": false
           },
           {
             "id": "l26.end",
-            "pos": [2.5, 12.4],
+            "pos": [-2.5, 12.4],
             "fixed": false
           },
           {
             "id": "l27.end",
-            "pos": [2.5, 7.8],
+            "pos": [-2.5, 7.8],
             "fixed": false
           },
           {
             "id": "l28.end",
-            "pos": [2.55, 7.2928],
+            "pos": [-2.45, 7.2928],
             "fixed": false
           },
           {
             "id": "l29.end",
-            "pos": [2.6979, 6.805],
+            "pos": [-2.3021, 6.805],
             "fixed": false
           },
           {
             "id": "l30.end",
-            "pos": [2.9382, 6.3555],
+            "pos": [-2.0618, 6.3555],
             "fixed": false
           },
           {
             "id": "l31.end",
-            "pos": [3.2615, 5.9615],
+            "pos": [-1.7385, 5.9615],
             "fixed": false
           },
           {
             "id": "l32.end",
-            "pos": [3.6555, 5.6382],
+            "pos": [-1.3445, 5.6382],
             "fixed": false
           },
           {
             "id": "l33.end",
-            "pos": [4.105, 5.3979],
+            "pos": [-0.895, 5.3979],
             "fixed": false
           },
           {
             "id": "l34.end",
-            "pos": [4.5928, 5.25],
+            "pos": [-0.4072, 5.25],
             "fixed": false
           },
           {
             "id": "l35.end",
-            "pos": [5.1, 5.2],
+            "pos": [0.1, 5.2],
             "fixed": false
           }
         ],
@@ -4004,14 +4118,14 @@
       }
     },
     {
-      "id": 43,
+      "id": 49,
       "name": "BtnCollar_1",
       "suppressed": false,
       "param_names": [
-        "d73"
+        "d87"
       ],
       "type": "extrude",
-      "sketch": 42,
+      "sketch": 48,
       "profiles": {
         "type": "all"
       },
@@ -4026,19 +4140,19 @@
       ]
     },
     {
-      "id": 44,
+      "id": 50,
       "name": "BtnCollarGusset_1",
       "suppressed": false,
       "param_names": [
-        "d74",
-        "d75",
-        "d76"
+        "d88",
+        "d89",
+        "d90"
       ],
       "participants": [
         "FrontShell"
       ],
       "type": "box",
-      "corner": [9.5, 3.65, 58.6],
+      "corner": [4.5, 3.65, 58.6],
       "length": "14",
       "width": "3.5000000000000004",
       "height": "2.4",
@@ -4046,7 +4160,7 @@
       "centred": true
     },
     {
-      "id": 45,
+      "id": 51,
       "name": "BtnCut_1_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -4067,182 +4181,182 @@
           },
           {
             "id": "l1.start",
-            "pos": [12.6, 6.8],
+            "pos": [7.6, 6.8],
             "fixed": false
           },
           {
             "id": "l1.end",
-            "pos": [13.0292, 6.8423],
+            "pos": [8.0292, 6.8423],
             "fixed": false
           },
           {
             "id": "l2.end",
-            "pos": [13.4419, 6.9675],
+            "pos": [8.4419, 6.9675],
             "fixed": false
           },
           {
             "id": "l3.end",
-            "pos": [13.8223, 7.1708],
+            "pos": [8.8223, 7.1708],
             "fixed": false
           },
           {
             "id": "l4.end",
-            "pos": [14.1556, 7.4444],
+            "pos": [9.1556, 7.4444],
             "fixed": false
           },
           {
             "id": "l5.end",
-            "pos": [14.4292, 7.7777],
+            "pos": [9.4292, 7.7777],
             "fixed": false
           },
           {
             "id": "l6.end",
-            "pos": [14.6325, 8.1581],
+            "pos": [9.6325, 8.1581],
             "fixed": false
           },
           {
             "id": "l7.end",
-            "pos": [14.7577, 8.5708],
+            "pos": [9.7577, 8.5708],
             "fixed": false
           },
           {
             "id": "l8.end",
-            "pos": [14.8, 9.0],
+            "pos": [9.8, 9.0],
             "fixed": false
           },
           {
             "id": "l9.end",
-            "pos": [14.8, 11.2],
+            "pos": [9.8, 11.2],
             "fixed": false
           },
           {
             "id": "l10.end",
-            "pos": [14.7577, 11.6292],
+            "pos": [9.7577, 11.6292],
             "fixed": false
           },
           {
             "id": "l11.end",
-            "pos": [14.6325, 12.0419],
+            "pos": [9.6325, 12.0419],
             "fixed": false
           },
           {
             "id": "l12.end",
-            "pos": [14.4292, 12.4223],
+            "pos": [9.4292, 12.4223],
             "fixed": false
           },
           {
             "id": "l13.end",
-            "pos": [14.1556, 12.7556],
+            "pos": [9.1556, 12.7556],
             "fixed": false
           },
           {
             "id": "l14.end",
-            "pos": [13.8223, 13.0292],
+            "pos": [8.8223, 13.0292],
             "fixed": false
           },
           {
             "id": "l15.end",
-            "pos": [13.4419, 13.2325],
+            "pos": [8.4419, 13.2325],
             "fixed": false
           },
           {
             "id": "l16.end",
-            "pos": [13.0292, 13.3577],
+            "pos": [8.0292, 13.3577],
             "fixed": false
           },
           {
             "id": "l17.end",
-            "pos": [12.6, 13.4],
+            "pos": [7.6, 13.4],
             "fixed": false
           },
           {
             "id": "l18.end",
-            "pos": [6.4, 13.4],
+            "pos": [1.4, 13.4],
             "fixed": false
           },
           {
             "id": "l19.end",
-            "pos": [5.9708, 13.3577],
+            "pos": [0.9708, 13.3577],
             "fixed": false
           },
           {
             "id": "l20.end",
-            "pos": [5.5581, 13.2325],
+            "pos": [0.5581, 13.2325],
             "fixed": false
           },
           {
             "id": "l21.end",
-            "pos": [5.1777, 13.0292],
+            "pos": [0.1777, 13.0292],
             "fixed": false
           },
           {
             "id": "l22.end",
-            "pos": [4.8444, 12.7556],
+            "pos": [-0.1556, 12.7556],
             "fixed": false
           },
           {
             "id": "l23.end",
-            "pos": [4.5708, 12.4223],
+            "pos": [-0.4292, 12.4223],
             "fixed": false
           },
           {
             "id": "l24.end",
-            "pos": [4.3675, 12.0419],
+            "pos": [-0.6325, 12.0419],
             "fixed": false
           },
           {
             "id": "l25.end",
-            "pos": [4.2423, 11.6292],
+            "pos": [-0.7577, 11.6292],
             "fixed": false
           },
           {
             "id": "l26.end",
-            "pos": [4.2, 11.2],
+            "pos": [-0.8, 11.2],
             "fixed": false
           },
           {
             "id": "l27.end",
-            "pos": [4.2, 9.0],
+            "pos": [-0.8, 9.0],
             "fixed": false
           },
           {
             "id": "l28.end",
-            "pos": [4.2423, 8.5708],
+            "pos": [-0.7577, 8.5708],
             "fixed": false
           },
           {
             "id": "l29.end",
-            "pos": [4.3675, 8.1581],
+            "pos": [-0.6325, 8.1581],
             "fixed": false
           },
           {
             "id": "l30.end",
-            "pos": [4.5708, 7.7777],
+            "pos": [-0.4292, 7.7777],
             "fixed": false
           },
           {
             "id": "l31.end",
-            "pos": [4.8444, 7.4444],
+            "pos": [-0.1556, 7.4444],
             "fixed": false
           },
           {
             "id": "l32.end",
-            "pos": [5.1777, 7.1708],
+            "pos": [0.1777, 7.1708],
             "fixed": false
           },
           {
             "id": "l33.end",
-            "pos": [5.5581, 6.9675],
+            "pos": [0.5581, 6.9675],
             "fixed": false
           },
           {
             "id": "l34.end",
-            "pos": [5.9708, 6.8423],
+            "pos": [0.9708, 6.8423],
             "fixed": false
           },
           {
             "id": "l35.end",
-            "pos": [6.4, 6.8],
+            "pos": [1.4, 6.8],
             "fixed": false
           }
         ],
@@ -4507,15 +4621,15 @@
       }
     },
     {
-      "id": 46,
+      "id": 52,
       "name": "BtnCut_1",
       "suppressed": false,
       "param_names": [
-        "d77"
+        "d91"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 45,
+      "sketch": 51,
       "profiles": {
         "type": "all"
       },
@@ -4530,7 +4644,7 @@
       ]
     },
     {
-      "id": 47,
+      "id": 53,
       "name": "BtnCollar_2_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -4551,182 +4665,182 @@
           },
           {
             "id": "l1.start",
-            "pos": [29.4, 5.2],
+            "pos": [23.9, 5.2],
             "fixed": false
           },
           {
             "id": "l1.end",
-            "pos": [29.9072, 5.25],
+            "pos": [24.4072, 5.25],
             "fixed": false
           },
           {
             "id": "l2.end",
-            "pos": [30.395, 5.3979],
+            "pos": [24.895, 5.3979],
             "fixed": false
           },
           {
             "id": "l3.end",
-            "pos": [30.8445, 5.6382],
+            "pos": [25.3445, 5.6382],
             "fixed": false
           },
           {
             "id": "l4.end",
-            "pos": [31.2385, 5.9615],
+            "pos": [25.7385, 5.9615],
             "fixed": false
           },
           {
             "id": "l5.end",
-            "pos": [31.5618, 6.3555],
+            "pos": [26.0618, 6.3555],
             "fixed": false
           },
           {
             "id": "l6.end",
-            "pos": [31.8021, 6.805],
+            "pos": [26.3021, 6.805],
             "fixed": false
           },
           {
             "id": "l7.end",
-            "pos": [31.95, 7.2928],
+            "pos": [26.45, 7.2928],
             "fixed": false
           },
           {
             "id": "l8.end",
-            "pos": [32.0, 7.8],
+            "pos": [26.5, 7.8],
             "fixed": false
           },
           {
             "id": "l9.end",
-            "pos": [32.0, 12.4],
+            "pos": [26.5, 12.4],
             "fixed": false
           },
           {
             "id": "l10.end",
-            "pos": [31.95, 12.9072],
+            "pos": [26.45, 12.9072],
             "fixed": false
           },
           {
             "id": "l11.end",
-            "pos": [31.8021, 13.395],
+            "pos": [26.3021, 13.395],
             "fixed": false
           },
           {
             "id": "l12.end",
-            "pos": [31.5618, 13.8445],
+            "pos": [26.0618, 13.8445],
             "fixed": false
           },
           {
             "id": "l13.end",
-            "pos": [31.2385, 14.2385],
+            "pos": [25.7385, 14.2385],
             "fixed": false
           },
           {
             "id": "l14.end",
-            "pos": [30.8445, 14.5618],
+            "pos": [25.3445, 14.5618],
             "fixed": false
           },
           {
             "id": "l15.end",
-            "pos": [30.395, 14.8021],
+            "pos": [24.895, 14.8021],
             "fixed": false
           },
           {
             "id": "l16.end",
-            "pos": [29.9072, 14.95],
+            "pos": [24.4072, 14.95],
             "fixed": false
           },
           {
             "id": "l17.end",
-            "pos": [29.4, 15.0],
+            "pos": [23.9, 15.0],
             "fixed": false
           },
           {
             "id": "l18.end",
-            "pos": [20.6, 15.0],
+            "pos": [15.1, 15.0],
             "fixed": false
           },
           {
             "id": "l19.end",
-            "pos": [20.0928, 14.95],
+            "pos": [14.5928, 14.95],
             "fixed": false
           },
           {
             "id": "l20.end",
-            "pos": [19.605, 14.8021],
+            "pos": [14.105, 14.8021],
             "fixed": false
           },
           {
             "id": "l21.end",
-            "pos": [19.1555, 14.5618],
+            "pos": [13.6555, 14.5618],
             "fixed": false
           },
           {
             "id": "l22.end",
-            "pos": [18.7615, 14.2385],
+            "pos": [13.2615, 14.2385],
             "fixed": false
           },
           {
             "id": "l23.end",
-            "pos": [18.4382, 13.8445],
+            "pos": [12.9382, 13.8445],
             "fixed": false
           },
           {
             "id": "l24.end",
-            "pos": [18.1979, 13.395],
+            "pos": [12.6979, 13.395],
             "fixed": false
           },
           {
             "id": "l25.end",
-            "pos": [18.05, 12.9072],
+            "pos": [12.55, 12.9072],
             "fixed": false
           },
           {
             "id": "l26.end",
-            "pos": [18.0, 12.4],
+            "pos": [12.5, 12.4],
             "fixed": false
           },
           {
             "id": "l27.end",
-            "pos": [18.0, 7.8],
+            "pos": [12.5, 7.8],
             "fixed": false
           },
           {
             "id": "l28.end",
-            "pos": [18.05, 7.2928],
+            "pos": [12.55, 7.2928],
             "fixed": false
           },
           {
             "id": "l29.end",
-            "pos": [18.1979, 6.805],
+            "pos": [12.6979, 6.805],
             "fixed": false
           },
           {
             "id": "l30.end",
-            "pos": [18.4382, 6.3555],
+            "pos": [12.9382, 6.3555],
             "fixed": false
           },
           {
             "id": "l31.end",
-            "pos": [18.7615, 5.9615],
+            "pos": [13.2615, 5.9615],
             "fixed": false
           },
           {
             "id": "l32.end",
-            "pos": [19.1555, 5.6382],
+            "pos": [13.6555, 5.6382],
             "fixed": false
           },
           {
             "id": "l33.end",
-            "pos": [19.605, 5.3979],
+            "pos": [14.105, 5.3979],
             "fixed": false
           },
           {
             "id": "l34.end",
-            "pos": [20.0928, 5.25],
+            "pos": [14.5928, 5.25],
             "fixed": false
           },
           {
             "id": "l35.end",
-            "pos": [20.6, 5.2],
+            "pos": [15.1, 5.2],
             "fixed": false
           }
         ],
@@ -4991,14 +5105,14 @@
       }
     },
     {
-      "id": 48,
+      "id": 54,
       "name": "BtnCollar_2",
       "suppressed": false,
       "param_names": [
-        "d78"
+        "d92"
       ],
       "type": "extrude",
-      "sketch": 47,
+      "sketch": 53,
       "profiles": {
         "type": "all"
       },
@@ -5013,19 +5127,19 @@
       ]
     },
     {
-      "id": 49,
+      "id": 55,
       "name": "BtnCollarGusset_2",
       "suppressed": false,
       "param_names": [
-        "d79",
-        "d80",
-        "d81"
+        "d93",
+        "d94",
+        "d95"
       ],
       "participants": [
         "FrontShell"
       ],
       "type": "box",
-      "corner": [25.0, 3.65, 58.6],
+      "corner": [19.5, 3.65, 58.6],
       "length": "14",
       "width": "3.5000000000000004",
       "height": "2.4",
@@ -5033,7 +5147,7 @@
       "centred": true
     },
     {
-      "id": 50,
+      "id": 56,
       "name": "BtnCut_2_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -5054,182 +5168,182 @@
           },
           {
             "id": "l1.start",
-            "pos": [28.1, 6.8],
+            "pos": [22.6, 6.8],
             "fixed": false
           },
           {
             "id": "l1.end",
-            "pos": [28.5292, 6.8423],
+            "pos": [23.0292, 6.8423],
             "fixed": false
           },
           {
             "id": "l2.end",
-            "pos": [28.9419, 6.9675],
+            "pos": [23.4419, 6.9675],
             "fixed": false
           },
           {
             "id": "l3.end",
-            "pos": [29.3223, 7.1708],
+            "pos": [23.8223, 7.1708],
             "fixed": false
           },
           {
             "id": "l4.end",
-            "pos": [29.6556, 7.4444],
+            "pos": [24.1556, 7.4444],
             "fixed": false
           },
           {
             "id": "l5.end",
-            "pos": [29.9292, 7.7777],
+            "pos": [24.4292, 7.7777],
             "fixed": false
           },
           {
             "id": "l6.end",
-            "pos": [30.1325, 8.1581],
+            "pos": [24.6325, 8.1581],
             "fixed": false
           },
           {
             "id": "l7.end",
-            "pos": [30.2577, 8.5708],
+            "pos": [24.7577, 8.5708],
             "fixed": false
           },
           {
             "id": "l8.end",
-            "pos": [30.3, 9.0],
+            "pos": [24.8, 9.0],
             "fixed": false
           },
           {
             "id": "l9.end",
-            "pos": [30.3, 11.2],
+            "pos": [24.8, 11.2],
             "fixed": false
           },
           {
             "id": "l10.end",
-            "pos": [30.2577, 11.6292],
+            "pos": [24.7577, 11.6292],
             "fixed": false
           },
           {
             "id": "l11.end",
-            "pos": [30.1325, 12.0419],
+            "pos": [24.6325, 12.0419],
             "fixed": false
           },
           {
             "id": "l12.end",
-            "pos": [29.9292, 12.4223],
+            "pos": [24.4292, 12.4223],
             "fixed": false
           },
           {
             "id": "l13.end",
-            "pos": [29.6556, 12.7556],
+            "pos": [24.1556, 12.7556],
             "fixed": false
           },
           {
             "id": "l14.end",
-            "pos": [29.3223, 13.0292],
+            "pos": [23.8223, 13.0292],
             "fixed": false
           },
           {
             "id": "l15.end",
-            "pos": [28.9419, 13.2325],
+            "pos": [23.4419, 13.2325],
             "fixed": false
           },
           {
             "id": "l16.end",
-            "pos": [28.5292, 13.3577],
+            "pos": [23.0292, 13.3577],
             "fixed": false
           },
           {
             "id": "l17.end",
-            "pos": [28.1, 13.4],
+            "pos": [22.6, 13.4],
             "fixed": false
           },
           {
             "id": "l18.end",
-            "pos": [21.9, 13.4],
+            "pos": [16.4, 13.4],
             "fixed": false
           },
           {
             "id": "l19.end",
-            "pos": [21.4708, 13.3577],
+            "pos": [15.9708, 13.3577],
             "fixed": false
           },
           {
             "id": "l20.end",
-            "pos": [21.0581, 13.2325],
+            "pos": [15.5581, 13.2325],
             "fixed": false
           },
           {
             "id": "l21.end",
-            "pos": [20.6777, 13.0292],
+            "pos": [15.1777, 13.0292],
             "fixed": false
           },
           {
             "id": "l22.end",
-            "pos": [20.3444, 12.7556],
+            "pos": [14.8444, 12.7556],
             "fixed": false
           },
           {
             "id": "l23.end",
-            "pos": [20.0708, 12.4223],
+            "pos": [14.5708, 12.4223],
             "fixed": false
           },
           {
             "id": "l24.end",
-            "pos": [19.8675, 12.0419],
+            "pos": [14.3675, 12.0419],
             "fixed": false
           },
           {
             "id": "l25.end",
-            "pos": [19.7423, 11.6292],
+            "pos": [14.2423, 11.6292],
             "fixed": false
           },
           {
             "id": "l26.end",
-            "pos": [19.7, 11.2],
+            "pos": [14.2, 11.2],
             "fixed": false
           },
           {
             "id": "l27.end",
-            "pos": [19.7, 9.0],
+            "pos": [14.2, 9.0],
             "fixed": false
           },
           {
             "id": "l28.end",
-            "pos": [19.7423, 8.5708],
+            "pos": [14.2423, 8.5708],
             "fixed": false
           },
           {
             "id": "l29.end",
-            "pos": [19.8675, 8.1581],
+            "pos": [14.3675, 8.1581],
             "fixed": false
           },
           {
             "id": "l30.end",
-            "pos": [20.0708, 7.7777],
+            "pos": [14.5708, 7.7777],
             "fixed": false
           },
           {
             "id": "l31.end",
-            "pos": [20.3444, 7.4444],
+            "pos": [14.8444, 7.4444],
             "fixed": false
           },
           {
             "id": "l32.end",
-            "pos": [20.6777, 7.1708],
+            "pos": [15.1777, 7.1708],
             "fixed": false
           },
           {
             "id": "l33.end",
-            "pos": [21.0581, 6.9675],
+            "pos": [15.5581, 6.9675],
             "fixed": false
           },
           {
             "id": "l34.end",
-            "pos": [21.4708, 6.8423],
+            "pos": [15.9708, 6.8423],
             "fixed": false
           },
           {
             "id": "l35.end",
-            "pos": [21.9, 6.8],
+            "pos": [16.4, 6.8],
             "fixed": false
           }
         ],
@@ -5494,15 +5608,15 @@
       }
     },
     {
-      "id": 51,
+      "id": 57,
       "name": "BtnCut_2",
       "suppressed": false,
       "param_names": [
-        "d82"
+        "d96"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 50,
+      "sketch": 56,
       "profiles": {
         "type": "all"
       },
@@ -5517,59 +5631,59 @@
       ]
     },
     {
-      "id": 52,
+      "id": 58,
       "name": "BtnStopPillar_1",
       "suppressed": false,
       "param_names": [
-        "d83",
-        "d84",
-        "d85"
+        "d97",
+        "d98",
+        "d99"
       ],
       "participants": [
         "FrontShell"
       ],
       "type": "box",
-      "corner": [4.3, 7.7, 55.075],
-      "length": "2.2",
+      "corner": [-0.8, 7.7, 55.075],
+      "length": "2",
       "width": "11.6",
       "height": "1.35",
       "operation": "join",
       "centred": true
     },
     {
-      "id": 53,
+      "id": 59,
       "name": "BtnStopPillar_2",
       "suppressed": false,
       "param_names": [
-        "d86",
-        "d87",
-        "d88"
+        "d100",
+        "d101",
+        "d102"
       ],
       "participants": [
         "FrontShell"
       ],
       "type": "box",
-      "corner": [17.25, 7.7, 55.075],
-      "length": "3.5",
+      "corner": [12.0, 7.7, 55.075],
+      "length": "3",
       "width": "11.6",
       "height": "1.35",
       "operation": "join",
       "centred": true
     },
     {
-      "id": 54,
+      "id": 60,
       "name": "BtnStopPillar_3",
       "suppressed": false,
       "param_names": [
-        "d89",
-        "d90",
-        "d91"
+        "d103",
+        "d104",
+        "d105"
       ],
       "participants": [
         "FrontShell"
       ],
       "type": "box",
-      "corner": [30.3, 7.7, 55.075],
+      "corner": [24.8, 7.7, 55.075],
       "length": "2.2",
       "width": "11.6",
       "height": "1.35",
@@ -5577,7 +5691,7 @@
       "centred": true
     },
     {
-      "id": 55,
+      "id": 61,
       "name": "UsbCInnerCut_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -6038,15 +6152,15 @@
       }
     },
     {
-      "id": 56,
+      "id": 62,
       "name": "UsbCInnerCut",
       "suppressed": false,
       "param_names": [
-        "d92"
+        "d106"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 55,
+      "sketch": 61,
       "profiles": {
         "type": "all"
       },
@@ -6061,7 +6175,7 @@
       ]
     },
     {
-      "id": 57,
+      "id": 63,
       "name": "UsbCRecessCut_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -6522,15 +6636,15 @@
       }
     },
     {
-      "id": 58,
+      "id": 64,
       "name": "UsbCRecessCut",
       "suppressed": false,
       "param_names": [
-        "d93"
+        "d107"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 57,
+      "sketch": 63,
       "profiles": {
         "type": "all"
       },
@@ -6545,7 +6659,7 @@
       ]
     },
     {
-      "id": 59,
+      "id": 65,
       "name": "Vents_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -8302,15 +8416,15 @@
       }
     },
     {
-      "id": 60,
+      "id": 66,
       "name": "VentsCut",
       "suppressed": false,
       "param_names": [
-        "d94"
+        "d108"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 59,
+      "sketch": 65,
       "profiles": {
         "type": "all"
       },
@@ -8325,7 +8439,7 @@
       ]
     }
   ],
-  "next_id": 61,
+  "next_id": 67,
   "next_component_color_index": 0,
   "appearances": {
     "bodies": {

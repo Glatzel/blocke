@@ -67,7 +67,8 @@ Y_EPD_BACK = 3.67           # 0.50 mm TFT glass substrate (total panel = 1.04 mm
 Y_EVA_0 = 3.69              # 0.02 mm gap from GlassSubstrate back
 Y_EVA_1 = 6.58              # 2.89 mm (2x 1.5 mm stocked EVA sheets)
 Y_BCU = 6.60                # Mirror-flat B.Cu facing front
-Y_FCU = 8.20                # F.Cu facing open back (PCB thickness = 1.60 mm)
+Y_FCU = 8.20                # Nominal F.Cu (real KiCad STEP FR4 = 1.51 mm -> Y_FCU_STEP = 8.11 mm)
+Y_FCU_STEP = Y_BCU + 1.52   # 8.12 mm (0.01 mm clear of real STEP F.Cu plane)
 Y_FCU_COMP_MAX = 12.20      # 4.00 mm SMD component zone
 Y_BAT_0 = 14.30             # 2.10 mm open air gap to F.Cu SMD envelope
 Y_BAT_1 = 26.30             # 12.0 mm 124065 LiPo cell
@@ -110,23 +111,24 @@ P = {
     "glass_h": 45.0,
     "glass_cx": -3.60,            # glass X in [-37.10, +29.90], Z in [8.50, 53.50]
     "glass_cz": WIN_CZ,
-    # Placeholder PCB (81.2 x 56.2 x 1.60 mm, corner reliefs + FPC notch + top-right button recess)
-    "pcb_w": 81.2,
+    # v7.3 PCB (73.6 x 56.2 x 1.51 mm FR4, STRAIGHT +X_enc edge, ZERO FPC notch, ZERO left cantilever!)
+    "pcb_w": 73.6,
     "pcb_h": 56.2,
     "pcb_t": 1.60,
     "pcb_cz": 31.00,              # Z in [2.90, 59.10]
-    "pcb_notch_x0": 30.00,
-    "pcb_notch_z0": 21.50,
-    "pcb_notch_z1": 47.20,
-    # 4x M2x6 DIN912 PCB mounting holes (strictly outside Step 1 glass pocket rib & RearCornerBoss!)
-    "pcb_xz": [(-32.00, 5.00), (-32.00, 57.00), (34.50, 5.00), (34.50, 57.00)],
+    # 6x M2x6 DIN912 PCB mounting holes (symmetric 3 top + 3 bottom!)
+    "pcb_xz": [
+        (-32.00, 5.00), (-32.00, 57.00),
+        (29.50, 5.00), (29.80, 57.00),
+        (-5.50, 57.00), (-5.50, 5.00),
+    ],
     "pcb_boss_r": 2.15,
     # 4x FULL-LENGTH rear-cover corner pillars (M2x8 DIN912 cup-head)
     "rc_rim": 1.40,
     "rc_xz": [(-40.50, 4.60), (-40.50, 57.40), (40.50, 4.60), (40.50, 57.40)],
     "rc_boss_r": 2.90,
-    # 3B ultra-strong top-edge buttons (TC-1102N on F.Cu, in-plane -Z force)
-    "btn_xs": (9.50, 25.00),
+    # 3B ultra-strong top-edge buttons (TC-1102N H=3.15 on F.Cu, 15.0 mm pitch)
+    "btn_xs": (4.50, 19.50),
     "btn_y": 10.10,
     # Left-wall USB-C J1 & horizontal GY-SHT40 intake vents aligned to vertical module
     "usbc_z": 47.00,
@@ -363,14 +365,16 @@ def build_front_shell_cmds() -> list[dict]:
     }))
 
     # Step 2: Screen locating ribs (71.42 x 46.80 mm, +0.50 mm/side around 70.42 x 45.80 TFT glass)
-    #         Y in [1.90, 3.65], segmented to clear PCB standoffs and fully open across FPC/COG right side!
+    #         Y in [1.90, 3.65], split top & bottom around H5/H6 (-5.50, 57.0/5.0) and open on FPC/COG right side!
     pcx, pcz = P["panel_cx"], P["panel_cz"]
     px0, px1 = pcx - 35.71, pcx + 35.71   # [-37.36, +34.06]
     pz0, pz1 = pcz - 23.40, pcz + 23.40   # [7.60, 54.40]
     t2 = 1.00
     for rname, lx, hz, cx_r, cz_r in (
-        ("EpdRibB", 48.00, t2, 0.0, pz0 - t2 / 2.0),
-        ("EpdRibT", 48.00, t2, 0.0, pz1 + t2 / 2.0),
+        ("EpdRibBL", 15.00, t2, -16.50, pz0 - t2 / 2.0),
+        ("EpdRibBR", 25.50, t2, 11.25, pz0 - t2 / 2.0),
+        ("EpdRibTL", 15.00, t2, -16.50, pz1 + t2 / 2.0),
+        ("EpdRibTR", 25.50, t2, 11.25, pz1 + t2 / 2.0),
         ("EpdRibL", t2, 30.00, px0 - t2 / 2.0, pcz),
         ("EpdRibRB", t2, 6.00, px1 + t2 / 2.0, 14.00),
         ("EpdRibRT", t2, 3.50, px1 + t2 / 2.0, 50.25),
@@ -403,7 +407,7 @@ def build_front_shell_cmds() -> list[dict]:
 
     #    - 3 FRONT-WALL-GROWN symmetric hard over-travel stop pillars (Y=1.90..13.50, Z in [54.40, 55.75])
     #      0 deg overhang on bed, zero obstruction for straight -Y PCB drop-in, top face 0.45 mm below flange 56.20!
-    for i, (x0, x1) in enumerate(((3.20, 5.40), (15.50, 19.00), (29.20, 31.40)), 1):
+    for i, (x0, x1) in enumerate(((-1.80, 0.20), (10.50, 13.50), (23.70, 25.90)), 1):
         cmds.append(cmd("solid.box", {
             "length": round(x1 - x0, 3),
             "width": round(13.50 - 1.90, 3),
@@ -504,11 +508,11 @@ def build_button_caps_cmds() -> list[dict]:
             rounded_rect_pts(bx, by, 10.0, 6.0, 1.9),
             direction="positive", op="new_body", body_name=name,
         )
-        # Captive flange & hard over-travel stop wings (Z in [56.20, 57.38], 14.2 x 8.2 mm)
-        # Left/right wings overlap the 3 front-wall-grown stop pillars symmetrically (>= 1.1 mm per side)!
+        # Captive flange & hard over-travel stop wings (Z in [56.20, 57.38], 14.0 x 8.2 mm)
+        # Left/right wings overlap the 3 front-wall-grown stop pillars symmetrically!
         add_extrude_xy(
             cmds, f"{name}_Flange", 56.20, 1.18,
-            rounded_rect_pts(bx, by, 14.2, 8.2, 1.8),
+            rounded_rect_pts(bx, by, 14.0, 8.2, 1.8),
             direction="positive", op="join", targets=[name],
         )
         # Central actuation boss contacting TC-1102N plunger tip at Z=56.10 (0.05 mm clear at rest)
@@ -756,93 +760,35 @@ def build_epd_bent_cmds() -> list[dict]:
     return cmds
 
 
-def build_placeholder_pcb_cmds() -> list[dict]:
-    """Placeholder PCB (81.2 x 56.2 x 1.60 mm) with corner reliefs, FPC notch, top button recess,
-    2x TC-1102N 90-deg THT switches, and unshrouded 2.54 mm 1x4P 90-deg bent pin header + GY-SHT40."""
+def build_pcb_companions_cmds() -> list[dict]:
+    """Companion bodies not included in the real KiCad PCB STEP:
+    2x TC-1102N H=3.15 switches, U1 ESP32-C3 SuperMini envelope, trimmed 3.4 mm bare 2.54 mm bent
+    pin header + vertical GY-SHT40, 2.89 mm EVA foam, and 6x M2x6 DIN912 PCB screws + brass inserts."""
     cmds: list[dict] = []
-    pw, ph, pt, cz = P["pcb_w"], P["pcb_h"], P["pcb_t"], P["pcb_cz"]
-    hx = pw / 2.0
-    nx0, nz0, nz1 = P["pcb_notch_x0"], P["pcb_notch_z0"], P["pcb_notch_z1"]
 
-    add_extrude_xz(
-        cmds, "PcbPlaceholder", Y_BCU, pt,
-        rounded_rect_pts(0.0, cz, pw, ph, 1.5),
-        direction="negative", op="new_body", body_name="PcbPlaceholder",
-    )
-    # 4 corner reliefs clearing full-length rear corner pillars (X=±40.5, Z=4.6/57.4, r=2.9)
-    for cname, cx0, cx1, cz0, cz1 in (
-        ("PcbRelBL", -41.5, -37.0, 2.0, 8.2),
-        ("PcbRelTL", -41.5, -37.0, 53.8, 60.0),
-        ("PcbRelBR", 37.0, 41.5, 2.0, 8.2),
-        ("PcbRelTR", 37.0, 41.5, 53.8, 60.0),
-    ):
-        cmds.append(cmd("solid.box", {
-            "length": cx1 - cx0, "width": pt + 1.0, "height": cz1 - cz0,
-            "center": [(cx0 + cx1) / 2.0, Y_BCU + pt / 2.0, (cz0 + cz1) / 2.0],
-            "operation": "cut", "targets": ["PcbPlaceholder"], "name": cname,
-        }))
-    # Open-right C-shaped FPC notch (X in [30.00, 41.60], Z in [21.50, 47.20])
-    cmds.append(cmd("solid.box", {
-        "length": (hx + 1.0) - nx0, "width": pt + 1.0, "height": nz1 - nz0,
-        "center": [(nx0 + hx + 1.0) / 2.0, Y_BCU + pt / 2.0, (nz0 + nz1) / 2.0],
-        "operation": "cut", "targets": ["PcbPlaceholder"], "name": "PcbFpcNotch",
-    }))
-    # Top-right recess for 3B top button collars & TC-1102N switches (X in [1.8, 32.5], Z > 55.20)
-    cmds.append(cmd("solid.box", {
-        "length": 30.70, "width": pt + 1.0, "height": 5.00,
-        "center": [17.15, Y_BCU + pt / 2.0, 57.70],
-        "operation": "cut", "targets": ["PcbPlaceholder"], "name": "PcbBtnRecess",
-    }))
-    # 3 top-edge relief notches clearing front-wall-grown button stop pillars (0.30 mm clearance/side -> straight -Y PCB drop-in!)
-    for i, (nx0_s, nx1_s) in enumerate(((2.90, 5.70), (15.20, 19.30), (28.90, 31.70)), 1):
-        cmds.append(cmd("solid.box", {
-            "length": round(nx1_s - nx0_s, 3), "width": pt + 1.0, "height": 1.90,
-            "center": [round((nx0_s + nx1_s) / 2.0, 3), Y_BCU + pt / 2.0, 55.05],  # Z in [54.10, 56.00]
-            "operation": "cut", "targets": ["PcbPlaceholder"], "name": f"PcbStopNotch_{i}",
-        }))
-    for i, (px, pz) in enumerate(P["pcb_xz"], 1):
-        add_cyl(cmds, f"PcbHole_{i}", px, Y_BCU - 0.5, pz, 1.10, pt + 1.0, [0, 1, 0], "cut", ["PcbPlaceholder"])
-    cmds.append(cmd("appearance.assign", {"bodies": ["PcbPlaceholder"], "color": "#15803D"}))
-
-    # Top-contact J2 ZIF (AFC07-S24ECC-00) on F.Cu
-    x_tip = P["panel_cx"] + 35.21 + FPC_STRAIGHT_IN - FPC_TAIL_LEN
-    j2_cx = x_tip + 2.00
-    z_tongue_c = P["panel_cz"] + 9.11
-    cmds.append(cmd("solid.box", {
-        "length": 6.2, "width": 2.0, "height": 15.3,
-        "center": [round(j2_cx, 3), round(Y_FCU + 1.00, 3), round(z_tongue_c, 3)],
-        "operation": "new_body", "body_name": "J2_ZIF_Placeholder",
-    }))
-    cmds.append(cmd("solid.box", {
-        "length": 5.4, "width": 0.60, "height": 12.9,
-        "center": [round(j2_cx + 0.55, 3), round(FPC_Y_RET - 0.05, 3), round(z_tongue_c, 3)],
-        "operation": "cut", "targets": ["J2_ZIF_Placeholder"], "name": "J2_Slot",
-    }))
-    cmds.append(cmd("appearance.assign", {"bodies": ["J2_ZIF_Placeholder"], "color": "#D97706"}))
-
-    # 2x TC-1102N 90-deg THT tactile switches on F.Cu (in-plane -Z press force!)
+    # 2x TC-1102N H=3.15 right-angle THT tactile switches on F.Cu (Y_FCU_STEP = 8.12 mm)
     for name, bx in (("SW1_TC1102N", P["btn_xs"][0]), ("SW2_TC1102N", P["btn_xs"][1])):
         cmds.append(cmd("solid.box", {
             "length": 6.00, "width": 3.50, "height": 6.00,
-            "center": [bx, round(Y_FCU + 1.75, 3), 52.20],  # Z in [49.20, 55.20], Y in [8.20, 11.70]
+            "center": [bx, round(Y_FCU_STEP + 1.75, 3), 52.20],  # Z in [49.20, 55.20], Y in [8.12, 11.62]
             "operation": "new_body", "body_name": name,
         }))
         add_cyl(cmds, f"{name}_Plunger", bx, P["btn_y"], 55.20, 1.40, 0.90, [0, 0, 1])  # Z top = 56.10
-        # Trimmed THT legs on B.Cu (1.0 mm protrusion -> Y in [5.60, 6.60], well clear of glass & notched EVA!)
+        # Trimmed THT legs on B.Cu (1.0 mm protrusion -> Y in [5.60, 6.58], 0.02 mm clear of B.Cu!)
         cmds.append(cmd("solid.box", {
-            "length": 4.80, "width": 0.95, "height": 4.50,
-            "center": [bx, round(Y_BCU - 0.485, 3), 52.20],
+            "length": 4.80, "width": 0.98, "height": 4.50,
+            "center": [bx, round(Y_BCU - 0.51, 3), 52.20],
             "operation": "new_body", "body_name": f"{name}_Leads",
         }))
         cmds.append(cmd("appearance.assign", {"bodies": [name], "color": "#374151"}))
         cmds.append(cmd("appearance.assign", {"bodies": [f"{name}_Plunger"], "color": "#111827"}))
         cmds.append(cmd("appearance.assign", {"bodies": [f"{name}_Leads"], "color": "#D1D5DB"}))
 
-    # Unshrouded 2.54 mm 1x4P 90-deg bent pin header + vertical GY-SHT40 facing left intake vents!
+    # Unshrouded 2.54 mm 1x4P 90-deg bent pin header (trimmed 3.4 mm) + vertical GY-SHT40 facing left intake vents!
     hdr_x = -37.00
     cmds.append(cmd("solid.box", {
         "length": 2.54, "width": 2.54, "height": 10.16,
-        "center": [hdr_x, round(Y_FCU + 1.27, 3), 23.00],   # Z in [17.92, 28.08]
+        "center": [hdr_x, round(Y_FCU_STEP + 1.27, 3), 23.00],   # Z in [17.92, 28.08]
         "operation": "new_body", "body_name": "Sht40HeaderBar",
     }))
     cmds.append(cmd("appearance.assign", {"bodies": ["Sht40HeaderBar"], "color": "#111827"}))
@@ -850,12 +796,11 @@ def build_placeholder_pcb_cmds() -> list[dict]:
     pin_zs = (19.19, 21.73, 24.27, 26.81)  # Bottom->Top: SDA, SCL, GND, VIN
     pin_names = []
     for idx, pz in enumerate(pin_zs, 1):
-        # Vertical leg (+Y from F.Cu=8.20 to 11.92) + horizontal bent leg (-X from -37.00 to -40.40)
         pnm_v = f"ShtPinV_{idx}"
         pnm_h = f"ShtPinH_{idx}"
         cmds.append(cmd("solid.box", {
-            "length": 0.64, "width": 3.72, "height": 0.64,
-            "center": [hdr_x, round(Y_FCU + 1.86, 3), pz],
+            "length": 0.64, "width": 3.80, "height": 0.64,
+            "center": [hdr_x, round(Y_FCU_STEP + 1.90, 3), pz],
             "operation": "new_body", "body_name": pnm_v,
         }))
         cmds.append(cmd("solid.box", {
@@ -875,13 +820,11 @@ def build_placeholder_pcb_cmds() -> list[dict]:
         "center": [-39.10, 16.50, 23.00],  # X in [-39.90, -38.30], Y in [10.00, 23.00], Z in [17.00, 29.00]
         "operation": "new_body", "body_name": "U4_GYSHT40",
     }))
-    # SHT40 sensor IC package on -X face directly facing left intake vents (1.80 mm clear of wall X=-42.60)
     cmds.append(cmd("solid.box", {
         "length": 0.90, "width": 1.50, "height": 1.50,
         "center": [-40.35, 16.50, 23.00],
         "operation": "new_body", "body_name": "Sht40SensorIc",
     }))
-    # Pin 1 (VIN) gold dot at top pin Z=26.81
     cmds.append(cmd("solid.box", {
         "length": 0.12, "width": 1.40, "height": 1.40,
         "center": [-39.96, 11.60, 26.81],
@@ -891,20 +834,13 @@ def build_placeholder_pcb_cmds() -> list[dict]:
     cmds.append(cmd("appearance.assign", {"bodies": ["Sht40SensorIc"], "color": "#0F172A"}))
     cmds.append(cmd("appearance.assign", {"bodies": ["Pin1VinMarker"], "color": "#FACC15"}))
 
-    # Other F.Cu SMD component envelopes (all <= Y=12.20 mm)
-    fcu_parts = [
-        ("J1_USBC_Env", 6.8, 3.2, 8.9, -37.2, 9.80, P["usbc_z"], "#9CA3AF"),
-        ("U1_SuperMini_Env", 18.0, 3.2, 22.52, -4.0, Y_FCU + 1.6, 31.0, "#1E293B"),
-        ("J3_JSTPH_Env", 8.0, 3.8, 6.0, -25.0, Y_FCU + 1.9, 38.5, "#F3F4F6"),
-        ("L1_47uH_Env", 5.0, 3.0, 5.0, 14.0, Y_FCU + 1.5, 18.0, "#374151"),
-    ]
-    for name, lx, wy, hz_p, cx, cy, cz_p, col in fcu_parts:
-        cmds.append(cmd("solid.box", {
-            "length": lx, "width": wy, "height": hz_p,
-            "center": [cx, round(cy, 3), cz_p],
-            "operation": "new_body", "body_name": name,
-        }))
-        cmds.append(cmd("appearance.assign", {"bodies": [name], "color": col}))
+    # U1 ESP32-C3 SuperMini envelope (not in KiCad STEP; dx=+3.0 -> X_enc=-3.0, dy=-1.5 -> Z_enc=32.5)
+    cmds.append(cmd("solid.box", {
+        "length": 18.0, "width": 3.2, "height": 22.52,
+        "center": [-3.00, round(Y_FCU_STEP + 1.60, 3), 32.50],
+        "operation": "new_body", "body_name": "U1_SuperMini_Env",
+    }))
+    cmds.append(cmd("appearance.assign", {"bodies": ["U1_SuperMini_Env"], "color": "#1E293B"}))
 
     # 2.89 mm black EVA cushion (2x 1.5 mm stocked EVA sheets, Z in [12.0, 48.0] -> clears TC-1102N THT pins!)
     cmds.append(cmd("solid.box", {
@@ -917,13 +853,13 @@ def build_placeholder_pcb_cmds() -> list[dict]:
         "pbr": {"metallic": 0.0, "roughness": 0.92, "dielectric_ior": 1.5},
     }))
 
-    # 4x M2x6 DIN912 cup-head PCB screws (Ø3.8 x 2.0 head) + 4x M2x4x3.2 hollow brass inserts
+    # 6x M2x6 DIN912 cup-head PCB screws (Ø3.8 x 2.0 head) + 6x M2x4x3.2 hollow brass inserts
     ins_names, scr_names = [], []
     for i, (px, pz) in enumerate(P["pcb_xz"], 1):
         add_cyl(cmds, f"M2PcbIns_{i}", px, 1.82, pz, 1.42, 4.00, [0, 1, 0])
         add_cyl(cmds, f"M2PcbInsBore_{i}", px, 1.77, pz, 1.05, 4.10, [0, 1, 0], "cut", [f"M2PcbIns_{i}"])
-        add_cyl(cmds, f"M2PcbHead_{i}", px, Y_FCU + 0.02, pz, 1.90, 2.00, [0, 1, 0])
-        add_cyl(cmds, f"M2PcbShaft_{i}", px, 2.22, pz, 1.00, Y_FCU - 2.20, [0, 1, 0])
+        add_cyl(cmds, f"M2PcbHead_{i}", px, Y_FCU_STEP + 0.01, pz, 1.90, 2.00, [0, 1, 0])
+        add_cyl(cmds, f"M2PcbShaft_{i}", px, 2.22, pz, 1.00, Y_FCU_STEP - 2.21, [0, 1, 0])
         ins_names.append(f"M2PcbIns_{i}")
         scr_names.extend([f"M2PcbHead_{i}", f"M2PcbShaft_{i}"])
     cmds.append(cmd("appearance.assign", {
@@ -956,11 +892,26 @@ def build_t9000_ring_cmds() -> list[dict]:
     return cmds
 
 
-def build_assembly_cmds(pcb_ph: Path, epd_bent: Path, t9000: Path) -> list[dict]:
+def wrap_kicad_step(tmp_dir: Path, step_path: Path, wrapper_path: Path) -> None:
+    """Import real KiCad STEP at identity into a wrapper .json (avoids SolidCraft 0.68 shared-instance bug)."""
+    run_build(tmp_dir, "pcb_step_wrap", [
+        cmd("file.insert_step", {"path": str(step_path), "name": "KiCadPcbStep"}),
+        cmd("file.save", {"path": str(wrapper_path), "format": "json", "linked_bodies": False, "cache": False, "overwrite": True}),
+    ], None, [])
+
+
+def build_assembly_cmds(pcb_step: Path, pcb_comp: Path, epd_bent: Path, t9000: Path) -> list[dict]:
     t_glass = [
         0.0, -1.0, 0.0, P["glass_cx"],
         0.0, 0.0, -1.0, Y_GLASS_1,
         1.0, 0.0, 0.0, P["glass_cz"],
+        0.0, 0.0, 0.0, 1.0,
+    ]
+    # Exact right-handed transform (det=+1) mapping KiCad STEP (dx=-X_enc, dy=31-Z_enc) to enclosure!
+    t_pcb = [
+        -1.0, 0.0, 0.0, 100.0,
+        0.0, 0.0, 1.0, Y_BCU,
+        0.0, 1.0, 0.0, 131.0,
         0.0, 0.0, 0.0, 1.0,
     ]
 
@@ -971,7 +922,8 @@ def build_assembly_cmds(pcb_ph: Path, epd_bent: Path, t9000: Path) -> list[dict]
         cmd("component.insert_design", {"path": str(t9000), "name": "T9000BondComp"}),
         cmd("component.insert_design", {"path": str(MODEL_DIR / "tempered_glass_45x67.json"), "name": "TemperedGlassComp", "matrix": t_glass}),
         cmd("component.insert_design", {"path": str(epd_bent), "name": "EinkPanelBentComp"}),
-        cmd("component.insert_design", {"path": str(pcb_ph), "name": "PcbPlaceholderComp"}),
+        cmd("component.insert_design", {"path": str(pcb_step), "name": "PcbRealStepComp", "matrix": t_pcb}),
+        cmd("component.insert_design", {"path": str(pcb_comp), "name": "PcbCompanionsComp"}),
     ]
 
     # 2x 3M VHB 4905 acrylic foam tape strips (10 x 40 x 0.46 mm) bonding battery directly to RearCover
@@ -1088,17 +1040,20 @@ def main() -> None:
         run_build(tmp, "front_shell", build_front_shell_cmds(), ENC_DIR / "front_shell.json", [ENC_OUT / "front_shell.step", ENC_OUT / "front_shell.stl"])
         run_build(tmp, "rear_cover", build_rear_cover_cmds(), ENC_DIR / "rear_cover.json", [ENC_OUT / "rear_cover.step", ENC_OUT / "rear_cover.stl"])
         run_build(tmp, "button_caps", build_button_caps_cmds(), ENC_DIR / "button_caps.json", [ENC_OUT / "button_caps.step", ENC_OUT / "button_caps.stl"])
-        pcb_ph = ENC_OUT / "pcb_placeholder.json"
+        pcb_step_wrap = ENC_OUT / "pcb_step.json"
+        pcb_comp = ENC_OUT / "pcb_companions.json"
         epd_bent = ENC_OUT / "gdey027t91_bent.json"
         t9000 = ENC_OUT / "t9000_bond_ring.json"
-        run_build(tmp, "pcb_placeholder", build_placeholder_pcb_cmds(), pcb_ph, [])
+        kicad_step = PROJ_DIR / "eda" / "output" / "hygrothermograph-calendar.step"
+        wrap_kicad_step(tmp, kicad_step, pcb_step_wrap)
+        run_build(tmp, "pcb_companions", build_pcb_companions_cmds(), pcb_comp, [])
         run_build(tmp, "gdey027t91_bent", build_epd_bent_cmds(), epd_bent, [])
         run_build(tmp, "t9000_bond_ring", build_t9000_ring_cmds(), t9000, [])
         eval_closed(ENC_DIR / "front_shell.json")
         eval_closed(ENC_DIR / "rear_cover.json")
         eval_closed(ENC_DIR / "button_caps.json")
         eval_closed(epd_bent)
-        run_build(tmp, "assembly", build_assembly_cmds(pcb_ph, epd_bent, t9000), None, [ENC_OUT / "assembly.step"])
+        run_build(tmp, "assembly", build_assembly_cmds(pcb_step_wrap, pcb_comp, epd_bent, t9000), None, [ENC_OUT / "assembly.step"])
         check_collision(tmp)
 
 

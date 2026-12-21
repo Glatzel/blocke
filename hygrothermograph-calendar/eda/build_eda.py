@@ -1,28 +1,27 @@
 """Generate KiCad 10 schematic, symbol library, footprints, and Freerouting 45-deg routed
-2-layer PCB for hygrothermograph-calendar v3.0 (SINGLE PCB = screen backplate!).
+2-layer PCB for hygrothermograph-calendar v7.2 (EXACT match to locked v7.2 enclosure!).
 
-Board: 99.8 x 54.0 x 1.6 mm (aux_axis_origin at center 100.0, 100.0; JLCPCB <=100x100 free tier)
-  - B.Cu faces FRONT (+Z_local toward viewer):
-      * Mirror-flat left/center (dx in [-49.61, +20.81], dy in [-22.90, +22.90]) supports
-        1.0 mm EVA foam + GDEY027T91 bare glass (ZERO through-hole pins protruding!).
-      * ONLY 3 hand-soldered parts on right edge of B.Cu (with >= 3 mm drag-solder clearance):
-          - J2 (AFC07-S24ECC-00 top-contact ZIF, mouth opens LEFT to unbent 0-deg dog-leg FPC!)
-          - SW1 (TS-1187A C318884, CAL) & SW2 (TS-1187A C318884, FCST) front buttons (12 mm pitch)
-  - F.Cu faces BACK (-Z_local toward battery):
-      * Single-pass 10x10 cm hot-plate SMD assembly (Sn42Bi58, no stencil).
-      * Castellated SMD ESP32-C3 SuperMini (U1) & GY-SHT40 (U4 — no duplicate R9/R10/C7!).
-      * Left-edge USB-C J1 + TP4056 charger + NTC (upper-left, above horizontal thermal slot).
-      * Lower-left GY-SHT40 (below horizontal thermal slot, next to cool intake vents).
-      * Bare 18650 protection (DW01A + FS8205A + AO3401A) + LM66100 + VBAT ADC divider.
-      * SSD1680 boost/charge-pump (L1, Q1, R15, D1-D3, C8-C16).
-  - Routing: Specctra DSN -> Freerouting 2.6.0 (45-deg push-and-shove) -> SES -> GND zone refill.
+Board: 81.2 x 56.2 x 1.6 mm (aux_axis_origin at 100.0, 100.0; JLCPCB <=100x100 free tier)
+  - Right-handed PCB <-> Enclosure mapping (F.Cu faces REAR +Y_enc=8.20, B.Cu faces FRONT Y_enc=6.60):
+        dx_kicad = -X_enc
+        dy_kicad = 31.00 - Z_enc
+  - 100% single-sided F.Cu SMD/THT assembly (ZERO components on B.Cu!).
+  - Exact locked outline:
+      * 4 corner reliefs clearing FrontShell RearBoss pillars
+      * Open-left (dx=-40.6..-30.0, dy=-16.2..+9.5) C-shaped FPC notch
+      * Top button recess (dx=-32.5..-1.8, dy=-28.1..-24.2) + 3 stop-pillar notches to dy=-23.1
+      * Horizontal thermal isolation milled slot (dx=+24.0..+38.2, dy=-1.5..-0.5)
+      * 4x M2.2 NPTH holes at (+32.0, +-26.0) and (-34.5, +-26.0)
+  - Key v7.2 changes:
+      * SW1 (CAL) & SW2 (FCST): 6x6x4.3 mm H=3.15 mm compact right-angle tactile switches
+        (TC-1102N-C-A1-B / TS-1102-4316 — NOT the 8.5 mm long-stem C406159!)
+      * U4 (GY-SHT40): Unshrouded 1x4P 2.54 mm 90-deg bent pin header (PinHeader_1x04_P2.54mm_Horizontal_SHT40)
+      * J2 (AFC07-S24ECC-00, C11092): Moved to F.Cu, mouth facing -dx FPC notch
+      * Removed redundant DW01A (U5), FS8205A (U6), R16, C17, R17 (124065 LiPo has built-in 5-way PCM)
+      * Kept AO3401A (Q2) reverse-polarity protection, TP4056 (500 mA + NTC), LM66100, VBAT ADC
+  - Routing: Specctra DSN -> Freerouting (45-deg push-and-shove) -> SES -> GND zone refill.
 
-PCB-to-enclosure mapping (180 deg rotation around X-axis, matrix [1,0,0,0, 0,-1,0,0, 0,0,-1,Z_bcu, 0,0,0,1]):
-    X_local = +dx_pcb
-    Y_local = +dy_pcb  (positive dy_pcb = TOP in enclosure!)
-    Z_local = Z_bcu - Z_step  (B.Cu at Z_step=0.0 -> Z_local=Z_bcu facing +Z FRONT; F.Cu at 1.51 -> -Z BACK)
-
-Usage (via local pixi.toml openjdk):
+Usage (via KiCad bundled Python):
     C:\\Users\\Glatzel\\.pixi\\envs\\base\\kicad\\bin\\python.exe eda/build_eda.py
 """
 
@@ -50,14 +49,23 @@ LIB_NAME = "hygrothermograph-calendar"
 PROJECT_NAME = "hygrothermograph-calendar"
 NS = uuid.UUID("c7f2a801-4d19-4b88-9e32-55a10f8c3001")
 
-# Shared mechanical coordinates (exact from 3814156599GDEY027T91--CAD.pdf)
-BOARD_W = 99.8
-BOARD_H = 54.0
-BOARD_R = 2.5
-PANEL_CX_PCB = -14.40  # Glass X in [-49.61, +20.81], Y in [-22.90, +22.90]
-FPC_TIP_X = PANEL_CX_PCB + 59.21  # +44.81 mm
-FPC_CY = 9.11
-MOUNT_HOLES = [(-46.5, -24.5), (46.5, -24.5), (-46.5, 24.5), (46.5, 24.5)]
+# Shared v7.3 mechanical coordinates (exact match to enclosure/verify_assembly.py)
+# Trimmed straight +X_enc edge (ZERO FPC C-notch, ZERO left cantilever), 6x M2x6 (3 top + 3 bottom!)
+BOARD_W = 73.6
+BOARD_H = 56.2
+MOUNT_HOLES = [
+    (32.00, 26.00),    # H1 bottom-right (KiCad F.Cu view)
+    (32.00, -26.00),   # H2 top-right
+    (-29.50, 26.00),   # H3 bottom-left (pulled inward, straight edge)
+    (-29.80, -26.00),  # H4 top-left (solid 6.1x6.1 mm corner, zero cantilever!)
+    (5.50, -26.00),    # H5 top-center
+    (5.50, 26.00),     # H6 bottom-center
+]
+
+# J2 AFC07-S24ECC-00 on F.Cu (X_enc = +25.778 -> dx = -25.778, Z_enc = 40.11 -> dy = -9.11)
+# Shift slightly inward to dx = -24.40 so F.CrtYd clears FPC notch (-30.00) cleanly
+J2_DX = -24.40
+J2_DY = -9.11
 
 
 def uid(tag: str) -> str:
@@ -81,11 +89,15 @@ REF_FPS = [
     "FPC-SMD_24P-P0.50_AFC07-S24ECC-00.kicad_mod",
     "IND-SMD_L4.9-W4.9_CDRH4D28C.kicad_mod",
     "MountingHole_2.2mm_M2_NPTH.kicad_mod",
-    "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5.kicad_mod",
 ]
 
-KICAD_SYS_FPS = [
-    KICAD_FP_ROOT / "Package_TO_SOT_SMD.pretty" / "SOT-23-6.kicad_mod",
+OBSOLETE_FPS = [
+    "SOT-23-6.kicad_mod",
+    "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5.kicad_mod",
+    "GY-SHT40_13x12_Left4P_SMD.kicad_mod",
+    "SW_Tactile_SKHH_Angled.kicad_mod",
+    "ESP32-C3-SuperMini_2x8P.kicad_mod",
+    "GY-SHT40_13x12_Left4P.kicad_mod",
 ]
 
 
@@ -108,6 +120,24 @@ def create_custom_footprints_with_pcbnew() -> None:
         r.SetFilled(False)
         fp.Add(r)
 
+    def add_line(fp: pcbnew.FOOTPRINT, x0: float, y0: float, x1: float, y1: float, layer, width: float = 0.12) -> None:
+        ln = pcbnew.PCB_SHAPE(fp)
+        ln.SetShape(pcbnew.SHAPE_T_SEGMENT)
+        ln.SetStart(v2(x0, y0))
+        ln.SetEnd(v2(x1, y1))
+        ln.SetLayer(layer)
+        ln.SetWidth(mm(width))
+        fp.Add(ln)
+
+    def add_text(fp: pcbnew.FOOTPRINT, txt: str, x: float, y: float, size: float = 0.80, layer=pcbnew.F_SilkS) -> None:
+        t = pcbnew.PCB_TEXT(fp)
+        t.SetText(txt)
+        t.SetPosition(v2(x, y))
+        t.SetLayer(layer)
+        t.SetTextSize(v2(size, size))
+        t.SetTextThickness(mm(0.12))
+        fp.Add(t)
+
     def add_smd_pad(fp: pcbnew.FOOTPRINT, num: str, x: float, y: float, w: float = 2.2, h: float = 1.6) -> None:
         pad = pcbnew.PAD(fp)
         pad.SetNumber(num)
@@ -118,7 +148,21 @@ def create_custom_footprints_with_pcbnew() -> None:
         pad.SetLayerSet(pad.SMDMask())
         fp.Add(pad)
 
-    def save_fp(fp: pcbnew.FOOTPRINT, name: str) -> None:
+    def add_tht_pad(
+        fp: pcbnew.FOOTPRINT, num: str, x: float, y: float, size: float = 1.7, drill: float = 1.0,
+        shape=pcbnew.PAD_SHAPE_CIRCLE,
+    ) -> None:
+        pad = pcbnew.PAD(fp)
+        pad.SetNumber(num)
+        pad.SetAttribute(pcbnew.PAD_ATTRIB_PTH)
+        pad.SetShape(shape)
+        pad.SetPosition(v2(x, y))
+        pad.SetSize(v2(size, size))
+        pad.SetDrillSize(v2(drill, drill))
+        pad.SetLayerSet(pad.PTHMask())
+        fp.Add(pad)
+
+    def save_fp(fp: pcbnew.FOOTPRINT, name: str, model_block: str = "") -> None:
         fp.SetFPID(pcbnew.LIB_ID(LIB_NAME, name))
         one = pcbnew.BOARD()
         one.Add(fp)
@@ -138,6 +182,9 @@ def create_custom_footprints_with_pcbnew() -> None:
                     end = i + 1
                     break
         fp_txt = txt[start:end].replace(f'(footprint "{LIB_NAME}:{name}"', f'(footprint "{name}"', 1)
+        if model_block:
+            last_p = fp_txt.rfind(")")
+            fp_txt = fp_txt[:last_p] + "\n" + model_block + "\n)"
         out = LOCAL_PRETTY / f"{name}.kicad_mod"
         out.write_text(fp_txt + "\n", encoding="utf-8")
         assert pcbnew.FootprintLoad(str(LOCAL_PRETTY), name) is not None, f"Failed to reload {out}"
@@ -167,69 +214,81 @@ def create_custom_footprints_with_pcbnew() -> None:
     c1.SetWidth(mm(0.25))
     c1.SetFilled(True)
     sm.Add(c1)
-    for label, yy in (("USB-C", -9.4), ("ANT", 9.1)):
-        t = pcbnew.PCB_TEXT(sm)
-        t.SetText(label)
-        t.SetPosition(v2(0, yy))
-        t.SetLayer(pcbnew.F_SilkS)
-        t.SetTextSize(v2(0.8, 0.8))
-        t.SetTextThickness(mm(0.13))
-        sm.Add(t)
+    add_text(sm, "USB-C", 0, -9.4, 0.80, pcbnew.F_SilkS)
+    add_text(sm, "ANT", 0, 9.1, 0.80, pcbnew.F_SilkS)
     for i in range(8):
         add_smd_pad(sm, str(i + 1), -7.62, -8.89 + i * 2.54, 2.2, 1.55)
     for i in range(8):
         add_smd_pad(sm, str(9 + i), 7.62, 8.89 - i * 2.54, 2.2, 1.55)
     save_fp(sm, "ESP32-C3-SuperMini_2x8P_SMD")
 
-    # 2. GY-SHT40 breakout module (F.Cu SMD pads -> ZERO pins protruding under display glass!)
-    sht = pcbnew.FOOTPRINT(tmp_b)
-    sht.SetReference("REF**")
-    sht.SetValue("GY-SHT40_SMD")
-    sht.Reference().SetPosition(v2(0, -7.2))
-    sht.Value().SetPosition(v2(0, 7.2))
-    sht.Reference().SetTextSize(v2(0.85, 0.85))
-    sht.Reference().SetTextThickness(mm(0.13))
-    sht.Value().SetVisible(False)
-    sht.SetAttributes(pcbnew.FP_SMD)
-    add_rect(sht, -6.5, -6.0, 6.5, 6.0, pcbnew.F_SilkS, 0.12)
-    add_rect(sht, -6.5, -6.0, 6.5, 6.0, pcbnew.F_Fab, 0.10)
-    add_rect(sht, -6.8, -6.3, 6.8, 6.3, pcbnew.F_CrtYd, 0.05)
+    # 2. Unshrouded 1x4P 2.54 mm 90-deg bent pin header for vertical GY-SHT40 (pins bend +X = toward -X_enc left vents!)
+    hdr = pcbnew.FOOTPRINT(tmp_b)
+    hdr.SetReference("REF**")
+    hdr.SetValue("PinHeader_1x04_P2.54mm_Horizontal_SHT40")
+    hdr.Reference().SetPosition(v2(-2.2, -2.0))
+    hdr.Value().SetPosition(v2(0.0, 10.2))
+    hdr.Reference().SetTextSize(v2(0.80, 0.80))
+    hdr.Reference().SetTextThickness(mm(0.12))
+    hdr.Value().SetVisible(False)
+    hdr.SetAttributes(pcbnew.FP_THROUGH_HOLE)
+    # THT pads: Pin 1 VIN (rect), Pin 2 GND, Pin 3 SCL, Pin 4 SDA
+    add_tht_pad(hdr, "1", 0.0, 0.0, 1.7, 1.0, pcbnew.PAD_SHAPE_RECT)
+    add_tht_pad(hdr, "2", 0.0, 2.54, 1.7, 1.0, pcbnew.PAD_SHAPE_CIRCLE)
+    add_tht_pad(hdr, "3", 0.0, 5.08, 1.7, 1.0, pcbnew.PAD_SHAPE_CIRCLE)
+    add_tht_pad(hdr, "4", 0.0, 7.62, 1.7, 1.0, pcbnew.PAD_SHAPE_CIRCLE)
+    # Silkscreen outline for 2.54 mm bar + bent pin arrows pointing +X (-X_enc vents)
+    add_rect(hdr, -1.27, -1.27, 1.27, 8.89, pcbnew.F_SilkS, 0.12)
+    add_rect(hdr, -1.27, -1.27, 1.27, 8.89, pcbnew.F_Fab, 0.10)
     for i, lbl in enumerate(("VIN", "GND", "SCL", "SDA")):
-        py = -3.81 + i * 2.54
-        add_smd_pad(sht, str(i + 1), -5.2, py, 2.2, 1.55)
-        tl = pcbnew.PCB_TEXT(sht)
-        tl.SetText(lbl)
-        tl.SetPosition(v2(-2.2, py))
-        tl.SetLayer(pcbnew.F_SilkS)
-        tl.SetTextSize(v2(0.8, 0.8))
-        tl.SetTextThickness(mm(0.12))
-        sht.Add(tl)
-    tmod = pcbnew.PCB_TEXT(sht)
-    tmod.SetText("GY-SHT40")
-    tmod.SetPosition(v2(2.6, 0.0))
-    tmod.SetLayer(pcbnew.F_SilkS)
-    tmod.SetTextSize(v2(0.8, 0.8))
-    tmod.SetTextThickness(mm(0.12))
-    sht.Add(tmod)
-    save_fp(sht, "GY-SHT40_13x12_Left4P_SMD")
+        py = i * 2.54
+        add_line(hdr, 1.27, py, 3.10, py, pcbnew.F_SilkS, 0.15)
+        add_text(hdr, lbl, -3.2, py, 0.80, pcbnew.F_SilkS)
+    # Keep courtyard strictly inside board edge dx = +40.6 when placed at dx = +37.0
+    # Omit untrimmed 6 mm KiCad STEP model (assembly.json supplies exact 3.4 mm trimmed bent pins + GY-SHT40!)
+    add_rect(hdr, -1.40, -1.40, 3.30, 9.02, pcbnew.F_CrtYd, 0.05)
+    save_fp(hdr, "PinHeader_1x04_P2.54mm_Horizontal_SHT40")
+
+    # 3. Compact 6x6x4.3 mm right-angle tactile switch (TC-1102N-C-A1-B / TS-1102-4316, H=3.15 mm!)
+    #    Plunger tip at y = -3.15 mm from pin line y = 0 (NOT the 5.85 mm tall C406159 stem!).
+    sw = pcbnew.FOOTPRINT(tmp_b)
+    sw.SetReference("REF**")
+    sw.SetValue("SW_Tactile_TC1102N_H3p15")
+    sw.Reference().SetPosition(v2(2.25, 4.35))
+    sw.Value().SetPosition(v2(2.25, 5.60))
+    sw.Reference().SetTextSize(v2(0.80, 0.80))
+    sw.Reference().SetTextThickness(mm(0.12))
+    sw.Value().SetVisible(False)
+    sw.SetAttributes(pcbnew.FP_THROUGH_HOLE)
+    add_tht_pad(sw, "1", 0.0, 0.0, 1.7, 1.0, pcbnew.PAD_SHAPE_CIRCLE)
+    add_tht_pad(sw, "2", 4.5, 0.0, 1.7, 1.0, pcbnew.PAD_SHAPE_CIRCLE)
+    # Metal bracket mounting tabs (unnumbered)
+    add_tht_pad(sw, "", -1.25, 2.50, 2.2, 1.3, pcbnew.PAD_SHAPE_CIRCLE)
+    add_tht_pad(sw, "", 5.75, 2.50, 2.2, 1.3, pcbnew.PAD_SHAPE_CIRCLE)
+    # Body (6.0 mm wide x 5.7 mm deep) + short plunger (H=3.15 mm from pin line y=0)
+    add_rect(sw, -1.50, -2.20, 6.00, 3.50, pcbnew.F_Fab, 0.10)
+    add_rect(sw, 0.60, -3.15, 3.90, -2.20, pcbnew.F_Fab, 0.10)
+    # Silkscreen avoiding THT pads, recess edge, and stop-pillar notches (plunger drawn on F.Fab only!)
+    add_line(sw, -1.60, -0.60, 6.10, -0.60, pcbnew.F_SilkS, 0.12)
+    add_line(sw, -1.60, -0.60, -1.60, 1.15, pcbnew.F_SilkS, 0.12)
+    add_line(sw, 6.10, -0.60, 6.10, 1.15, pcbnew.F_SilkS, 0.12)
+    add_line(sw, 0.15, 3.55, 4.35, 3.55, pcbnew.F_SilkS, 0.12)
+    add_rect(sw, -2.45, -3.40, 6.95, 3.70, pcbnew.F_CrtYd, 0.05)
+    save_fp(sw, "SW_Tactile_TC1102N_H3p15")
 
 
 def setup_project_files() -> None:
-    if LOCAL_PRETTY.exists():
-        # Clean obsolete footprints from v2.0
-        for old in ("SW_Tactile_SKHH_Angled.kicad_mod", "ESP32-C3-SuperMini_2x8P.kicad_mod", "GY-SHT40_13x12_Left4P.kicad_mod"):
-            p = LOCAL_PRETTY / old
-            if p.exists():
-                p.unlink()
     LOCAL_PRETTY.mkdir(parents=True, exist_ok=True)
+    for old in OBSOLETE_FPS:
+        p = LOCAL_PRETTY / old
+        if p.exists():
+            p.unlink()
     for fn in REF_FPS:
         src = REF_PRETTY / fn
         if src.exists():
             txt = src.read_text(encoding="utf-8")
             txt = re.sub(r'\t\(model "\$\{KIPRJMOD\}/[^"]+".*?\n\t\)\n?', "", txt, flags=re.S)
             (LOCAL_PRETTY / fn).write_text(txt, encoding="utf-8")
-    for src in KICAD_SYS_FPS:
-        shutil.copy2(src, LOCAL_PRETTY / src.name)
     create_custom_footprints_with_pcbnew()
 
     (EDA_DIR / "fp-lib-table").write_text(
@@ -292,9 +351,9 @@ def build_sym_text(prefix: str = "") -> str:
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -7.62 6.35 0) (effects (font (size 1.15 1.15)) (justify left)))
 		(property "Value" "GY-SHT40" (at -7.62 -6.35 0) (effects (font (size 1.15 1.15)) (justify left)))
-		(property "Footprint" "{LIB_NAME}:GY-SHT40_13x12_Left4P_SMD" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016))))
+		(property "Footprint" "{LIB_NAME}:PinHeader_1x04_P2.54mm_Horizontal_SHT40" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016))))
 		(property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016))))
-		(property "Description" "GY-SHT40 breakout module (built-in I2C pull-ups & 100nF cap), 13x12mm left 4P SMD" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016))))
+		(property "Description" "GY-SHT40 vertical on unshrouded 1x4P 2.54mm 90-deg bent pin header (VIN/GND/SCL/SDA)" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016))))
 		(symbol "GY-SHT40_0_1"
 			(rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
 		)
@@ -306,64 +365,20 @@ def build_sym_text(prefix: str = "") -> str:
 		)
 		(embedded_fonts no)
 	)
-	(symbol "{prefix}DW01A"
+	(symbol "{prefix}TC-1102N"
 		(pin_names (offset 1.016))
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "U" (at -7.62 6.35 0) (effects (font (size 1.15 1.15)) (justify left)))
-		(property "Value" "DW01A" (at -7.62 -6.35 0) (effects (font (size 1.15 1.15)) (justify left)))
-		(property "Footprint" "{LIB_NAME}:SOT-23-6" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016))))
+		(property "Reference" "SW" (at -5.08 4.50 0) (effects (font (size 1.15 1.15)) (justify left)))
+		(property "Value" "TC-1102N-C-A1-B" (at -5.08 -4.50 0) (effects (font (size 1.15 1.15)) (justify left)))
+		(property "Footprint" "{LIB_NAME}:SW_Tactile_TC1102N_H3p15" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016))))
 		(property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016))))
-		(property "Description" "1S Li-Ion battery protection IC (SOT-23-6, C351410)" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016))))
-		(symbol "DW01A_0_1"
-			(rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+		(property "Description" "6x6x4.3mm right-angle THT tactile switch (H=3.15mm short stem)" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016))))
+		(symbol "TC-1102N_0_1"
+			(rectangle (start -5.08 2.54) (end 5.08 -2.54) (stroke (width 0.254) (type default)) (fill (type background)))
 		)
-		(symbol "DW01A_1_1"
-			(pin output line (at -10.16 2.54 0) (length 2.54) (name "OD" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
-			(pin input line (at -10.16 0.0 0) (length 2.54) (name "CS" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
-			(pin output line (at -10.16 -2.54 0) (length 2.54) (name "OC" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
-			(pin no_connect line (at 10.16 -2.54 180) (length 2.54) (name "TD" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016)))))
-			(pin power_in line (at 10.16 2.54 180) (length 2.54) (name "VCC" (effects (font (size 1.016 1.016)))) (number "5" (effects (font (size 1.016 1.016)))))
-			(pin power_in line (at 10.16 0.0 180) (length 2.54) (name "GND" (effects (font (size 1.016 1.016)))) (number "6" (effects (font (size 1.016 1.016)))))
-		)
-		(embedded_fonts no)
-	)
-	(symbol "{prefix}FS8205A"
-		(pin_names (offset 1.016))
-		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "U" (at -7.62 6.35 0) (effects (font (size 1.15 1.15)) (justify left)))
-		(property "Value" "FS8205A" (at -7.62 -6.35 0) (effects (font (size 1.15 1.15)) (justify left)))
-		(property "Footprint" "{LIB_NAME}:SOT-23-6" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016))))
-		(property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016))))
-		(property "Description" "Dual N-ch 20V 6A MOSFET (SOT-23-6, C2830320)" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016))))
-		(symbol "FS8205A_0_1"
-			(rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
-		)
-		(symbol "FS8205A_1_1"
-			(pin passive line (at -10.16 2.54 0) (length 2.54) (name "S1" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
-			(pin passive line (at -10.16 0.0 0) (length 2.54) (name "D1" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
-			(pin passive line (at -10.16 -2.54 0) (length 2.54) (name "S2" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
-			(pin input line (at 10.16 -2.54 180) (length 2.54) (name "G1" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016)))))
-			(pin input line (at 10.16 0.0 180) (length 2.54) (name "G2" (effects (font (size 1.016 1.016)))) (number "5" (effects (font (size 1.016 1.016)))))
-			(pin passive line (at 10.16 2.54 180) (length 2.54) (name "D2" (effects (font (size 1.016 1.016)))) (number "6" (effects (font (size 1.016 1.016)))))
-		)
-		(embedded_fonts no)
-	)
-	(symbol "{prefix}TS-1187A"
-		(pin_names (offset 1.016))
-		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "SW" (at -5.08 5.08 0) (effects (font (size 1.15 1.15)) (justify left)))
-		(property "Value" "TS-1187A" (at -5.08 -5.08 0) (effects (font (size 1.15 1.15)) (justify left)))
-		(property "Footprint" "{LIB_NAME}:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016))))
-		(property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016))))
-		(property "Description" "Stocked 5.1x5.1mm SMD tactile switch (TS-1187A, C318884)" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016))))
-		(symbol "TS-1187A_0_1"
-			(rectangle (start -5.08 3.81) (end 5.08 -3.81) (stroke (width 0.254) (type default)) (fill (type background)))
-		)
-		(symbol "TS-1187A_1_1"
-			(pin passive line (at -7.62 1.27 0) (length 2.54) (name "1" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
-			(pin passive line (at 7.62 1.27 180) (length 2.54) (name "2" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
-			(pin passive line (at -7.62 -1.27 0) (length 2.54) (name "3" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
-			(pin passive line (at 7.62 -1.27 180) (length 2.54) (name "4" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016)))))
+		(symbol "TC-1102N_1_1"
+			(pin passive line (at -7.62 0.0 0) (length 2.54) (name "1" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
+			(pin passive line (at 7.62 0.0 180) (length 2.54) (name "2" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
 		)
 		(embedded_fonts no)
 	)
@@ -396,7 +411,7 @@ def build_sym_text(prefix: str = "") -> str:
 
 
 # ---------------------------------------------------------------------------
-# 3. Schematic Builder (R9/R10/C7 removed — GY-SHT40 already populates them!)
+# 3. Schematic Builder (v7.2: protected 124065 LiPo -> NO DW01A/FS8205A!)
 # ---------------------------------------------------------------------------
 def sch_pin(dx_sym: float, dy_sym: float, sx: float, sy: float) -> tuple[float, float]:
     return (round(sx + dx_sym, 2), round(sy - dy_sym, 2))
@@ -424,14 +439,6 @@ SYM_PINS: dict[str, dict[str, tuple[float, float, str]]] = {
         "1": (-10.16, 2.54, "L"), "3": (-10.16, 0.0, "L"), "2": (-10.16, -2.54, "L"),
         "6": (10.16, 2.54, "R"), "5": (10.16, 0.0, "R"), "4": (10.16, -2.54, "R"),
     },
-    "DW01A": {
-        "1": (-10.16, 2.54, "L"), "2": (-10.16, 0.0, "L"), "3": (-10.16, -2.54, "L"),
-        "4": (10.16, -2.54, "R"), "5": (10.16, 2.54, "R"), "6": (10.16, 0.0, "R"),
-    },
-    "FS8205A": {
-        "1": (-10.16, 2.54, "L"), "2": (-10.16, 0.0, "L"), "3": (-10.16, -2.54, "L"),
-        "4": (10.16, -2.54, "R"), "5": (10.16, 0.0, "R"), "6": (10.16, 2.54, "R"),
-    },
     "ESP32-C3-SuperMini": {
         "1": (-13.97, 8.89, "L"), "2": (-13.97, 6.35, "L"), "3": (-13.97, 3.81, "L"), "4": (-13.97, 1.27, "L"),
         "5": (-13.97, -1.27, "L"), "6": (-13.97, -3.81, "L"), "7": (-13.97, -6.35, "L"), "8": (-13.97, -8.89, "L"),
@@ -445,7 +452,7 @@ SYM_PINS: dict[str, dict[str, tuple[float, float, str]]] = {
     },
     "Q_NMOS_SI2302": {"1": (-7.62, 1.27, "L"), "3": (7.62, 1.27, "R"), "2": (7.62, -1.27, "R")},
     "Q_PMOS_AO3401A": {"1": (-7.62, 1.27, "L"), "2": (7.62, 1.27, "R"), "3": (7.62, -1.27, "R")},
-    "TS-1187A": {"1": (-7.62, 1.27, "L"), "2": (7.62, 1.27, "R"), "3": (-7.62, -1.27, "L"), "4": (7.62, -1.27, "R")},
+    "TC-1102N": {"1": (-7.62, 0.0, "L"), "2": (7.62, 0.0, "R")},
     "PWR_FLAG": {"1": (0, 0, "D")},
 }
 
@@ -453,7 +460,7 @@ SYM_PINS: dict[str, dict[str, tuple[float, float, str]]] = {
 class SchematicBuilder:
     def __init__(self, project_name: str, title: str, comment: str) -> None:
         self.project_name = project_name
-        self.root_uuid = uid(f"sch_root_{project_name}")
+        self.root_uuid = uid(f"sch_root_{project_name}_v72")
         self.title = title
         self.comment = comment
         self.items: list[str] = []
@@ -461,7 +468,7 @@ class SchematicBuilder:
 
     def _u(self, tag: str) -> str:
         self.seq += 1
-        return uid(f"{self.project_name}_{tag}_{self.seq}")
+        return uid(f"{self.project_name}_v72_{tag}_{self.seq}")
 
     def add_box(self, x0: float, y0: float, x1: float, y1: float, title: str) -> None:
         self.items.append(
@@ -486,13 +493,14 @@ class SchematicBuilder:
             f'\n\t\t(property "LCSC" "{lcsc}" (at {x} {y} 0) (hide yes) (effects (font (size 1.0 1.0))))'
             if lcsc else ""
         )
+        fp_field = f"{LIB_NAME}:{fp}" if fp else ""
         self.items.append(
             f'\t(symbol (lib_id "{LIB_NAME}:{sym}") (at {x} {y} 0) (unit 1)\n'
             f'\t\t(exclude_from_sim no) (in_bom {bom_str}) (on_board {bom_str}) (dnp {dnp_str})\n'
             f'\t\t(fields_autoplaced yes) (uuid "{su}")\n'
             f'\t\t(property "Reference" "{ref}" (at {x} {y - 3.0} 0) (effects (font (size 1.016 1.016))))\n'
             f'\t\t(property "Value" "{val}" (at {x} {y + 3.0} 0) (effects (font (size 1.016 1.016))))\n'
-            f'\t\t(property "Footprint" "{LIB_NAME}:{fp}" (at {x} {y} 0) (hide yes) (effects (font (size 1.016 1.016))))\n'
+            f'\t\t(property "Footprint" "{fp_field}" (at {x} {y} 0) (hide yes) (effects (font (size 1.016 1.016))))\n'
             f'\t\t(property "Datasheet" "" (at {x} {y} 0) (hide yes) (effects (font (size 1.016 1.016))))\n'
             f'\t\t(property "Description" "" (at {x} {y} 0) (hide yes) (effects (font (size 1.016 1.016)))){lcsc_prop}\n'
             f'{pins_xml}\n'
@@ -536,13 +544,13 @@ class SchematicBuilder:
 def build_main_schematic() -> None:
     s = SchematicBuilder(
         PROJECT_NAME,
-        "hygrothermograph-calendar v3.0 (Single PCB = Screen Backplate)",
-        "ESP32-C3 SuperMini SMD + GDEY027T91 unbent dog-leg FPC + GY-SHT40 SMD + TS-1187A x2 (front B.Cu) + DW01A/FS8205A/AO3401A",
+        "hygrothermograph-calendar v7.2 (Single-Sided F.Cu PCB, 81.2x56.2mm)",
+        "ESP32-C3 SuperMini + GDEY027T91 F.Cu ZIF + GY-SHT40 bent 1x4P + TC-1102N H=3.15 x2 + 124065 protected LiPo + AO3401A + TP4056 + LM66100",
     )
 
-    s.add_box(20, 20, 205, 70, "Power Flags (ERC)")
-    for idx, net in enumerate(("GND", "VBUS", "B_POS", "B_NEG", "DW_VCC")):
-        s.add_sym("PWR_FLAG", f"#FLG0{idx+1}", "PWR_FLAG", "", 36 + idx * 34, 50, {"1": net}, in_bom=False)
+    s.add_box(20, 20, 175, 70, "Power Flags (ERC)")
+    for idx, net in enumerate(("GND", "VBUS", "B_POS")):
+        s.add_sym("PWR_FLAG", f"#FLG0{idx+1}", "PWR_FLAG", "", 40 + idx * 45, 50, {"1": net}, in_bom=False)
 
     s.add_box(20, 80, 195, 225, "1. USB-C Charging (Left Edge) & TP4056 (500 mA + 0-45 C NTC)")
     s.add_sym("USB_C_6P", "J1", "TYPE-C-31-M-17", "USB-C-SMD_10P-P1.00-L6.8-W8.9", 55, 115, {
@@ -563,37 +571,27 @@ def build_main_schematic() -> None:
     s.add_sym("LED_STDBY", "LED2", "GREEN", "LED0805-R-RD", 172, 143, {"1": "VBUS", "2": "STDBY_A"}, lcsc="C2297")
     s.add_sym("R_0805", "R5", "1k", "R0805", 172, 158, {"1": "STDBY_A", "2": "STDBY_N"})
 
-    s.add_box(20, 235, 195, 395, "2. Bare 18650 Protection (DW01A+FS8205A+AO3401A), LM66100 & ADC")
-    s.add_sym("JST_PH_2P", "J3", "S2B-PH-SM4-TB", "CONN-SMD_P2.00_S2B-PH-SM4-TB-LF-SN", 55, 262, {
-        "1": "B_POS", "2": "B_NEG", "3": "GND", "4": "GND"
+    s.add_box(20, 235, 195, 365, "2. 124065 Protected LiPo, AO3401A Reverse-Polarity, LM66100 & ADC")
+    s.add_sym("JST_PH_2P", "J3", "S2B-PH-SM4-TB", "CONN-SMD_P2.00_S2B-PH-SM4-TB-LF-SN", 55, 265, {
+        "1": "B_POS", "2": "GND", "3": "GND", "4": "GND"
     }, lcsc="C295747")
-    s.add_sym("Q_PMOS_AO3401A", "Q2", "AO3401A", "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR", 120, 255, {
+    s.add_sym("Q_PMOS_AO3401A", "Q2", "AO3401A", "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR", 115, 265, {
         "1": "GND", "2": "VBAT", "3": "B_POS"
     }, lcsc="C15127")
-    s.add_sym("DW01A", "U5", "DW01A", "SOT-23-6", 55, 298, {
-        "1": "DW_OD", "2": "DW_CS", "3": "DW_OC", "4": "NC", "5": "DW_VCC", "6": "B_NEG"
-    }, lcsc="C351410")
-    s.add_sym("FS8205A", "U6", "FS8205A", "SOT-23-6", 120, 298, {
-        "1": "B_NEG", "2": "FS_DRAIN", "3": "GND", "4": "DW_OD", "5": "DW_OC", "6": "FS_DRAIN"
-    }, lcsc="C2830320")
-    s.add_sym("R_0805", "R16", "100R", "R0805", 55, 326, {"1": "B_POS", "2": "DW_VCC"})
-    s.add_sym("C_0805", "C17", "100nF 50V", "C0805", 55, 342, {"1": "DW_VCC", "2": "B_NEG"}, lcsc="C49678")
-    s.add_sym("R_0805", "R17", "1k", "R0805", 55, 358, {"1": "DW_CS", "2": "GND"})
-
-    s.add_sym("LM66100DCK", "U3", "LM66100DCKR", "SOT-363_SC-70-6", 120, 330, {
+    s.add_sym("LM66100DCK", "U3", "LM66100DCKR", "SOT-363_SC-70-6", 115, 305, {
         "1": "VBAT", "3": "GND", "2": "GND", "6": "VSYS", "5": "NC", "4": "NC"
     }, lcsc="C2869734")
-    s.add_sym("D_MBR0530", "D4", "B5819W", "SOD-123_L2.7-W1.6-LS3.7-RD-1", 120, 358, {
+    s.add_sym("D_MBR0530", "D4", "B5819W", "SOD-123_L2.7-W1.6-LS3.7-RD-1", 115, 338, {
         "2": "VBUS", "1": "VSYS"
     }, lcsc="C8598")
     s.add_sym("C_0805", "C1", "10uF 25V", "C0805", 168, 255, {"1": "VBUS", "2": "GND"}, lcsc="C15850")
     s.add_sym("C_0805", "C2", "10uF 25V", "C0805", 168, 272, {"1": "VBAT", "2": "GND"}, lcsc="C15850")
     s.add_sym("C_0805", "C3", "10uF 25V", "C0805", 168, 289, {"1": "VSYS", "2": "GND"}, lcsc="C15850")
-    s.add_sym("R_0805", "R13", "470k", "R0805", 168, 326, {"1": "VBAT", "2": "VBAT_ADC"})
-    s.add_sym("R_0805", "R14", "470k", "R0805", 168, 342, {"1": "VBAT_ADC", "2": "GND"})
-    s.add_sym("C_0805", "C6", "100nF 50V", "C0805", 168, 358, {"1": "VBAT_ADC", "2": "GND"}, lcsc="C49678")
+    s.add_sym("R_0805", "R13", "470k", "R0805", 168, 314, {"1": "VBAT", "2": "VBAT_ADC"})
+    s.add_sym("R_0805", "R14", "470k", "R0805", 168, 330, {"1": "VBAT_ADC", "2": "GND"})
+    s.add_sym("C_0805", "C6", "100nF 50V", "C0805", 168, 346, {"1": "VBAT_ADC", "2": "GND"}, lcsc="C49678")
 
-    s.add_box(205, 20, 360, 210, "3. MCU — ESP32-C3 SuperMini (SMD) & Front Buttons (TS-1187A on B.Cu)")
+    s.add_box(205, 20, 360, 210, "3. MCU — ESP32-C3 SuperMini & Top Buttons (TC-1102N H=3.15)")
     s.add_sym("ESP32-C3-SuperMini", "U1", "ESP32-C3 SuperMini", "ESP32-C3-SuperMini_2x8P_SMD", 282, 85, {
         "1": "EPD_MOSI", "2": "EPD_DC", "3": "EPD_RST", "4": "NC",
         "5": "NC", "6": "EPD_BUSY", "7": "I2C_SDA", "8": "I2C_SCL",
@@ -605,17 +603,17 @@ def build_main_schematic() -> None:
     s.add_sym("R_0805", "R7", "100k", "R0805", 322, 138, {"1": "3V3", "2": "BTN_FCST"})
     s.add_sym("C_0805", "C4", "100nF 50V", "C0805", 280, 155, {"1": "BTN_CAL", "2": "GND"}, lcsc="C49678")
     s.add_sym("C_0805", "C5", "100nF 50V", "C0805", 322, 155, {"1": "BTN_FCST", "2": "GND"}, lcsc="C49678")
-    s.add_sym("TS-1187A", "SW1", "TS-1187A (CAL)", "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5", 280, 182,
-              {"1": "BTN_CAL", "2": "BTN_CAL", "3": "GND", "4": "GND"}, lcsc="C318884")
-    s.add_sym("TS-1187A", "SW2", "TS-1187A (FCST)", "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5", 325, 182,
-              {"1": "BTN_FCST", "2": "BTN_FCST", "3": "GND", "4": "GND"}, lcsc="C318884")
+    s.add_sym("TC-1102N", "SW1", "TC-1102N (CAL)", "SW_Tactile_TC1102N_H3p15", 280, 182,
+              {"1": "BTN_CAL", "2": "GND"})
+    s.add_sym("TC-1102N", "SW2", "TC-1102N (FCST)", "SW_Tactile_TC1102N_H3p15", 325, 182,
+              {"1": "BTN_FCST", "2": "GND"})
 
-    s.add_box(205, 220, 360, 310, "4. GY-SHT40 Module (Built-in pull-ups & 100nF — no external R9/R10/C7)")
-    s.add_sym("GY-SHT40", "U4", "GY-SHT40", "GY-SHT40_13x12_Left4P_SMD", 262, 255, {
+    s.add_box(205, 220, 360, 310, "4. GY-SHT40 Module (1x4P 2.54mm 90-deg Bent Header, built-in pull-ups)")
+    s.add_sym("GY-SHT40", "U4", "GY-SHT40", "PinHeader_1x04_P2.54mm_Horizontal_SHT40", 262, 255, {
         "1": "3V3", "2": "GND", "3": "I2C_SCL", "4": "I2C_SDA"
     })
 
-    s.add_box(370, 20, 565, 365, "5. GDEY027T91 (SSD1680) 24P Top-Contact ZIF (B.Cu, unbent dog-leg FPC) & Boost")
+    s.add_box(370, 20, 565, 365, "5. GDEY027T91 (SSD1680) 24P Top-Contact ZIF (F.Cu) & Boost")
     s.add_sym("AFC07-S24ECC-00", "J2", "AFC07-S24ECC-00", "FPC-SMD_24P-P0.50_AFC07-S24ECC-00", 435, 95, {
         "1": "EPD_VCOM", "2": "EPD_VGL", "3": "EPD_VSL", "4": "EPD_VGH",
         "5": "EPD_VSH1", "6": "EPD_VPP", "7": "EPD_VDD", "8": "GND",
@@ -677,7 +675,7 @@ def ensure_freerouting_jar() -> Path:
 
 
 # ---------------------------------------------------------------------------
-# 5. KiCad 10 Single-PCB Layout & Freerouting 45-deg Routing
+# 5. KiCad 10 Single-Sided F.Cu PCB Layout & Freerouting 45-deg Routing
 # ---------------------------------------------------------------------------
 def build_pcb() -> None:
     import pcbnew
@@ -688,24 +686,18 @@ def build_pcb() -> None:
     def v2(x: float, y: float) -> pcbnew.VECTOR2I:
         return pcbnew.VECTOR2I(mm(x), mm(y))
 
-    def add_edge_seg(board: pcbnew.BOARD, x0: float, y0: float, x1: float, y1: float) -> None:
-        s = pcbnew.PCB_SHAPE(board)
-        s.SetShape(pcbnew.SHAPE_T_SEGMENT)
-        s.SetLayer(pcbnew.Edge_Cuts)
-        s.SetWidth(mm(0.05))
-        s.SetStart(v2(x0, y0))
-        s.SetEnd(v2(x1, y1))
-        board.Add(s)
-
-    def add_edge_arc(board: pcbnew.BOARD, cx: float, cy: float, sx: float, sy: float, ang_deg: float) -> None:
-        a = pcbnew.PCB_SHAPE(board)
-        a.SetShape(pcbnew.SHAPE_T_ARC)
-        a.SetLayer(pcbnew.Edge_Cuts)
-        a.SetWidth(mm(0.05))
-        a.SetCenter(v2(cx, cy))
-        a.SetStart(v2(sx, sy))
-        a.SetArcAngleAndEnd(pcbnew.EDA_ANGLE(ang_deg, pcbnew.DEGREES_T))
-        board.Add(a)
+    def add_edge_poly(board: pcbnew.BOARD, pts: list[tuple[float, float]]) -> None:
+        n = len(pts)
+        for i in range(n):
+            x0, y0 = pts[i]
+            x1, y1 = pts[(i + 1) % n]
+            s = pcbnew.PCB_SHAPE(board)
+            s.SetShape(pcbnew.SHAPE_T_SEGMENT)
+            s.SetLayer(pcbnew.Edge_Cuts)
+            s.SetWidth(mm(0.05))
+            s.SetStart(v2(x0, y0))
+            s.SetEnd(v2(x1, y1))
+            board.Add(s)
 
     def add_silk_text(board: pcbnew.BOARD, txt: str, x: float, y: float, size: float = 0.85, layer=pcbnew.F_SilkS) -> None:
         t = pcbnew.PCB_TEXT(board)
@@ -804,7 +796,6 @@ def build_pcb() -> None:
     ds.m_MinClearance = mm(0.15)
     ds.m_CopperEdgeClearance = mm(0.25)
 
-    # JLCPCB-friendly netclasses exported to Specctra DSN for Freerouting!
     ns = ds.m_NetSettings
     default_nc = ns.GetDefaultNetclass()
     default_nc.SetTrackWidth(mm(0.18))
@@ -817,39 +808,62 @@ def build_pcb() -> None:
     pwr_nc.SetViaDiameter(mm(0.60))
     pwr_nc.SetViaDrill(mm(0.30))
     ns.SetNetclass("Power", pwr_nc)
-    for pn in ("VBUS", "VBAT", "VSYS", "3V3", "B_POS", "B_NEG"):
+    for pn in ("VBUS", "VBAT", "VSYS", "3V3", "B_POS"):
         ns.SetNetclassPatternAssignment(pn, "Power")
 
     net_map: dict = {}
     ox, oy = 100.0, 100.0
-    hx, hy, r = BOARD_W / 2.0, BOARD_H / 2.0, BOARD_R
+    hx, hy = BOARD_W / 2.0, BOARD_H / 2.0
 
-    # Rounded-rectangle 99.8 x 54.0 mm outline (NO FPC notch needed — unbent flat dog-leg FPC!)
-    add_edge_seg(b, ox - hx + r, oy - hy, ox + hx - r, oy - hy)
-    add_edge_arc(b, ox + hx - r, oy - hy + r, ox + hx - r, oy - hy, 90.0)
-    add_edge_seg(b, ox + hx, oy - hy + r, ox + hx, oy + hy - r)
-    add_edge_arc(b, ox + hx - r, oy + hy - r, ox + hx, oy + hy - r, 90.0)
-    add_edge_seg(b, ox + hx - r, oy + hy, ox - hx + r, oy + hy)
-    add_edge_arc(b, ox - hx + r, oy + hy - r, ox - hx + r, oy + hy, 90.0)
-    add_edge_seg(b, ox - hx, oy + hy - r, ox - hx, oy - hy + r)
-    add_edge_arc(b, ox - hx + r, oy - hy + r, ox - hx, oy - hy + r, 90.0)
+    # Single continuous closed clockwise Edge.Cuts polygon (v7.3: 73.6 x 56.2 mm, ZERO FPC notch,
+    # only 2 -X_enc corner reliefs, shifted top button recess + 3 stop-pillar notches!)
+    outline_dxdy = [
+        (-33.0, -28.1),
+        (-26.9, -28.1), (-26.9, -24.2),
+        (-26.2, -24.2), (-26.2, -23.1), (-23.4, -23.1), (-23.4, -24.2),
+        (-13.8, -24.2), (-13.8, -23.1), (-10.2, -23.1), (-10.2, -24.2),
+        (-0.5, -24.2), (-0.5, -23.1), (2.1, -23.1), (2.1, -24.2),
+        (2.9, -24.2), (2.9, -28.1),
+        (37.0, -28.1), (37.0, -22.8), (40.6, -22.8),
+        (40.6, 22.8), (37.0, 22.8), (37.0, 28.1),
+        (-33.0, 28.1),
+    ]
+    add_edge_poly(b, [(ox + x, oy + y) for x, y in outline_dxdy])
 
-    # Horizontal thermal isolation slot separating upper-left USB-C/TP4056 from lower-left GY-SHT40
-    # Starts at dx=-45.8 (leaving 4.1 mm clear corridor on far left for 3V3 / copper edge clearance >= 0.25 mm)
-    tslot = [(ox - 45.8, oy - 3.0), (ox - 24.0, oy - 3.0), (ox - 24.0, oy - 2.0), (ox - 45.8, oy - 2.0)]
-    for i in range(4):
-        add_edge_seg(b, *tslot[i], *tslot[(i + 1) % 4])
-    # Rule area keepout margin (0.35 mm) around thermal slot so Freerouting honors board-edge clearance
-    add_zone_keepout(b, ox - 46.15, oy - 3.35, ox - 23.65, oy - 1.65)
+    # Horizontal thermal isolation milled slot separating upper-right USB-C/TP4056 from lower-right GY-SHT40
+    add_edge_poly(b, [(ox + 24.0, oy - 1.5), (ox + 38.2, oy - 1.5), (ox + 38.2, oy - 0.5), (ox + 24.0, oy - 0.5)])
+    add_zone_keepout(b, ox + 23.65, oy - 1.85, ox + 38.55, oy - 0.15)
 
-    # 4x M2.2 NPTH mounting holes outside the display glass Y ∈ [-22.90, +22.90]
-    for idx, (mx, my) in enumerate(MOUNT_HOLES):
-        place_fp(b, "MountingHole_2.2mm_M2_NPTH", f"H{idx+1}", "M2", ox + mx, oy + my, 0, {}, net_map, hide_ref=True)
+    # 4x M2.2 NPTH mounting holes
+    for idx, (mx, my) in enumerate(MOUNT_HOLES, 1):
+        place_fp(b, "MountingHole_2.2mm_M2_NPTH", f"H{idx}", "M2", ox + mx, oy + my, 0, {}, net_map, hide_ref=True)
 
-    # ---------------- FRONT FACE (B.Cu, ONLY 3 hand-soldered parts!) ----------------
-    # J2 AFC07-S24ECC-00 top-contact ZIF: mouth opens LEFT (-X) at X≈+40.41, pads at X≈+46.66,
-    # pad 1 (EPD_VCOM = GD pin 24) at TOP (dy=+14.86), pad 24 (NC = GD pin 1) at BOTTOM (dy=+3.36)!
-    j2_fp = place_fp(b, "FPC-SMD_24P-P0.50_AFC07-S24ECC-00", "J2", "AFC07-S24ECC-00", ox + FPC_TIP_X, oy + FPC_CY, -90, {
+    # ---------------- 100% SINGLE-SIDED F.Cu PLACEMENT (ZERO parts on B.Cu!) ----------------
+    # 1. J1 USB-C on +dx edge (left outer wall -X_enc), mouth opening +dx!
+    j1_fp = place_fp(b, "USB-C-SMD_10P-P1.00-L6.8-W8.9", "J1", "TYPE-C-31-M-17", ox + 36.0, oy - 16.0, -90,
+                     {"2": "VBUS", "5": "VBUS", "3": "CC1", "4": "CC2", "1": "GND", "6": "GND", "0": "GND"},
+                     net_map, lcsc="C283540", ref_offset=(-3.5, -6.0))
+    for rot_try in (-90, 90, 0, 180):
+        j1_fp.SetOrientationDegrees(rot_try)
+        tp = {p.GetNumber(): (pcbnew.ToMM(p.GetPosition().x) - ox, pcbnew.ToMM(p.GetPosition().y) - oy) for p in j1_fp.Pads()}
+        p0_xs = [pcbnew.ToMM(p.GetPosition().x) - ox for p in j1_fp.Pads() if p.GetNumber() == "0"]
+        if tp["2"][0] < sum(p0_xs) / len(p0_xs) - 1.0:
+            print(f"J1 oriented rot={rot_try}: p2={tuple(round(v, 2) for v in tp['2'])}, p0_avg_x={round(sum(p0_xs)/len(p0_xs), 2)}")
+            break
+
+    # 2. U4 GY-SHT40 unshrouded 1x4P 2.54 mm 90-deg bent pin header (pins bend +dx toward -X_enc left vents)
+    place_fp(b, "PinHeader_1x04_P2.54mm_Horizontal_SHT40", "U4", "GY-SHT40", ox + 37.00, oy + 4.19, 0,
+             {"1": "3V3", "2": "GND", "3": "I2C_SCL", "4": "I2C_SDA"}, net_map, ref_offset=(-2.8, -2.0))
+
+    # 3. SW1 (CAL) & SW2 (FCST) compact 6x6x4.3 mm H=3.15 mm right-angle tactile switches
+    place_fp(b, "SW_Tactile_TC1102N_H3p15", "SW1", "TC-1102N-C-A1-B", ox - 6.75, oy - 21.95, 0,
+             {"1": "BTN_CAL", "2": "GND"}, net_map, ref_offset=(2.25, 4.35))
+    place_fp(b, "SW_Tactile_TC1102N_H3p15", "SW2", "TC-1102N-C-A1-B", ox - 21.75, oy - 21.95, 0,
+             {"1": "BTN_FCST", "2": "GND"}, net_map, ref_offset=(2.25, 4.35))
+
+    # 4. J2 AFC07-S24ECC-00 24P top-contact ZIF on F.Cu, mouth facing -dx FPC notch!
+    #    Pad 1 (EPD_VCOM = GD pin 24) at TOP (-dy ~ -14.86), Pad 24 (NC) at BOTTOM (-3.36), pads dx > tabs dx
+    j2_fp = place_fp(b, "FPC-SMD_24P-P0.50_AFC07-S24ECC-00", "J2", "AFC07-S24ECC-00", ox + J2_DX, oy + J2_DY, -90, {
         "1": "EPD_VCOM", "2": "EPD_VGL", "3": "EPD_VSL", "4": "EPD_VGH",
         "5": "EPD_VSH1", "6": "EPD_VPP", "7": "EPD_VDD", "8": "GND",
         "9": "3V3", "10": "3V3", "11": "EPD_MOSI", "12": "EPD_SCK",
@@ -857,146 +871,131 @@ def build_pcb() -> None:
         "17": "GND", "18": "NC", "19": "NC", "20": "EPD_VSH2",
         "21": "NC", "22": "EPD_RESE", "23": "EPD_GDR", "24": "NC",
         "25": "GND", "26": "GND",
-    }, net_map, lcsc="C11092", ref_offset=(0, 9.8), back=True)
+    }, net_map, lcsc="C11092", ref_offset=(0, 8.8), back=False)
+    for rot_try in (-90, 90, 0, 180):
+        j2_fp.SetOrientationDegrees(rot_try)
+        tp = {p.GetNumber(): (pcbnew.ToMM(p.GetPosition().x) - ox, pcbnew.ToMM(p.GetPosition().y) - oy) for p in j2_fp.Pads()}
+        if tp["1"][1] < tp["24"][1] and tp["1"][0] > tp["25"][0]:
+            print(f"J2 F.Cu oriented rot={rot_try}: p1={tuple(round(v,2) for v in tp['1'])}, p24={tuple(round(v,2) for v in tp['24'])}, p25={tuple(round(v,2) for v in tp['25'])}")
+            break
+    else:
+        raise RuntimeError(f"Failed orienting J2: {tp['1']}, {tp['24']}, {tp['25']}")
 
-    # Verify J2 exact orientation right in Python!
-    j2_pads = {p.GetNumber(): (pcbnew.ToMM(p.GetPosition().x) - ox, pcbnew.ToMM(p.GetPosition().y) - oy) for p in j2_fp.Pads()}
-    print("J2 B.Cu pads check:", "p1=", tuple(round(v, 2) for v in j2_pads["1"]), "p24=", tuple(round(v, 2) for v in j2_pads["24"]), "p25=", tuple(round(v, 2) for v in j2_pads["25"]))
-    # If flipped orientation put p1 below p24 or pads on left of tabs, auto-fix to +90
-    if j2_pads["1"][1] < j2_pads["24"][1] or j2_pads["1"][0] < j2_pads["25"][0]:
-        for rot_try in (90, -90, 0, 180):
-            j2_fp.SetOrientationDegrees(rot_try)
-            tp = {p.GetNumber(): (pcbnew.ToMM(p.GetPosition().x) - ox, pcbnew.ToMM(p.GetPosition().y) - oy) for p in j2_fp.Pads()}
-            if tp["1"][1] > tp["24"][1] and tp["1"][0] > tp["25"][0]:
-                j2_pads = tp
-                print(f"J2 auto-oriented to rot={rot_try}: p1={tuple(round(v,2) for v in tp['1'])}, p24={tuple(round(v,2) for v in tp['24'])}, p25={tuple(round(v,2) for v in tp['25'])}")
-                break
-    assert j2_pads["1"][1] > j2_pads["24"][1] and j2_pads["1"][0] > j2_pads["25"][0], f"J2 orientation wrong: {j2_pads['1']}, {j2_pads['24']}, {j2_pads['25']}"
-
-    # Front tactile switches (TS-1187A C318884, 12.0 mm vertical pitch, clear of dog-leg FPC X_max=+34.60!)
-    place_fp(b, "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5", "SW1", "TS-1187A", ox + 42.0, oy - 4.5, 0,
-             {"1": "BTN_CAL", "2": "BTN_CAL", "3": "GND", "4": "GND"}, net_map, lcsc="C318884", ref_offset=(0, 4.0), back=True)
-    place_fp(b, "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5", "SW2", "TS-1187A", ox + 42.0, oy - 16.5, 0,
-             {"1": "BTN_FCST", "2": "BTN_FCST", "3": "GND", "4": "GND"}, net_map, lcsc="C318884", ref_offset=(0, -4.0), back=True)
-
-    # ---------------- BACK FACE (F.Cu, single 10x10 cm hot-plate SMD reflow!) ----------------
-    # USB-C J1 on LEFT (-X) edge, mouth opening LEFT (-X)
-    j1_fp = place_fp(b, "USB-C-SMD_10P-P1.00-L6.8-W8.9", "J1", "TYPE-C-31-M-17", ox - 46.2, oy + 10.5, 90,
-                     {"2": "VBUS", "5": "VBUS", "3": "CC1", "4": "CC2", "1": "GND", "6": "GND", "0": "GND"},
-                     net_map, lcsc="C283540", ref_offset=(3.5, 0))
-    j1_pads = {p.GetNumber(): (pcbnew.ToMM(p.GetPosition().x) - ox, pcbnew.ToMM(p.GetPosition().y) - oy) for p in j1_fp.Pads()}
-    if j1_pads["2"][0] < j1_pads["0"][0]:
-        j1_fp.SetOrientationDegrees(-90)
-        j1_pads = {p.GetNumber(): (pcbnew.ToMM(p.GetPosition().x) - ox, pcbnew.ToMM(p.GetPosition().y) - oy) for p in j1_fp.Pads()}
-    print("J1 LEFT USB-C check:", "rot=", j1_fp.GetOrientationDegrees(), "p2=", tuple(round(v, 2) for v in j1_pads["2"]), "p0=", tuple(round(v, 2) for v in j1_pads["0"]))
-
-    # TP4056 + NTC + LEDs (upper-left, separated from GY-SHT40 by horizontal thermal slot!)
-    place_fp(b, "R0805", "R1", "5.1k", ox - 38.0, oy + 16.5, 0, {"1": "CC1", "2": "GND"}, net_map, ref_offset=(0, 1.6))
-    place_fp(b, "R0805", "R2", "5.1k", ox - 37.5, oy + 13.0, 0, {"1": "CC2", "2": "GND"}, net_map, ref_offset=(0, -1.6))
-    place_fp(b, "C0805", "C1", "10uF", ox - 38.0, oy + 9.8, 0, {"1": "VBUS", "2": "GND"}, net_map, lcsc="C15850", ref_offset=(0, -1.6))
-    place_fp(b, "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP", "U2", "TP4056", ox - 29.5, oy + 14.0, 0,
-             {"4": "VBUS", "8": "VBUS", "1": "NTC_TEMP", "2": "PROG", "3": "GND", "9": "GND",
-              "5": "VBAT", "7": "CHRG_N", "6": "STDBY_N"},
-             net_map, lcsc="C382139", ref_offset=(0, 4.2))
-    add_via(b, ox - 29.5, oy + 14.0, "GND", net_map, size=2.0, drill=1.2)
-    place_fp(b, "R0805", "R3", "2.4k", ox - 34.5, oy + 6.5, 0, {"1": "PROG", "2": "GND"}, net_map, ref_offset=(0, -1.5))
-    place_fp(b, "R0805", "R11", "5.1k", ox - 29.5, oy + 6.5, 0, {"1": "VBUS", "2": "NTC_TEMP"}, net_map, ref_offset=(0, -1.5))
-    place_fp(b, "R0805", "RT1", "10k B3950", ox - 24.5, oy + 6.5, 0, {"1": "NTC_TEMP", "2": "GND"}, net_map, lcsc="C2892549", ref_offset=(0, -1.5))
-    place_fp(b, "R0805", "R12", "51k", ox - 24.5, oy + 3.5, 0, {"1": "NTC_TEMP", "2": "GND"}, net_map, ref_offset=(0, -1.5))
-    place_fp(b, "LED0805-RD", "LED1", "RED", ox - 34.5, oy + 21.5, 0, {"2": "VBUS", "1": "CHRG_A"}, net_map, lcsc="C84256", ref_offset=(0, 1.5))
-    place_fp(b, "R0805", "R4", "1k", ox - 29.5, oy + 21.5, 0, {"1": "CHRG_A", "2": "CHRG_N"}, net_map, ref_offset=(0, 1.5))
-    place_fp(b, "LED0805-R-RD", "LED2", "GREEN", ox - 24.5, oy + 21.5, 0, {"1": "VBUS", "2": "STDBY_A"}, net_map, lcsc="C2297", ref_offset=(0, 1.5))
-    place_fp(b, "R0805", "R5", "1k", ox - 19.5, oy + 21.5, 0, {"1": "STDBY_A", "2": "STDBY_N"}, net_map, ref_offset=(0, 1.5))
-
-    # GY-SHT40 SMD (lower-left, directly behind cool intake vents, below horizontal thermal slot!)
-    # Built-in I2C pull-ups & 100nF cap on module -> R9/R10/C7 intentionally removed!
-    place_fp(b, "GY-SHT40_13x12_Left4P_SMD", "U4", "GY-SHT40", ox - 39.0, oy - 14.0, 0,
-             {"1": "3V3", "2": "GND", "3": "I2C_SCL", "4": "I2C_SDA"}, net_map, ref_offset=(0, 7.2))
-
-    # MCU — ESP32-C3 SuperMini castellated SMD (top-center, antenna facing +Y top edge!)
-    place_fp(b, "ESP32-C3-SuperMini_2x8P_SMD", "U1", "ESP32-C3 SuperMini", ox - 2.0, oy + 12.5, 180, {
+    # 5. U1 ESP32-C3 SuperMini (castellated SMD, ceramic antenna toward -dy top edge!)
+    place_fp(b, "ESP32-C3-SuperMini_2x8P_SMD", "U1", "ESP32-C3 SuperMini", ox + 3.0, oy - 1.5, 180, {
         "1": "EPD_MOSI", "2": "EPD_DC", "3": "EPD_RST", "4": "NC",
         "5": "NC", "6": "EPD_BUSY", "7": "I2C_SDA", "8": "I2C_SCL",
         "9": "BTN_CAL", "10": "BTN_FCST", "11": "EPD_CS", "12": "VBAT_ADC",
         "13": "EPD_SCK", "14": "3V3", "15": "GND", "16": "VSYS",
-    }, net_map, ref_offset=(0, -12.6))
-    # Antenna RF keepout at +Y top edge of SuperMini (rot=180 puts ANT at +Y!)
-    add_zone_keepout(b, ox - 6.0, oy + 19.0, ox + 2.0, oy + 24.5)
+    }, net_map, ref_offset=(0, 12.6))
+    add_zone_keepout(b, ox - 0.5, oy - 13.0, ox + 6.5, oy - 8.0)
 
-    # Bare 18650 JST-PH Header J3 + DW01A + FS8205A + AO3401A + LM66100 + ADC divider (bottom-center)
-    place_fp(b, "CONN-SMD_P2.00_S2B-PH-SM4-TB-LF-SN", "J3", "S2B-PH-SM4-TB", ox - 18.0, oy - 18.5, 0,
-             {"1": "B_POS", "2": "B_NEG", "3": "GND", "4": "GND"}, net_map, lcsc="C295747", ref_offset=(0, -3.8))
-    place_fp(b, "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR", "Q2", "AO3401A", ox - 18.0, oy - 10.5, 0,
-             {"1": "GND", "2": "VBAT", "3": "B_POS"}, net_map, lcsc="C15127", ref_offset=(0, 2.2))
-    place_fp(b, "SOT-23-6", "U5", "DW01A", ox - 8.5, oy - 14.5, 0,
-             {"1": "DW_OD", "2": "DW_CS", "3": "DW_OC", "4": "NC", "5": "DW_VCC", "6": "B_NEG"},
-             net_map, lcsc="C351410", ref_offset=(0, 2.5))
-    place_fp(b, "SOT-23-6", "U6", "FS8205A", ox - 8.5, oy - 20.5, 0,
-             {"1": "B_NEG", "2": "FS_DRAIN", "3": "GND", "4": "DW_OD", "5": "DW_OC", "6": "FS_DRAIN"},
-             net_map, lcsc="C2830320", ref_offset=(0, -2.5))
-    place_fp(b, "R0805", "R16", "100R", ox - 18.0, oy - 6.5, 0, {"1": "B_POS", "2": "DW_VCC"}, net_map, ref_offset=(0, 1.6))
-    place_fp(b, "C0805", "C17", "100nF", ox - 8.5, oy - 9.0, 0, {"1": "DW_VCC", "2": "B_NEG"}, net_map, lcsc="C49678", ref_offset=(0, 1.6))
-    place_fp(b, "R0805", "R17", "1k", ox - 2.0, oy - 20.5, 0, {"1": "DW_CS", "2": "GND"}, net_map, ref_offset=(0, -1.6))
-    place_fp(b, "C0805", "C2", "10uF", ox - 2.0, oy - 14.5, 0, {"1": "VBAT", "2": "GND"}, net_map, lcsc="C15850", ref_offset=(0, 1.6))
+    # 6. TP4056 charger block (upper-right, strictly above horizontal thermal slot dy = -1.5)
+    place_fp(b, "R0805", "R1", "5.1k", ox + 28.5, oy - 19.5, 0, {"1": "CC1", "2": "GND"}, net_map, ref_offset=(0, -1.6))
+    place_fp(b, "R0805", "R2", "5.1k", ox + 28.5, oy - 16.0, 0, {"1": "CC2", "2": "GND"}, net_map, ref_offset=(0, -1.6))
+    place_fp(b, "C0805", "C1", "10uF", ox + 28.5, oy - 12.5, 0, {"1": "VBUS", "2": "GND"}, net_map, lcsc="C15850", ref_offset=(0, 1.6))
+    place_fp(b, "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP", "U2", "TP4056", ox + 22.5, oy - 14.5, 0,
+             {"4": "VBUS", "8": "VBUS", "1": "NTC_TEMP", "2": "PROG", "3": "GND", "9": "GND",
+              "5": "VBAT", "7": "CHRG_N", "6": "STDBY_N"},
+             net_map, lcsc="C382139", ref_offset=(0, -4.1))
+    add_via(b, ox + 22.5, oy - 14.5, "GND", net_map, size=1.4, drill=0.7)
+    place_fp(b, "R0805", "R3", "2.4k", ox + 27.0, oy - 6.5, 0, {"1": "PROG", "2": "GND"}, net_map, ref_offset=(0, 1.6))
+    place_fp(b, "R0805", "R11", "5.1k", ox + 22.5, oy - 6.5, 0, {"1": "VBUS", "2": "NTC_TEMP"}, net_map, ref_offset=(0, 1.6))
+    place_fp(b, "R0805", "RT1", "10k B3950", ox + 18.0, oy - 6.5, 0, {"1": "NTC_TEMP", "2": "GND"}, net_map, lcsc="C2892549", ref_offset=(0, 1.6))
+    place_fp(b, "R0805", "R12", "51k", ox + 18.0, oy - 3.0, 0, {"1": "NTC_TEMP", "2": "GND"}, net_map, ref_offset=(0, 1.6))
+    place_fp(b, "LED0805-RD", "LED1", "RED", ox + 27.0, oy - 23.0, 0, {"2": "VBUS", "1": "CHRG_A"}, net_map, lcsc="C84256", ref_offset=(0, -1.6))
+    place_fp(b, "R0805", "R4", "1k", ox + 22.5, oy - 23.0, 0, {"1": "CHRG_A", "2": "CHRG_N"}, net_map, ref_offset=(0, -1.6))
+    place_fp(b, "LED0805-R-RD", "LED2", "GREEN", ox + 18.0, oy - 23.0, 0, {"1": "VBUS", "2": "STDBY_A"}, net_map, lcsc="C2297", ref_offset=(0, -1.6))
+    place_fp(b, "R0805", "R5", "1k", ox + 18.0, oy - 19.5, 0, {"1": "STDBY_A", "2": "STDBY_N"}, net_map, ref_offset=(0, -1.6))
 
-    place_fp(b, "SOT-363_SC-70-6", "U3", "LM66100DCKR", ox + 5.0, oy - 14.5, 0,
+    # 7. Battery JST-PH J3 + AO3401A + LM66100 + B5819W + VBAT ADC (lower-right/center)
+    j3_fp = place_fp(b, "CONN-SMD_P2.00_S2B-PH-SM4-TB-LF-SN", "J3", "S2B-PH-SM4-TB", ox + 25.5, oy + 16.5, 90,
+                     {"1": "B_POS", "2": "GND", "3": "GND", "4": "GND"},
+                     net_map, lcsc="C295747", ref_offset=(0, 5.2))
+    for rot_try in (90, -90, 0, 180):
+        j3_fp.SetOrientationDegrees(rot_try)
+        tp = {p.GetNumber(): (pcbnew.ToMM(p.GetPosition().x) - ox, pcbnew.ToMM(p.GetPosition().y) - oy) for p in j3_fp.Pads()}
+        if tp["1"][0] < tp["3"][0]:  # pads on -dx, mouth opens +dx toward -X_enc battery wire channel
+            print(f"J3 oriented rot={rot_try}: p1={tuple(round(v, 2) for v in tp['1'])}, p3={tuple(round(v, 2) for v in tp['3'])}")
+            break
+
+    place_fp(b, "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR", "Q2", "AO3401A", ox + 22.0, oy + 9.5, 0,
+             {"1": "GND", "2": "VBAT", "3": "B_POS"}, net_map, lcsc="C15127", ref_offset=(0, -2.2))
+    place_fp(b, "SOT-363_SC-70-6", "U3", "LM66100DCKR", ox + 22.0, oy + 4.5, 0,
              {"1": "VBAT", "3": "GND", "2": "GND", "6": "VSYS", "5": "NC", "4": "NC"},
-             net_map, lcsc="C2869734", ref_offset=(0, 2.2))
-    place_fp(b, "SOD-123_L2.7-W1.6-LS3.7-RD-1", "D4", "B5819W", ox + 5.0, oy - 20.5, 0, {"2": "VBUS", "1": "VSYS"}, net_map, lcsc="C8598", ref_offset=(0, -1.6))
-    place_fp(b, "C0805", "C3", "10uF", ox + 11.5, oy - 20.5, 0, {"1": "VSYS", "2": "GND"}, net_map, lcsc="C15850", ref_offset=(0, -1.6))
-    place_fp(b, "R0805", "R13", "470k", ox + 11.5, oy - 14.5, 0, {"1": "VBAT", "2": "VBAT_ADC"}, net_map, ref_offset=(0, 1.6))
-    place_fp(b, "R0805", "R14", "470k", ox + 11.5, oy - 11.0, 0, {"1": "VBAT_ADC", "2": "GND"}, net_map, ref_offset=(0, 1.6))
-    place_fp(b, "C0805", "C6", "100nF", ox + 11.5, oy - 7.5, 0, {"1": "VBAT_ADC", "2": "GND"}, net_map, lcsc="C49678", ref_offset=(0, 1.6))
+             net_map, lcsc="C2869734", ref_offset=(0, -2.1))
+    place_fp(b, "SOD-123_L2.7-W1.6-LS3.7-RD-1", "D4", "B5819W", ox + 16.0, oy + 4.5, 0, {"2": "VBUS", "1": "VSYS"}, net_map, lcsc="C8598", ref_offset=(0, -1.6))
+    place_fp(b, "C0805", "C2", "10uF", ox + 16.0, oy + 9.0, 0, {"1": "VBAT", "2": "GND"}, net_map, lcsc="C15850", ref_offset=(0, 1.6))
+    place_fp(b, "C0805", "C3", "10uF", ox + 16.0, oy + 13.0, 0, {"1": "VSYS", "2": "GND"}, net_map, lcsc="C15850", ref_offset=(0, 1.6))
+    place_fp(b, "R0805", "R13", "470k", ox + 16.0, oy + 17.5, 0, {"1": "VBAT", "2": "VBAT_ADC"}, net_map, ref_offset=(0, 1.6))
+    place_fp(b, "R0805", "R14", "470k", ox + 16.0, oy + 21.0, 0, {"1": "VBAT_ADC", "2": "GND"}, net_map, ref_offset=(0, 1.6))
+    place_fp(b, "C0805", "C6", "100nF", ox + 22.0, oy + 24.0, 0, {"1": "VBAT_ADC", "2": "GND"}, net_map, lcsc="C49678", ref_offset=(0, 1.6))
 
-    # Pull-ups & debounce (upper-right of SuperMini)
-    place_fp(b, "R0805", "R8", "10k", ox + 14.0, oy + 18.0, 0, {"1": "3V3", "2": "EPD_CS"}, net_map, ref_offset=(0, 1.6))
-    place_fp(b, "R0805", "R6", "100k", ox + 14.0, oy + 14.5, 0, {"1": "3V3", "2": "BTN_CAL"}, net_map, ref_offset=(0, 1.6))
-    place_fp(b, "C0805", "C4", "100nF", ox + 14.0, oy + 11.0, 0, {"1": "BTN_CAL", "2": "GND"}, net_map, lcsc="C49678", ref_offset=(0, 1.6))
-    place_fp(b, "R0805", "R7", "100k", ox + 14.0, oy + 7.5, 0, {"1": "3V3", "2": "BTN_FCST"}, net_map, ref_offset=(0, 1.6))
-    place_fp(b, "C0805", "C5", "100nF", ox + 14.0, oy + 4.0, 0, {"1": "BTN_FCST", "2": "GND"}, net_map, lcsc="C49678", ref_offset=(0, 1.6))
+    # 8. Pull-ups & button debounce (below U1)
+    place_fp(b, "R0805", "R8", "10k", ox + 3.0, oy + 13.0, 0, {"1": "3V3", "2": "EPD_CS"}, net_map, ref_offset=(0, -1.6))
+    place_fp(b, "R0805", "R6", "100k", ox + 3.0, oy + 16.5, 0, {"1": "3V3", "2": "BTN_CAL"}, net_map, ref_offset=(0, -1.6))
+    place_fp(b, "C0805", "C4", "100nF", ox + 3.0, oy + 20.0, 0, {"1": "BTN_CAL", "2": "GND"}, net_map, lcsc="C49678", ref_offset=(0, 1.6))
+    place_fp(b, "R0805", "R7", "100k", ox + 9.0, oy + 16.5, 0, {"1": "3V3", "2": "BTN_FCST"}, net_map, ref_offset=(0, -1.6))
+    place_fp(b, "C0805", "C5", "100nF", ox + 9.0, oy + 20.0, 0, {"1": "BTN_FCST", "2": "GND"}, net_map, lcsc="C49678", ref_offset=(0, 1.6))
 
-    # SSD1680 Boost & Charge-Pump (right half of F.Cu, close to J2 on B.Cu!)
-    place_fp(b, "IND-SMD_L4.9-W4.9_CDRH4D28C", "L1", "47uH", ox + 35.0, oy + 14.0, 0,
-             {"1": "3V3", "2": "EPD_SW"}, net_map, lcsc="C17627941", ref_offset=(0, 3.6))
-    place_fp(b, "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR", "Q1", "AO3400A", ox + 35.0, oy + 6.5, 0,
-             {"1": "EPD_GDR", "3": "EPD_SW", "2": "EPD_RESE"}, net_map, lcsc="C20917", ref_offset=(0, 2.2))
-    place_fp(b, "R0805", "R15", "2.2R", ox + 40.5, oy + 6.5, 0, {"1": "EPD_RESE", "2": "GND"}, net_map, ref_offset=(0, 1.6))
-    place_fp(b, "SOD-123_L2.7-W1.6-LS3.7-RD-1", "D1", "B5819W", ox + 35.0, oy - 1.5, 0, {"2": "EPD_SW", "1": "EPD_VGH"}, net_map, lcsc="C8598", ref_offset=(0, 1.6))
-    place_fp(b, "SOD-123_L2.7-W1.6-LS3.7-RD-1", "D2", "B5819W", ox + 35.0, oy - 5.5, 0, {"2": "EPD_SW", "1": "EPD_CP"}, net_map, lcsc="C8598", ref_offset=(0, 1.6))
-    place_fp(b, "SOD-123_L2.7-W1.6-LS3.7-RD-1", "D3", "B5819W", ox + 35.0, oy - 9.5, 0, {"1": "EPD_VGL", "2": "EPD_CP"}, net_map, lcsc="C8598", ref_offset=(0, 1.6))
+    # 9. SSD1680 Boost & Charge-Pump right next to J2
+    place_fp(b, "IND-SMD_L4.9-W4.9_CDRH4D28C", "L1", "47uH", ox - 12.5, oy + 17.5, 0,
+             {"1": "3V3", "2": "EPD_SW"}, net_map, lcsc="C17627941", ref_offset=(0, -3.5))
+    place_fp(b, "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR", "Q1", "AO3400A", ox - 19.5, oy + 17.5, 0,
+             {"1": "EPD_GDR", "3": "EPD_SW", "2": "EPD_RESE"}, net_map, lcsc="C20917", ref_offset=(0, -2.2))
+    place_fp(b, "R0805", "R15", "2.2R", ox - 25.0, oy + 17.5, 0, {"1": "EPD_RESE", "2": "GND"}, net_map, ref_offset=(0, -1.6))
+    place_fp(b, "SOD-123_L2.7-W1.6-LS3.7-RD-1", "D1", "B5819W", ox - 11.5, oy + 22.0, 0, {"2": "EPD_SW", "1": "EPD_VGH"}, net_map, lcsc="C8598", ref_offset=(0, 1.6))
+    place_fp(b, "SOD-123_L2.7-W1.6-LS3.7-RD-1", "D2", "B5819W", ox - 17.5, oy + 22.0, 0, {"2": "EPD_SW", "1": "EPD_CP"}, net_map, lcsc="C8598", ref_offset=(0, 1.6))
+    place_fp(b, "SOD-123_L2.7-W1.6-LS3.7-RD-1", "D3", "B5819W", ox - 23.5, oy + 22.0, 0, {"1": "EPD_VGL", "2": "EPD_CP"}, net_map, lcsc="C8598", ref_offset=(0, 1.6))
 
     cap_placements = [
-        ("C8", "EPD_VCOM", "GND", 24.5, 16.0),
-        ("C9", "EPD_VGL", "GND", 24.5, 12.5),
-        ("C10", "EPD_VSL", "GND", 24.5, 9.0),
-        ("C11", "EPD_VGH", "GND", 24.5, 5.5),
-        ("C12", "EPD_VSH1", "GND", 24.5, 2.0),
-        ("C13", "EPD_VPP", "GND", 24.5, -1.5),
-        ("C14", "EPD_VDD", "GND", 24.5, -5.0),
-        ("C15", "EPD_VSH2", "GND", 24.5, -8.5),
-        ("C16", "EPD_SW", "EPD_CP", 24.5, -12.5),
+        ("C8", "EPD_VCOM", "GND", -17.0, -12.5),
+        ("C9", "EPD_VGL", "GND", -17.0, -9.0),
+        ("C10", "EPD_VSL", "GND", -17.0, -5.5),
+        ("C11", "EPD_VGH", "GND", -17.0, -2.0),
+        ("C12", "EPD_VSH1", "GND", -17.0, 1.5),
+        ("C13", "EPD_VPP", "GND", -10.5, -12.5),
+        ("C14", "EPD_VDD", "GND", -10.5, -9.0),
+        ("C15", "EPD_VSH2", "GND", -10.5, -5.5),
+        ("C16", "EPD_SW", "EPD_CP", -10.5, -2.0),
     ]
     for ref, n1, n2, cx, cy in cap_placements:
-        place_fp(b, "C0805", ref, "1uF", ox + cx, oy + cy, 0, {"1": n1, "2": n2}, net_map, lcsc="C28323", ref_offset=(-3.2, 0))
+        place_fp(b, "C0805", ref, "1uF", ox + cx, oy + cy, 0, {"1": n1, "2": n2}, net_map, lcsc="C28323", ref_offset=(0, -1.55))
 
-    # Silkscreen markings
-    add_silk_text(b, "hygrothermograph-calendar v3.0", ox, oy - 24.8, 0.85, pcbnew.F_SilkS)
-    add_silk_text(b, "GY-SHT40 VENT", ox - 39.0, oy - 22.8, 0.80, pcbnew.F_SilkS)
-    add_silk_text(b, "18650 B+ / B-", ox - 18.0, oy - 24.8, 0.80, pcbnew.F_SilkS)
-    add_silk_text(b, "CAL", ox + 42.0, oy + 0.5, 0.80, pcbnew.B_SilkS)
-    add_silk_text(b, "FCST", ox + 42.0, oy - 11.5, 0.80, pcbnew.B_SilkS)
-    add_silk_text(b, "TOP CONTACT FPC", ox + 36.0, oy + 19.5, 0.75, pcbnew.B_SilkS)
+    # Clear F.SilkS markings (strictly >=0.80 mm height, away from pads and edges)
+    add_silk_text(b, "hygrothermograph-calendar v7.3", ox - 8.5, oy + 26.2, 0.85, pcbnew.F_SilkS)
+    add_silk_text(b, "BAT + / -", ox + 25.5, oy + 21.8, 0.80, pcbnew.F_SilkS)
+    add_silk_text(b, "GY-SHT40 BENT 90", ox + 31.0, oy + 1.5, 0.80, pcbnew.F_SilkS)
+    add_silk_text(b, "USB-C 5V", ox + 27.5, oy - 26.2, 0.80, pcbnew.F_SilkS)
+    add_silk_text(b, "CAL", ox - 4.5, oy - 16.0, 0.80, pcbnew.F_SilkS)
+    add_silk_text(b, "FCST", ox - 19.5, oy - 16.0, 0.80, pcbnew.F_SilkS)
+    add_silk_text(b, "J2 TOP CONTACT", ox - 17.5, oy + 6.0, 0.80, pcbnew.F_SilkS)
 
     # GND Copper Pours (F.Cu + B.Cu)
-    add_gnd_zone(b, net_map, ox - hx + 0.6, oy - hy + 0.6, ox + hx - 0.6, oy + hy - 0.6, pcbnew.F_Cu)
-    add_gnd_zone(b, net_map, ox - hx + 0.6, oy - hy + 0.6, ox + hx - 0.6, oy + hy - 0.6, pcbnew.B_Cu)
+    add_gnd_zone(b, net_map, ox - 32.5, oy - hy + 0.5, ox + 40.1, oy + hy - 0.5, pcbnew.F_Cu)
+    add_gnd_zone(b, net_map, ox - 32.5, oy - hy + 0.5, ox + 40.1, oy + hy - 0.5, pcbnew.B_Cu)
 
-    # Solid connection on tiny 0.3 mm J2 GND pads to prevent 1-spoke starved_thermal
+    # Solid connection + explicit fanout GND stitching vias on J2.8 and J2.17 (prevents unconnected F.Cu islands)
     for pad in j2_fp.Pads():
         if pad.GetNetname() == "GND" and pad.GetNumber() in ("8", "17"):
             pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+            px_i, py_i = pad.GetPosition().x, pad.GetPosition().y
+            vx_i = px_i - mm(1.50)
+            seg = pcbnew.PCB_TRACK(b)
+            seg.SetLayer(pcbnew.F_Cu)
+            seg.SetStart(pcbnew.VECTOR2I(px_i, py_i))
+            seg.SetEnd(pcbnew.VECTOR2I(vx_i, py_i))
+            seg.SetWidth(mm(0.20))
+            seg.SetNet(add_net(b, "GND", net_map))
+            b.Add(seg)
+            v = pcbnew.PCB_VIA(b)
+            v.SetPosition(pcbnew.VECTOR2I(vx_i, py_i))
+            v.SetWidth(mm(0.60))
+            v.SetDrill(mm(0.30))
+            v.SetNet(add_net(b, "GND", net_map))
+            b.Add(v)
 
-    # Save unrouted board & export Specctra DSN for Freerouting 45-deg push-and-shove routing
+    # Save unrouted board & export Specctra DSN for Freerouting 45-deg routing
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     pcb_path = EDA_DIR / f"{PROJECT_NAME}.kicad_pcb"
     dsn_path = OUT_DIR / "board.dsn"
@@ -1019,28 +1018,123 @@ def build_pcb() -> None:
 
     b_routed = pcbnew.LoadBoard(str(pcb_path))
     assert pcbnew.ImportSpecctraSES(b_routed, str(ses_path)), "ImportSpecctraSES failed!"
-    # Remove any sub-0.15 mm Freerouting neckdown stubs (e.g. DW_CS) cleanly
     for t in b_routed.GetTracks():
         if not isinstance(t, pcbnew.PCB_VIA) and t.GetWidth() < mm(0.15):
             t.SetWidth(mm(0.15))
-    # Mirror B.Cu back silkscreen text properly inside KiCad 10
-    for item in b_routed.GetDrawings():
-        if isinstance(item, pcbnew.PCB_TEXT) and item.GetLayer() == pcbnew.B_SilkS:
-            item.SetMirrored(True)
-    # Add 2 safe GND stitching vias away from signals (connects B.Cu island ground zones)
+
+    # Remove ONLY truly dangling non-GND vias (check BOTH tracks and pads on BOTH layers!)
+    dangling_removed = 0
+    all_tracks = list(b_routed.GetTracks())
+    segs = [t for t in all_tracks if not isinstance(t, pcbnew.PCB_VIA)]
+    all_pads = [p for fp in b_routed.GetFootprints() for p in fp.Pads()]
+    for t in all_tracks:
+        if not isinstance(t, pcbnew.PCB_VIA) or t.GetNetname() == "GND":
+            continue
+        vp = t.GetPosition()
+        tnet = t.GetNetname()
+        layers_hit = set()
+        for s in segs:
+            if s.GetNetname() != tnet:
+                continue
+            d1 = math.hypot(pcbnew.ToMM(vp.x - s.GetStart().x), pcbnew.ToMM(vp.y - s.GetStart().y))
+            d2 = math.hypot(pcbnew.ToMM(vp.x - s.GetEnd().x), pcbnew.ToMM(vp.y - s.GetEnd().y))
+            if d1 < 0.05 or d2 < 0.05:
+                layers_hit.add(s.GetLayer())
+        for p in all_pads:
+            if p.GetNetname() != tnet:
+                continue
+            dp = math.hypot(pcbnew.ToMM(vp.x - p.GetPosition().x), pcbnew.ToMM(vp.y - p.GetPosition().y))
+            if dp < 0.65:
+                for lyr in (pcbnew.F_Cu, pcbnew.B_Cu):
+                    if p.IsOnLayer(lyr):
+                        layers_hit.add(lyr)
+        if len(layers_hit) < 2:
+            b_routed.Remove(t)
+            dangling_removed += 1
+    if dangling_removed:
+        print(f"Removed {dangling_removed} dangling non-GND via(s).")
+
+    # GND stitching vias in quiet perimeter areas (inside trimmed dx >= -33.0 edge!)
     net_gnd = b_routed.FindNet("GND")
-    for vx, vy in ((ox - 47.5, oy - 19.5), (ox - 47.5, oy + 22.0), (ox + 45.0, oy - 21.0), (ox + 15.0, oy - 24.0)):
+    for vx, vy in ((ox + 33.5, oy - 6.0), (ox + 33.5, oy + 19.0), (ox - 20.0, oy + 25.8), (ox - 3.0, oy + 25.5), (ox + 26.0, oy - 10.5), (ox + 12.0, oy + 25.5), (ox - 30.5, oy - 19.5)):
         v = pcbnew.PCB_VIA(b_routed)
         v.SetPosition(v2(vx, vy))
         v.SetWidth(mm(0.60))
         v.SetDrill(mm(0.30))
         v.SetNet(net_gnd)
         b_routed.Add(v)
+
     filler = pcbnew.ZONE_FILLER(b_routed)
     filler.Fill(b_routed.Zones())
+
+    # Auto-stitch every remaining unstitched F.Cu GND copper island to B.Cu
+    def seg_dist_mm(px: float, py: float, x1: float, y1: float, x2: float, y2: float) -> float:
+        dx, dy = x2 - x1, y2 - y1
+        if dx == 0 and dy == 0:
+            return math.hypot(px - x1, py - y1)
+        tt = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy)))
+        return math.hypot(px - (x1 + tt * dx), py - (y1 + tt * dy))
+
+    segs_all = [(s.GetNetname(), pcbnew.ToMM(s.GetStart().x), pcbnew.ToMM(s.GetStart().y), pcbnew.ToMM(s.GetEnd().x), pcbnew.ToMM(s.GetEnd().y), pcbnew.ToMM(s.GetWidth())) for s in b_routed.GetTracks() if not isinstance(s, pcbnew.PCB_VIA)]
+    pads_all = [(p.GetNetname(), pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y), max(pcbnew.ToMM(p.GetSize().x), pcbnew.ToMM(p.GetSize().y)) * 0.5) for fp in b_routed.GetFootprints() for p in fp.Pads()]
+    vias_all = [(v.GetNetname(), pcbnew.ToMM(v.GetPosition().x), pcbnew.ToMM(v.GetPosition().y)) for v in b_routed.GetTracks() if isinstance(v, pcbnew.PCB_VIA)]
+    tie_pts = [(v.GetPosition().x, v.GetPosition().y) for v in b_routed.GetTracks() if isinstance(v, pcbnew.PCB_VIA) and v.GetNetname() == "GND"]
+    for fp in b_routed.GetFootprints():
+        for p in fp.Pads():
+            if p.GetNetname() == "GND" and p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
+                tie_pts.append((p.GetPosition().x, p.GetPosition().y))
+
+    bcu_polys = [z.GetFilledPolysList(pcbnew.B_Cu) for z in b_routed.Zones() if z.GetNetname() == "GND" and z.GetLayer() == pcbnew.B_Cu]
+    stitched_extra = 0
+    for z in b_routed.Zones():
+        if z.GetNetname() != "GND" or z.GetLayer() != pcbnew.F_Cu:
+            continue
+        pl = z.GetFilledPolysList(pcbnew.F_Cu)
+        for k in range(pl.OutlineCount()):
+            poly = pl.Outline(k)
+            if any(poly.PointInside(pcbnew.VECTOR2I(x, y)) for x, y in tie_pts):
+                continue
+            bb = poly.BBox()
+            x0, x1 = pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetRight())
+            y0, y1 = pcbnew.ToMM(bb.GetTop()), pcbnew.ToMM(bb.GetBottom())
+            placed = False
+            step = 0.45
+            yy = y0 + 0.35
+            while yy <= y1 - 0.35 and not placed:
+                xx = x0 + 0.35
+                while xx <= x1 - 0.35 and not placed:
+                    pt_i = pcbnew.VECTOR2I(mm(xx), mm(yy))
+                    if poly.PointInside(pt_i) and any(bp.Outline(j).PointInside(pt_i) for bp in bcu_polys for j in range(bp.OutlineCount())):
+                        ok = True
+                        for nn, sx1, sy1, sx2, sy2, sw in segs_all:
+                            if nn != "GND" and seg_dist_mm(xx, yy, sx1, sy1, sx2, sy2) < 0.30 + sw * 0.5 + 0.25:
+                                ok = False; break
+                        if ok:
+                            for nn, px1, py1, pr in pads_all:
+                                if nn != "GND" and math.hypot(xx - px1, yy - py1) < 0.30 + pr + 0.30:
+                                    ok = False; break
+                        if ok:
+                            for nn, vx1, vy1 in vias_all:
+                                if math.hypot(xx - vx1, yy - vy1) < 0.90:
+                                    ok = False; break
+                        if ok:
+                            v = pcbnew.PCB_VIA(b_routed)
+                            v.SetPosition(pt_i)
+                            v.SetWidth(mm(0.60))
+                            v.SetDrill(mm(0.30))
+                            v.SetNet(net_gnd)
+                            b_routed.Add(v)
+                            vias_all.append(("GND", xx, yy))
+                            tie_pts.append((pt_i.x, pt_i.y))
+                            stitched_extra += 1
+                            placed = True
+                    xx += step
+                yy += step
+    if stitched_extra:
+        print(f"Auto-stitched {stitched_extra} F.Cu GND island(s) to B.Cu.")
+        filler.Fill(b_routed.Zones())
     pcbnew.SaveBoard(str(pcb_path), b_routed)
 
-    # Audit track angles (verify 45-deg octilinear, NOT 90-deg staircase!)
     n_ortho = n_45 = n_other = 0
     for t in b_routed.GetTracks():
         if isinstance(t, pcbnew.PCB_VIA):
@@ -1057,7 +1151,7 @@ def build_pcb() -> None:
         else:
             n_other += 1
     print(f"Track angle audit: ortho={n_ortho}, 45deg={n_45}, other={n_other}")
-    print("Saved v3.0 Freerouting-routed PCB and schematic.")
+    print("Saved v7.3 Freerouting-routed PCB and schematic.")
 
 
 def main() -> None:
