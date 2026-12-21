@@ -29,65 +29,16 @@
     },
     {
       "id": 2,
-      "name": "Box2",
+      "name": "FplExtrude_Sk",
       "suppressed": false,
-      "body_names": [
-        "FplLayer"
-      ],
-      "requested_body_names": [
-        "FplLayer"
-      ],
-      "param_names": [
-        "d4",
-        "d5",
-        "d6"
-      ],
-      "type": "box",
-      "corner": [0.0, 2.0, 0.75],
-      "length": "45.8",
-      "width": "66.42",
-      "height": "0.5",
-      "operation": "new_body",
-      "centred": true
-    },
-    {
-      "id": 3,
-      "name": "Box3",
-      "suppressed": false,
-      "body_names": [
-        "ActiveArea"
-      ],
-      "requested_body_names": [
-        "ActiveArea"
-      ],
-      "param_names": [
-        "d7",
-        "d8",
-        "d9"
-      ],
-      "type": "box",
-      "corner": [0.0, 2.745, 1.01],
-      "length": "38.19",
-      "width": "57.29",
-      "height": "0.02",
-      "operation": "new_body",
-      "centred": true
-    },
-    {
-      "id": 4,
-      "name": "FpcDoglegSk",
-      "suppressed": false,
-      "param_names": [
-        "d10"
-      ],
       "type": "sketch",
       "plane": {
-        "type": "offset",
-        "base": {
-          "type": "origin",
-          "name": "XY"
-        },
-        "distance": "0.50"
+        "type": "custom",
+        "plane": {
+          "origin": [0.0, 0.0, 0.5],
+          "x_dir": [1.0, 0.0, 0.0],
+          "y_dir": [0.0, 1.0, 0.0]
+        }
       },
       "sketch": {
         "points": [
@@ -98,97 +49,587 @@
           },
           {
             "id": "l1.start",
-            "pos": [-7.95, -34.01],
+            "pos": [-19.896, 32.194],
             "fixed": false
           },
           {
             "id": "l1.end",
-            "pos": [-7.95, -48.5],
+            "pos": [19.896, 32.194],
             "fixed": false
           },
           {
             "id": "l2.end",
-            "pos": [-7.9404, -48.5975],
+            "pos": [19.896, -26.694],
             "fixed": false
           },
           {
             "id": "l3.end",
-            "pos": [-7.9119, -48.6913],
+            "pos": [-13.296, -26.694],
             "fixed": false
           },
           {
             "id": "l4.end",
-            "pos": [-7.8657, -48.7778],
+            "pos": [-13.4911, -26.7132],
             "fixed": false
           },
           {
             "id": "l5.end",
-            "pos": [-7.8036, -48.8536],
+            "pos": [-13.6787, -26.7701],
             "fixed": false
           },
           {
             "id": "l6.end",
-            "pos": [-7.7278, -48.9157],
+            "pos": [-13.8516, -26.8625],
             "fixed": false
           },
           {
             "id": "l7.end",
-            "pos": [-7.6413, -48.9619],
+            "pos": [-14.0031, -26.9869],
             "fixed": false
           },
           {
             "id": "l8.end",
-            "pos": [-7.5475, -48.9904],
+            "pos": [-14.1275, -27.1384],
             "fixed": false
           },
           {
             "id": "l9.end",
-            "pos": [-7.45, -49.0],
+            "pos": [-14.2199, -27.3113],
             "fixed": false
           },
           {
             "id": "l10.end",
-            "pos": [2.36, -49.0],
+            "pos": [-14.2768, -27.4989],
             "fixed": false
           },
           {
             "id": "l11.end",
-            "pos": [2.4575, -49.0096],
+            "pos": [-14.296, -27.694],
             "fixed": false
           },
           {
             "id": "l12.end",
-            "pos": [2.5513, -49.0381],
+            "pos": [-14.296, -30.602],
             "fixed": false
           },
           {
             "id": "l13.end",
-            "pos": [2.6378, -49.0843],
+            "pos": [-19.896, -30.602],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l10",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false
+          },
+          {
+            "id": "l11",
+            "type": "line",
+            "a": 11,
+            "b": 12,
+            "construction": false
+          },
+          {
+            "id": "l12",
+            "type": "line",
+            "a": 12,
+            "b": 13,
+            "construction": false
+          },
+          {
+            "id": "l13",
+            "type": "line",
+            "a": 13,
+            "b": 14,
+            "construction": false
+          },
+          {
+            "id": "l14",
+            "type": "line",
+            "a": 14,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 14
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "FplExtrude",
+      "suppressed": false,
+      "body_names": [
+        "FplLayer"
+      ],
+      "requested_body_names": [
+        "FplLayer"
+      ],
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 2,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "0.22",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 4,
+      "name": "PsExtrude_Sk",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "custom",
+        "plane": {
+          "origin": [0.0, 0.0, 0.72],
+          "x_dir": [1.0, 0.0, 0.0],
+          "y_dir": [0.0, 1.0, 0.0]
+        }
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [-21.546, 33.844],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [21.546, 33.844],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [21.546, -28.344],
+            "fixed": false
+          },
+          {
+            "id": "l3.end",
+            "pos": [-10.646, -28.344],
+            "fixed": false
+          },
+          {
+            "id": "l4.end",
+            "pos": [-11.0362, -28.3824],
+            "fixed": false
+          },
+          {
+            "id": "l5.end",
+            "pos": [-11.4114, -28.4962],
+            "fixed": false
+          },
+          {
+            "id": "l6.end",
+            "pos": [-11.7571, -28.6811],
+            "fixed": false
+          },
+          {
+            "id": "l7.end",
+            "pos": [-12.0602, -28.9298],
+            "fixed": false
+          },
+          {
+            "id": "l8.end",
+            "pos": [-12.3089, -29.2329],
+            "fixed": false
+          },
+          {
+            "id": "l9.end",
+            "pos": [-12.4938, -29.5786],
+            "fixed": false
+          },
+          {
+            "id": "l10.end",
+            "pos": [-12.6076, -29.9538],
+            "fixed": false
+          },
+          {
+            "id": "l11.end",
+            "pos": [-12.646, -30.344],
+            "fixed": false
+          },
+          {
+            "id": "l12.end",
+            "pos": [-12.646, -32.252],
+            "fixed": false
+          },
+          {
+            "id": "l13.end",
+            "pos": [-21.546, -32.252],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l10",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false
+          },
+          {
+            "id": "l11",
+            "type": "line",
+            "a": 11,
+            "b": 12,
+            "construction": false
+          },
+          {
+            "id": "l12",
+            "type": "line",
+            "a": 12,
+            "b": 13,
+            "construction": false
+          },
+          {
+            "id": "l13",
+            "type": "line",
+            "a": 13,
+            "b": 14,
+            "construction": false
+          },
+          {
+            "id": "l14",
+            "type": "line",
+            "a": 14,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 14
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "PsExtrude",
+      "suppressed": false,
+      "body_names": [
+        "PsLayer"
+      ],
+      "requested_body_names": [
+        "PsLayer"
+      ],
+      "param_names": [
+        "d5"
+      ],
+      "type": "extrude",
+      "sketch": 4,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "0.32",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 6,
+      "name": "Box2",
+      "suppressed": false,
+      "body_names": [
+        "ActiveArea"
+      ],
+      "requested_body_names": [
+        "ActiveArea"
+      ],
+      "param_names": [
+        "d6",
+        "d7",
+        "d8"
+      ],
+      "type": "box",
+      "corner": [0.0, 2.75, 1.05],
+      "length": "38.192",
+      "width": "57.288",
+      "height": "0.02",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 7,
+      "name": "Box3",
+      "suppressed": false,
+      "body_names": [
+        "CogIc"
+      ],
+      "requested_body_names": [
+        "CogIc"
+      ],
+      "param_names": [
+        "d9",
+        "d10",
+        "d11"
+      ],
+      "type": "box",
+      "corner": [0.0095, -32.5195, 0.65],
+      "length": "9.541",
+      "width": "0.981",
+      "height": "0.3",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 8,
+      "name": "FpcExtrude_Sk",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "custom",
+        "plane": {
+          "origin": [0.0, 0.0, 0.5],
+          "x_dir": [1.0, 0.0, 0.0],
+          "y_dir": [0.0, 1.0, 0.0]
+        }
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [-7.942, -34.01],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [-7.942, -48.51],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [-7.9324, -48.6075],
+            "fixed": false
+          },
+          {
+            "id": "l3.end",
+            "pos": [-7.9039, -48.7013],
+            "fixed": false
+          },
+          {
+            "id": "l4.end",
+            "pos": [-7.8577, -48.7878],
+            "fixed": false
+          },
+          {
+            "id": "l5.end",
+            "pos": [-7.7956, -48.8636],
+            "fixed": false
+          },
+          {
+            "id": "l6.end",
+            "pos": [-7.7198, -48.9257],
+            "fixed": false
+          },
+          {
+            "id": "l7.end",
+            "pos": [-7.6333, -48.9719],
+            "fixed": false
+          },
+          {
+            "id": "l8.end",
+            "pos": [-7.5395, -49.0004],
+            "fixed": false
+          },
+          {
+            "id": "l9.end",
+            "pos": [-7.442, -49.01],
+            "fixed": false
+          },
+          {
+            "id": "l10.end",
+            "pos": [2.36, -49.01],
+            "fixed": false
+          },
+          {
+            "id": "l11.end",
+            "pos": [2.4575, -49.0196],
+            "fixed": false
+          },
+          {
+            "id": "l12.end",
+            "pos": [2.5513, -49.0481],
+            "fixed": false
+          },
+          {
+            "id": "l13.end",
+            "pos": [2.6378, -49.0943],
             "fixed": false
           },
           {
             "id": "l14.end",
-            "pos": [2.7136, -49.1464],
+            "pos": [2.7136, -49.1564],
             "fixed": false
           },
           {
             "id": "l15.end",
-            "pos": [2.7757, -49.2222],
+            "pos": [2.7757, -49.2322],
             "fixed": false
           },
           {
             "id": "l16.end",
-            "pos": [2.8219, -49.3087],
+            "pos": [2.8219, -49.3187],
             "fixed": false
           },
           {
             "id": "l17.end",
-            "pos": [2.8504, -49.4025],
+            "pos": [2.8504, -49.4125],
             "fixed": false
           },
           {
             "id": "l18.end",
-            "pos": [2.86, -49.5],
+            "pos": [2.86, -49.51],
             "fixed": false
           },
           {
@@ -203,97 +644,97 @@
           },
           {
             "id": "l21.end",
-            "pos": [15.36, -39.32],
+            "pos": [15.36, -39.325],
             "fixed": false
           },
           {
             "id": "l22.end",
-            "pos": [15.3504, -39.2225],
+            "pos": [15.3504, -39.2275],
             "fixed": false
           },
           {
             "id": "l23.end",
-            "pos": [15.3219, -39.1287],
+            "pos": [15.3219, -39.1337],
             "fixed": false
           },
           {
             "id": "l24.end",
-            "pos": [15.2757, -39.0422],
+            "pos": [15.2757, -39.0472],
             "fixed": false
           },
           {
             "id": "l25.end",
-            "pos": [15.2136, -38.9664],
+            "pos": [15.2136, -38.9714],
             "fixed": false
           },
           {
             "id": "l26.end",
-            "pos": [15.1378, -38.9043],
+            "pos": [15.1378, -38.9093],
             "fixed": false
           },
           {
             "id": "l27.end",
-            "pos": [15.0513, -38.8581],
+            "pos": [15.0513, -38.8631],
             "fixed": false
           },
           {
             "id": "l28.end",
-            "pos": [14.9575, -38.8296],
+            "pos": [14.9575, -38.8346],
             "fixed": false
           },
           {
             "id": "l29.end",
-            "pos": [14.86, -38.82],
+            "pos": [14.86, -38.825],
             "fixed": false
           },
           {
             "id": "l30.end",
-            "pos": [5.66, -38.82],
+            "pos": [5.661, -38.825],
             "fixed": false
           },
           {
             "id": "l31.end",
-            "pos": [5.5625, -38.8104],
+            "pos": [5.5635, -38.8154],
             "fixed": false
           },
           {
             "id": "l32.end",
-            "pos": [5.4687, -38.7819],
+            "pos": [5.4697, -38.7869],
             "fixed": false
           },
           {
             "id": "l33.end",
-            "pos": [5.3822, -38.7357],
+            "pos": [5.3832, -38.7407],
             "fixed": false
           },
           {
             "id": "l34.end",
-            "pos": [5.3064, -38.6736],
+            "pos": [5.3074, -38.6786],
             "fixed": false
           },
           {
             "id": "l35.end",
-            "pos": [5.2443, -38.5978],
+            "pos": [5.2453, -38.6028],
             "fixed": false
           },
           {
             "id": "l36.end",
-            "pos": [5.1981, -38.5113],
+            "pos": [5.1991, -38.5163],
             "fixed": false
           },
           {
             "id": "l37.end",
-            "pos": [5.1696, -38.4175],
+            "pos": [5.1706, -38.4225],
             "fixed": false
           },
           {
             "id": "l38.end",
-            "pos": [5.16, -38.32],
+            "pos": [5.161, -38.325],
             "fixed": false
           },
           {
             "id": "l39.end",
-            "pos": [5.16, -34.01],
+            "pos": [5.161, -34.01],
             "fixed": false
           }
         ],
@@ -586,8 +1027,8 @@
       }
     },
     {
-      "id": 5,
-      "name": "Extrude1",
+      "id": 9,
+      "name": "FpcExtrude",
       "suppressed": false,
       "body_names": [
         "FpcFlex"
@@ -596,10 +1037,10 @@
         "FpcFlex"
       ],
       "param_names": [
-        "d11"
+        "d12"
       ],
       "type": "extrude",
-      "sketch": 4,
+      "sketch": 8,
       "profiles": {
         "type": "all"
       },
@@ -611,7 +1052,7 @@
       "operation": "new_body"
     },
     {
-      "id": 6,
+      "id": 10,
       "name": "Box4",
       "suppressed": false,
       "body_names": [
@@ -621,9 +1062,9 @@
         "FpcStiffener"
       ],
       "param_names": [
-        "d12",
         "d13",
-        "d14"
+        "d14",
+        "d15"
       ],
       "type": "box",
       "corner": [9.11, -56.71, 0.42],
@@ -634,7 +1075,7 @@
       "centred": true
     },
     {
-      "id": 7,
+      "id": 11,
       "name": "Box5",
       "suppressed": false,
       "body_names": [
@@ -644,9 +1085,9 @@
         "FpcContacts"
       ],
       "param_names": [
-        "d15",
         "d16",
-        "d17"
+        "d17",
+        "d18"
       ],
       "type": "box",
       "corner": [9.11, -57.385, 0.65],
@@ -657,7 +1098,7 @@
       "centred": true
     },
     {
-      "id": 8,
+      "id": 12,
       "name": "Box6",
       "suppressed": false,
       "body_names": [
@@ -667,9 +1108,9 @@
         "Pin1Marker"
       ],
       "param_names": [
-        "d18",
         "d19",
-        "d20"
+        "d20",
+        "d21"
       ],
       "type": "box",
       "corner": [3.36, -54.7, 0.65],
@@ -680,13 +1121,18 @@
       "centred": true
     }
   ],
-  "next_id": 9,
+  "next_id": 13,
   "next_component_color_index": 0,
   "appearances": {
     "bodies": {
       "ActiveArea": {
         "name": "Custom",
         "color": [229, 231, 235],
+        "opacity": 1.0
+      },
+      "CogIc": {
+        "name": "Custom",
+        "color": [30, 41, 59],
         "opacity": 1.0
       },
       "FpcContacts": {
@@ -711,7 +1157,7 @@
       },
       "FplLayer": {
         "name": "Custom",
-        "color": [243, 244, 246],
+        "color": [226, 232, 240],
         "opacity": 1.0
       },
       "GlassSubstrate": {
@@ -728,6 +1174,11 @@
           "roughness": 0.25,
           "dielectric_ior": 1.5
         }
+      },
+      "PsLayer": {
+        "name": "Custom",
+        "color": [248, 250, 252],
+        "opacity": 0.92
       }
     }
   }

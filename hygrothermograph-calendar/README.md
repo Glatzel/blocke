@@ -65,24 +65,23 @@ cd esp32-c3
 cargo run --bin ssd1680
 ```
 
-## 外壳、PCB 与文档清单（v2.0 平直扁盒 + 单块 PCB）
+## 外壳、PCB 与文档清单（v7.0 平直矩形一体盒 + 3B 顶置按键 + 裸弯针 `GY-SHT40`）
 
 - **物料清单（分立创 / 额外购买 / 库存复用）：** [docs/bom.md](docs/bom.md)
 - **手工装配指南：** [docs/assembly.zh-CN.md](docs/assembly.zh-CN.md)
 - **UI 流程与状态图：** [docs/ui-flows.md](docs/ui-flows.md)
 - **KiCad 10 原理图与单块双层 PCB（`eda/`）：**
-  - [hygrothermograph-calendar.kicad_sch](eda/hygrothermograph-calendar.kicad_sch) / [hygrothermograph-calendar.kicad_pcb](eda/hygrothermograph-calendar.kicad_pcb)（`86.0 × 56.0 mm`，**仅 1 块板、零飞线**）
-  - 集成 `ESP32-C3 SuperMini` + `GY-SHT40`（`13×12 mm` 左 4 针 `VIN/GND/SCL/SDA`）+ 2 颗 `TC-1102N` 90° 机械开关 + **`DW01A`+`FS8205A` 裸电芯保护** + **`AO3401A` 防反接** + `TP4056` (`500 mA`+NTC) + `LM66100` + `J2` 上接式 24P ZIF
-- **电源：** 底部横放 **常规无焊 `18650` 弹簧电池盒（`76.0 × 20.8 × 19.0 mm`）** + 标准 **`65.0 mm` 平头裸电芯**（保护与防反接已集成于主 PCB）。
-- **屏幕 4 层保护结构（由外到内）：** 相机钢化膜（`66.0×45.0×0.33 mm`，`3M VHB 4905` 固定，已移除 `B-7000`）→ `GDEY027T91` 裸屏（`70.42×45.80×1.00 mm`，视窗居中）→ `1.0 mm` 黑色 EVA 缓冲泡棉 → `1.8 mm` 3D 打印 `ScreenBackplate`。
-- **官方 FPC 弯折合规（参照大连佳显 [news/69.html](https://www.good-display.cn/news/69.html)）：** 玻璃边缘留 **`1.50 mm` 平直安全段** + **`R = 4.25 mm` 平滑 180° 半圆 U 弯**（`>30×` 排线厚度），总长 `23.4 mm ≤ 24.0 mm`。
-- **全 `M2` 紧固与零凸出平背：** `4× M2×16` 深沉头合壳（背面 100% 平整，可自加桌面支架/磁铁）+ `4× M2×6` 主板 + `4× M2×6` 屏幕背板 + `12× M2×4×3.2` 铜热熔螺母（无需 `M3`）。
-- **SolidCraft 1:1 装配与零干涉校验（`enclosure/`）：**
-  - [enclosure/bottom_tub.json](enclosure/bottom_tub.json) — 后壳体（`98.0 × 66.0 × 27.2 mm`，`R5` 圆角 + `1.0 mm` 底倒角 + 子母口 + 左侧 5 条 `GY-SHT40` 透气格栅 + 底边 USB-C）
-  - [enclosure/top_bezel.json](enclosure/top_bezel.json) — 前壳面板（`R1.8` 圆润前倒角 + `0.8 mm` 视窗倒角 + 子母口裙边）
-  - [enclosure/screen_backplate.json](enclosure/screen_backplate.json) — 3D 打印屏幕保护背板（右侧圆弧 FPC 出线缺口）
-  - [enclosure/button_caps.json](enclosure/button_caps.json) — 2 枚独立防脱落顶置大键帽（直压 `TC-1102N`）
-  - [enclosure/assembly.json](enclosure/assembly.json) — 完整 1:1 总装（含真实 KiCad PCB STEP 与 24P FPC U 弯）
+  - [hygrothermograph-calendar.kicad_sch](eda/hygrothermograph-calendar.kicad_sch) / [hygrothermograph-calendar.kicad_pcb](eda/hygrothermograph-calendar.kicad_pcb)（**注**：待确认 v7.0 外壳与 `GY-SHT40` 裸弯针 3D 视图后同步更新 `eda/build_eda.py`）
+- **电源：** **`124065`（`4000 mAh`）带 5 重保护板软包锂电**，双条 **`3M VHB 4905`** 直粘后盖下部（取消限位板，留 `2.10 mm` 空气间隙避开元件）。
+- **光学、双级限位与视窗倒角：** 视窗 `59.0 × 39.8 mm` 采用 **真 45° `0.60 mm` 倒斜角（无方台阶）**；**`67.0 × 45.0 × 0.33 mm` 钢化膜** 配合 **`T-9000` 点胶引导槽** 与 **双级限位筋**（钢化膜槽 `67.8 × 45.8 mm` + 裸屏间断限位筋 `71.42 × 46.80 mm`）。
+- **3B 顶置超强按键（零悬臂）：** 2 颗 `TC-1102N` 90° 直插开关面内 `-Z` 受力（下方有底座 PCB 受力垫块）+ **`4.6 mm` 深一体导向套筒** + **`0.45 mm` 硬机械过行程止位筋**，防止老人重压损坏开关。
+- **传感器散热隔离：** **`GY-SHT40`** 采用 **无胶壳 `2.54 mm` 1×4P 90° 裸弯排针** 竖焊，芯片朝向左侧透气格栅；L 型隔热挡墙外移至 `X = -33.6..-32.0 mm`（`9.0 mm` 宽容错腔）。背板上部（`Z = 52.0 / 54.8 mm`）开散热槽避开电池。
+- **全 `M2` DIN912 杯头（圆柱头）紧固：** `4× M2×8` 后盖柱沉孔（`Ø 4.4 × 2.20 mm`，螺头内缩 `0.20 mm`）+ `4× M2×6` 主板 + `8× M2×4×3.2` 铜热熔螺母。
+- **SolidCraft 1:1 装配与零干涉校验（`enclosure/`，68 对检查 0 干涉 / 0 未检查）：**
+  - [enclosure/front_shell.json](enclosure/front_shell.json) — 一体前壳体（`90.0 × 62.0 × 30.0 mm`，左/上/下 `11.10 mm`，右 `19.90 mm`）
+  - [enclosure/rear_cover.json](enclosure/rear_cover.json) — 3.20 mm 齐平后盖（柱沉孔 + 外移隔热挡墙 + 上部散热槽）
+  - [enclosure/button_caps.json](enclosure/button_caps.json) — 2 枚顶置深导向带止位裙边键帽
+  - [enclosure/assembly.json](enclosure/assembly.json) — 完整 1:1 总装（含 DXF 精确 `GDEY027T91`、`45×67` 钢化膜、裸弯针 `GY-SHT40`）
   - 构建校验脚本：[enclosure/verify_assembly.py](enclosure/verify_assembly.py)（`pixi run build-enclosure`）
 
 ### UI 设计（已固定方案 B，取消全部四点页码）

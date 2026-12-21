@@ -1,41 +1,34 @@
 """Parametric 1:1 UPRIGHT RECTANGULAR UNIBODY enclosure builder & zero-collision verifier
-for hygrothermograph-calendar v6.1 (MARGIN-RICH ENCLOSURE-FIRST iteration with placeholder PCB).
+for hygrothermograph-calendar v7.0 (DXF-exact EPD, 3B ultra-strong top buttons, bare 2.54 mm
+bent-header GY-SHT40, 67x45 tempered glass + T-9000 dual-step locating ledges, 3M VHB 4905 battery).
 
-Satisfies all locked v6.1 user requirements:
-  1. Pure rectangular side profile (98.0 x 62.0 x 31.0 mm, upright on Z=0, NO tilt/trapezoid).
-  2. Equal 3-side slim bezel: viewing window 59.0 x 39.8 mm at (X=-8.40, Z=31.00)
-     -> Left = Top = Bottom = 11.10 mm exact, Right control bar = 27.90 mm.
-  3. 0.30 mm T-9000 perimeter adhesive bond line between FrontShell lip and 0.33 mm tempered glass.
-  4. Relaxed curved 180-deg dog-leg FPC (Good Display news/69.html + easy plug-in slack):
-     - 3.0 mm EVA stack (2x 1.5 mm stocked EVA) raises F.Cu to Y=8.20 mm.
-     - 3.10 mm straight COG buffer (1.03 mm air gap to front inner wall!) + R_mid=3.125 mm
-       smooth semicircle U-bend + 11.0825 mm return tail (total developed path = 24.00 mm).
-     - J2 top-contact ZIF placed closer to glass right edge (mouth at X=+26.1 mm) for easy insertion.
-  5. Two front horizontal bar buttons ABOVE and BELOW the FPC (TS-1187A on B.Cu, axial press!):
-     - SW1 at (+38.00, 50.50) and SW2 at (+38.00, 11.50), 10.0 x 4.4 mm bars with 0.40 mm FDM gap.
-  6. 124065 (4000 mAh) PROTECTED LiPo pouch + 5-way PCM/Kapton fold + dedicated wire-exit channel
-     (75.0 x 42.4 x 14.7 mm clear bay + 1.0 mm compressible EVA = 15.7 mm total depth):
-     - 65.0 x 40.0 x 12.0 mm cell + 4.5 x 6.5 x 38.0 mm PCM/Kapton strip + 4.0 mm dedicated
-       open wire-exit & bend-radius channel in front of the baffle wall.
-     - Separated from F.Cu by 1.0 mm EVA pad and from GY-SHT40 by monolithic L-shaped baffle on RearCover.
-     RECORDED PCB IMPACT (for upcoming eda/build_eda.py & docs/bom.md update AFTER enclosure approval):
-       - Because the 124065 pouch integrates 5-way hardware protection (overcharge / overdischarge /
-         overcurrent / short-circuit / overvoltage), REMOVE redundant onboard DW01A (C351410),
-         FS8205A (C2830320), and their passives.
-       - KEEP TP4056 (low charge current ~400-500 mA to minimize heating) + NTC 10k + LM66100
-         ideal diode + AO3401A power-path switch + J3 (S2B-PH-SM4-TB) with explicit "+ / -"
-         silkscreen polarity marking (verify Taobao/PDD plug pinout before connecting).
-       - Add a 3-sided U-shaped thermal relief milled slot around GY-SHT40 on the PCB and keep
-         TP4056/ESP32-C3 on the far right/middle (> 25 mm from GY-SHT40).
-  7. ZERO floating/overhanging pillars (0 deg overhang):
-     - 4x FULL-LENGTH rear-cover corner pillars (Y=1.80..27.90, merged into side + floor/roof walls).
-     - 4x FULL-LENGTH PCB standoff pillars (Y=1.80..6.58, merged to inner front wall).
-  8. 100% unobstructed straight -Y screwdriver access for all 4x M2x6 PCB screws and 4x M2x8 rear screws.
+Locked v7.0 requirements:
+  1. Outer envelope: 90.0 x 62.0 x 30.0 mm (upright rectangular, zero tilt).
+     Slim bezels: viewing window 59.0 x 39.8 mm at (X=-4.40, Z=31.00)
+     -> Left = Top = Bottom = 11.10 mm exact, Right = 19.90 mm.
+  2. True 0.60 mm 45-deg viewing window chamfer (NO flat step).
+  3. 67.0 x 45.0 x 0.33 mm tempered glass + T-9000 glue-guide groove + dual-step locating ledges:
+     - Step 1 (glass pocket): 67.80 x 45.80 mm (+0.40 mm/side clearance for glass & glue).
+     - Step 2 (screen locating ribs): 71.42 x 46.80 mm (+0.50 mm/side clearance, segmented
+       to clear PCB standoffs and fully open on FPC/COG right side).
+  4. Exact 1:1 bent GDEY027T91 from official DXF (GlassSubstrate 0.50 + FplLayer 0.22 w/ R1.0 notch
+     + PsLayer 0.32 w/ R2.0 notch + ActiveArea + CogIc + relaxed curved 180-deg dog-leg FPC).
+  5. 3B ultra-strong top-edge buttons (zero cantilever):
+     - Two TC-1102N 90-deg THT switches mounted on F.Cu at X=+12.0 & +28.0 (in-plane -Z force
+       backed by bottom-floor PCB support pads directly underneath).
+     - 4.6 mm deep monolithic vertical guide collars in FrontShell.
+     - Hard mechanical over-travel stop shelf (0.45 mm travel margin beneath flange wings).
+  6. Unshrouded 2.54 mm 1x4P 90-deg bent pin header + vertical GY-SHT40 facing left intake vents:
+     - L-baffle moved outward to X=-33.6..-32.0 mm (9.0 mm wide alcove for hand-soldering tolerance).
+  7. 124065 protected LiPo bonded directly to RearCover with 2x 3M VHB 4905 strips (NO retention
+     ledges, NO EvaBatPad -> 2.10 mm air gap to F.Cu components).
+  8. RearCover 3.20 mm thick with 4x flush DIN912 cup-head M2x8 counterbores (Ø4.4 x 2.20 mm,
+     1.00 mm flange, 0.20 mm recessed) + upper rear cooling vent slots (Z=52.0, 54.8 mm).
 
 Prints 3 watertight parts (all closed=true, shells=1, open_bodies_skipped=0):
-  1. front_shell.json  (upright rectangular unibody, 98.0 x 62.0 x 31.0 mm)
-  2. rear_cover.json   (flush 3.00 mm rear panel + SHT40 L-baffle + battery retention ledges)
-  3. button_caps.json  (2 flanged front horizontal bar keycaps above & below FPC)
+  1. front_shell.json
+  2. rear_cover.json
+  3. button_caps.json
 """
 
 from __future__ import annotations
@@ -51,46 +44,52 @@ PROJ_DIR = ENC_DIR.parent
 MODEL_DIR = PROJ_DIR.parent / "model"
 ENC_OUT = ENC_DIR / "output"
 
-# Frozen v6.1 margin-rich upright rectangular unibody parameters (mm)
-# Coordinate system: X = width [-49, +49], Y = depth [0 front .. 31 rear], Z = height [0 bottom .. 62 top]
-OUTER_W = 98.0
+# Frozen v7.0 upright rectangular unibody parameters (mm)
+# Coordinate system: X = width [-45, +45], Y = depth [0 front .. 30 rear], Z = height [0 bottom .. 62 top]
+OUTER_W = 90.0
 OUTER_H = 62.0
-OUTER_D = 31.0
+OUTER_D = 30.0
 WALL = 2.40
 FRONT_LIP = 2.00
 
-# Y stackup (front -> rear) with extra T-9000, FPC air gap & swelling margin
+# Y stackup (front -> rear)
 Y_T9000_0 = 2.00
-Y_T9000_1 = 2.30
-Y_GLASS_0 = 2.30
-Y_GLASS_1 = 2.63
-Y_EPD_ACTIVE_0 = 2.65       # 0.02 mm gap from tempered glass (prevents SMLib coplanar unchecked pair)
-Y_EPD_FPL_0 = 2.67
-Y_EPD_GLASS_0 = 3.17        # FPC root midline Y=3.10 (Y in [3.03, 3.17]) -> 1.03 mm clear of front wall!
-Y_EPD_BACK = 3.67
+Y_T9000_1 = 2.28
+Y_GLASS_0 = 2.28
+Y_GLASS_1 = 2.61            # 0.33 mm tempered glass (67.0 x 45.0)
+Y_EPD_ACTIVE_0 = 2.63       # 0.02 mm gap from tempered glass (avoids coplanar unchecked pair)
+Y_EPD_PS_0 = 2.63
+Y_EPD_PS_1 = 2.95           # 0.32 mm PS protective sheet
+Y_EPD_FPL_0 = 2.95
+Y_EPD_FPL_1 = 3.17          # 0.22 mm FPL (EPL) layer
+Y_EPD_GLASS_0 = 3.17
+Y_EPD_BACK = 3.67           # 0.50 mm TFT glass substrate (total panel = 1.04 mm)
 Y_EVA_0 = 3.69              # 0.02 mm gap from GlassSubstrate back
 Y_EVA_1 = 6.58              # 2.89 mm (2x 1.5 mm stocked EVA sheets)
-Y_BCU = 6.60                # Mirror-flat B.Cu facing front (0.02 mm clear of EVA)
+Y_BCU = 6.60                # Mirror-flat B.Cu facing front
 Y_FCU = 8.20                # F.Cu facing open back (PCB thickness = 1.60 mm)
 Y_FCU_COMP_MAX = 12.20      # 4.00 mm SMD component zone
-Y_BAT_EVA_0 = 12.22         # 0.02 mm clear of SMD envelope
-Y_BAT_EVA_1 = 13.18         # 0.96 mm (1.0 mm EVA insulating/thermal pad)
-Y_LAP_SHELF = 27.90         # RearCover lap shelf (3.10 mm deep from OUTER_D=31.00)
+Y_BAT_0 = 14.30             # 2.10 mm open air gap to F.Cu SMD envelope
+Y_BAT_1 = 26.30             # 12.0 mm 124065 LiPo cell
+Y_LAP_SHELF = 26.78         # RearCover lap shelf (3.22 mm from OUTER_D=30.00; 3.20 mm cover at 26.80..30.00)
+Y_RC_0 = 26.80              # RearCover inner face in assembly (0.02 mm clear of lap shelf)
+Y_RC_THICK = 3.20           # Flush DIN912 M2x8 counterbore: Ø4.4 x 2.20 deep -> 1.00 mm flange, 0.20 mm recessed
+Y_RC_1 = Y_RC_0 + Y_RC_THICK  # 30.00 mm exact
 
-# FPC 180-deg relaxed curved dog-leg parameters (exact match to 3814156599GDEY027T91--CAD.pdf)
+# FPC 180-deg relaxed curved dog-leg parameters (exact match to DXF)
 FPC_T = 0.14
 FPC_STIFF_T = 0.16
 FPC_CONT_T = 0.02
-FPC_R_MID = 3.125           # >1.5x Good Display news/69.html minimum (R >= 2.0 mm)
-FPC_STRAIGHT_IN = 3.10      # Generous straight COG stress-relief buffer past glass edge
-FPC_Y_ENTRY = 3.10          # FPC midline leaving panel (1.03 mm clear of front inner wall Y=2.00!)
-FPC_TOTAL_LEN = 24.00       # Glass edge (Y_port=-35.21) to tongue tip (Y_port=-59.21)
+FPC_R_MID = 3.125
+FPC_STRAIGHT_IN = 2.20      # Smooth stress-relief buffer past glass edge
+FPC_Y_ENTRY = 3.10          # FPC midline leaving panel (Y in [3.03, 3.17], 1.03 mm clear of front wall)
+FPC_TOTAL_LEN = 24.00
 FPC_BEND_LEN = math.pi * FPC_R_MID                            # 9.8175 mm
-FPC_TAIL_LEN = FPC_TOTAL_LEN - FPC_STRAIGHT_IN - FPC_BEND_LEN  # 11.0825 mm
+FPC_TAIL_LEN = FPC_TOTAL_LEN - FPC_STRAIGHT_IN - FPC_BEND_LEN  # 11.9825 mm
 FPC_Y_RET = FPC_Y_ENTRY + 2.0 * FPC_R_MID                     # 9.35 mm (1.15 mm above F.Cu=8.20)
 
-WIN_CX = -8.40              # Left = (-8.40-29.50)-(-49.0) = 11.10 mm! Right bar = 27.90 mm!
-WIN_CZ = 31.00              # Top = Bottom = 31.00 - 19.90 = 11.10 mm!
+WIN_CX = -4.40              # Left = (-4.40-29.50)-(-45.0) = 11.10 mm; Right = 45.0 - 25.10 = 19.90 mm
+WIN_CZ = 31.00              # Top = Bottom = 31.00 - 19.90 = 11.10 mm
 
 P = {
     "outer_w": OUTER_W,
@@ -98,55 +97,62 @@ P = {
     "outer_d": OUTER_D,
     "wall": WALL,
     "front_lip": FRONT_LIP,
-    # 3-side equal slim bezel: Left = Top = Bottom = 11.10 mm
+    # 3-side equal slim bezel: Left = Top = Bottom = 11.10 mm, Right = 19.90 mm
     "win_w": 59.0,
     "win_h": 39.8,
     "win_cx": WIN_CX,
     "win_cz": WIN_CZ,
-    # GDEY027T91 active area shifted -2.745 mm in X relative to panel center
-    "panel_cx": WIN_CX + 2.745,   # -5.655 -> glass X in [-40.865, +29.555], Z in [8.10, 53.90]
+    # GDEY027T91 active area shifted +2.750 mm in portrait Y -> -2.750 mm in landscape X
+    "panel_cx": WIN_CX + 2.750,   # -1.650 -> glass X in [-36.860, +33.560], Z in [8.10, 53.90]
     "panel_cz": WIN_CZ,
-    "glass_cx": WIN_CX + 0.745,   # -7.655 -> 66.0 x 45.0 tempered glass
+    # 67.0 x 45.0 x 0.33 mm tempered glass (3.20 L / 4.80 R / 2.60 T/B overlap around window)
+    "glass_w": 67.0,
+    "glass_h": 45.0,
+    "glass_cx": -3.60,            # glass X in [-37.10, +29.90], Z in [8.50, 53.50]
     "glass_cz": WIN_CZ,
-    # Placeholder PCB (87.6 x 56.2 x 1.60 mm, corner reliefs + open-right C-shaped FPC notch)
-    "pcb_w": 87.6,
+    # Placeholder PCB (81.2 x 56.2 x 1.60 mm, corner reliefs + FPC notch + top-right button recess)
+    "pcb_w": 81.2,
     "pcb_h": 56.2,
     "pcb_t": 1.60,
-    "pcb_cz": 31.00,
-    "pcb_notch_x0": 29.00,
+    "pcb_cz": 31.00,              # Z in [2.90, 59.10]
+    "pcb_notch_x0": 30.00,
     "pcb_notch_z0": 21.50,
     "pcb_notch_z1": 47.20,
-    # 4x M2x6 PCB mounting holes (strictly outside glass Z in [8.10, 53.90] -> 0.65 mm boss gap!)
-    "pcb_xz": [(-35.50, 5.20), (-35.50, 56.80), (34.50, 5.20), (34.50, 56.80)],
-    "pcb_boss_r": 2.25,
-    # 4x FULL-LENGTH rear-cover corner pillars (Y=1.80..27.90, merged into side + floor/roof walls)
-    "rc_thick": 3.00,
-    "rc_lap": 3.10,
+    # 4x M2x6 DIN912 PCB mounting holes (strictly outside Step 1 glass pocket rib & RearCornerBoss!)
+    "pcb_xz": [(-32.00, 5.00), (-32.00, 57.00), (34.50, 5.00), (34.50, 57.00)],
+    "pcb_boss_r": 2.15,
+    # 4x FULL-LENGTH rear-cover corner pillars (M2x8 DIN912 cup-head)
     "rc_rim": 1.40,
-    "rc_xz": [(-44.50, 4.60), (-44.50, 57.40), (44.50, 4.60), (44.50, 57.40)],
+    "rc_xz": [(-40.50, 4.60), (-40.50, 57.40), (40.50, 4.60), (40.50, 57.40)],
     "rc_boss_r": 2.90,
-    # Front horizontal bar buttons ABOVE and BELOW the FPC (TS-1187A on B.Cu!)
-    "btn_x": 38.00,
-    "btn_zs": (50.50, 11.50),
-    # Left-wall USB-C J1 (shifted to Y=10.20 so zero green PCB edge shows inside!) & GY-SHT40 vents
+    # 3B ultra-strong top-edge buttons (TC-1102N on F.Cu, in-plane -Z force)
+    "btn_xs": (9.50, 25.00),
+    "btn_y": 10.10,
+    # Left-wall USB-C J1 & horizontal GY-SHT40 intake vents aligned to vertical module
     "usbc_z": 47.00,
     "usbc_y": 10.20,
-    "sht_y": 10.00,
+    "sht_y": 16.50,
     "sht_zs": (18.50, 21.50, 24.50, 27.50),
-    # 124065 (4000 mAh) protected LiPo pouch (65x40x12) + 4.5x6.5x38.0 PCM/Kapton + 4.0 mm wire-exit channel
-    "bat_eva_cx": 10.35,
-    "bat_eva_cz": 31.00,
-    "bat_x0": -19.90,
-    "bat_x1": 45.10,
-    "bat_z0": 11.00,
-    "bat_z1": 51.00,
-    "bat_y0": 13.50,
-    "bat_y1": 25.50,
+    # 124065 protected LiPo pouch bonded to RearCover via 2x 3M VHB 4905 strips (NO retention ledges!)
+    "bat_x0": -24.00,
+    "bat_x1": 41.00,
+    "bat_z0": 8.00,
+    "bat_z1": 48.00,
+    "bat_y0": Y_BAT_0,
+    "bat_y1": Y_BAT_1,
 }
 
 
 def cmd(name: str, params: dict) -> dict:
     return {"command": name, "params": params}
+
+
+def arc_pts(cx: float, cy: float, r: float, a0_deg: float, a1_deg: float, segs: int = 8) -> list[list[float]]:
+    pts: list[list[float]] = []
+    for k in range(segs + 1):
+        a = math.radians(a0_deg + (a1_deg - a0_deg) * k / segs)
+        pts.append([round(cx + r * math.cos(a), 4), round(cy + r * math.sin(a), 4)])
+    return pts
 
 
 def rounded_rect_pts(cx: float, cy: float, w: float, h: float, r: float, segs: int = 8) -> list[list[float]]:
@@ -160,9 +166,7 @@ def rounded_rect_pts(cx: float, cy: float, w: float, h: float, r: float, segs: i
     ]
     pts: list[list[float]] = []
     for ox, oy, a0, a1 in corners:
-        for k in range(segs + 1):
-            a = math.radians(a0 + (a1 - a0) * k / segs)
-            pts.append([round(ox + r * math.cos(a), 4), round(oy + r * math.sin(a), 4)])
+        pts.extend(arc_pts(ox, oy, r, a0, a1, segs))
     return pts
 
 
@@ -187,9 +191,7 @@ def add_extrude_xz(
     direction: str = "positive", op: str = "new_body", body_name: str | None = None,
     targets: list[str] | None = None,
 ) -> None:
-    """Sketch in XZ plane (sketch x=+X, sketch y=+Z).
-    Note: x_dir x y_dir = (1,0,0) x (0,0,1) = (0,-1,0), so direction='negative' extrudes along +Y!
-    """
+    """Sketch in XZ plane (sketch x=+X, sketch y=+Z). direction='negative' extrudes along +Y."""
     sk_name = f"{name}_Sk"
     plane = {"origin": [0.0, round(y_origin, 4), 0.0], "x_dir": [1.0, 0.0, 0.0], "y_dir": [0.0, 0.0, 1.0]}
     cmds.append(cmd("sketch.create", {"plane": plane, "name": sk_name}))
@@ -241,51 +243,52 @@ def add_extrude_yz(
     cmds.append(cmd("solid.extrude", ep))
 
 
+def add_lofted_window_chamfer(cmds: list[dict], cx: float, cz: float, w: float, h: float, r: float, depth: float) -> None:
+    """True 45-deg viewing window chamfer via lofted cut between Y=0 (w+2*d, h+2*d) and Y=depth (w, h)."""
+    sk_a = "WinChamfOut_Sk"
+    sk_b = "WinChamfIn_Sk"
+    plane_a = {"origin": [0.0, -0.02, 0.0], "x_dir": [1.0, 0.0, 0.0], "y_dir": [0.0, 0.0, 1.0]}
+    plane_b = {"origin": [0.0, round(depth, 4), 0.0], "x_dir": [1.0, 0.0, 0.0], "y_dir": [0.0, 0.0, 1.0]}
+    d_out = depth + 0.02
+    cmds.append(cmd("sketch.create", {"plane": plane_a, "name": sk_a}))
+    cmds.append(cmd("sketch.line", {"points": rounded_rect_pts(cx, cz, w + 2.0 * d_out, h + 2.0 * d_out, r + d_out, 8), "closed": True}))
+    cmds.append(cmd("sketch.finish", {}))
+    cmds.append(cmd("sketch.create", {"plane": plane_b, "name": sk_b}))
+    cmds.append(cmd("sketch.line", {"points": rounded_rect_pts(cx, cz, w, h, r, 8), "closed": True}))
+    cmds.append(cmd("sketch.finish", {}))
+    cmds.append(cmd("solid.loft", {
+        "sections": [{"sketch": sk_a}, {"sketch": sk_b}],
+        "operation": "cut", "targets": ["FrontShell"], "name": "ViewWinChamf45",
+    }))
+
+
 def build_front_shell_cmds() -> list[dict]:
-    """Upright rectangular unibody (94 x 61 x 30 mm): zero seam on front/top/bottom/left/right."""
+    """Upright rectangular unibody (90 x 62 x 30 mm) with dual-step locating ledges & 3B top button guides."""
     cmds: list[dict] = []
     ow, oh, od, wall = P["outer_w"], P["outer_h"], P["outer_d"], P["wall"]
     hx = ow / 2.0
-    lap_y = Y_LAP_SHELF  # 26.90 mm
+    lap_y = Y_LAP_SHELF
 
-    # 1. Outer solid rectangular block: X in [-47, +47], Y in [0, 30], Z in [0, 61]
+    # 1. Outer solid block: X in [-45, +45], Y in [0, 30], Z in [0, 62]
     cmds.append(cmd("solid.box", {
         "length": ow, "width": od, "height": oh,
         "center": [0.0, od / 2.0, oh / 2.0],
         "operation": "new_body", "body_name": "FrontShell",
     }))
-
-    # Ergonomic R=2.5 mm fillets on the 4 depth-running outer corners
     cmds.append(cmd("solid.fillet", {
-        "edges": [
-            [-hx, od / 2.0, 0.0],
-            [hx, od / 2.0, 0.0],
-            [-hx, od / 2.0, oh],
-            [hx, od / 2.0, oh],
-        ],
+        "edges": [[-hx, od / 2.0, 0.0], [hx, od / 2.0, 0.0], [-hx, od / 2.0, oh], [hx, od / 2.0, oh]],
         "radius": 2.5, "name": "OuterSideFillet",
     }))
-    # Crisp 1.0 mm front chamfer and 0.8 mm rear chamfer (keeps 0.60 mm flat rim outside 1.40 mm rear lap!)
     cmds.append(cmd("solid.chamfer", {
-        "edges": [
-            [0.0, 0.0, 0.0],
-            [0.0, 0.0, oh],
-            [-hx, 0.0, oh / 2.0],
-            [hx, 0.0, oh / 2.0],
-        ],
+        "edges": [[0.0, 0.0, 0.0], [0.0, 0.0, oh], [-hx, 0.0, oh / 2.0], [hx, 0.0, oh / 2.0]],
         "distance": 1.0, "name": "FrontEdgeChamf",
     }))
     cmds.append(cmd("solid.chamfer", {
-        "edges": [
-            [0.0, od, 0.0],
-            [0.0, od, oh],
-            [-hx, od, oh / 2.0],
-            [hx, od, oh / 2.0],
-        ],
+        "edges": [[0.0, od, 0.0], [0.0, od, oh], [-hx, od, oh / 2.0], [hx, od, oh / 2.0]],
         "distance": 0.8, "name": "RearEdgeChamf",
     }))
 
-    # 2. Hollow interior cavity from rear Y=31.0 forward to Y=FRONT_LIP (2.00 mm front bezel skin)
+    # 2. Hollow interior cavity from rear forward to Y=FRONT_LIP (2.00 mm front bezel skin)
     cmds.append(cmd("solid.box", {
         "length": ow - 2.0 * wall,
         "width": (od + 1.0) - FRONT_LIP,
@@ -294,50 +297,123 @@ def build_front_shell_cmds() -> list[dict]:
         "operation": "cut", "targets": ["FrontShell"], "name": "InnerCav",
     }))
 
-    # 3. Rear lap-joint recess (Y in [26.90, 30.50], 1.40 mm rim) so RearCover sits flush on back
+    # 3. Rear lap-joint recess (1.40 mm rim) so RearCover sits flush on back
     lap_w = ow - 2.0 * P["rc_rim"]
     lap_h = oh - 2.0 * P["rc_rim"]
     add_extrude_xz(
-        cmds, "RearLapCut", lap_y, P["rc_lap"] + 1.0,
+        cmds, "RearLapCut", lap_y, (od - lap_y) + 1.0,
         rounded_rect_pts(0.0, oh / 2.0, lap_w, lap_h, 2.8),
         direction="negative", op="cut", targets=["FrontShell"],
     )
 
-    # 4. 4x FULL-LENGTH continuous rear-cover corner pillars (Y=1.80..26.90, 0 deg overhang!)
-    # Sinks 0.20 mm into front skin, 0.80 mm into side walls, 0.80 mm into floor/roof -> single solid body!
+    # 4. 4x FULL-LENGTH continuous rear-cover corner pillars (Y=1.80..26.78, 0 deg overhang!)
     rc_len = lap_y - 1.80
     for i, (rx, rz) in enumerate(P["rc_xz"], 1):
         add_cyl(cmds, f"RearBoss_{i}", rx, 1.80, rz, P["rc_boss_r"], rc_len, [0, 1, 0], "join", ["FrontShell"])
         add_cyl(cmds, f"RearInsHole_{i}", rx, lap_y - 5.05, rz, 1.425, 5.15, [0, 1, 0], "cut", ["FrontShell"])
 
-    # 5. 4x FULL-LENGTH continuous PCB standoff pillars (Y=1.80..6.58, 0 deg overhang!)
-    # Blind Ø2.85 x 4.8 mm insert bores from Y=1.80..6.65 leave 1.80 mm solid front skin!
+    # 5. 4x FULL-LENGTH continuous PCB standoff pillars (Y=1.80..6.58)
     st_len = (Y_BCU - 0.02) - 1.80
     for i, (px, pz) in enumerate(P["pcb_xz"], 1):
         add_cyl(cmds, f"PcbBoss_{i}", px, 1.80, pz, P["pcb_boss_r"], st_len, [0, 1, 0], "join", ["FrontShell"])
         add_cyl(cmds, f"PcbInsHole_{i}", px, 1.75, pz, 1.425, 4.90, [0, 1, 0], "cut", ["FrontShell"])
 
-    # 6. Viewing window (59.0 x 39.8 mm, Left=Top=Bottom=10.60 mm exact!) + 0.8 mm chamfer
+    # 6. T-9000 glue-guide groove on inner front wall (Y in [1.70, 2.02], 1.2 mm wide ring centered 1.2 mm outside window)
+    #    MUST happen BEFORE ViewWin through-cut so T9000GrooveIsland does NOT plug the window!
     add_extrude_xz(
-        cmds, "ViewWin", -0.5, FRONT_LIP + 1.0,
+        cmds, "T9000GrooveOuter", 1.70, 0.35,
+        rounded_rect_pts(P["win_cx"], P["win_cz"], P["win_w"] + 3.60, P["win_h"] + 3.60, 2.4),
+        direction="negative", op="cut", targets=["FrontShell"],
+    )
+    add_extrude_xz(
+        cmds, "T9000GrooveIsland", 1.65, 0.35,
+        rounded_rect_pts(P["win_cx"], P["win_cz"], P["win_w"] + 1.20, P["win_h"] + 1.20, 1.8),
+        direction="negative", op="join", targets=["FrontShell"],
+    )
+
+    # 7. Viewing window (59.0 x 39.8 mm, R1.5) + TRUE 0.60 mm 45-deg chamfer (no flat step!)
+    add_extrude_xz(
+        cmds, "ViewWin", -0.5, FRONT_LIP + 1.5,
         rounded_rect_pts(P["win_cx"], P["win_cz"], P["win_w"], P["win_h"], 1.5),
         direction="negative", op="cut", targets=["FrontShell"],
     )
-    add_extrude_xz(
-        cmds, "ViewWinChamf", -0.5, 1.3,
-        rounded_rect_pts(P["win_cx"], P["win_cz"], P["win_w"] + 1.6, P["win_h"] + 1.6, 2.0),
-        direction="negative", op="cut", targets=["FrontShell"],
-    )
+    add_lofted_window_chamfer(cmds, P["win_cx"], P["win_cz"], P["win_w"], P["win_h"], 1.5, 0.60)
 
-    # 7. Two front horizontal bar button cutouts above & below FPC (10.8 x 5.2 mm, R1.8 -> 0.40 mm FDM gap!)
-    for i, bz in enumerate(P["btn_zs"], 1):
-        add_extrude_xz(
-            cmds, f"FrontBtnCut_{i}", -0.5, FRONT_LIP + 1.0,
-            rounded_rect_pts(P["btn_x"], bz, 10.8, 5.2, 1.8),
-            direction="negative", op="cut", targets=["FrontShell"],
+    # 8. Dual-step locating ledges on inner front wall (glass pocket + segmented TFT locating ribs)
+    # Step 1: Tempered glass pocket (67.80 x 45.80 mm, +0.40 mm/side glue/tolerance gap around 67x45 glass)
+    #         Y in [1.90, 2.61] (sunk 0.10 mm into front wall for watertight join), 0.70 mm thick ribs
+    gcx, gcz = P["glass_cx"], P["glass_cz"]
+    gw_in, gh_in, t1 = 67.80, 45.80, 0.70
+    for rname, lx, hz, cx_r, cz_r in (
+        ("GlassRibL", t1, gh_in + 2.0 * t1, gcx - gw_in / 2.0 - t1 / 2.0, gcz),
+        ("GlassRibR", t1, gh_in + 2.0 * t1, gcx + gw_in / 2.0 + t1 / 2.0, gcz),
+        ("GlassRibB", gw_in, t1, gcx, gcz - gh_in / 2.0 - t1 / 2.0),
+        ("GlassRibT", gw_in, t1, gcx, gcz + gh_in / 2.0 + t1 / 2.0),
+    ):
+        cmds.append(cmd("solid.box", {
+            "length": lx, "width": Y_GLASS_1 - 1.90, "height": hz,
+            "center": [round(cx_r, 3), round((1.90 + Y_GLASS_1) / 2.0, 3), round(cz_r, 3)],
+            "operation": "join", "targets": ["FrontShell"], "name": rname,
+        }))
+
+    # Step 2: Screen locating ribs (71.42 x 46.80 mm, +0.50 mm/side around 70.42 x 45.80 TFT glass)
+    #         Y in [1.90, 3.65], segmented to clear PCB standoffs and fully open across FPC/COG right side!
+    pcx, pcz = P["panel_cx"], P["panel_cz"]
+    px0, px1 = pcx - 35.71, pcx + 35.71   # [-37.36, +34.06]
+    pz0, pz1 = pcz - 23.40, pcz + 23.40   # [7.60, 54.40]
+    t2 = 1.00
+    for rname, lx, hz, cx_r, cz_r in (
+        ("EpdRibB", 48.00, t2, 0.0, pz0 - t2 / 2.0),
+        ("EpdRibT", 48.00, t2, 0.0, pz1 + t2 / 2.0),
+        ("EpdRibL", t2, 30.00, px0 - t2 / 2.0, pcz),
+        ("EpdRibRB", t2, 6.00, px1 + t2 / 2.0, 14.00),
+        ("EpdRibRT", t2, 3.50, px1 + t2 / 2.0, 50.25),
+    ):
+        cmds.append(cmd("solid.box", {
+            "length": lx, "width": 3.65 - 1.90, "height": hz,
+            "center": [round(cx_r, 3), round((1.90 + 3.65) / 2.0, 3), round(cz_r, 3)],
+            "operation": "join", "targets": ["FrontShell"], "name": rname,
+        }))
+
+    # 9. 3B ULTRA-STRONG TOP-EDGE BUTTONS (zero cantilever!)
+    #    - 4.6 mm deep monolithic guide collars (Z in [57.40, 59.80]) merged into top roof
+    #    - Top openings (10.6 x 6.6 mm, R2.2 -> 0.30 mm FDM gap around 10.0 x 6.0 plunger)
+    by = P["btn_y"]
+    for i, bx in enumerate(P["btn_xs"], 1):
+        add_extrude_xy(
+            cmds, f"BtnCollar_{i}", 57.40, 2.40,
+            rounded_rect_pts(bx, by, 14.0, 9.8, 2.6),
+            direction="positive", op="join", targets=["FrontShell"],
+        )
+        add_extrude_xy(
+            cmds, f"BtnCut_{i}", 57.20, 5.50,
+            rounded_rect_pts(bx, by, 10.6, 6.6, 2.2),
+            direction="positive", op="cut", targets=["FrontShell"],
         )
 
-    # 8. Left-wall (-X=-49.0) upper USB-C opening aligned with J1 (Z=47.0, Y=10.20 -> zero green PCB edge!)
+    #    - Hard mechanical over-travel stop shelf behind TC-1102N (Z_top=55.75, 0.45 mm below flange bottom 56.20!)
+    #      Vertical support legs sit strictly BEHIND button flanges (Y in [14.45, 16.20], zero overhang & zero clash!)
+    cmds.append(cmd("solid.box", {
+        "length": 30.0, "width": 4.10, "height": 1.50,
+        "center": [17.25, 14.15, 55.00],  # X in [2.25, 32.25], Y in [12.10, 16.20], Z in [54.25, 55.75]
+        "operation": "join", "targets": ["FrontShell"], "name": "BtnStopShelf",
+    }))
+    for i, sx in enumerate((3.50, 17.25, 31.00), 1):
+        cmds.append(cmd("solid.box", {
+            "length": 2.00, "width": 1.75, "height": 4.50,
+            "center": [sx, 15.325, 57.45],  # Y in [14.45, 16.20] strictly behind flange Y_max=14.20
+            "operation": "join", "targets": ["FrontShell"], "name": f"BtnStopLeg_{i}",
+        }))
+
+    #    - Bottom-floor PCB support pads directly under TC-1102N buttons (in-plane -Z force -> base floor!)
+    for i, bx in enumerate(P["btn_xs"], 1):
+        cmds.append(cmd("solid.box", {
+            "length": 7.00, "width": 1.60, "height": 0.58,
+            "center": [bx, (Y_BCU + Y_FCU) / 2.0, 2.59],  # Z in [2.30, 2.88], 0.02 mm clear of PCB Z=2.90
+            "operation": "join", "targets": ["FrontShell"], "name": f"BtnPcbFloorPad_{i}",
+        }))
+
+    # 10. Left-wall (-X=-45.0) upper USB-C opening aligned with J1
     add_extrude_yz(
         cmds, "UsbCInnerCut", -hx - 0.5, wall + 1.5,
         rounded_rect_pts(P["usbc_y"], P["usbc_z"], 4.0, 10.2, 1.2),
@@ -349,11 +425,11 @@ def build_front_shell_cmds() -> list[dict]:
         direction="positive", op="cut", targets=["FrontShell"],
     )
 
-    # 9. Left-wall (-X=-47.0) horizontal GY-SHT40 intake vents (Y in [7.1, 12.5], isolated sensor alcove!)
+    # 11. Left-wall horizontal GY-SHT40 intake vents directly opposite vertical sensor face (Y in [12.5, 20.5])
     sk_name = "Vents_Sk"
     cmds.append(cmd("sketch.create", {"plane": {"origin": [-hx - 0.5, 0.0, 0.0], "x_dir": [0.0, 1.0, 0.0], "y_dir": [0.0, 0.0, 1.0]}, "name": sk_name}))
     for vz in P["sht_zs"]:
-        cmds.append(cmd("sketch.line", {"points": rounded_rect_pts(P["sht_y"], vz, 5.4, 1.5, 0.70), "closed": True}))
+        cmds.append(cmd("sketch.line", {"points": rounded_rect_pts(P["sht_y"], vz, 8.0, 1.5, 0.70), "closed": True}))
     cmds.append(cmd("sketch.finish", {}))
     cmds.append(cmd("solid.extrude", {"sketch": sk_name, "distance": wall + 1.5, "direction": "positive", "operation": "cut", "targets": ["FrontShell"], "name": "VentsCut"}))
 
@@ -365,47 +441,49 @@ def build_front_shell_cmds() -> list[dict]:
 
 
 def build_rear_cover_cmds() -> list[dict]:
-    """Flush flat 3.00 mm rear panel + monolithic SHT40 thermal isolation baffle + 124065 retention ribs."""
+    """Flush 3.20 mm rear panel + outward SHT40 L-baffle + upper cooling vents + NO battery retention ledges."""
     cmds: list[dict] = []
-    rc_w = P["outer_w"] - 2.0 * P["rc_rim"] - 0.40   # 90.8 mm
-    rc_h = P["outer_h"] - 2.0 * P["rc_rim"] - 0.40   # 57.8 mm
-    rc_y0 = Y_LAP_SHELF                              # 26.90 mm (shifted +0.02 in assembly -> [26.92, 29.92])
+    rc_w = P["outer_w"] - 2.0 * P["rc_rim"] - 0.40   # 86.8 mm
+    rc_h = P["outer_h"] - 2.0 * P["rc_rim"] - 0.40   # 58.8 mm
+    rc_y0 = Y_RC_0
 
     add_extrude_xz(
-        cmds, "RearCover", rc_y0, P["rc_thick"],
+        cmds, "RearCover", rc_y0, Y_RC_THICK,
         rounded_rect_pts(0.0, P["outer_h"] / 2.0, rc_w, rc_h, 2.6),
         direction="negative", op="new_body", body_name="RearCover",
     )
 
-    # Monolithic L-shaped SHT40 thermal isolation baffle on RearCover (keeps battery/PCM/TP4056 heat out
-    # of sensor alcove while leaving a 4.0 mm wire-exit channel in front of PCM X in [-28.40, -24.40]!)
+    # Monolithic L-shaped SHT40 thermal isolation baffle moved outward to X in [-33.60, -32.00]
+    # (9.0 mm wide alcove for hand-soldering tolerance on unshrouded 2.54 mm bent header!)
     baffle_y0 = 12.50
     baffle_y1 = rc_y0 + 0.05
     cmds.append(cmd("solid.box", {
-        "length": 1.60, "width": baffle_y1 - baffle_y0, "height": 21.5,
-        "center": [-29.20, (baffle_y0 + baffle_y1) / 2.0, 22.25],
+        "length": 1.60, "width": baffle_y1 - baffle_y0, "height": 31.20,
+        "center": [-32.80, (baffle_y0 + baffle_y1) / 2.0, 18.20],   # Z in [2.60, 33.80]
         "operation": "join", "targets": ["RearCover"], "name": "ThermalBaffleVert",
     }))
     cmds.append(cmd("solid.box", {
-        "length": 17.40, "width": baffle_y1 - baffle_y0, "height": 1.60,
-        "center": [-37.10, (baffle_y0 + baffle_y1) / 2.0, 33.80],
+        "length": 10.40, "width": baffle_y1 - baffle_y0, "height": 1.60,
+        "center": [-37.20, (baffle_y0 + baffle_y1) / 2.0, 33.00],   # X in [-42.40, -32.00], Z in [32.20, 33.80]
         "operation": "join", "targets": ["RearCover"], "name": "ThermalBaffleTop",
     }))
 
-    # Battery retention ledges (3.5 mm tall framing ribs along bottom Z=8.8..9.8 & top Z=52.2..53.2)
-    rib_y0 = rc_y0 - 3.50
-    rib_y1 = rc_y0 + 0.05
-    for rname, zc in (("BatRetBot", 9.30), ("BatRetTop", 52.70)):
-        cmds.append(cmd("solid.box", {
-            "length": 60.0, "width": rib_y1 - rib_y0, "height": 1.00,
-            "center": [11.00, (rib_y0 + rib_y1) / 2.0, zc],
-            "operation": "join", "targets": ["RearCover"], "name": rname,
-        }))
-
-    # 4 identical flush counterbored M2x8 holes (Ø4.4 x 2.0 mm CB -> 1.0 mm solid flange)
+    # 4 identical flush DIN912 cup-head counterbored M2x8 holes (Ø4.4 x 2.20 mm -> 1.00 mm flange, 0.20 mm recessed)
     for i, (rx, rz) in enumerate(P["rc_xz"], 1):
-        add_cyl(cmds, f"RcCB_{i}", rx, rc_y0 + P["rc_thick"] - 2.00, rz, 2.2, 2.20, [0, 1, 0], "cut", ["RearCover"])
-        add_cyl(cmds, f"RcThru_{i}", rx, rc_y0 - 0.20, rz, 1.15, P["rc_thick"] + 0.40, [0, 1, 0], "cut", ["RearCover"])
+        add_cyl(cmds, f"RcCB_{i}", rx, Y_RC_1 - 2.20, rz, 2.2, 2.40, [0, 1, 0], "cut", ["RearCover"])
+        add_cyl(cmds, f"RcThru_{i}", rx, rc_y0 - 0.20, rz, 1.15, Y_RC_THICK + 0.40, [0, 1, 0], "cut", ["RearCover"])
+
+    # Upper rear cooling vent slots (Z=52.0 & 54.8 mm, strictly above battery Z=48 & right of SHT40 baffle X=-32)
+    sk_rv = "RearCoolVents_Sk"
+    cmds.append(cmd("sketch.create", {"plane": {"origin": [0.0, rc_y0 - 0.5, 0.0], "x_dir": [1.0, 0.0, 0.0], "y_dir": [0.0, 0.0, 1.0]}, "name": sk_rv}))
+    for vz in (52.0, 54.8):
+        for vcx in (-18.0, -3.0, 12.0, 27.0):
+            cmds.append(cmd("sketch.line", {"points": rounded_rect_pts(vcx, vz, 11.0, 1.6, 0.75), "closed": True}))
+    cmds.append(cmd("sketch.finish", {}))
+    cmds.append(cmd("solid.extrude", {
+        "sketch": sk_rv, "distance": Y_RC_THICK + 1.0, "direction": "negative",
+        "operation": "cut", "targets": ["RearCover"], "name": "RearCoolVents",
+    }))
 
     cmds.append(cmd("appearance.assign", {
         "bodies": ["RearCover"], "color": "#E5E7EB",
@@ -415,27 +493,27 @@ def build_rear_cover_cmds() -> list[dict]:
 
 
 def build_button_caps_cmds() -> list[dict]:
-    """Two front horizontal bar keycaps above & below FPC (axial press directly onto TS-1187A on B.Cu)."""
+    """Two ultra-strong vertical guided plungers on top edge with captive flange & over-travel stop wings."""
     cmds: list[dict] = []
-    bx = P["btn_x"]
-    for name, bz in (("ButtonCap_Cal", P["btn_zs"][0]), ("ButtonCap_Fcst", P["btn_zs"][1])):
-        # Captive flange behind front inner wall (Y in [2.05, 3.05], 12.4 x 6.4 mm, R2.0)
-        add_extrude_xz(
-            cmds, f"{name}_Flg", 2.05, 1.00,
-            rounded_rect_pts(bx, bz, 12.4, 6.4, 2.0),
-            direction="negative", op="new_body", body_name=name,
+    by = P["btn_y"]
+    for name, bx in (("ButtonCap_Cal", P["btn_xs"][0]), ("ButtonCap_Fcst", P["btn_xs"][1])):
+        # Visible rounded pill guided inside 4.6 mm deep collar (Z in [57.36, 63.80], proud 1.80 mm)
+        add_extrude_xy(
+            cmds, f"{name}_Plunger", 57.36, 6.44,
+            rounded_rect_pts(bx, by, 10.0, 6.0, 1.9),
+            direction="positive", op="new_body", body_name=name,
         )
-        # Visible horizontal bar (Y in [-1.20, 2.05], 10.0 x 4.4 mm, R1.6 -> proud 1.20 mm in front!)
-        add_extrude_xz(
-            cmds, f"{name}_Bar", -1.20, 3.25,
-            rounded_rect_pts(bx, bz, 10.0, 4.4, 1.6),
-            direction="negative", op="join", targets=[name],
+        # Captive flange & hard over-travel stop wings (Z in [56.20, 57.38], 13.6 x 8.2 mm)
+        add_extrude_xy(
+            cmds, f"{name}_Flange", 56.20, 1.18,
+            rounded_rect_pts(bx, by, 13.6, 8.2, 1.8),
+            direction="positive", op="join", targets=[name],
         )
-        # Actuation stem (Y in [3.05, 5.05], 5.0 x 3.8 mm, R1.2 -> 0.05 mm clear of TS-1187A at Y=5.10!)
-        add_extrude_xz(
-            cmds, f"{name}_Stem", 3.05, 2.00,
-            rounded_rect_pts(bx, bz, 5.0, 3.8, 1.2),
-            direction="negative", op="join", targets=[name],
+        # Central actuation boss contacting TC-1102N plunger tip at Z=56.10 (0.05 mm clear at rest)
+        add_extrude_xy(
+            cmds, f"{name}_Boss", 56.15, 0.20,
+            rounded_rect_pts(bx, by, 4.0, 3.0, 1.0),
+            direction="positive", op="join", targets=[name],
         )
     cmds.append(cmd("appearance.assign", {
         "bodies": ["ButtonCap_Cal", "ButtonCap_Fcst"], "color": "#2C3035",
@@ -445,7 +523,7 @@ def build_button_caps_cmds() -> list[dict]:
 
 
 def fpc_dogleg_z_bounds(s: float) -> tuple[float, float]:
-    """Exact Good Display 3814156599GDEY027T91--CAD.pdf dog-leg Z_rel bounds vs arc length s."""
+    """Exact Good Display DXF dog-leg Z_rel bounds vs arc length s."""
     if s <= 3.11:
         z_hi = 5.16
     elif s < 3.61:
@@ -472,13 +550,13 @@ def fpc_dogleg_z_bounds(s: float) -> tuple[float, float]:
 
 def fpc_centerline(s: float) -> tuple[float, float, float, float]:
     """Return (x, y, nx, ny) along relaxed 180-deg U-bend (normal points to outer CONTACT SIDE)."""
-    x_edge = P["panel_cx"] + 35.21       # +31.055 mm
-    x_bend_c = x_edge + FPC_STRAIGHT_IN  # +34.155 mm
-    y_bend_c = FPC_Y_ENTRY + FPC_R_MID   # +6.20 mm
+    x_edge = P["panel_cx"] + 35.21
+    x_bend_c = x_edge + FPC_STRAIGHT_IN
+    y_bend_c = FPC_Y_ENTRY + FPC_R_MID
     if s <= FPC_STRAIGHT_IN:
         return (x_edge + s, FPC_Y_ENTRY, 0.0, -1.0)
     if s <= FPC_STRAIGHT_IN + FPC_BEND_LEN:
-        th = (s - FPC_STRAIGHT_IN) / FPC_R_MID  # 0 .. pi
+        th = (s - FPC_STRAIGHT_IN) / FPC_R_MID
         x = x_bend_c + FPC_R_MID * math.sin(th)
         y = y_bend_c - FPC_R_MID * math.cos(th)
         return (x, y, math.sin(th), -math.cos(th))
@@ -487,29 +565,67 @@ def fpc_centerline(s: float) -> tuple[float, float, float, float]:
 
 
 def build_epd_bent_cmds() -> list[dict]:
-    """Build exact GDEY027T91 bare panel + relaxed curved 180-deg dog-leg FPC matching Good Display CAD."""
+    """Exact 1:1 DXF GDEY027T91 bare panel (Glass + FPL + PS + AA + CogIc) + relaxed 180-deg dog-leg FPC."""
     cmds: list[dict] = []
     pcx, pcz = P["panel_cx"], P["panel_cz"]
     ht = FPC_T / 2.0
 
-    # 1. Bare panel layers (GlassSubstrate, FplLayer, ActiveArea)
+    # Mapping from portrait (xp, yp) to landscape XZ: x_world = pcx - yp, z_world = pcz + xp
+    def pt_xz(xp: float, yp: float) -> list[float]:
+        return [round(pcx - yp, 4), round(pcz + xp, 4)]
+
+    # 1. GlassSubstrate (TFT): 70.420 x 45.800 x 0.500 mm, Y in [3.17, 3.67]
     cmds.append(cmd("solid.box", {
-        "length": 70.42, "width": 0.50, "height": 45.80,
-        "center": [round(pcx, 3), round(Y_EPD_GLASS_0 + 0.25, 3), round(pcz, 3)],
+        "length": 70.420, "width": 0.500, "height": 45.800,
+        "center": [round(pcx, 3), round(Y_EPD_GLASS_0 + 0.250, 3), round(pcz, 3)],
         "operation": "new_body", "body_name": "GlassSubstrate",
     }))
+
+    # 2. FplLayer (EPL): exact DXF contour w/ R1.0 bottom-left notch, Y in [2.95, 3.17]
+    fpl_port = [
+        (-19.896, 32.194),
+        (19.896, 32.194),
+        (19.896, -26.694),
+        *[(p[0], p[1]) for p in arc_pts(-13.296, -27.694, 1.000, 90.0, 180.0, 8)],
+        (-14.296, -30.602),
+        (-19.896, -30.602),
+    ]
+    add_extrude_xz(
+        cmds, "FplLayer", Y_EPD_FPL_0, 0.220,
+        [pt_xz(xp, yp) for xp, yp in fpl_port],
+        direction="negative", op="new_body", body_name="FplLayer",
+    )
+
+    # 3. PsLayer (protective sheet): exact DXF contour w/ R2.0 bottom-left notch, Y in [2.63, 2.95]
+    ps_port = [
+        (-21.546, 33.844),
+        (21.546, 33.844),
+        (21.546, -28.344),
+        *[(p[0], p[1]) for p in arc_pts(-10.646, -30.344, 2.000, 90.0, 180.0, 8)],
+        (-12.646, -32.252),
+        (-21.546, -32.252),
+    ]
+    add_extrude_xz(
+        cmds, "PsLayer", Y_EPD_PS_0, 0.320,
+        [pt_xz(xp, yp) for xp, yp in ps_port],
+        direction="negative", op="new_body", body_name="PsLayer",
+    )
+
+    # 4. ActiveArea (AA): 57.288 x 38.192 x 0.020 mm, shifted -2.750 mm in X -> centered at WIN_CX!
     cmds.append(cmd("solid.box", {
-        "length": 66.42, "width": 0.50, "height": 45.80,
-        "center": [round(pcx - 2.00, 3), round(Y_EPD_FPL_0 + 0.25, 3), round(pcz, 3)],
-        "operation": "new_body", "body_name": "FplLayer",
-    }))
-    cmds.append(cmd("solid.box", {
-        "length": 57.29, "width": 0.02, "height": 38.19,
-        "center": [round(pcx - 2.745, 3), round(Y_EPD_ACTIVE_0 + 0.01, 3), round(pcz, 3)],
+        "length": 57.288, "width": 0.020, "height": 38.192,
+        "center": [round(pcx - 2.750, 3), round(Y_EPD_ACTIVE_0 + 0.010, 3), round(pcz, 3)],
         "operation": "new_body", "body_name": "ActiveArea",
     }))
 
-    # 2. Full curved U-bend ribbon across Z in [pcz - 7.95, pcz + 15.36] (s in [-1.20, 24.00])
+    # 5. CogIc (SSD1680 driver IC die on TFT glass ledge): 0.981 x 9.541 x 0.300 mm, Y in [2.87, 3.17]
+    cmds.append(cmd("solid.box", {
+        "length": 0.981, "width": 0.300, "height": 9.541,
+        "center": [round(pcx + 32.5195, 3), round(Y_EPD_GLASS_0 - 0.150, 3), round(pcz + 0.0095, 3)],
+        "operation": "new_body", "body_name": "CogIc",
+    }))
+
+    # 6. Full curved U-bend ribbon across Z in [pcz - 7.95, pcz + 15.36]
     s_pts = [-1.20, 0.0, FPC_STRAIGHT_IN]
     n_arc = 24
     for i in range(1, n_arc):
@@ -521,16 +637,14 @@ def build_epd_bent_cmds() -> list[dict]:
         x, y, nx, ny = fpc_centerline(s)
         outer_xy.append([round(x + ht * nx, 4), round(y + ht * ny, 4)])
         inner_xy.append([round(x - ht * nx, 4), round(y - ht * ny, 4)])
-    ribbon_xy = outer_xy + list(reversed(inner_xy))
-
     z_bot_all = pcz - 7.95
     z_top_all = pcz + 15.36
     add_extrude_xy(
         cmds, "FpcFlex", z_bot_all, z_top_all - z_bot_all,
-        ribbon_xy, direction="positive", op="new_body", body_name="FpcFlex",
+        outer_xy + list(reversed(inner_xy)), direction="positive", op="new_body", body_name="FpcFlex",
     )
 
-    # 3a. Trim upper dog-leg step for s in [-1.30, 3.11] (constant Z_hi = pcz + 5.16)
+    # 6a. Trim upper dog-leg step for s in [-1.30, 3.11]
     s_cut_a = [-1.30, 0.0, FPC_STRAIGHT_IN, 3.11]
     co, ci = [], []
     for s in s_cut_a:
@@ -542,11 +656,10 @@ def build_epd_bent_cmds() -> list[dict]:
         co + list(reversed(ci)), direction="positive", op="cut", targets=["FpcFlex"],
     )
 
-    # 3b. Smooth radial step cuts for upper R0.50 S-curve transition (s in [3.11, 4.11])
-    n_step = 10
-    for k in range(n_step):
-        s0 = 3.11 + 1.00 * k / n_step
-        s1 = 3.11 + 1.00 * (k + 1) / n_step
+    # 6b. Smooth radial step cuts for upper R0.50 S-curve transition (s in [3.11, 4.11])
+    for k in range(10):
+        s0 = 3.11 + 1.00 * k / 10
+        s1 = 3.11 + 1.00 * (k + 1) / 10
         _, z_hi_mid = fpc_dogleg_z_bounds(0.5 * (s0 + s1))
         if z_hi_mid >= 15.30:
             continue
@@ -563,9 +676,9 @@ def build_epd_bent_cmds() -> list[dict]:
             poly, direction="positive", op="cut", targets=["FpcFlex"],
         )
 
-    # 3c. Trim lower dog-leg step on flat return tail (s in [13.29, 24.00]) with exact R0.50 arcs!
+    # 6c. Trim lower dog-leg step on flat return tail (s in [13.29, 24.00])
     x_bend_c = pcx + 35.21 + FPC_STRAIGHT_IN
-    s_ret0 = FPC_STRAIGHT_IN + FPC_BEND_LEN  # 12.9960 mm
+    s_ret0 = FPC_STRAIGHT_IN + FPC_BEND_LEN
 
     def sx(s: float) -> float:
         return round(x_bend_c - (s - s_ret0), 4)
@@ -577,24 +690,20 @@ def build_epd_bent_cmds() -> list[dict]:
     ]
     for k in range(1, 7):
         ang = math.radians(-90.0 + 90.0 * k / 6)
-        s_a = 13.29 + 0.50 * math.cos(ang)
-        z_a = -7.45 + 0.50 * math.sin(ang)
-        bot_cut_xz.append([sx(s_a), round(pcz + z_a, 4)])
+        bot_cut_xz.append([sx(13.29 + 0.50 * math.cos(ang)), round(pcz - 7.45 + 0.50 * math.sin(ang), 4)])
     bot_cut_xz.append([sx(13.79), round(pcz + 2.36, 4)])
     for k in range(1, 7):
         ang = math.radians(180.0 - 90.0 * k / 6)
-        s_a = 14.29 + 0.50 * math.cos(ang)
-        z_a = 2.36 + 0.50 * math.sin(ang)
-        bot_cut_xz.append([sx(s_a), round(pcz + z_a, 4)])
+        bot_cut_xz.append([sx(14.29 + 0.50 * math.cos(ang)), round(pcz + 2.36 + 0.50 * math.sin(ang), 4)])
     bot_cut_xz.append([sx(24.20), round(pcz + 2.86, 4)])
     add_extrude_xz(
         cmds, "FpcCutBotTail", FPC_Y_RET - 0.40, 0.80,
         bot_cut_xz, direction="negative", op="cut", targets=["FpcFlex"],
     )
 
-    # 4. Tongue Stiffener (-Y side facing F.Cu!) & Gold Contacts (+Y top-contact!)
-    x_tip = sx(24.00)            # +23.151 mm
-    z_tongue_c = pcz + 9.11      # +39.61 mm
+    # 7. Stiffener (-Y side facing F.Cu) & Gold Contacts (+Y top-contact)
+    x_tip = sx(24.00)
+    z_tongue_c = pcz + 9.11
     cmds.append(cmd("solid.box", {
         "length": 5.00, "width": FPC_STIFF_T, "height": 12.50,
         "center": [round(x_tip + 2.50, 3), round(FPC_Y_RET - ht - FPC_STIFF_T / 2.0, 3), round(z_tongue_c, 3)],
@@ -612,8 +721,10 @@ def build_epd_bent_cmds() -> list[dict]:
     }))
 
     cmds.append(cmd("appearance.assign", {"bodies": ["GlassSubstrate"], "color": "#CBD5E1"}))
-    cmds.append(cmd("appearance.assign", {"bodies": ["FplLayer"], "color": "#F3F4F6"}))
+    cmds.append(cmd("appearance.assign", {"bodies": ["FplLayer"], "color": "#E2E8F0"}))
+    cmds.append(cmd("appearance.assign", {"bodies": ["PsLayer"], "color": "#F8FAFC", "opacity": 0.90}))
     cmds.append(cmd("appearance.assign", {"bodies": ["ActiveArea"], "color": "#E5E7EB"}))
+    cmds.append(cmd("appearance.assign", {"bodies": ["CogIc"], "color": "#1E293B"}))
     cmds.append(cmd("appearance.assign", {"bodies": ["FpcFlex"], "color": "#C47A2C"}))
     cmds.append(cmd("appearance.assign", {"bodies": ["FpcStiffener"], "color": "#2B4C7E"}))
     cmds.append(cmd("appearance.assign", {
@@ -624,10 +735,11 @@ def build_epd_bent_cmds() -> list[dict]:
 
 
 def build_placeholder_pcb_cmds() -> list[dict]:
-    """Placeholder PCB (84.0 x 55.2 x 1.60 mm) with corner reliefs + C-shaped open-right FPC notch."""
+    """Placeholder PCB (81.2 x 56.2 x 1.60 mm) with corner reliefs, FPC notch, top button recess,
+    2x TC-1102N 90-deg THT switches, and unshrouded 2.54 mm 1x4P 90-deg bent pin header + GY-SHT40."""
     cmds: list[dict] = []
     pw, ph, pt, cz = P["pcb_w"], P["pcb_h"], P["pcb_t"], P["pcb_cz"]
-    hx = pw / 2.0  # 42.0 mm
+    hx = pw / 2.0
     nx0, nz0, nz1 = P["pcb_notch_x0"], P["pcb_notch_z0"], P["pcb_notch_z1"]
 
     add_extrude_xz(
@@ -635,59 +747,127 @@ def build_placeholder_pcb_cmds() -> list[dict]:
         rounded_rect_pts(0.0, cz, pw, ph, 1.5),
         direction="negative", op="new_body", body_name="PcbPlaceholder",
     )
-    # 4 corner-relief cuts clearing full-length rear corner pillars (X in [±39.8, ±44.5], Z <= 8.5 / >= 53.5)
+    # 4 corner reliefs clearing full-length rear corner pillars (X=±40.5, Z=4.6/57.4, r=2.9)
     for cname, cx0, cx1, cz0, cz1 in (
-        ("PcbRelBL", -44.5, -39.8, 2.5, 8.5),
-        ("PcbRelTL", -44.5, -39.8, 53.5, 59.5),
-        ("PcbRelBR", 39.8, 44.5, 2.5, 8.5),
-        ("PcbRelTR", 39.8, 44.5, 53.5, 59.5),
+        ("PcbRelBL", -41.5, -37.0, 2.0, 8.2),
+        ("PcbRelTL", -41.5, -37.0, 53.8, 60.0),
+        ("PcbRelBR", 37.0, 41.5, 2.0, 8.2),
+        ("PcbRelTR", 37.0, 41.5, 53.8, 60.0),
     ):
         cmds.append(cmd("solid.box", {
             "length": cx1 - cx0, "width": pt + 1.0, "height": cz1 - cz0,
             "center": [(cx0 + cx1) / 2.0, Y_BCU + pt / 2.0, (cz0 + cz1) / 2.0],
             "operation": "cut", "targets": ["PcbPlaceholder"], "name": cname,
         }))
-    # Open-right C-shaped FPC notch (X in [29.00, 44.50], Z in [21.50, 47.20])
+    # Open-right C-shaped FPC notch (X in [30.00, 41.60], Z in [21.50, 47.20])
     cmds.append(cmd("solid.box", {
         "length": (hx + 1.0) - nx0, "width": pt + 1.0, "height": nz1 - nz0,
         "center": [(nx0 + hx + 1.0) / 2.0, Y_BCU + pt / 2.0, (nz0 + nz1) / 2.0],
         "operation": "cut", "targets": ["PcbPlaceholder"], "name": "PcbFpcNotch",
     }))
+    # Top-right recess for 3B top button collars & TC-1102N switches (X in [2.0, 32.0], Z > 55.20)
+    cmds.append(cmd("solid.box", {
+        "length": 30.00, "width": pt + 1.0, "height": 5.00,
+        "center": [17.00, Y_BCU + pt / 2.0, 57.70],
+        "operation": "cut", "targets": ["PcbPlaceholder"], "name": "PcbBtnRecess",
+    }))
     for i, (px, pz) in enumerate(P["pcb_xz"], 1):
         add_cyl(cmds, f"PcbHole_{i}", px, Y_BCU - 0.5, pz, 1.10, pt + 1.0, [0, 1, 0], "cut", ["PcbPlaceholder"])
     cmds.append(cmd("appearance.assign", {"bodies": ["PcbPlaceholder"], "color": "#15803D"}))
 
-    # Top-contact J2 ZIF (AFC07-S24ECC-00) on F.Cu (X in [19.9, 26.1], Y in [8.20, 10.20], mouth +X!)
-    z_tongue_c = P["panel_cz"] + 9.11  # +40.11 mm
-    j2_cx = 23.00                      # X in [19.90, 26.10]
+    # Top-contact J2 ZIF (AFC07-S24ECC-00) on F.Cu
+    x_tip = P["panel_cx"] + 35.21 + FPC_STRAIGHT_IN - FPC_TAIL_LEN
+    j2_cx = x_tip + 2.00
+    z_tongue_c = P["panel_cz"] + 9.11
     cmds.append(cmd("solid.box", {
         "length": 6.2, "width": 2.0, "height": 15.3,
         "center": [round(j2_cx, 3), round(Y_FCU + 1.00, 3), round(z_tongue_c, 3)],
         "operation": "new_body", "body_name": "J2_ZIF_Placeholder",
     }))
     cmds.append(cmd("solid.box", {
-        "length": 5.0, "width": 0.48, "height": 12.9,
-        "center": [round(j2_cx + 0.70, 3), round(FPC_Y_RET - 0.07, 3), round(z_tongue_c, 3)],
+        "length": 5.4, "width": 0.60, "height": 12.9,
+        "center": [round(j2_cx + 0.55, 3), round(FPC_Y_RET - 0.05, 3), round(z_tongue_c, 3)],
         "operation": "cut", "targets": ["J2_ZIF_Placeholder"], "name": "J2_Slot",
     }))
     cmds.append(cmd("appearance.assign", {"bodies": ["J2_ZIF_Placeholder"], "color": "#D97706"}))
 
-    # Front B.Cu tactile switches SW1/SW2 (TS-1187A 5.1 x 5.1 x 1.5 mm, Y in [5.10, 6.60])
-    for name, bz in (("SW1_TS1187A", P["btn_zs"][0]), ("SW2_TS1187A", P["btn_zs"][1])):
+    # 2x TC-1102N 90-deg THT tactile switches on F.Cu (in-plane -Z press force!)
+    for name, bx in (("SW1_TC1102N", P["btn_xs"][0]), ("SW2_TC1102N", P["btn_xs"][1])):
         cmds.append(cmd("solid.box", {
-            "length": 5.1, "width": 1.50, "height": 5.1,
-            "center": [P["btn_x"], round(Y_BCU - 0.75, 3), bz],
+            "length": 6.00, "width": 3.50, "height": 6.00,
+            "center": [bx, round(Y_FCU + 1.75, 3), 52.20],  # Z in [49.20, 55.20], Y in [8.20, 11.70]
             "operation": "new_body", "body_name": name,
         }))
-    cmds.append(cmd("appearance.assign", {"bodies": ["SW1_TS1187A", "SW2_TS1187A"], "color": "#4B5563"}))
+        add_cyl(cmds, f"{name}_Plunger", bx, P["btn_y"], 55.20, 1.40, 0.90, [0, 0, 1])  # Z top = 56.10
+        # Trimmed THT legs on B.Cu (1.0 mm protrusion -> Y in [5.60, 6.60], well clear of glass & notched EVA!)
+        cmds.append(cmd("solid.box", {
+            "length": 4.80, "width": 0.95, "height": 4.50,
+            "center": [bx, round(Y_BCU - 0.485, 3), 52.20],
+            "operation": "new_body", "body_name": f"{name}_Leads",
+        }))
+        cmds.append(cmd("appearance.assign", {"bodies": [name], "color": "#374151"}))
+        cmds.append(cmd("appearance.assign", {"bodies": [f"{name}_Plunger"], "color": "#111827"}))
+        cmds.append(cmd("appearance.assign", {"bodies": [f"{name}_Leads"], "color": "#D1D5DB"}))
 
-    # F.Cu SMD component envelopes (all <= Y=12.20 mm, safely ahead of EvaBatPad Y>=12.22!)
+    # Unshrouded 2.54 mm 1x4P 90-deg bent pin header + vertical GY-SHT40 facing left intake vents!
+    hdr_x = -37.00
+    cmds.append(cmd("solid.box", {
+        "length": 2.54, "width": 2.54, "height": 10.16,
+        "center": [hdr_x, round(Y_FCU + 1.27, 3), 23.00],   # Z in [17.92, 28.08]
+        "operation": "new_body", "body_name": "Sht40HeaderBar",
+    }))
+    cmds.append(cmd("appearance.assign", {"bodies": ["Sht40HeaderBar"], "color": "#111827"}))
+
+    pin_zs = (19.19, 21.73, 24.27, 26.81)  # Bottom->Top: SDA, SCL, GND, VIN
+    pin_names = []
+    for idx, pz in enumerate(pin_zs, 1):
+        # Vertical leg (+Y from F.Cu=8.20 to 11.92) + horizontal bent leg (-X from -37.00 to -40.40)
+        pnm_v = f"ShtPinV_{idx}"
+        pnm_h = f"ShtPinH_{idx}"
+        cmds.append(cmd("solid.box", {
+            "length": 0.64, "width": 3.72, "height": 0.64,
+            "center": [hdr_x, round(Y_FCU + 1.86, 3), pz],
+            "operation": "new_body", "body_name": pnm_v,
+        }))
+        cmds.append(cmd("solid.box", {
+            "length": 3.40, "width": 0.64, "height": 0.64,
+            "center": [round((hdr_x - 40.40) / 2.0, 3), 11.60, pz],
+            "operation": "new_body", "body_name": pnm_h,
+        }))
+        pin_names.extend([pnm_v, pnm_h])
+    cmds.append(cmd("appearance.assign", {
+        "bodies": pin_names, "color": "#D4AF37",
+        "pbr": {"metallic": 0.9, "roughness": 0.25, "dielectric_ior": 1.5},
+    }))
+
+    # Vertical GY-SHT40 breakout PCB in YZ plane (1.60 x 13.00 x 12.00 mm)
+    cmds.append(cmd("solid.box", {
+        "length": 1.60, "width": 13.00, "height": 12.00,
+        "center": [-39.10, 16.50, 23.00],  # X in [-39.90, -38.30], Y in [10.00, 23.00], Z in [17.00, 29.00]
+        "operation": "new_body", "body_name": "U4_GYSHT40",
+    }))
+    # SHT40 sensor IC package on -X face directly facing left intake vents (1.80 mm clear of wall X=-42.60)
+    cmds.append(cmd("solid.box", {
+        "length": 0.90, "width": 1.50, "height": 1.50,
+        "center": [-40.35, 16.50, 23.00],
+        "operation": "new_body", "body_name": "Sht40SensorIc",
+    }))
+    # Pin 1 (VIN) gold dot at top pin Z=26.81
+    cmds.append(cmd("solid.box", {
+        "length": 0.12, "width": 1.40, "height": 1.40,
+        "center": [-39.96, 11.60, 26.81],
+        "operation": "new_body", "body_name": "Pin1VinMarker",
+    }))
+    cmds.append(cmd("appearance.assign", {"bodies": ["U4_GYSHT40"], "color": "#7C3AED"}))
+    cmds.append(cmd("appearance.assign", {"bodies": ["Sht40SensorIc"], "color": "#0F172A"}))
+    cmds.append(cmd("appearance.assign", {"bodies": ["Pin1VinMarker"], "color": "#FACC15"}))
+
+    # Other F.Cu SMD component envelopes (all <= Y=12.20 mm)
     fcu_parts = [
-        ("J1_USBC_Env", 6.8, 3.2, 8.9, -40.4, 9.80, P["usbc_z"], "#9CA3AF"),
-        ("U1_SuperMini_Env", 18.0, 3.2, 22.52, -6.0, Y_FCU + 1.6, 31.0, "#1E293B"),
-        ("U4_GYSHT40_Env", 13.0, 2.8, 12.0, -37.5, Y_FCU + 1.4, 23.0, "#7C3AED"),
-        ("J3_JSTPH_Env", 8.0, 3.8, 6.0, -34.0, Y_FCU + 1.9, 38.5, "#F3F4F6"),
-        ("L1_47uH_Env", 5.0, 3.0, 5.0, 12.0, Y_FCU + 1.5, 18.0, "#374151"),
+        ("J1_USBC_Env", 6.8, 3.2, 8.9, -37.2, 9.80, P["usbc_z"], "#9CA3AF"),
+        ("U1_SuperMini_Env", 18.0, 3.2, 22.52, -4.0, Y_FCU + 1.6, 31.0, "#1E293B"),
+        ("J3_JSTPH_Env", 8.0, 3.8, 6.0, -25.0, Y_FCU + 1.9, 38.5, "#F3F4F6"),
+        ("L1_47uH_Env", 5.0, 3.0, 5.0, 14.0, Y_FCU + 1.5, 18.0, "#374151"),
     ]
     for name, lx, wy, hz_p, cx, cy, cz_p, col in fcu_parts:
         cmds.append(cmd("solid.box", {
@@ -697,10 +877,10 @@ def build_placeholder_pcb_cmds() -> list[dict]:
         }))
         cmds.append(cmd("appearance.assign", {"bodies": [name], "color": col}))
 
-    # 2.94 mm black EVA cushion (2x 1.5 mm stocked EVA sheets, Y in [3.64, 6.58])
+    # 2.89 mm black EVA cushion (2x 1.5 mm stocked EVA sheets, Z in [12.0, 48.0] -> clears TC-1102N THT pins!)
     cmds.append(cmd("solid.box", {
-        "length": 64.0, "width": Y_EVA_1 - Y_EVA_0, "height": 40.0,
-        "center": [P["panel_cx"], (Y_EVA_0 + Y_EVA_1) / 2.0, P["panel_cz"]],
+        "length": 64.0, "width": Y_EVA_1 - Y_EVA_0, "height": 36.0,
+        "center": [P["panel_cx"], (Y_EVA_0 + Y_EVA_1) / 2.0, 30.00],
         "operation": "new_body", "body_name": "EvaFoam3mm",
     }))
     cmds.append(cmd("appearance.assign", {
@@ -708,13 +888,13 @@ def build_placeholder_pcb_cmds() -> list[dict]:
         "pbr": {"metallic": 0.0, "roughness": 0.92, "dielectric_ior": 1.5},
     }))
 
-    # 4x M2x6 PCB screws (straight -Y access!) + 4x M2x4x3.2 hollow brass inserts
+    # 4x M2x6 DIN912 cup-head PCB screws (Ø3.8 x 2.0 head) + 4x M2x4x3.2 hollow brass inserts
     ins_names, scr_names = [], []
     for i, (px, pz) in enumerate(P["pcb_xz"], 1):
         add_cyl(cmds, f"M2PcbIns_{i}", px, 1.82, pz, 1.42, 4.00, [0, 1, 0])
         add_cyl(cmds, f"M2PcbInsBore_{i}", px, 1.77, pz, 1.05, 4.10, [0, 1, 0], "cut", [f"M2PcbIns_{i}"])
-        add_cyl(cmds, f"M2PcbHead_{i}", px, Y_FCU + 0.02, pz, 1.9, 1.80, [0, 1, 0])
-        add_cyl(cmds, f"M2PcbShaft_{i}", px, 2.22, pz, 1.0, Y_FCU - 2.20, [0, 1, 0])
+        add_cyl(cmds, f"M2PcbHead_{i}", px, Y_FCU + 0.02, pz, 1.90, 2.00, [0, 1, 0])
+        add_cyl(cmds, f"M2PcbShaft_{i}", px, 2.22, pz, 1.00, Y_FCU - 2.20, [0, 1, 0])
         ins_names.append(f"M2PcbIns_{i}")
         scr_names.extend([f"M2PcbHead_{i}", f"M2PcbShaft_{i}"])
     cmds.append(cmd("appearance.assign", {
@@ -729,11 +909,11 @@ def build_placeholder_pcb_cmds() -> list[dict]:
 
 
 def build_t9000_ring_cmds() -> list[dict]:
-    # Visual 0.30 mm T-9000 perimeter adhesive bond ring (Y in [2.01, 2.29]).
+    # Visual 0.28 mm T-9000 perimeter adhesive bond ring (Y in [2.01, 2.27]).
     cmds: list[dict] = []
     add_extrude_xz(
-        cmds, "T9000Ring", Y_T9000_0 + 0.01, 0.28,
-        rounded_rect_pts(P["glass_cx"], P["glass_cz"], 66.0, 45.0, 1.5),
+        cmds, "T9000Ring", Y_T9000_0 + 0.01, 0.26,
+        rounded_rect_pts(P["glass_cx"], P["glass_cz"], P["glass_w"], P["glass_h"], 1.5),
         direction="negative", op="new_body", body_name="T9000BondRing",
     )
     add_extrude_xz(
@@ -748,8 +928,6 @@ def build_t9000_ring_cmds() -> list[dict]:
 
 
 def build_assembly_cmds(pcb_ph: Path, epd_bent: Path, t9000: Path) -> list[dict]:
-    # +0.02 mm offset on RearCover avoids coplanar contact at Y_LAP_SHELF=26.90 (Y in [26.92, 29.92])
-    t_rc = [1, 0, 0, 0, 0, 1, 0, 0.02, 0, 0, 1, 0, 0, 0, 0, 1]
     t_glass = [
         0.0, -1.0, 0.0, P["glass_cx"],
         0.0, 0.0, -1.0, Y_GLASS_1,
@@ -759,26 +937,26 @@ def build_assembly_cmds(pcb_ph: Path, epd_bent: Path, t9000: Path) -> list[dict]
 
     cmds: list[dict] = [
         cmd("component.insert_design", {"path": str(ENC_DIR / "front_shell.json"), "name": "FrontShellComp"}),
-        cmd("component.insert_design", {"path": str(ENC_DIR / "rear_cover.json"), "name": "RearCoverComp", "matrix": t_rc}),
+        cmd("component.insert_design", {"path": str(ENC_DIR / "rear_cover.json"), "name": "RearCoverComp"}),
         cmd("component.insert_design", {"path": str(ENC_DIR / "button_caps.json"), "name": "ButtonCapsComp"}),
         cmd("component.insert_design", {"path": str(t9000), "name": "T9000BondComp"}),
-        cmd("component.insert_design", {"path": str(MODEL_DIR / "tempered_glass_45x66.json"), "name": "TemperedGlassComp", "matrix": t_glass}),
+        cmd("component.insert_design", {"path": str(MODEL_DIR / "tempered_glass_45x67.json"), "name": "TemperedGlassComp", "matrix": t_glass}),
         cmd("component.insert_design", {"path": str(epd_bent), "name": "EinkPanelBentComp"}),
         cmd("component.insert_design", {"path": str(pcb_ph), "name": "PcbPlaceholderComp"}),
     ]
 
-    # 0.96 mm EVA insulating/thermal pad (70.0 x 42.0 mm, Y in [12.22, 13.18], X in [-24.65, +45.35])
-    cmds.append(cmd("solid.box", {
-        "length": 70.0, "width": Y_BAT_EVA_1 - Y_BAT_EVA_0, "height": 42.0,
-        "center": [P["bat_eva_cx"], (Y_BAT_EVA_0 + Y_BAT_EVA_1) / 2.0, P["bat_eva_cz"]],
-        "operation": "new_body", "body_name": "EvaBatPad",
-    }))
+    # 2x 3M VHB 4905 acrylic foam tape strips (10 x 40 x 0.46 mm) bonding battery directly to RearCover
+    for idx, tcx in enumerate((-8.0, 24.0), 1):
+        cmds.append(cmd("solid.box", {
+            "length": 10.0, "width": 0.46, "height": 38.0,
+            "center": [tcx, round((Y_BAT_1 + Y_RC_0) / 2.0, 3), 28.00],
+            "operation": "new_body", "body_name": f"Tape3M4905_{idx}",
+        }))
     cmds.append(cmd("appearance.assign", {
-        "bodies": ["EvaBatPad"], "color": "#111827",
-        "pbr": {"metallic": 0.0, "roughness": 0.90, "dielectric_ior": 1.5},
+        "bodies": ["Tape3M4905_1", "Tape3M4905_2"], "color": "#E2E8F0", "opacity": 0.65,
     }))
 
-    # 124065 (4000 mAh) LiPo pouch cell (65.0 x 40.0 x 12.0 mm) + PCM/Kapton strip on -X end
+    # 124065 (4000 mAh) LiPo pouch cell (65 x 40 x 12 mm) + PCM/Kapton strip on -X end
     cmds.append(cmd("solid.box", {
         "length": P["bat_x1"] - P["bat_x0"],
         "width": P["bat_y1"] - P["bat_y0"],
@@ -795,11 +973,10 @@ def build_assembly_cmds(pcb_ph: Path, epd_bent: Path, t9000: Path) -> list[dict]
         ],
         "radius": 1.5, "name": "Bat124065Fillet",
     }))
-    # 5-way protection board (PCM) + yellow Kapton fold envelope (4.5 x 6.5 x 38.0 mm)
-    # X in [-24.40, -19.90] -> dedicated 4.00 mm open wire-exit channel X in [-28.40, -24.40]!
+    # PCM + Kapton fold envelope: X in [-28.50, -24.00] (leaves 3.50 mm open wire channel [-32.00, -28.50])
     cmds.append(cmd("solid.box", {
         "length": 4.50, "width": 6.50, "height": 38.0,
-        "center": [-22.15, (P["bat_y0"] + P["bat_y1"]) / 2.0, 31.00],
+        "center": [-26.25, (P["bat_y0"] + P["bat_y1"]) / 2.0, 28.00],
         "operation": "new_body", "body_name": "BatteryPcm",
     }))
     cmds.append(cmd("appearance.assign", {
@@ -808,13 +985,14 @@ def build_assembly_cmds(pcb_ph: Path, epd_bent: Path, t9000: Path) -> list[dict]
     }))
     cmds.append(cmd("appearance.assign", {"bodies": ["BatteryPcm"], "color": "#D97706"}))
 
-    # 4x M2x8 rear-cover screws + 4x M2x4x3.2 hollow brass inserts
+    # 4x M2x8 DIN912 cup-head rear-cover screws (Ø3.8 x 2.0 head, recessed 0.20 mm below Y=30.00!)
     ins_names, scr_names = [], []
+    head_y0 = Y_RC_1 - 2.20   # 27.80 mm (flush bottom of counterbore)
     for i, (rx, rz) in enumerate(P["rc_xz"], 1):
         add_cyl(cmds, f"M2RcIns_{i}", rx, Y_LAP_SHELF - 4.05, rz, 1.42, 4.00, [0, 1, 0])
         add_cyl(cmds, f"M2RcInsBore_{i}", rx, Y_LAP_SHELF - 4.15, rz, 1.05, 4.20, [0, 1, 0], "cut", [f"M2RcIns_{i}"])
-        add_cyl(cmds, f"M2RcHead_{i}", rx, 29.00, rz, 1.9, 1.85, [0, 1, 0])
-        add_cyl(cmds, f"M2RcShaft_{i}", rx, 23.02, rz, 1.0, 5.98, [0, 1, 0])
+        add_cyl(cmds, f"M2RcHead_{i}", rx, head_y0 + 0.02, rz, 1.90, 2.00, [0, 1, 0])  # Y in [27.82, 29.82]
+        add_cyl(cmds, f"M2RcShaft_{i}", rx, head_y0 - 6.00, rz, 1.00, 6.02, [0, 1, 0])
         ins_names.append(f"M2RcIns_{i}")
         scr_names.extend([f"M2RcHead_{i}", f"M2RcShaft_{i}"])
     cmds.append(cmd("appearance.assign", {
