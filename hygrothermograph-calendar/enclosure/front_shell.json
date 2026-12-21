@@ -4027,6 +4027,26 @@
     },
     {
       "id": 44,
+      "name": "BtnCollarGusset_1",
+      "suppressed": false,
+      "param_names": [
+        "d74",
+        "d75",
+        "d76"
+      ],
+      "participants": [
+        "FrontShell"
+      ],
+      "type": "box",
+      "corner": [9.5, 3.65, 58.6],
+      "length": "14",
+      "width": "3.5000000000000004",
+      "height": "2.4",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 45,
       "name": "BtnCut_1_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -4487,15 +4507,15 @@
       }
     },
     {
-      "id": 45,
+      "id": 46,
       "name": "BtnCut_1",
       "suppressed": false,
       "param_names": [
-        "d74"
+        "d77"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 44,
+      "sketch": 45,
       "profiles": {
         "type": "all"
       },
@@ -4510,7 +4530,7 @@
       ]
     },
     {
-      "id": 46,
+      "id": 47,
       "name": "BtnCollar_2_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -4971,14 +4991,14 @@
       }
     },
     {
-      "id": 47,
+      "id": 48,
       "name": "BtnCollar_2",
       "suppressed": false,
       "param_names": [
-        "d75"
+        "d78"
       ],
       "type": "extrude",
-      "sketch": 46,
+      "sketch": 47,
       "profiles": {
         "type": "all"
       },
@@ -4993,7 +5013,27 @@
       ]
     },
     {
-      "id": 48,
+      "id": 49,
+      "name": "BtnCollarGusset_2",
+      "suppressed": false,
+      "param_names": [
+        "d79",
+        "d80",
+        "d81"
+      ],
+      "participants": [
+        "FrontShell"
+      ],
+      "type": "box",
+      "corner": [25.0, 3.65, 58.6],
+      "length": "14",
+      "width": "3.5000000000000004",
+      "height": "2.4",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 50,
       "name": "BtnCut_2_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -5454,15 +5494,15 @@
       }
     },
     {
-      "id": 49,
+      "id": 51,
       "name": "BtnCut_2",
       "suppressed": false,
       "param_names": [
-        "d76"
+        "d82"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 48,
+      "sketch": 50,
       "profiles": {
         "type": "all"
       },
@@ -5477,48 +5517,8 @@
       ]
     },
     {
-      "id": 50,
-      "name": "BtnStopShelf",
-      "suppressed": false,
-      "param_names": [
-        "d77",
-        "d78",
-        "d79"
-      ],
-      "participants": [
-        "FrontShell"
-      ],
-      "type": "box",
-      "corner": [17.25, 14.15, 55.0],
-      "length": "30",
-      "width": "4.1",
-      "height": "1.5",
-      "operation": "join",
-      "centred": true
-    },
-    {
-      "id": 51,
-      "name": "BtnStopLeg_1",
-      "suppressed": false,
-      "param_names": [
-        "d80",
-        "d81",
-        "d82"
-      ],
-      "participants": [
-        "FrontShell"
-      ],
-      "type": "box",
-      "corner": [3.5, 15.325, 57.45],
-      "length": "2",
-      "width": "1.75",
-      "height": "4.5",
-      "operation": "join",
-      "centred": true
-    },
-    {
       "id": 52,
-      "name": "BtnStopLeg_2",
+      "name": "BtnStopPillar_1",
       "suppressed": false,
       "param_names": [
         "d83",
@@ -5529,16 +5529,16 @@
         "FrontShell"
       ],
       "type": "box",
-      "corner": [17.25, 15.325, 57.45],
-      "length": "2",
-      "width": "1.75",
-      "height": "4.5",
+      "corner": [4.3, 7.7, 55.075],
+      "length": "2.2",
+      "width": "11.6",
+      "height": "1.35",
       "operation": "join",
       "centred": true
     },
     {
       "id": 53,
-      "name": "BtnStopLeg_3",
+      "name": "BtnStopPillar_2",
       "suppressed": false,
       "param_names": [
         "d86",
@@ -5549,21 +5549,41 @@
         "FrontShell"
       ],
       "type": "box",
-      "corner": [31.0, 15.325, 57.45],
-      "length": "2",
-      "width": "1.75",
-      "height": "4.5",
+      "corner": [17.25, 7.7, 55.075],
+      "length": "3.5",
+      "width": "11.6",
+      "height": "1.35",
       "operation": "join",
       "centred": true
     },
     {
       "id": 54,
-      "name": "BtnPcbFloorPad_1",
+      "name": "BtnStopPillar_3",
       "suppressed": false,
       "param_names": [
         "d89",
         "d90",
         "d91"
+      ],
+      "participants": [
+        "FrontShell"
+      ],
+      "type": "box",
+      "corner": [30.3, 7.7, 55.075],
+      "length": "2.2",
+      "width": "11.6",
+      "height": "1.35",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 55,
+      "name": "BtnPcbFloorPad_1",
+      "suppressed": false,
+      "param_names": [
+        "d92",
+        "d93",
+        "d94"
       ],
       "participants": [
         "FrontShell"
@@ -5577,13 +5597,13 @@
       "centred": true
     },
     {
-      "id": 55,
+      "id": 56,
       "name": "BtnPcbFloorPad_2",
       "suppressed": false,
       "param_names": [
-        "d92",
-        "d93",
-        "d94"
+        "d95",
+        "d96",
+        "d97"
       ],
       "participants": [
         "FrontShell"
@@ -5597,7 +5617,7 @@
       "centred": true
     },
     {
-      "id": 56,
+      "id": 57,
       "name": "UsbCInnerCut_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -6058,15 +6078,15 @@
       }
     },
     {
-      "id": 57,
+      "id": 58,
       "name": "UsbCInnerCut",
       "suppressed": false,
       "param_names": [
-        "d95"
+        "d98"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 56,
+      "sketch": 57,
       "profiles": {
         "type": "all"
       },
@@ -6081,7 +6101,7 @@
       ]
     },
     {
-      "id": 58,
+      "id": 59,
       "name": "UsbCRecessCut_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -6542,15 +6562,15 @@
       }
     },
     {
-      "id": 59,
+      "id": 60,
       "name": "UsbCRecessCut",
       "suppressed": false,
       "param_names": [
-        "d96"
+        "d99"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 58,
+      "sketch": 59,
       "profiles": {
         "type": "all"
       },
@@ -6565,7 +6585,7 @@
       ]
     },
     {
-      "id": 60,
+      "id": 61,
       "name": "Vents_Sk",
       "suppressed": false,
       "type": "sketch",
@@ -8322,15 +8342,15 @@
       }
     },
     {
-      "id": 61,
+      "id": 62,
       "name": "VentsCut",
       "suppressed": false,
       "param_names": [
-        "d97"
+        "d100"
       ],
       "name_kept_by": [],
       "type": "extrude",
-      "sketch": 60,
+      "sketch": 61,
       "profiles": {
         "type": "all"
       },
@@ -8345,7 +8365,7 @@
       ]
     }
   ],
-  "next_id": 62,
+  "next_id": 63,
   "next_component_color_index": 0,
   "appearances": {
     "bodies": {

@@ -375,9 +375,8 @@ def build_front_shell_cmds() -> list[dict]:
             "operation": "join", "targets": ["FrontShell"], "name": rname,
         }))
 
-    # 9. 3B ULTRA-STRONG TOP-EDGE BUTTONS (zero cantilever!)
-    #    - 4.6 mm deep monolithic guide collars (Z in [57.40, 59.80]) merged into top roof
-    #    - Top openings (10.6 x 6.6 mm, R2.2 -> 0.30 mm FDM gap around 10.0 x 6.0 plunger)
+    # 9. 3B ULTRA-STRONG TOP-EDGE BUTTONS (zero cantilever, 100% zero-overhang face-down print!)
+    #    - 4.6 mm deep monolithic guide collars (Z in [57.40, 59.80]) gusseted straight to front inner wall Y=1.90
     by = P["btn_y"]
     for i, bx in enumerate(P["btn_xs"], 1):
         add_extrude_xy(
@@ -385,24 +384,26 @@ def build_front_shell_cmds() -> list[dict]:
             rounded_rect_pts(bx, by, 14.0, 9.8, 2.6),
             direction="positive", op="join", targets=["FrontShell"],
         )
+        cmds.append(cmd("solid.box", {
+            "length": 14.00, "width": 5.40 - 1.90, "height": 2.40,
+            "center": [bx, round((1.90 + 5.40) / 2.0, 3), 58.60],
+            "operation": "join", "targets": ["FrontShell"], "name": f"BtnCollarGusset_{i}",
+        }))
         add_extrude_xy(
             cmds, f"BtnCut_{i}", 57.20, 5.50,
             rounded_rect_pts(bx, by, 10.6, 6.6, 2.2),
             direction="positive", op="cut", targets=["FrontShell"],
         )
 
-    #    - Hard mechanical over-travel stop shelf behind TC-1102N (Z_top=55.75, 0.45 mm below flange bottom 56.20!)
-    #      Vertical support legs sit strictly BEHIND button flanges (Y in [14.45, 16.20], zero overhang & zero clash!)
-    cmds.append(cmd("solid.box", {
-        "length": 30.0, "width": 4.10, "height": 1.50,
-        "center": [17.25, 14.15, 55.00],  # X in [2.25, 32.25], Y in [12.10, 16.20], Z in [54.25, 55.75]
-        "operation": "join", "targets": ["FrontShell"], "name": "BtnStopShelf",
-    }))
-    for i, sx in enumerate((3.50, 17.25, 31.00), 1):
+    #    - 3 FRONT-WALL-GROWN symmetric hard over-travel stop pillars (Y=1.90..13.50, Z in [54.40, 55.75])
+    #      0 deg overhang on bed, zero obstruction for straight -Y PCB drop-in, top face 0.45 mm below flange 56.20!
+    for i, (x0, x1) in enumerate(((3.20, 5.40), (15.50, 19.00), (29.20, 31.40)), 1):
         cmds.append(cmd("solid.box", {
-            "length": 2.00, "width": 1.75, "height": 4.50,
-            "center": [sx, 15.325, 57.45],  # Y in [14.45, 16.20] strictly behind flange Y_max=14.20
-            "operation": "join", "targets": ["FrontShell"], "name": f"BtnStopLeg_{i}",
+            "length": round(x1 - x0, 3),
+            "width": round(13.50 - 1.90, 3),
+            "height": round(55.75 - 54.40, 3),
+            "center": [round((x0 + x1) / 2.0, 3), round((1.90 + 13.50) / 2.0, 3), round((54.40 + 55.75) / 2.0, 3)],
+            "operation": "join", "targets": ["FrontShell"], "name": f"BtnStopPillar_{i}",
         }))
 
     #    - Bottom-floor PCB support pads directly under TC-1102N buttons (in-plane -Z force -> base floor!)
@@ -503,10 +504,11 @@ def build_button_caps_cmds() -> list[dict]:
             rounded_rect_pts(bx, by, 10.0, 6.0, 1.9),
             direction="positive", op="new_body", body_name=name,
         )
-        # Captive flange & hard over-travel stop wings (Z in [56.20, 57.38], 13.6 x 8.2 mm)
+        # Captive flange & hard over-travel stop wings (Z in [56.20, 57.38], 14.2 x 8.2 mm)
+        # Left/right wings overlap the 3 front-wall-grown stop pillars symmetrically (>= 1.1 mm per side)!
         add_extrude_xy(
             cmds, f"{name}_Flange", 56.20, 1.18,
-            rounded_rect_pts(bx, by, 13.6, 8.2, 1.8),
+            rounded_rect_pts(bx, by, 14.2, 8.2, 1.8),
             direction="positive", op="join", targets=[name],
         )
         # Central actuation boss contacting TC-1102N plunger tip at Z=56.10 (0.05 mm clear at rest)
@@ -625,6 +627,25 @@ def build_epd_bent_cmds() -> list[dict]:
         "operation": "new_body", "body_name": "CogIc",
     }))
 
+    # 5b. EdgeSealGel: tapered perimeter moisture-seal silicone gel from PS outer edge down to TFT glass edge
+    gel_bot_port = [(-22.900, 35.210), (22.900, 35.210), (22.900, -35.210), (-22.900, -35.210)]
+    gel_top_port = [(-21.696, 33.994), (21.696, 33.994), (21.696, -32.402), (-21.696, -32.402)]
+    cmds.append(cmd("sketch.create", {"plane": {"origin": [0.0, round(Y_EPD_GLASS_0, 4), 0.0], "x_dir": [1.0, 0.0, 0.0], "y_dir": [0.0, 0.0, 1.0]}, "name": "GelBot_Sk"}))
+    cmds.append(cmd("sketch.line", {"points": [pt_xz(xp, yp) for xp, yp in gel_bot_port], "closed": True}))
+    cmds.append(cmd("sketch.finish", {}))
+    cmds.append(cmd("sketch.create", {"plane": {"origin": [0.0, round(Y_EPD_PS_0 + 0.005, 4), 0.0], "x_dir": [1.0, 0.0, 0.0], "y_dir": [0.0, 0.0, 1.0]}, "name": "GelTop_Sk"}))
+    cmds.append(cmd("sketch.line", {"points": [pt_xz(xp, yp) for xp, yp in gel_top_port], "closed": True}))
+    cmds.append(cmd("sketch.finish", {}))
+    cmds.append(cmd("solid.loft", {
+        "sections": [{"sketch": "GelBot_Sk"}, {"sketch": "GelTop_Sk"}],
+        "operation": "new_body", "body_name": "EdgeSealGel", "name": "EdgeSealGelLoft",
+    }))
+    add_extrude_xz(
+        cmds, "EdgeSealGelCut", Y_EPD_PS_0 - 0.010, 0.570,
+        [pt_xz(xp, yp) for xp, yp in ps_port],
+        direction="negative", op="cut", targets=["EdgeSealGel"],
+    )
+
     # 6. Full curved U-bend ribbon across Z in [pcz - 7.95, pcz + 15.36]
     s_pts = [-1.20, 0.0, FPC_STRAIGHT_IN]
     n_arc = 24
@@ -723,6 +744,7 @@ def build_epd_bent_cmds() -> list[dict]:
     cmds.append(cmd("appearance.assign", {"bodies": ["GlassSubstrate"], "color": "#CBD5E1"}))
     cmds.append(cmd("appearance.assign", {"bodies": ["FplLayer"], "color": "#E2E8F0"}))
     cmds.append(cmd("appearance.assign", {"bodies": ["PsLayer"], "color": "#F8FAFC", "opacity": 0.90}))
+    cmds.append(cmd("appearance.assign", {"bodies": ["EdgeSealGel"], "color": "#E2E8F0", "opacity": 0.60}))
     cmds.append(cmd("appearance.assign", {"bodies": ["ActiveArea"], "color": "#E5E7EB"}))
     cmds.append(cmd("appearance.assign", {"bodies": ["CogIc"], "color": "#1E293B"}))
     cmds.append(cmd("appearance.assign", {"bodies": ["FpcFlex"], "color": "#C47A2C"}))
@@ -765,12 +787,19 @@ def build_placeholder_pcb_cmds() -> list[dict]:
         "center": [(nx0 + hx + 1.0) / 2.0, Y_BCU + pt / 2.0, (nz0 + nz1) / 2.0],
         "operation": "cut", "targets": ["PcbPlaceholder"], "name": "PcbFpcNotch",
     }))
-    # Top-right recess for 3B top button collars & TC-1102N switches (X in [2.0, 32.0], Z > 55.20)
+    # Top-right recess for 3B top button collars & TC-1102N switches (X in [1.8, 32.5], Z > 55.20)
     cmds.append(cmd("solid.box", {
-        "length": 30.00, "width": pt + 1.0, "height": 5.00,
-        "center": [17.00, Y_BCU + pt / 2.0, 57.70],
+        "length": 30.70, "width": pt + 1.0, "height": 5.00,
+        "center": [17.15, Y_BCU + pt / 2.0, 57.70],
         "operation": "cut", "targets": ["PcbPlaceholder"], "name": "PcbBtnRecess",
     }))
+    # 3 top-edge relief notches clearing front-wall-grown button stop pillars (0.30 mm clearance/side -> straight -Y PCB drop-in!)
+    for i, (nx0_s, nx1_s) in enumerate(((2.90, 5.70), (15.20, 19.30), (28.90, 31.70)), 1):
+        cmds.append(cmd("solid.box", {
+            "length": round(nx1_s - nx0_s, 3), "width": pt + 1.0, "height": 1.90,
+            "center": [round((nx0_s + nx1_s) / 2.0, 3), Y_BCU + pt / 2.0, 55.05],  # Z in [54.10, 56.00]
+            "operation": "cut", "targets": ["PcbPlaceholder"], "name": f"PcbStopNotch_{i}",
+        }))
     for i, (px, pz) in enumerate(P["pcb_xz"], 1):
         add_cyl(cmds, f"PcbHole_{i}", px, Y_BCU - 0.5, pz, 1.10, pt + 1.0, [0, 1, 0], "cut", ["PcbPlaceholder"])
     cmds.append(cmd("appearance.assign", {"bodies": ["PcbPlaceholder"], "color": "#15803D"}))
