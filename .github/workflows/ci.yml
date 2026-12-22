@@ -63,10 +63,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: Glatzel/template/.github/actions/rust/setup-rust@4df70fbfbb3722e4fa100df5e2d9cb1271f4f14c # v2026.12.2
+      - uses: Glatzel/template/.github/actions/rust/setup-rust@98ae479819b00f00cf535464acc49208cdd23e63 # v2026.12.5
         with:
           targets: riscv32imc-unknown-none-elf
-      - uses: Glatzel/template/.github/actions/rust/cargo-build@4df70fbfbb3722e4fa100df5e2d9cb1271f4f14c # v2026.12.2
+      - uses: Glatzel/template/.github/actions/rust/cargo-build@98ae479819b00f00cf535464acc49208cdd23e63 # v2026.12.5
         with:
           working-directory: ./esp32-c3
           options: ${{matrix.options}}
@@ -77,11 +77,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: Glatzel/template/.github/actions/rust/setup-rust@4df70fbfbb3722e4fa100df5e2d9cb1271f4f14c # v2026.12.2
+      - uses: Glatzel/template/.github/actions/rust/setup-rust@98ae479819b00f00cf535464acc49208cdd23e63 # v2026.12.5
         with:
           components: clippy
           targets: riscv32imc-unknown-none-elf
-      - uses: Glatzel/template/.github/actions/rust/cargo-clippy@4df70fbfbb3722e4fa100df5e2d9cb1271f4f14c # v2026.12.2
+      - uses: Glatzel/template/.github/actions/rust/cargo-clippy@98ae479819b00f00cf535464acc49208cdd23e63 # v2026.12.5
         with:
           working-directory: ./esp32-c3
 
@@ -97,21 +97,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: Glatzel/template/.github/actions/rust/setup-rust@4df70fbfbb3722e4fa100df5e2d9cb1271f4f14c # v2026.12.2
+      - uses: Glatzel/template/.github/actions/rust/setup-rust@98ae479819b00f00cf535464acc49208cdd23e63 # v2026.12.5
         with:
           toolchain: nightly
           components: clippy
-      - uses: Glatzel/template/.github/actions/rust/cargo-clippy@4df70fbfbb3722e4fa100df5e2d9cb1271f4f14c # v2026.12.2
+      - uses: Glatzel/template/.github/actions/rust/cargo-clippy@98ae479819b00f00cf535464acc49208cdd23e63 # v2026.12.5
         with:
           working-directory: ./driver
           options: ${{matrix.options}}
-      - uses: Glatzel/template/.github/actions/rust/cargo-test@4df70fbfbb3722e4fa100df5e2d9cb1271f4f14c # v2026.12.2
+      - uses: Glatzel/template/.github/actions/rust/cargo-test@98ae479819b00f00cf535464acc49208cdd23e63 # v2026.12.5
         with:
           working-directory: ./driver
           nextest-options: ${{matrix.options}}
           examples: false
           doc: false
-      - uses: Glatzel/template/.github/actions/common/codecov@4df70fbfbb3722e4fa100df5e2d9cb1271f4f14c # v2026.12.2
+      - uses: Glatzel/template/.github/actions/common/codecov@98ae479819b00f00cf535464acc49208cdd23e63 # v2026.12.5
         if: ${{ !cancelled() }}
 
   check-model:
@@ -120,7 +120,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
+      - uses: prefix-dev/setup-pixi@d1af373bdf6d2a003fc7eb787cdc422fc85ab0aa # v0.11.4
         with:
           run-install: false
       - name: Validate SolidCraft models
