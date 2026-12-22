@@ -70,14 +70,15 @@ cargo run --bin ssd1680
 - **物料清单（分立创 / 额外购买 / 库存复用）：** [docs/bom.md](docs/bom.md)
 - **手工装配指南：** [docs/assembly.zh-CN.md](docs/assembly.zh-CN.md)
 - **UI 流程与状态图：** [docs/ui-flows.md](docs/ui-flows.md)
-- **KiCad 10 原理图与单面 `F.Cu` 双层 PCB（`eda/`，v7.4）：**
-  - [hygrothermograph-calendar.kicad_sch](eda/hygrothermograph-calendar.kicad_sch) / [hygrothermograph-calendar.kicad_pcb](eda/hygrothermograph-calendar.kicad_pcb)（**`75.2 × 56.2 mm`**，扩展 USB-C 舌边 + `J4` 1×4P 面板按钮焊盘，无板载侧按开关）
+- **KiCad 10 原理图与单面 `F.Cu` 纯矩形双层 PCB（`eda/`，v8.0）：**
+  - [hygrothermograph-calendar.kicad_sch](eda/hygrothermograph-calendar.kicad_sch) / [hygrothermograph-calendar.kicad_pcb](eda/hygrothermograph-calendar.kicad_pcb)（纯矩形 **`75.2 × 56.2 mm`**，无异形缺口/开槽，仅 **`H1–H4` 四角安装孔**，墨水屏驱动电路 100% 对齐 `DESPI-C02_SCH V1.0.pdf`）
+  - **已通过全面校验：** `ERC = 0`（0 错误 0 警告）、`DRC = 0` 错误 / `0` 未连接、原理图-PCB 网表 `51/51` 器件 `0` 引脚差异、`LED1` 极性已修正、`other = 0` 纯 45° 布线
 - **电源与散热：** **`124065`（`4000 mAh`）带 5 重保护板软包锂电**，双条 **`3M VHB 4905`** 直粘后板中部（`Z ∈ [11.5, 51.5 mm]`）；后板上下共开 **12 条**对流散热槽（`Z = 7.80 / 55.50 / 59.50 mm`），完全避开电池与榫槽。
 - **显示与结构最简化：** 全套 **8 种图纸 / 14 片统一 `4.00 mm` 激光切割亚克力（PMMA）榫卯拼装**，**无内部支撑、无隔热 L 挡墙、取消钢化玻璃与胶环**，墨水屏直接压在实心透明前板内侧。
 - **方案 B 防脱工艺：** 仅四块侧壁四角榫卯采用环保无溶剂 **低粘度无影 UV 胶（`365 nm` 紫光固化）** 粘成一体中框，**前后板保留螺丝可随时拆装**。
 - **按键与接口：** 顶板开 2 个 **`Ø12.00 mm`** 精确通孔安装 **`PBS-33B`** 无锁自复位按钮（焊至 `J4`）；左侧壁开 USB-C 插头护套孔与 4 条 `GY-SHT40` 进气槽。
-- **全 `M2` 四角热熔紧固：** 仅使用 PCB 四角孔 **`H1–H4`**（`H5/H6` 空置）+ 后板四角，共 **`8× M2×8` DIN912 杯头内六角螺丝 + `8× M2×4×3.2` 双斜滚花热熔螺母 + `8× M2×5×1` PA66 尼龙平垫片**。
-- **SolidCraft 1:1 真实 KiCad STEP 总装校验（`enclosure/`，纯数值校验 `138` 对检查：`Unchecked = 0`，仅 `10` 处 `Fpc*` 插入 `J2` ZIF 锁扣的预期重叠，零真实干涉）：**
+- **全 `M2` 四角热熔紧固：** 仅使用 PCB 四角孔 **`H1–H4`** + 后板四角，共 **`8× M2×8` DIN912 杯头内六角螺丝 + `8× M2×4×3.2` 双斜滚花热熔螺母 + `8× M2×5×1` PA66 尼龙平垫片**。
+- **SolidCraft 1:1 真实 KiCad STEP 总装校验（`enclosure/`，纯数值校验 `143` 对检查：`Unchecked = 0`，仅 `10` 处 `Fpc*` 插入 `J2` ZIF 锁扣的预期重叠，零真实干涉）：**
   - [enclosure/front_plate.json](enclosure/front_plate.json) — 实心透明前板（`94.0 × 68.0 × 4.0 mm`，四角 `Ø2.85` 热熔孔）
   - [enclosure/rear_plate.json](enclosure/rear_plate.json) — 平板磨砂后盖（上下 12 条对流散热槽）
   - [enclosure/bottom_wall.json](enclosure/bottom_wall.json) / [enclosure/top_wall.json](enclosure/top_wall.json)（双 `Ø12.00 mm` 顶孔）
@@ -127,7 +128,7 @@ cargo run --bin ssd1680
 - 屏幕：大连佳显 `GDEY027T91`（**已购 2 块**，直压透明亚克力前板，免钢化玻璃）
 - 传感器：`GY-SHT40` 模块 + `2.54 mm` 1×4P 90° 裸弯排针
 - 按键：2× **`PBS-33B`** `M12×0.75` 面板安装无锁自复位按钮
-- 屏接口与升压：`AFC07-S24ECC-00` 24P 0.5 mm 上接 ZIF 座（`C11092`）、`47 µH` 屏蔽电感（`C17627941`）、`2.2 Ω` `RESE` 电阻
+- 屏接口与升压（`DESPI-C02 V1.0`）：`AFC07-S24ECC-00` 24P 0.5 mm 上接 ZIF 座（`C11092`）、`10 µH 1 A` 屏蔽电感（`C350665`）、`4.7 µF 25 V` `0805`（`C1779` ×8）、`3 Ω` `RESE`/`BS` 电阻（×2）
 - 电池：`124065`（`4000 mAh`）带 5 重保护板 3.7 V 软包锂电
 - 外壳：**等厚 `4.00 mm` 激光切割 PMMA 亚克力全套**（8 种图纸 / 14 片）
 

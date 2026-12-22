@@ -48,6 +48,11 @@ cargo build --workspace
 cargo build --workspace --release
 ```
 
+## CAD / PCB Verification Policy
+
+- **No visual checks unless explicitly requested or permitted by the user:** Do NOT run `solidcraft snapshot`, render/open PCB or CAD PNG screenshots, or perform image-based inspections, to avoid wasting tokens.
+- Use deterministic programmatic verification instead (`solidcraft eval`, `inspect.interference`, `kicad-cli sch erc`, `kicad-cli pcb drc`, netlist equivalence, footprint/pinout/polarity scripts).
+
 ## Repo & PR Hygiene
 
 - **PR titles:** Must follow Conventional Commits (`.github/semantic.yml`), e.g. `feat: ...`, `fix: ...`, `chore: ...`, `docs: ...`.

@@ -20,8 +20,8 @@ Before selecting parts or drawing schematics, PCBs, or enclosures for any hardwa
 
 1. **Read inventory first:** Load both CSV files before proposing a hardware architecture or BOM.
 2. **Reuse before adding new SKUs:** Default to stocked parts whenever electrically and mechanically suitable:
-   - Resistors: `0805` 1% values from the sample book.
-   - Capacitors: `0805` `100 nF`, `1 uF`, `10 uF`, `22 uF` from `parts/lcsc-bom.csv`.
+   - Resistors: verified UNI-ROYAL `0805` 1% `C#` codes in `parts/lcsc-bom.csv` (preferred whitelist) or the `0805` 1% sample book.
+   - Capacitors: `0805` `100 nF`, `1 uF`, `4.7 uF` (`C1779`), `10 uF`, `22 uF` from `parts/lcsc-bom.csv`.
    - Switching & protection: `AO3401A` (`C15127`), `AO3400A` (`C20917`), `B5819W` (`C8598`).
    - Power & battery ecosystem: `TYPE-C-31-M-17` (`C283540`), `TP4056` (`C382139`) + `10 kOhm B3950` `0805` NTC (`C2892549`), `LM66100DCKR` (`C2869734`), `S2B-PH-SM4-TB` (`C295747`), `ME6211C33M5G-N` (`C82942`).
    - UI & mechanical: `TS-1187A` (`C318884`), `0805` red/green LEDs (`C84256`/`C2297`), vertical THT `EC11` (`15 mm` knurled shaft, 20 detents, positive pulse, 5-pin with switch).
@@ -36,7 +36,5 @@ Before selecting parts or drawing schematics, PCBs, or enclosures for any hardwa
    - Reuse stocked fastener sizes (e.g. keep all screws `M2` when only `M2` is stocked) before introducing new sizes.
 4. **Acrylic enclosure default (lowest-cost DIY):** Default all future enclosures to **uniform-thickness laser-cut PMMA (acrylic) mortise-and-tenon assembly** (avoid costly 3D printing for non-mass-production DIY). Bond only the 4-sidewall mid-frame with `Low-Viscosity Acrylic UV Adhesive` (`365 nm` UV cure, eco-friendly / solvent-free) while keeping front/rear plates screw-removable via DIN912 screws, dual-diagonal brass heat-set inserts, and PA66 nylon flat washers; press displays directly against clear front acrylic without separate tempered glass; keep adhesives minimal (`Low-Viscosity Acrylic UV Adhesive` + `3M VHB 4905` only).
 5. **Hot-plate DIY soldering constraints:** Target a `10x10 cm` hot plate with no stencil. Keep main passives `0805`, favor single-sided `F.Cu` SMD hot-plate reflow, avoid `0402` or fine-pitch BGAs unless electrically mandatory. When a PCB doubles as a flat screen backplate and a few parts must sit on `B.Cu` (e.g. a ZIF connector and front SMD buttons), keep `B.Cu` strictly hand-soldered with **`≥ 2.5–3.0 mm` iron drag-solder clearance**, and use castellated/SMD pads for modules (`ESP32-C3 SuperMini`, `GY-SHT40`) so no THT pins protrude beneath the display glass.
-6. **Split project BOMs by stock status:** Whenever presenting or exporting a project BOM, clearly separate:
-   - **In-stock reusable parts** (already covered by `parts/`), and
-   - **Project-specific parts to buy** (new sensors, displays, batteries, custom connectors, or special screw lengths).
+6. **Export FULL zero-reuse BOMs by default:** Project production exports should output a **FULL zero-reuse LCSC upload BOM** (every SMD part populated with its verified preferred `C#` from `parts/lcsc-bom.csv`) so new builds can order cleanly without assuming pre-stocked drawers. In documentation, keep clearly separating LCSC SMD parts from external Taobao/PDD modules and mechanical hardware.
 7. **Keep `parts/` curated:** Only add a newly chosen component to `parts/` if it is expected to be reused across multiple future projects, and always verify its live LCSC `C#` code before adding it to `parts/lcsc-bom.csv`.
