@@ -65,24 +65,25 @@ cd esp32-c3
 cargo run --bin ssd1680
 ```
 
-## 外壳、PCB 与文档清单（v7.3 平直矩形一体盒 + 实装 KiCad 10 PCB 总装）
+## 外壳、PCB 与文档清单（v8.0 等厚 `4.00 mm` 亚克力榫卯拼装 + 实装 KiCad 10 PCB 总装）
 
 - **物料清单（分立创 / 额外购买 / 库存复用）：** [docs/bom.md](docs/bom.md)
 - **手工装配指南：** [docs/assembly.zh-CN.md](docs/assembly.zh-CN.md)
 - **UI 流程与状态图：** [docs/ui-flows.md](docs/ui-flows.md)
-- **KiCad 10 原理图与单面 `F.Cu` 双层 PCB（`eda/`，v7.3）：**
-  - [hygrothermograph-calendar.kicad_sch](eda/hygrothermograph-calendar.kicad_sch) / [hygrothermograph-calendar.kicad_pcb](eda/hygrothermograph-calendar.kicad_pcb)（**`73.6 × 56.2 mm`**，裁除无用 FPC 侧悬臂耳与 C 型缺口，直边出线）
-  - **已通过验证：** `ERC = 0`、`DRC = 0` 错误 / `0` 未连接、Freerouting 纯 45° 布线（`other = 0`），并已导出真实 STEP 完成总装干涉校验。
-- **电源：** **`124065`（`4000 mAh`）带 5 重保护板软包锂电**，双条 **`3M VHB 4905`** 直粘后盖下部（取消限位板，留 `2.10 mm` 空气间隙避开元件）。
-- **光学、双级限位与视窗倒角：** 视窗 `59.0 × 39.8 mm` 采用 **真 45° `0.60 mm` 倒斜角（无方台阶）**；**`67.0 × 45.0 × 0.33 mm` 钢化膜** 配合 **`T-9000` 点胶引导槽** 与 **双级限位筋**（钢化膜槽 `67.8 × 45.8 mm`，排线右侧为矮台局部定位块 `Y ≤ 2.42 mm`；屏幕间断限位筋 `71.42 × 46.80 mm` 并避开 `H5`/`H6` 与 FPC/COG）。
-- **3B 顶置超强按键（零悬臂、零悬垂免支撑）：** 2 颗 **`6×6×4.3 mm`（`H = 3.15 mm` 短柄）90° 直插开关**（`TC-1102N-C-A1-B` / `TS-1102-4316`，**勿买 `8.5 mm` 加长柄 `C406159`**）位于 `X = +4.5 / +19.5 mm`；配 **`4.6 mm` 深一体导向套筒（前筋直连内壁零悬垂）** + **3 根从前壳内壁长出的对称硬机械过行程止位柱（`Z_top = 55.75 mm`，留 `0.45 mm` 行程余量；主板顶部配 3 个豁口实现直插无阻挡）**。
-- **传感器散热隔离：** **`GY-SHT40`** 采用 **无胶壳 `2.54 mm` 1×4P 90° 裸弯排针** 竖焊，芯片朝向左侧透气格栅；L 型隔热挡墙外移至 `X = -33.6..-32.0 mm`（`9.0 mm` 宽容错腔）。背板上部（`Z = 52.0 / 54.8 mm`）开 8 条散热槽避开电池。
-- **全 `M2` DIN912 杯头（圆柱头）紧固（对称 3 上 3 下主板固定）：** `4× M2×8` 后盖柱沉孔（`Ø 4.4 × 2.20 mm`，螺头内缩 `0.20 mm`）+ **`6× M2×6` 主板**（`H1–H6` 零悬臂布局）+ **`10× M2×4×3.2` 铜热熔螺母**。
-- **SolidCraft 1:1 真实 KiCad STEP 总装校验（`enclosure/`，`130` 对检查：`0` 真实干涉、`0` 未检查；仅 4 个 `Fpc*` 正中插入 `Hirose_FH12` ZIF 锁扣内）：**
-  - [enclosure/front_shell.json](enclosure/front_shell.json) — 一体前壳体（`90.0 × 62.0 × 30.0 mm`，左/上/下 `11.10 mm`，右 `19.90 mm`）
-  - [enclosure/rear_cover.json](enclosure/rear_cover.json) — 3.20 mm 齐平后盖（柱沉孔 + 外移隔热挡墙 + 上部散热槽）
-  - [enclosure/button_caps.json](enclosure/button_caps.json) — 2 枚顶置深导向带止位裙边键帽
-  - [enclosure/assembly.json](enclosure/assembly.json) — 完整 1:1 总装（含真实 KiCad PCB STEP、DXF 精确 `GDEY027T91` + `EdgeSealGel`、`45×67` 钢化膜、裸弯针 `GY-SHT40`）
+- **KiCad 10 原理图与单面 `F.Cu` 双层 PCB（`eda/`，v7.4）：**
+  - [hygrothermograph-calendar.kicad_sch](eda/hygrothermograph-calendar.kicad_sch) / [hygrothermograph-calendar.kicad_pcb](eda/hygrothermograph-calendar.kicad_pcb)（**`75.2 × 56.2 mm`**，扩展 USB-C 舌边 + `J4` 1×4P 面板按钮焊盘，无板载侧按开关）
+- **电源与散热：** **`124065`（`4000 mAh`）带 5 重保护板软包锂电**，双条 **`3M VHB 4905`** 直粘后板中部（`Z ∈ [11.5, 51.5 mm]`）；后板上下共开 **12 条**对流散热槽（`Z = 7.80 / 55.50 / 59.50 mm`），完全避开电池与榫槽。
+- **显示与结构最简化：** 全套 **8 种图纸 / 14 片统一 `4.00 mm` 激光切割亚克力（PMMA）榫卯拼装**，**无内部支撑、无隔热 L 挡墙、取消钢化玻璃与胶环**，墨水屏直接压在实心透明前板内侧。
+- **方案 B 防脱工艺：** 仅四块侧壁四角榫卯采用环保无溶剂 **低粘度无影 UV 胶（`365 nm` 紫光固化）** 粘成一体中框，**前后板保留螺丝可随时拆装**。
+- **按键与接口：** 顶板开 2 个 **`Ø12.00 mm`** 精确通孔安装 **`PBS-33B`** 无锁自复位按钮（焊至 `J4`）；左侧壁开 USB-C 插头护套孔与 4 条 `GY-SHT40` 进气槽。
+- **全 `M2` 四角热熔紧固：** 仅使用 PCB 四角孔 **`H1–H4`**（`H5/H6` 空置）+ 后板四角，共 **`8× M2×8` DIN912 杯头内六角螺丝 + `8× M2×4×3.2` 双斜滚花热熔螺母 + `8× M2×5×1` PA66 尼龙平垫片**。
+- **SolidCraft 1:1 真实 KiCad STEP 总装校验（`enclosure/`，纯数值校验 `138` 对检查：`Unchecked = 0`，仅 `10` 处 `Fpc*` 插入 `J2` ZIF 锁扣的预期重叠，零真实干涉）：**
+  - [enclosure/front_plate.json](enclosure/front_plate.json) — 实心透明前板（`94.0 × 68.0 × 4.0 mm`，四角 `Ø2.85` 热熔孔）
+  - [enclosure/rear_plate.json](enclosure/rear_plate.json) — 平板磨砂后盖（上下 12 条对流散热槽）
+  - [enclosure/bottom_wall.json](enclosure/bottom_wall.json) / [enclosure/top_wall.json](enclosure/top_wall.json)（双 `Ø12.00 mm` 顶孔）
+  - [enclosure/left_wall.json](enclosure/left_wall.json)（USB-C + 4 条 SHT40 进气槽） / [enclosure/right_wall.json](enclosure/right_wall.json)
+  - [enclosure/pcb_spacer.json](enclosure/pcb_spacer.json)（×4，PCB 四角榫接垫块） / [enclosure/rear_lock_block.json](enclosure/rear_lock_block.json)（×4，后盖四角热熔锁块）
+  - [enclosure/assembly.json](enclosure/assembly.json) — 完整 1:1 总装（含真实 KiCad PCB STEP、DXF 精确 `GDEY027T91`、`PBS-33B`、`GY-SHT40`）
   - 构建校验脚本：[enclosure/verify_assembly.py](enclosure/verify_assembly.py)（`pixi run build-enclosure`）
 
 ### UI 设计（已固定方案 B，取消全部四点页码）
@@ -117,21 +118,21 @@ cargo run --bin ssd1680
 
 - 主控：`ESP32-C3 SuperMini`（[../parts/non-lcsc-bom.csv](../parts/non-lcsc-bom.csv)）
 - 无源与阻容：`0805` 1% 电阻本、`100 nF`（`C49678`）、`1 µF`（`C28323`，SSD1680 升压/电荷泵）、`10 µF`（`C15850`）
-- 开关与二极管：`AO3400A`（`C20917`）、`B5819W`（`C8598`）
-- 电源与接口：`TYPE-C-31-M-17`（`C283540`）、`TP4056`（`C382139`）+ `NTC`（`C2892549`）、`LM66100DCKR`（`C2869734`）、`S2B-PH-SM4-TB`（`C295747`）、`TS-1187A`（`C318884`）或 `EC11` 旋钮
-- 紧固件与耗材：`M2`/`M3` 螺丝与热熔螺母、`1.0/1.5 mm` EVA 缓冲棉、`B-7000` 胶水
+- 开关与二极管：`AO3400A`（`C20917`）、`AO3401A`（`C15127`）、`B5819W`（`C8598`）
+- 电源与接口：`TYPE-C-31-M-17`（`C283540`）、`TP4056`（`C382139`）+ `NTC`（`C2892549`）、`LM66100DCKR`（`C2869734`）、`S2B-PH-SM4-TB`（`C295747`）
+- 紧固件与耗材：`M2×8` DIN912 螺丝、`M2×4×3.2` 双斜滚花热熔螺母、`M2×5×1` PA66 尼龙平垫片、`1.5 mm` 黑色 EVA 缓冲棉、**低粘度无影 UV 胶 + 365 nm 紫光手电**、`3M VHB 4905`、低粘美纹纸胶带、`Kapton` 高温胶带
 
 ### 本项目专属 / 需核对购买
 
-- 屏幕：大连佳显 `GDEY027T91`（**已购 2 块**）
-- 传感器：`SHT40` 裸片或小板（建议避开 `ESP32` / `TP4056` 发热区开透气槽安装）
-- 屏接口与升压：`AFC07-S24ECC-00` 24P 0.5 mm 上接 ZIF 座（`C11092`，可参考 [../bike-speedometer/docs/bom.md](../bike-speedometer/docs/bom.md)）、`47 µH` 屏蔽电感、`2.2 Ω` `RESE` 电阻
-- 电池（如做无线桌面款）：1S LiPo（例如 `104060` `3000 mAh`，参考 [../model/lipo_104060.json](../model/lipo_104060.json)）
-- 面板保护：可选 `45.0 × 66.0 × 0.33 mm` 钢化玻璃膜（参考 [../model/tempered_glass_45x66.json](../model/tempered_glass_45x66.json)）
+- 屏幕：大连佳显 `GDEY027T91`（**已购 2 块**，直压透明亚克力前板，免钢化玻璃）
+- 传感器：`GY-SHT40` 模块 + `2.54 mm` 1×4P 90° 裸弯排针
+- 按键：2× **`PBS-33B`** `M12×0.75` 面板安装无锁自复位按钮
+- 屏接口与升压：`AFC07-S24ECC-00` 24P 0.5 mm 上接 ZIF 座（`C11092`）、`47 µH` 屏蔽电感（`C17627941`）、`2.2 Ω` `RESE` 电阻
+- 电池：`124065`（`4000 mAh`）带 5 重保护板 3.7 V 软包锂电
+- 外壳：**等厚 `4.00 mm` 激光切割 PMMA 亚克力全套**（8 种图纸 / 14 片）
 
 ## 下一步建议
 
-1. 评审 `ui/preview-all.svg` 及各单屏字号与布局是否满意（如有增删需求，如加入闹钟/空气质量/电池百分比/大字极简模式，可继续迭代 SVG）。
-2. 确认实际使用的 `esp32-mini` 型号与供电方式（纯 USB-C 插电 vs 锂电池续航）。
-3. 确定按键方案（如 1 颗翻页键 + 1 颗长按配网键，或 `EC11` 旋钮）。
-4. 进入 KiCad 原理图/PCB 与 SolidCraft 桌面斜立外壳设计。
+1. 导出 8 个亚克力零件的 2D 激光切割 DXF 图纸并下单切割，同步下单嘉立创 `75.2 × 56.2 mm` 裸板打样。
+2. 焊接调试主 PCB 与 `PBS-33B` 按键，完成方案 B（低粘度无影 UV 胶）四侧壁中框粘接与整机试装。
+3. 推进正式固件联调（温湿度采集、天气/日历/预报/配网四屏刷新与低功耗休眠）。

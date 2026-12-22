@@ -1,8 +1,8 @@
 """Export unified, cleanly separated production & procurement package for hygrothermograph-calendar.
 
 Generates ``hygrothermograph-calendar/production/`` (gitignored) with two strictly separated areas:
-  - ``jlcpcb/``           : Bare PCB Gerbers/Drill zip, LCSC BOMs, and 3D-print STEP/STL files (no SMT/PCBA)
-  - ``self_procurement/`` : Non-JLCPCB external purchases, repo stock reuse checklist, and shopping guide
+  - ``jlcpcb/``           : Bare PCB Gerbers/Drill zip and LCSC BOMs (no SMT/PCBA, no 3D printing)
+  - ``self_procurement/`` : Laser-cut 4.00 mm acrylic STEP files & cut list, external buys, stock reuse checklist, and shopping guide
 
 Run via KiCad bundled Python (for ``pcbnew``):
     C:\\Users\\Glatzel\\.pixi\\envs\\base\\kicad\\bin\\python.exe scripts/export_production.py
@@ -33,17 +33,26 @@ JLCPCB_DIR = PROD_DIR / "jlcpcb"
 PCB_OUT_DIR = JLCPCB_DIR / "pcb"
 GERBERS_DIR = PCB_OUT_DIR / "gerbers"
 LCSC_DIR = JLCPCB_DIR / "lcsc"
-PRINT_DIR = JLCPCB_DIR / "3d_print"
 SELF_DIR = PROD_DIR / "self_procurement"
+ACRYLIC_DIR = SELF_DIR / "acrylic_laser_cut"
 
 PROJECT_NAME = "hygrothermograph-calendar"
 GERBER_LAYERS = "F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts"
 GERBER_ZIP = PCB_OUT_DIR / f"{PROJECT_NAME}_gerber_jlcpcb.zip"
 
 # Items bought new from LCSC (matching docs/bom.md Section 1)
-LCSC_NEW_BUY_REFS = {"J2", "L1", "SW1", "SW2"}
-# 3D-printed enclosure parts
-PRINT_PARTS = ("front_shell", "rear_cover", "button_caps")
+LCSC_NEW_BUY_REFS = {"J2", "L1"}
+# Uniform 4.00 mm laser-cut PMMA acrylic enclosure parts (name, qty, color, notes)
+ACRYLIC_PARTS: tuple[tuple[str, int, str, str], ...] = (
+    ("front_plate", 1, "高透透明", "实心前板，四角 Ø2.85 mm 热熔螺母通孔，墨水屏直压内侧"),
+    ("rear_plate", 1, "磨砂/透明", "平板后盖，上下 12 条对流散热槽 + 四角 Ø2.30 mm 过孔"),
+    ("bottom_wall", 1, "磨砂/透明", "底侧壁，前后榫头 + 垫块/锁块榫槽"),
+    ("top_wall", 1, "磨砂/透明", "顶侧壁，双 Ø12.00 mm PBS-33B 按钮孔"),
+    ("left_wall", 1, "磨砂/透明", "左侧壁，USB-C 切口 + 4 条 SHT40 进气槽"),
+    ("right_wall", 1, "磨砂/透明", "右侧壁"),
+    ("pcb_spacer", 4, "磨砂/透明", "PCB 四角 H1-H4 榫接垫块（4.00 mm 厚）"),
+    ("rear_lock_block", 4, "磨砂/透明", "后盖四角 Ø2.85 mm 热熔螺母锁块（4.00 mm 厚）"),
+)
 
 
 def natural_ref_key(ref: str) -> tuple[str, int, str]:
@@ -165,7 +174,7 @@ def export_gerbers_and_drill() -> None:
 def export_lcsc_boms(comps: list[dict[str, str]], stocked_lcsc: dict[str, dict[str, str]]) -> None:
     LCSC_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 1. Only the 3 items to buy new from LCSC (aligned with docs/bom.md Section 1)
+    # 1. Only the 2 items to buy new from LCSC (aligned with docs/bom.md Section 1)
     to_buy_path = LCSC_DIR / "lcsc_bom_to_buy.csv"
     to_buy_rows = [
         {
@@ -186,15 +195,6 @@ def export_lcsc_boms(comps: list[dict[str, str]], stocked_lcsc: dict[str, dict[s
             "单台用量": "1",
             "备注": "SSD1680 升压电感",
         },
-        {
-            "序号": "3",
-            "位号": "SW1,SW2",
-            "器件名称 / 规格": "TC-1102N-C-A1-B / TS-1102-4316 6x6x4.3mm 短柄 90° 侧按直插轻触开关",
-            "封装": "THT-RA 6x6x4.3mm H=3.15mm",
-            "立创编号 (LCSC)": "",
-            "单台用量": "2",
-            "备注": "按型号搜 6x6x4.3mm 短柄 H=3.15mm；勿买 8.5mm 加长柄 C406159（会顶死键帽并撞 J2）",
-        },
     ]
     with to_buy_path.open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(to_buy_rows[0].keys()))
@@ -208,13 +208,16 @@ def export_lcsc_boms(comps: list[dict[str, str]], stocked_lcsc: dict[str, dict[s
         lcsc = c["lcsc"]
         if ref in LCSC_NEW_BUY_REFS:
             status = "需立创新购"
-            note = "勿买8.5mm加长柄C406159" if ref in ("SW1", "SW2") else ("上接式" if ref == "J2" else "SSD1680升压电感")
+            note = "上接式" if ref == "J2" else "SSD1680升压电感"
         elif ref == "U1":
             status = "仓库已有库存 (parts/non-lcsc-bom.csv)"
             note = "ESP32-C3 SuperMini 邮票孔/排针模块，手焊"
         elif ref == "U4":
             status = "需自行采购 (非立创)"
             note = "GY-SHT40 模块 + 2.54mm 1x4P 90° 裸弯排针，手焊"
+        elif ref == "J4":
+            status = "需自行采购 (非立创)"
+            note = "2x PBS-33B 面板安装按钮飞线焊盘"
         elif lcsc and lcsc in stocked_lcsc:
             status = "仓库已有库存 (parts/lcsc-bom.csv)"
             note = stocked_lcsc[lcsc].get("Description", "")
@@ -255,24 +258,35 @@ def export_lcsc_boms(comps: list[dict[str, str]], stocked_lcsc: dict[str, dict[s
     print(f"Exported LCSC BOMs: to_buy={len(to_buy_rows)} rows, full_pcb={len(full_rows)} groups.")
 
 
-def export_3d_print_files() -> None:
-    PRINT_DIR.mkdir(parents=True, exist_ok=True)
-    for part in PRINT_PARTS:
-        design_json = ENC_DIR / f"{part}.json"
-        if not design_json.exists():
-            raise FileNotFoundError(f"Missing enclosure design: {design_json}")
-        for ext in ("step", "stl"):
-            src = ENC_OUT / f"{part}.{ext}"
-            dst = PRINT_DIR / f"{part}.{ext}"
-            if not src.exists() or src.stat().st_size == 0:
-                run_cmd(
-                    ["solidcraft", "run", "--in", str(design_json), "--out", str(src)],
-                    f"Export {src.name}",
-                )
-            shutil.copy2(src, dst)
-            if not dst.exists() or dst.stat().st_size == 0:
-                raise RuntimeError(f"Failed copying non-empty 3D print file: {dst}")
-    print(f"Exported {len(PRINT_PARTS) * 2} 3D-print files (STEP + STL) to {PRINT_DIR.name}/.")
+def export_acrylic_files() -> None:
+    """Copy the 8 uniform 4.00 mm laser-cut PMMA acrylic STEP files and write acrylic_cut_list.csv."""
+    ACRYLIC_DIR.mkdir(parents=True, exist_ok=True)
+    cut_rows: list[dict[str, str]] = []
+    total_qty = 0
+    for idx, (name, qty, color, note) in enumerate(ACRYLIC_PARTS, 1):
+        src = ENC_OUT / f"{name}.step"
+        if not src.exists():
+            raise FileNotFoundError(
+                f"Missing acrylic STEP file: {src} (run enclosure/verify_assembly.py first)"
+            )
+        dst = ACRYLIC_DIR / f"{name}.step"
+        shutil.copy2(src, dst)
+        total_qty += qty
+        cut_rows.append({
+            "序号": str(idx),
+            "零件文件": f"{name}.step",
+            "材料与板厚": "4.00 mm PMMA 亚克力",
+            "推荐颜色": color,
+            "数量": str(qty),
+            "说明": note,
+        })
+
+    cut_list_path = ACRYLIC_DIR / "acrylic_cut_list.csv"
+    with cut_list_path.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(cut_rows[0].keys()))
+        w.writeheader()
+        w.writerows(cut_rows)
+    print(f"Exported {len(ACRYLIC_PARTS)} acrylic STEP files ({total_qty} pcs total) to {ACRYLIC_DIR.name}/.")
 
 
 def export_self_procurement(comps: list[dict[str, str]], stocked_lcsc: dict[str, dict[str, str]]) -> None:
@@ -296,43 +310,52 @@ def export_self_procurement(comps: list[dict[str, str]], stocked_lcsc: dict[str,
             "单台用量": "1",
             "状态": "需购买 / 常用耗材",
             "推荐渠道": "淘宝 / 拼多多",
-            "备注": "建议整排购买（1x40P 掰 4P 使用）；隔热腔宽 9.0 mm，容忍手焊 ±5°",
+            "备注": "建议整排购买（1x40P 掰 4P 使用）",
         },
         {
             "序号": "3",
+            "名称": "PBS-33B 面板安装自复位按钮",
+            "规格 / 参数": "M12x0.75 无锁自复位圆形按钮（Ø17.5 面圈，Ø12.00 mm 安装孔）",
+            "单台用量": "2",
+            "状态": "需购买",
+            "推荐渠道": "淘宝 / 拼多多",
+            "备注": "装入 TopWall 双 Ø12.00 mm 顶孔，飞线焊至主板 J4",
+        },
+        {
+            "序号": "4",
             "名称": "124065 (4000 mAh) 带保护板 3.7V 软包锂电",
             "规格 / 参数": "65 x 40 x 12 mm，自带 5 重保护板 + PHR-2 (JST-PH 2.0 2P) 插头",
             "单台用量": "1",
             "状态": "需购买",
             "推荐渠道": "淘宝 / 拼多多",
-            "备注": "插 J3 前务必核对红黑线极性与 PCB 丝印 +/- 一致！双条 3M 4905 直粘后盖",
-        },
-        {
-            "序号": "4",
-            "名称": "3.0\" 3:2 全透明相机钢化玻璃膜",
-            "规格 / 参数": "67.0 x 45.0 x 0.33 mm，R 1.5 mm 圆角",
-            "单台用量": "1",
-            "状态": "需购买",
-            "推荐渠道": "淘宝 / 拼多多",
-            "备注": "第 1 级限位槽 67.8 x 45.8 mm（每边 +0.40 mm 余量），T-9000 透明电子胶粘接",
+            "备注": "插 J3 前务必核对红黑线极性与 PCB 丝印 +/- 一致！双条 3M 4905 直粘后板中部，避开上下散热孔",
         },
         {
             "序号": "5",
+            "名称": "4.00 mm 激光切割 PMMA 亚克力外壳全套",
+            "规格 / 参数": "共 8 种图纸 / 14 片（详见 acrylic_laser_cut/acrylic_cut_list.csv）",
+            "单台用量": "1 套",
+            "状态": "需切割",
+            "推荐渠道": "淘宝激光切割",
+            "备注": "front_plate 选高透透明，其余可选磨砂/透明；方案 B 四侧壁 UV 胶粘接，前后板螺丝可拆",
+        },
+        {
+            "序号": "6",
             "名称": "大连佳显 GDEY027T91 2.7\" 黑白墨水屏裸屏",
             "规格 / 参数": "264x176，SSD1680，70.42 x 45.80 x 1.04 mm",
             "单台用量": "1",
             "状态": "已购 2 块（无需重复购买）",
             "推荐渠道": "大连佳显",
-            "备注": "横屏 LandscapeFpcRight（正面看排线在右侧）",
+            "备注": "横屏 LandscapeFpcRight（正面看排线在右侧）；直压透明前板内侧（免钢化玻璃）",
         },
         {
-            "序号": "6",
+            "序号": "7",
             "名称": "桌面折叠支架 / 钕铁硼磁铁",
             "规格 / 参数": "外置折叠手机支架，或 10x2 / 12x3 mm N52 磁铁",
             "单台用量": "1",
             "状态": "选配",
             "推荐渠道": "淘宝 / 拼多多",
-            "备注": "后盖完全齐平（DIN912 柱沉孔内缩 0.20 mm）",
+            "备注": "后板四角带 4 颗 M2x8 螺丝头 + 尼龙垫片（可选配硅胶脚垫）",
         },
     ]
     buy_path = SELF_DIR / "buy_list_non_jlcpcb.csv"
@@ -396,26 +419,26 @@ def export_self_procurement(comps: list[dict[str, str]], stocked_lcsc: dict[str,
         {
             "类别": "紧固件",
             "来源文件": "parts/non-lcsc-bom.csv",
-            "位号 / 编号": "后盖 x4",
-            "物料 / 规格": "M2x8 DIN912 304不锈钢杯头（圆柱头）内六角螺丝",
-            "单台用量": "4",
-            "用途 / 备注": "锁 RearCover（柱沉孔埋平内缩 0.20 mm）",
+            "位号 / 编号": "后板 x4 + H1-H4",
+            "物料 / 规格": "M2x8 DIN912 304不锈钢杯头内六角螺丝",
+            "单台用量": "8",
+            "用途 / 备注": "仅四角固定：PCB 四角 H1-H4 x4（H5/H6 空置）+ 后板四角 x4",
         },
         {
             "类别": "紧固件",
             "来源文件": "parts/non-lcsc-bom.csv",
-            "位号 / 编号": "H1-H6",
-            "物料 / 规格": "M2x6 DIN912 304不锈钢杯头（圆柱头）内六角螺丝",
-            "单台用量": "6",
-            "用途 / 备注": "锁主板（对称 3 上 3 下共 6 颗）",
-        },
-        {
-            "类别": "紧固件",
-            "来源文件": "parts/non-lcsc-bom.csv",
-            "位号 / 编号": "热熔螺母 x10",
+            "位号 / 编号": "热熔螺母 x8",
             "物料 / 规格": "M2x4x3.2 双斜滚花黄铜热熔螺母",
-            "单台用量": "10",
-            "用途 / 备注": "前壳四角 x4 + 主板支撑柱 x6（底孔 Ø2.85x4.8 mm）",
+            "单台用量": "8",
+            "用途 / 备注": "FrontPlate 四角 x4 + RearLockBlock 四角 x4（Ø2.85 mm 激光导孔，与 4.00 mm 亚克力齐平）",
+        },
+        {
+            "类别": "紧固件",
+            "来源文件": "parts/non-lcsc-bom.csv",
+            "位号 / 编号": "尼龙垫片 x8",
+            "物料 / 规格": "M2x5x1 mm PA66 尼龙平垫片（ID=2.2, OD=5.0, T=1.0 mm）",
+            "单台用量": "8",
+            "用途 / 备注": "垫在全部 8 颗 M2x8 螺丝头下，保护亚克力表面并绝缘 PCB 孔周",
         },
         {
             "类别": "缓冲材料",
@@ -423,15 +446,15 @@ def export_self_procurement(comps: list[dict[str, str]], stocked_lcsc: dict[str,
             "位号 / 编号": "屏幕背垫",
             "物料 / 规格": "1.5 mm 单面背胶黑色 EVA 泡棉片 (64.0 x 36.0 mm)",
             "单台用量": "2",
-            "用途 / 备注": "双层叠厚 ~2.89 mm，避开顶部 TC-1102N 引脚",
+            "用途 / 备注": "双层叠厚 ~2.94 mm，顶托裸屏直压透明前板",
         },
         {
             "类别": "胶水 / 胶带",
             "来源文件": "parts/non-lcsc-bom.csv",
-            "位号 / 编号": "钢化膜固定",
-            "物料 / 规格": "T-9000 透明弹性电子胶",
+            "位号 / 编号": "四侧壁中框粘接",
+            "物料 / 规格": "低粘度无影 UV 胶 + 365 nm 紫光手电",
             "单台用量": "少量",
-            "用途 / 备注": "沿视窗外侧 0.30 mm 深引导槽点涂固定 67x45 钢化膜",
+            "用途 / 备注": "方案 B：环保无溶剂，仅粘接四块侧壁四角榫卯中框；前后板严禁粘胶",
         },
         {
             "类别": "胶水 / 胶带",
@@ -439,15 +462,15 @@ def export_self_procurement(comps: list[dict[str, str]], stocked_lcsc: dict[str,
             "位号 / 编号": "电池固定",
             "物料 / 规格": "3M VHB 4905 透明丙烯酸泡棉胶 (10 x 38 x 0.5 mm)",
             "单台用量": "2 条",
-            "用途 / 备注": "将 124065 电池偏下 (Z∈[8,48]) 直粘 RearCover 内壁，避开上部散热槽",
+            "用途 / 备注": "将 124065 电池居中 (Z∈[11.5,51.5]) 直粘 RearPlate 内壁，避开上下 12 条散热槽",
         },
         {
             "类别": "胶带耗材",
             "来源文件": "parts/non-lcsc-bom.csv",
-            "位号 / 编号": "遮蔽/绝缘",
+            "位号 / 编号": "遮蔽/绝缘/定位",
             "物料 / 规格": "Kapton 高温胶带 + 低粘美纹纸胶带",
             "单台用量": "少量",
-            "用途 / 备注": "屏幕/电池绝缘与涂胶遮蔽",
+            "用途 / 备注": "UV 固化时捆紧校方中框、压螺母防划伤及电气绝缘",
         },
         {
             "类别": "焊接耗材",
@@ -468,71 +491,69 @@ def export_self_procurement(comps: list[dict[str, str]], stocked_lcsc: dict[str,
     # 3. Concise Chinese shopping & pitfall guide
     guide_md = """# 自行采购与库存备料指南（非嘉立创）
 
-本目录与 `../jlcpcb/` 严格分开，仅包含 **需要你自行在淘宝 / 拼多多 / 大连佳显购买的物料** 及 **仓库现有库存领料清单**。
+本目录与 `../jlcpcb/` 严格分开，仅包含 **激光切割亚克力图纸、淘宝/拼多多/大连佳显外购清单** 及 **仓库现有库存领料清单**。
 
 ## 1. 需要外部新购（详见 `buy_list_non_jlcpcb.csv`）
 
 | 物料 | 数量 | 渠道 | 必看提醒 |
 | :--- | :---: | :--- | :--- |
-| `GY-SHT40` 温湿度模块（`13×12 mm`） | 1 | 淘宝 / PDD | 核对左侧 4 针顺序：`1:VIN / 2:GND / 3:SCL / 4:SDA` |
-| `2.54 mm` 1×4P 90° **裸弯排针** | 1（可整排买） | 淘宝 / PDD | **无胶壳单排弯针**，不是带壳插座；隔热腔宽 `9.0 mm` |
+| `4.00 mm` PMMA 亚克力激光切割（`acrylic_laser_cut/`） | 1 套（14 片） | 淘宝激光切割 | `front_plate` 选高透透明，其余磨砂/透明均可 |
+| `PBS-33B` 面板安装无锁自复位按钮（`M12×0.75`） | 2 | 淘宝 / PDD | 匹配 `TopWall` 双 `Ø12.00 mm` 顶孔，飞线焊至 `J4` |
+| `GY-SHT40` 温湿度模块（`13×12 mm`） | 1 | 淘宝 / PDD | 核对左侧 4 针顺序：下到上 `VIN / GND / SCL / SDA` |
+| `2.54 mm` 1×4P 90° **裸弯排针** | 1（可整排买） | 淘宝 / PDD | **无胶壳单排弯针**，不是带壳插座 |
 | `124065`（`4000 mAh`）带 5 重保护板软包锂电 | 1 | 淘宝 / PDD | **插 `J3` 前务必核对红/黑线极性与 PCB 丝印 `+ / -` 一致！** |
-| 3.0" 3:2 相机钢化玻璃膜（**`67.0 × 45.0 × 0.33 mm`**） | 1 | 淘宝 / PDD | `R 1.5 mm` 圆角；装入第 1 级限位槽（`67.8×45.8 mm`）配 `T-9000` |
-| 大连佳显 `GDEY027T91` 裸屏 | 1 | 大连佳显 | **已购 2 块，无需重复下单** |
-| 折叠桌面支架 / `10×2` 或 `12×3 mm` 磁铁 | 1 | 淘宝 / PDD | 选配（后盖全平，螺丝柱沉孔内缩 `0.20 mm`） |
+| 大连佳显 `GDEY027T91` 裸屏 | 1 | 大连佳显 | **已购 2 块，无需重复下单**（直压透明前板，免钢化玻璃） |
+| 折叠桌面支架 / `10×2` 或 `12×3 mm` 磁铁 | 1 | 淘宝 / PDD | 选配 |
 
 ## 2. 立创商城别忘买（已放在 `../jlcpcb/lcsc/lcsc_bom_to_buy.csv`）
 
 - `J2`：`AFC07-S24ECC-00` 24P 0.5 mm **上接式** ZIF 座（`C11092`）×1
 - `L1`：`47 µH` 屏蔽电感 `CDRH4D18C / CDRH4D28C`（`C17627941`）×1
-- `SW1, SW2`：**`6×6×4.3 mm`（`H = 3.15 mm` 短柄）90° 侧按直插轻触开关**（`TC-1102N-C-A1-B` / `TS-1102-4316`）×2
-  - **避坑：千万不要买 `8.5 mm` 加长柄 `C406159`，会顶死键帽并撞到 `J2`！**
 
 ## 3. 从仓库抽屉领料（详见 `stock_reuse_list.csv`）
 
 - `ESP32-C3 SuperMini` ×1
-- `0805 1%` 电阻共 `13` 颗（`2.2Ω×1, 1k×2, 2.4k×1, 5.1k×3, 10k×1, 51k×1, 100k×2, 470k×2`）
+- `0805 1%` 电阻（从电阻本取用）
 - 通用 SMD：`U2(TP4056), U3(LM66100), Q1(AO3400A), Q2(AO3401A), D1–D4(B5819W), J1(TYPE-C 6P), J3(S2B-PH), RT1(NTC), LED1–2, C1–C6, C8–C16`
-- 全 **`M2` DIN912 杯头（圆柱头）内六角螺丝**：`M2×8` ×4（后盖）+ `M2×6` ×6（主板）+ **`M2×4×3.2` 双斜滚花铜热熔螺母 ×10**
-- 耗材：`1.5 mm` 黑色 EVA ×2（`64×36 mm`）、**`T-9000`** 透明电子胶、**`3M VHB 4905`** 双条（`10×38×0.5 mm`）、`Kapton` / 美纹纸、`Sn42Bi58` 锡膏
+- 全 **`M2` 四角热熔紧固**：**`M2×8` DIN912 ×8 + `M2×4×3.2` 双斜滚花热熔螺母 ×8 + `M2×5×1` PA66 尼龙平垫片 ×8**（仅 PCB `H1–H4` + 后板四角；`H5/H6` 空置）
+- 耗材：`1.5 mm` 黑色 EVA ×2（`64×36 mm`）、**低粘度无影 UV 胶 + 365 nm 紫光手电**（仅粘四侧壁中框）、**`3M VHB 4905`** 双条（`10×38×0.5 mm`）、`Kapton` / 美纹纸、`Sn42Bi58` 锡膏
 """
     (SELF_DIR / "shopping_guide.md").write_text(guide_md, encoding="utf-8")
     print(f"Exported self-procurement files: buy_list={len(buy_rows)} rows, stock_reuse={len(stock_rows)} rows, shopping_guide.md.")
 
 
 def write_readme() -> None:
-    readme = """hygrothermograph-calendar v7.3 生产与采购导出包（已加入 .gitignore，不提交 Git）
+    readme = """hygrothermograph-calendar v8.0 生产与采购导出包（已加入 .gitignore，不提交 Git）
 ================================================================================
 
-目录结构（嘉立创打样与自行采购严格分离，不含 SMT/贴片服务文件）：
+目录结构（嘉立创 PCB 打样/买料 与 自行激光切割/采购 严格分离，不含 SMT 与 3D 打印）：
 
 production/
 ├── README.txt                                  # 本说明文件
-├── jlcpcb/                                     # 【全部交给嘉立创 / 立创商城（仅裸板打样 + 买料 + 3D 打印）】
+├── jlcpcb/                                     # 【嘉立创 / 立创商城（仅裸板打样 + 买料）】
 │   ├── pcb/
 │   │   ├── hygrothermograph-calendar_gerber_jlcpcb.zip   # 直接上传嘉立创 PCB 裸板下单
 │   │   └── gerbers/                                      # 解压后的原始 Gerber + PTH/NPTH 钻孔
-│   ├── lcsc/
-│   │   ├── lcsc_bom_to_buy.csv                 # 立创商城本次需新购（J2, L1, SW1/SW2 共 3 项）
-│   │   └── lcsc_bom_full_pcb.csv               # 整板完整 BOM（标注新购 / 库存复用 / 电阻本）
-│   └── 3d_print/
-│       ├── front_shell.step / .stl             # 一体前壳（建议正面朝下打印，零悬垂免支撑）
-│       ├── rear_cover.step / .stl              # 3.20 mm 齐平后盖（外背面朝下打印）
-│       └── button_caps.step / .stl             # 2 枚顶置深导向键帽
-└── self_procurement/                           # 【自行采购与仓库备料（非嘉立创）】
+│   └── lcsc/
+│       ├── lcsc_bom_to_buy.csv                 # 立创商城本次需新购（J2, L1 共 2 项）
+│       └── lcsc_bom_full_pcb.csv               # 整板完整 BOM（标注新购 / 库存复用 / 电阻本）
+└── self_procurement/                           # 【自行采购、亚克力切割与仓库备料（非嘉立创）】
+    ├── acrylic_laser_cut/                      # 等厚 4.00 mm PMMA 亚克力 8 种 STEP 文件 + 切割清单（共 14 片）
+    │   └── acrylic_cut_list.csv
     ├── buy_list_non_jlcpcb.csv                 # 淘宝 / 拼多多 / 大连佳显外购清单
-    ├── stock_reuse_list.csv                    # 仓库现有库存领料单（含 13 颗 0805 电阻明细）
+    ├── stock_reuse_list.csv                    # 仓库现有库存领料单
     └── shopping_guide.md                       # 采购说明与关键避坑指南
 
 嘉立创 PCB 裸板下单参数：
-- 尺寸：73.6 × 56.2 mm，2 层板，板厚 1.6 mm，FR-4
+- 尺寸：75.2 × 56.2 mm，2 层板，板厚 1.6 mm，FR-4
 - 最小线宽/线距：0.15 mm / 0.15 mm，最小过孔：0.60 / 0.30 mm
-- 焊接方式：不使用嘉立创 SMT/贴片服务；全部 SMD 由本人用 Sn42Bi58（138°C）锡膏在加热台单面 F.Cu 回流，直插/模块（U1/U4/SW1/SW2）手焊。
+- 焊接方式：不使用嘉立创 SMT/贴片服务；全部 SMD 用 Sn42Bi58（138°C）锡膏在加热台单面 F.Cu 回流，U1/U4/J4 手焊。
 
 关键注意事项：
-1. TC-1102N 开关必须买 6×6×4.3 mm (H=3.15 mm 短柄)，切勿买 8.5 mm 长柄 C406159！
-2. 3D 打印推荐浅色 PETG / PLA+ 或嘉立创 9000R 光敏树脂；front_shell 正面朝下放置可实现 0° 悬垂免支撑。
-3. 124065 电池插接 J3 前务必核对红黑线极性与 PCB 丝印 + / - 一致。
+1. 外壳全部采用统一 4.00 mm 激光切割 PMMA 亚克力，取消 3D 打印与钢化玻璃，墨水屏直压透明前板。
+2. 方案 B：仅四块侧壁之间的四角榫卯用低粘度无影 UV 胶（365 nm 固化，环保无溶剂）粘成一体中框；前后板严禁沾胶，保持螺丝可拆。
+3. 全机共 8 颗 M2×8 DIN912 螺丝 + 8 颗 M2×4×3.2 热熔螺母 + 8 片 M2×5×1 PA66 尼龙平垫片（仅 PCB 四角 H1–H4 与后板四角）。
+4. 124065 电池居中贴于后板内壁（Z∈[11.5, 51.5]），避免遮挡上下 12 条对流散热槽；插接 J3 前务必核对红黑线极性。
 """
     (PROD_DIR / "README.txt").write_text(readme, encoding="utf-8")
 
@@ -548,7 +569,7 @@ def main() -> None:
 
     export_gerbers_and_drill()
     export_lcsc_boms(comps, stocked_lcsc)
-    export_3d_print_files()
+    export_acrylic_files()
     export_self_procurement(comps, stocked_lcsc)
     write_readme()
     print(f"\nDone! Unified production package exported to:\n  {PROD_DIR}")

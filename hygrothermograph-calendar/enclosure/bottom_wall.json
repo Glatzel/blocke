@@ -1,0 +1,288 @@
+{
+  "format": "solidcraft/96",
+  "name": "bottom_wall",
+  "units": "mm",
+  "params": [],
+  "features": [
+    {
+      "id": 1,
+      "name": "BottomWallMain",
+      "suppressed": false,
+      "body_names": [
+        "BottomWall"
+      ],
+      "requested_body_names": [
+        "BottomWall"
+      ],
+      "param_names": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "type": "box",
+      "corner": [0.0, 16.0, 2.0],
+      "length": "94",
+      "width": "23.96",
+      "height": "4",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 2,
+      "name": "BottomWallCornerL",
+      "suppressed": false,
+      "param_names": [
+        "d4",
+        "d5",
+        "d6"
+      ],
+      "participants": [
+        "BottomWall"
+      ],
+      "name_kept_by": [],
+      "type": "box",
+      "corner": [-45.225, 16.0, 2.0],
+      "length": "4.55",
+      "width": "8.1",
+      "height": "5",
+      "operation": "cut",
+      "centred": true
+    },
+    {
+      "id": 3,
+      "name": "BottomWallCornerR",
+      "suppressed": false,
+      "param_names": [
+        "d7",
+        "d8",
+        "d9"
+      ],
+      "participants": [
+        "BottomWall"
+      ],
+      "name_kept_by": [],
+      "type": "box",
+      "corner": [45.225, 16.0, 2.0],
+      "length": "4.55",
+      "width": "8.1",
+      "height": "5",
+      "operation": "cut",
+      "centred": true
+    },
+    {
+      "id": 4,
+      "name": "BottomWallFTen_1",
+      "suppressed": false,
+      "param_names": [
+        "d10",
+        "d11",
+        "d12"
+      ],
+      "participants": [
+        "BottomWall"
+      ],
+      "type": "box",
+      "corner": [-32.0, 2.51, 2.0],
+      "length": "10",
+      "width": "4.98",
+      "height": "4",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 5,
+      "name": "BottomWallFTen_2",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14",
+        "d15"
+      ],
+      "participants": [
+        "BottomWall"
+      ],
+      "type": "box",
+      "corner": [0.0, 2.51, 2.0],
+      "length": "12",
+      "width": "4.98",
+      "height": "4",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 6,
+      "name": "BottomWallFTen_3",
+      "suppressed": false,
+      "param_names": [
+        "d16",
+        "d17",
+        "d18"
+      ],
+      "participants": [
+        "BottomWall"
+      ],
+      "type": "box",
+      "corner": [29.5, 2.51, 2.0],
+      "length": "10",
+      "width": "4.98",
+      "height": "4",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 7,
+      "name": "BottomWallRTen_1",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20",
+        "d21"
+      ],
+      "participants": [
+        "BottomWall"
+      ],
+      "type": "box",
+      "corner": [-40.9, 29.49, 2.0],
+      "length": "12.2",
+      "width": "4.98",
+      "height": "4",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 8,
+      "name": "BottomWallRTen_2",
+      "suppressed": false,
+      "param_names": [
+        "d22",
+        "d23",
+        "d24"
+      ],
+      "participants": [
+        "BottomWall"
+      ],
+      "type": "box",
+      "corner": [0.0, 29.49, 2.0],
+      "length": "12",
+      "width": "4.98",
+      "height": "4",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 9,
+      "name": "BottomWallRTen_3",
+      "suppressed": false,
+      "param_names": [
+        "d25",
+        "d26",
+        "d27"
+      ],
+      "participants": [
+        "BottomWall"
+      ],
+      "type": "box",
+      "corner": [40.9, 29.49, 2.0],
+      "length": "12.2",
+      "width": "4.98",
+      "height": "4",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 10,
+      "name": "BottomWallPcbSlot_1",
+      "suppressed": false,
+      "param_names": [
+        "d28",
+        "d29",
+        "d30"
+      ],
+      "participants": [
+        "BottomWall"
+      ],
+      "name_kept_by": [],
+      "type": "box",
+      "corner": [-32.0, 6.02, 2.0],
+      "length": "4.1",
+      "width": "4.1",
+      "height": "5",
+      "operation": "cut",
+      "centred": true
+    },
+    {
+      "id": 11,
+      "name": "BottomWallPcbSlot_2",
+      "suppressed": false,
+      "param_names": [
+        "d31",
+        "d32",
+        "d33"
+      ],
+      "participants": [
+        "BottomWall"
+      ],
+      "name_kept_by": [],
+      "type": "box",
+      "corner": [29.5, 6.02, 2.0],
+      "length": "4.1",
+      "width": "4.1",
+      "height": "5",
+      "operation": "cut",
+      "centred": true
+    },
+    {
+      "id": 12,
+      "name": "BottomWallRcSlot_1",
+      "suppressed": false,
+      "param_names": [
+        "d34",
+        "d35",
+        "d36"
+      ],
+      "participants": [
+        "BottomWall"
+      ],
+      "name_kept_by": [],
+      "type": "box",
+      "corner": [-38.78, 25.98, 2.0],
+      "length": "4.1",
+      "width": "4.1",
+      "height": "5",
+      "operation": "cut",
+      "centred": true
+    },
+    {
+      "id": 13,
+      "name": "BottomWallRcSlot_2",
+      "suppressed": false,
+      "param_names": [
+        "d37",
+        "d38",
+        "d39"
+      ],
+      "participants": [
+        "BottomWall"
+      ],
+      "name_kept_by": [],
+      "type": "box",
+      "corner": [38.78, 25.98, 2.0],
+      "length": "4.1",
+      "width": "4.1",
+      "height": "5",
+      "operation": "cut",
+      "centred": true
+    }
+  ],
+  "next_id": 14,
+  "next_component_color_index": 0,
+  "appearances": {
+    "bodies": {
+      "BottomWall": {
+        "name": "Custom",
+        "color": [229, 231, 235],
+        "opacity": 0.72
+      }
+    }
+  }
+}

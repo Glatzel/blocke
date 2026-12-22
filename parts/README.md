@@ -1,6 +1,6 @@
 # Shared DIY Parts Library
 
-Personal standardized component inventory reused across all hardware projects in **blocke**. It is tailored for stencil-free `10x10 cm` hot-plate reflow, `0805` main passives, `3.3 V` / 1S LiPo / USB-C power architectures, and standardized `M2` / `M3` 3D-printed enclosure fasteners.
+Personal standardized component inventory reused across all hardware projects in **blocke**. It is tailored for stencil-free `10x10 cm` hot-plate reflow, `0805` main passives, `3.3 V` / 1S LiPo / USB-C power architectures, and standardized `M2` / `M3` laser-cut acrylic enclosure fasteners.
 
 ## Inventory Files
 
