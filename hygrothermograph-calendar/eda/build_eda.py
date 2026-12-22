@@ -272,6 +272,98 @@ def create_custom_footprints_with_pcbnew() -> None:
     save_fp(btn, "PinHeader_1x04_P2.54mm_Buttons")
 
 
+def patch_local_footprint(fn: str, txt: str) -> str:
+    """Apply verified v8.0 hardware fixes locally after copying from REF_PRETTY."""
+    if fn == "USB-C-SMD_10P-P1.00-L6.8-W8.9.kicad_mod":
+        assert txt.count("(drill oval 1.2 0.6)") == 4, "Expected 4 USB-C shield slot drills"
+        txt = txt.replace("(drill oval 1.2 0.6)", "(drill oval 0.6 1.2)")
+    elif fn == "FPC-SMD_24P-P0.50_AFC07-S24ECC-00.kicad_mod":
+        txt_new = txt.replace(
+            '(descr "Hirose FH12, FFC/FPC connector, FH12-24S-0.5SH, 24 Pins per row (https://www.hirose.com/product/en/products/FH12/FH12-24S-0.5SH(55)/)")',
+            '(descr "Jushuo AFC07-S24ECC-00 land pattern (mounting tabs matched to Jushuo AFC07-S24)")',
+        )
+        assert txt_new != txt, "Expected J2 descr string"
+        txt = txt_new
+        txt, n25 = re.subn(
+            r'(\(pad "25" smd rect\s+\(at )-7\.65 1\.4(\)\s+\(size )1\.8 2\.2(\))',
+            r"\g<1>-7.4 0.5\g<2>2 3\g<3>",
+            txt,
+        )
+        txt, n26 = re.subn(
+            r'(\(pad "26" smd rect\s+\(at )7\.65 1\.4(\)\s+\(size )1\.8 2\.2(\))',
+            r"\g<1>7.4 0.5\g<2>2 3\g<3>",
+            txt,
+        )
+        assert n25 == 1 and n26 == 1, f"Expected J2 pads 25/26 updated once, got {n25}/{n26}"
+        # Remove F.SilkS side lines that overlap shifted 2.0x3.0 mounting pads (y in [-1.0, +2.0])
+        for side_x in ("-7.65", "7.65"):
+            txt, ns = re.subn(
+                rf'\t\(fp_line\s+\(start {re.escape(side_x)} -1\.3\)\s+\(end {re.escape(side_x)} 0\.04\)\s+\(stroke\s+\(width 0\.12\)\s+\(type solid\)\s+\)\s+\(layer "F\.SilkS"\)\s+\)\n?',
+                "",
+                txt,
+            )
+            assert ns == 1, f"Expected J2 silk line at x={side_x} removed once, got {ns}"
+    elif fn == "CONN-SMD_P2.00_S2B-PH-SM4-TB-LF-SN.kicad_mod":
+        txt, n4 = re.subn(
+            r'(\(pad "4" smd rect\s+\(at )-3\.35 2(\)\s+\(size )1\.5 1\.55(\))',
+            r"\g<1>-3.35 2.9251\g<2>1.5 3.4\g<3>",
+            txt,
+        )
+        assert n4 == 1, f"Expected J3 pad 4 updated once, got {n4}"
+    elif fn == "IND-SMD_L4.9-W4.9_CDRH4D28C.kicad_mod":
+        # Replace 45-deg diagonal pads with official Sumida CDRH4D28 (CDRH4D28NP-100NC, C350665)
+        # recommended land pattern: 5.3 mm outer span, 1.5 mm inner gap, 1.9 mm length, 4.5 mm width.
+        txt, ns = re.subn(
+            r'(\t\(fp_line\b.*?\(layer "F\.CrtYd"\).*?\n\t\)\n)(?=\t\(pad "1")',
+            (
+                '\t(fp_line\n'
+                '\t\t(start -2.4 -2.65)\n'
+                '\t\t(end 2.4 -2.65)\n'
+                '\t\t(stroke\n'
+                '\t\t\t(width 0.2)\n'
+                '\t\t\t(type solid)\n'
+                '\t\t)\n'
+                '\t\t(layer "F.SilkS")\n'
+                '\t)\n'
+                '\t(fp_line\n'
+                '\t\t(start -2.4 2.65)\n'
+                '\t\t(end 2.4 2.65)\n'
+                '\t\t(stroke\n'
+                '\t\t\t(width 0.2)\n'
+                '\t\t\t(type solid)\n'
+                '\t\t)\n'
+                '\t\t(layer "F.SilkS")\n'
+                '\t)\n'
+                '\t(fp_rect\n'
+                '\t\t(start -2.9 -2.6)\n'
+                '\t\t(end 2.9 2.6)\n'
+                '\t\t(stroke\n'
+                '\t\t\t(width 0.05)\n'
+                '\t\t\t(type solid)\n'
+                '\t\t)\n'
+                '\t\t(fill no)\n'
+                '\t\t(layer "F.CrtYd")\n'
+                '\t)\n'
+            ),
+            txt,
+            count=1,
+            flags=re.S,
+        )
+        assert ns == 1, f"Expected L1 silk/crtyd block replaced once, got {ns}"
+        txt, np1 = re.subn(
+            r'(\(pad "1" smd rect\s+\(at )-1\.8561 -1\.8561 315(\)\s+\(size )1\.25 2(\))',
+            r"\g<1>-1.7 0\g<2>1.9 4.5\g<3>",
+            txt,
+        )
+        txt, np2 = re.subn(
+            r'(\(pad "2" smd rect\s+\(at )1\.8561 1\.8561 315(\)\s+\(size )1\.25 2(\))',
+            r"\g<1>1.7 0\g<2>1.9 4.5\g<3>",
+            txt,
+        )
+        assert np1 == 1 and np2 == 1, f"Expected L1 pads 1/2 updated once, got {np1}/{np2}"
+    return txt
+
+
 def setup_project_files() -> None:
     LOCAL_PRETTY.mkdir(parents=True, exist_ok=True)
     for old in OBSOLETE_FPS:
@@ -283,6 +375,7 @@ def setup_project_files() -> None:
         if src.exists():
             txt = src.read_text(encoding="utf-8")
             txt = re.sub(r'\t\(model "\$\{KIPRJMOD\}/[^"]+".*?\n\t\)\n?', "", txt, flags=re.S)
+            txt = patch_local_footprint(fn, txt)
             (LOCAL_PRETTY / fn).write_text(txt, encoding="utf-8")
     create_custom_footprints_with_pcbnew()
 
@@ -971,12 +1064,12 @@ def build_pcb() -> None:
     place_fp(b, "R0805", "R14", "470k", ox + 16.0, oy + 21.0, 0, {"1": "VBAT_ADC", "2": "GND"}, net_map, lcsc="C17709", ref_offset=(0, 1.6))
     place_fp(b, "C0805", "C6", "100nF 50V", ox + 22.0, oy + 24.0, 0, {"1": "VBAT_ADC", "2": "GND"}, net_map, lcsc="C49678", ref_offset=(0, 1.6))
 
-    # 8. Pull-ups & button debounce (below U1)
-    place_fp(b, "R0805", "R8", "10k", ox + 3.0, oy + 13.0, 0, {"1": "3V3", "2": "EPD_CS"}, net_map, lcsc="C17414", ref_offset=(0, -1.6))
-    place_fp(b, "R0805", "R6", "100k", ox + 3.0, oy + 16.5, 0, {"1": "3V3", "2": "BTN_CAL"}, net_map, lcsc="C149504", ref_offset=(0, -1.6))
-    place_fp(b, "C0805", "C4", "100nF 50V", ox + 3.0, oy + 20.0, 0, {"1": "BTN_CAL", "2": "GND"}, net_map, lcsc="C49678", ref_offset=(0, 1.6))
-    place_fp(b, "R0805", "R7", "100k", ox + 9.0, oy + 16.5, 0, {"1": "3V3", "2": "BTN_FCST"}, net_map, lcsc="C149504", ref_offset=(0, -1.6))
-    place_fp(b, "C0805", "C5", "100nF 50V", ox + 9.0, oy + 20.0, 0, {"1": "BTN_FCST", "2": "GND"}, net_map, lcsc="C49678", ref_offset=(0, 1.6))
+    # 8. Pull-ups & button debounce (relocated clear of U1 downward-facing USB-C flashing lane!)
+    place_fp(b, "R0805", "R8", "10k", ox - 10.5, oy + 3.5, 0, {"1": "3V3", "2": "EPD_CS"}, net_map, lcsc="C17414", ref_offset=(0, -1.55))
+    place_fp(b, "R0805", "R6", "100k", ox + 10.0, oy - 23.0, 0, {"1": "3V3", "2": "BTN_CAL"}, net_map, lcsc="C149504", ref_offset=(0, -1.55))
+    place_fp(b, "C0805", "C4", "100nF 50V", ox + 10.0, oy - 19.5, 0, {"1": "BTN_CAL", "2": "GND"}, net_map, lcsc="C49678", ref_offset=(0, 1.55))
+    place_fp(b, "R0805", "R7", "100k", ox - 10.5, oy - 23.0, 0, {"1": "3V3", "2": "BTN_FCST"}, net_map, lcsc="C149504", ref_offset=(0, -1.55))
+    place_fp(b, "C0805", "C5", "100nF 50V", ox - 10.5, oy - 19.5, 0, {"1": "BTN_FCST", "2": "GND"}, net_map, lcsc="C49678", ref_offset=(0, 1.55))
 
     # 9. SSD1680 Boost & Charge-Pump right next to J2 (DESPI-C02_SCH V1.0.pdf exact!)
     place_fp(b, "IND-SMD_L4.9-W4.9_CDRH4D28C", "L1", "10uH 1A", ox - 12.5, oy + 16.5, 0,
@@ -1009,7 +1102,7 @@ def build_pcb() -> None:
 
     # Clear F.SilkS markings (strictly >=0.80 mm height, away from pads and edges)
     add_silk_text(b, "hygrothermograph-calendar v8.0", ox - 8.5, oy + 26.2, 0.85, pcbnew.F_SilkS)
-    add_silk_text(b, "BAT + / -", ox + 25.5, oy + 23.0, 0.80, pcbnew.F_SilkS)
+    add_silk_text(b, "BAT + / -", ox + 28.5, oy + 22.8, 0.80, pcbnew.F_SilkS)
     add_silk_text(b, "GY-SHT40 BENT 90", ox + 31.0, oy + 1.5, 0.80, pcbnew.F_SilkS)
     add_silk_text(b, "USB-C 5V", ox + 27.5, oy - 26.2, 0.80, pcbnew.F_SilkS)
     add_silk_text(b, "J2 TOP", ox - 24.4, oy + 4.0, 0.80, pcbnew.F_SilkS)
@@ -1045,6 +1138,34 @@ def build_pcb() -> None:
     ses_path = OUT_DIR / "board.ses"
     pcbnew.SaveBoard(str(pcb_path), b)
     assert pcbnew.ExportSpecctraDSN(b, str(dsn_path)), "ExportSpecctraDSN failed!"
+
+    # Prevent Freerouting from placing vias on SMD pads (no resin-filled via-in-pad on JLCPCB free tier).
+    # Specctra DSN uses um with negated Y: (x_um, -y_um). via_keepout blocks only vias, never tracks/pads.
+    vk_lines: list[str] = []
+    for fp in b.GetFootprints():
+        ref = str(fp.GetReference())
+        for p in fp.Pads():
+            if p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                continue
+            if ref == "U2" and p.GetNumber() == "9":
+                continue
+            bb = p.GetBoundingBox()
+            x0 = int(round(pcbnew.ToMM(bb.GetLeft()) * 1000))
+            x1 = int(round(pcbnew.ToMM(bb.GetRight()) * 1000))
+            y0 = int(round(-pcbnew.ToMM(bb.GetTop()) * 1000))
+            y1 = int(round(-pcbnew.ToMM(bb.GetBottom()) * 1000))
+            vk_lines.append(
+                f'    (via_keepout "" (polygon F.Cu 0  {x0} {y0}  {x1} {y0}  {x1} {y1}  {x0} {y1}  {x0} {y0}))'
+            )
+    dsn_txt = dsn_path.read_text(encoding="utf-8")
+    dsn_txt_new, n_ins = re.subn(
+        r"(\n\s*\(via\s+\")",
+        "\n" + "\n".join(vk_lines) + r"\1",
+        dsn_txt,
+        count=1,
+    )
+    assert n_ins == 1, "Failed to inject via_keepout polygons into Specctra DSN (structure) block"
+    dsn_path.write_text(dsn_txt_new, encoding="utf-8")
 
     jar = ensure_freerouting_jar()
     java_exe = find_pixi_java()
@@ -1119,7 +1240,15 @@ def build_pcb() -> None:
         return math.hypot(px - (x1 + tt * dx), py - (y1 + tt * dy))
 
     segs_all = [(s.GetNetname(), pcbnew.ToMM(s.GetStart().x), pcbnew.ToMM(s.GetStart().y), pcbnew.ToMM(s.GetEnd().x), pcbnew.ToMM(s.GetEnd().y), pcbnew.ToMM(s.GetWidth())) for s in b_routed.GetTracks() if not isinstance(s, pcbnew.PCB_VIA)]
-    pads_all = [(p.GetNetname(), pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y), max(pcbnew.ToMM(p.GetSize().x), pcbnew.ToMM(p.GetSize().y)) * 0.5) for fp in b_routed.GetFootprints() for p in fp.Pads()]
+    pads_all = []
+    for fp in b_routed.GetFootprints():
+        for p in fp.Pads():
+            bb = p.GetBoundingBox()
+            pads_all.append((
+                p.GetNetname(),
+                pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop()),
+                pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom()),
+            ))
     vias_all = [(v.GetNetname(), pcbnew.ToMM(v.GetPosition().x), pcbnew.ToMM(v.GetPosition().y)) for v in b_routed.GetTracks() if isinstance(v, pcbnew.PCB_VIA)]
     tie_pts = [(v.GetPosition().x, v.GetPosition().y) for v in b_routed.GetTracks() if isinstance(v, pcbnew.PCB_VIA) and v.GetNetname() == "GND"]
     for fp in b_routed.GetFootprints():
@@ -1141,20 +1270,22 @@ def build_pcb() -> None:
             x0, x1 = pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetRight())
             y0, y1 = pcbnew.ToMM(bb.GetTop()), pcbnew.ToMM(bb.GetBottom())
             placed = False
-            step = 0.45
-            yy = y0 + 0.35
-            while yy <= y1 - 0.35 and not placed:
-                xx = x0 + 0.35
-                while xx <= x1 - 0.35 and not placed:
+            step = 0.25
+            yy = y0 + 0.30
+            while yy <= y1 - 0.30 and not placed:
+                xx = x0 + 0.30
+                while xx <= x1 - 0.30 and not placed:
                     pt_i = pcbnew.VECTOR2I(mm(xx), mm(yy))
                     if poly.PointInside(pt_i) and any(bp.Outline(j).PointInside(pt_i) for bp in bcu_polys for j in range(bp.OutlineCount())):
                         ok = True
                         for nn, sx1, sy1, sx2, sy2, sw in segs_all:
-                            if nn != "GND" and seg_dist_mm(xx, yy, sx1, sy1, sx2, sy2) < 0.30 + sw * 0.5 + 0.25:
+                            if nn != "GND" and seg_dist_mm(xx, yy, sx1, sy1, sx2, sy2) < 0.30 + sw * 0.5 + 0.20:
                                 ok = False; break
                         if ok:
-                            for nn, px1, py1, pr in pads_all:
-                                if nn != "GND" and math.hypot(xx - px1, yy - py1) < 0.30 + pr + 0.30:
+                            for nn, px0, py0, px1, py1 in pads_all:
+                                ddx = max(px0 - xx, 0.0, xx - px1)
+                                ddy = max(py0 - yy, 0.0, yy - py1)
+                                if math.hypot(ddx, ddy) < 0.30 + 0.20:
                                     ok = False; break
                         if ok:
                             for nn, vx1, vy1 in vias_all:

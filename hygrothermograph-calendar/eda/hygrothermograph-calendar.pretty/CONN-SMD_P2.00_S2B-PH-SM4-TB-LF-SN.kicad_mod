@@ -270,8 +270,8 @@
 		(uuid "7e7b2f91-ad5e-4982-9572-a16cae426a07")
 	)
 	(pad "4" smd rect
-		(at -3.35 2)
-		(size 1.5 1.55)
+		(at -3.35 2.9251)
+		(size 1.5 3.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "2a162e17-6ec2-45e4-b077-62494c124e40")
 	)
