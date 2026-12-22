@@ -779,6 +779,11 @@ def build_pcb() -> None:
         fp.SetOrientationDegrees(rot_deg)
         if lcsc:
             fp.SetField("LCSC", lcsc)
+        for fld in fp.GetFields():
+            if fld.GetName() != "Reference":
+                fld.SetVisible(False)
+                if fld.GetName() == "LCSC":
+                    fld.SetLayer(pcbnew.B_Fab if back else pcbnew.F_Fab)
         if ref_offset is not None:
             fp.Reference().SetPosition(v2(x + ref_offset[0], y + ref_offset[1]))
         fp.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.80), mm(0.80)))
@@ -949,8 +954,6 @@ def build_pcb() -> None:
         tp = {p.GetNumber(): (pcbnew.ToMM(p.GetPosition().x) - ox, pcbnew.ToMM(p.GetPosition().y) - oy) for p in j3_fp.Pads()}
         if tp["1"][0] < tp["3"][0]:  # pads on -dx, mouth opens +dx toward -X_enc battery wire channel
             print(f"J3 oriented rot={rot_try}: p1={tuple(round(v, 2) for v in tp['1'])}, p2={tuple(round(v, 2) for v in tp['2'])}, p3={tuple(round(v, 2) for v in tp['3'])}")
-            add_silk_text(b, "+", ox + tp["1"][0] - 2.9, oy + tp["1"][1], 0.90, pcbnew.F_SilkS)
-            add_silk_text(b, "-", ox + tp["2"][0] - 2.9, oy + tp["2"][1], 0.90, pcbnew.F_SilkS)
             break
 
     place_fp(b, "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR", "Q2", "AO3401A", ox + 22.0, oy + 9.5, 0,

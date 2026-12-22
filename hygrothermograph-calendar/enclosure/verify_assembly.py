@@ -5,7 +5,7 @@ no tempered glass, 4 corner PCB screws with heat-set inserts, exact Ø12.00 mm t
 All 8 acrylic parts share uniform thickness T = 4.00 mm and export watertight native .json designs
 plus STEP files in enclosure/output/:
   1. front_plate.json      (solid clear acrylic, EPD pressed directly against inner face)
-  2. rear_plate.json       (flat frosted acrylic, upper/lower convection vents, no baffle/counterbores)
+  2. rear_plate.json       (flat clear acrylic, upper/lower convection vents, no baffle/counterbores)
   3. bottom_wall.json
   4. top_wall.json         (2x exact Ø12.00 mm PBS-33B button holes)
   5. left_wall.json        (USB-C plug-boot cutout + 4x SHT40 intake vent slots)
@@ -118,7 +118,6 @@ LR_FRONT_TENONS = ((14.00, 26.00), (42.00, 54.00))
 LR_REAR_TENONS = ((4.02, 12.22), (28.00, 40.00), (55.78, 63.98))
 
 CLEAR_ACRYLIC_COLOR = "#F8FAFC"
-FROSTED_ACRYLIC_COLOR = "#E5E7EB"
 
 
 def cmd(name: str, params: dict) -> dict:
@@ -271,7 +270,7 @@ def build_front_plate_cmds() -> list[dict]:
 
 
 def build_rear_plate_cmds() -> list[dict]:
-    """Flat frosted acrylic rear plate (upper/lower convection vents; no thermal baffle or counterbores)."""
+    """Flat clear acrylic rear plate (upper/lower convection vents; no thermal baffle or counterbores)."""
     cmds: list[dict] = []
     add_box_bounds(cmds, "RearPlateMain", -47.00, 47.00, Y_REAR_0, Y_REAR_1, 0.00, OUTER_H, "new_body", "RearPlate")
 
@@ -306,7 +305,7 @@ def build_rear_plate_cmds() -> list[dict]:
     }))
 
     cmds.append(cmd("appearance.assign", {
-        "bodies": ["RearPlate"], "color": FROSTED_ACRYLIC_COLOR, "opacity": 0.72,
+        "bodies": ["RearPlate"], "color": CLEAR_ACRYLIC_COLOR, "opacity": 0.30,
     }))
     return cmds
 
@@ -339,7 +338,7 @@ def _build_horiz_wall_cmds(body_name: str, z0: float, z1: float, front_tenons: t
             add_cyl(cmds, f"TopBtnHole_{i}", bx, BTN_Y, z0 - 0.20, 6.000, T + 0.40, [0, 0, 1], "cut", [body_name])
 
     cmds.append(cmd("appearance.assign", {
-        "bodies": [body_name], "color": FROSTED_ACRYLIC_COLOR, "opacity": 0.72,
+        "bodies": [body_name], "color": CLEAR_ACRYLIC_COLOR, "opacity": 0.30,
     }))
     return cmds
 
@@ -391,7 +390,7 @@ def _build_side_wall_cmds(body_name: str, x0: float, x1: float, is_left: bool) -
         }))
 
     cmds.append(cmd("appearance.assign", {
-        "bodies": [body_name], "color": FROSTED_ACRYLIC_COLOR, "opacity": 0.72,
+        "bodies": [body_name], "color": CLEAR_ACRYLIC_COLOR, "opacity": 0.30,
     }))
     return cmds
 
@@ -411,7 +410,7 @@ def build_pcb_spacer_cmds() -> list[dict]:
     add_box_bounds(cmds, "PcbSpacerTenon", -2.00, 2.00, 0.00, T, -4.00, 0.50, "join", targets=["PcbSpacer"])
     add_cyl(cmds, "PcbSpacerHole", 0.00, -0.20, 3.98, 1.15, T + 0.40, [0, 1, 0], "cut", ["PcbSpacer"])
     cmds.append(cmd("appearance.assign", {
-        "bodies": ["PcbSpacer"], "color": FROSTED_ACRYLIC_COLOR, "opacity": 0.78,
+        "bodies": ["PcbSpacer"], "color": CLEAR_ACRYLIC_COLOR, "opacity": 0.30,
     }))
     return cmds
 
@@ -424,7 +423,7 @@ def build_rear_lock_block_cmds() -> list[dict]:
     add_box_bounds(cmds, "RearLockTenonB", -4.00, 0.50, 0.00, T, 2.20, 6.20, "join", targets=["RearLockBlock"])
     add_cyl(cmds, "RearLockInsHole", 3.58, -0.20, 3.58, 1.425, T + 0.40, [0, 1, 0], "cut", ["RearLockBlock"])
     cmds.append(cmd("appearance.assign", {
-        "bodies": ["RearLockBlock"], "color": FROSTED_ACRYLIC_COLOR, "opacity": 0.78,
+        "bodies": ["RearLockBlock"], "color": CLEAR_ACRYLIC_COLOR, "opacity": 0.30,
     }))
     return cmds
 

@@ -318,8 +318,8 @@
     "bodies": {
       "TopWall": {
         "name": "Custom",
-        "color": [229, 231, 235],
-        "opacity": 0.72
+        "color": [248, 250, 252],
+        "opacity": 0.3
       }
     }
   }

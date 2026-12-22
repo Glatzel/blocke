@@ -73,8 +73,8 @@
     "bodies": {
       "PcbSpacer": {
         "name": "Custom",
-        "color": [229, 231, 235],
-        "opacity": 0.78
+        "color": [248, 250, 252],
+        "opacity": 0.3
       }
     }
   }

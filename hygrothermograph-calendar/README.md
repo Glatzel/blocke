@@ -74,13 +74,13 @@ cargo run --bin ssd1680
   - [hygrothermograph-calendar.kicad_sch](eda/hygrothermograph-calendar.kicad_sch) / [hygrothermograph-calendar.kicad_pcb](eda/hygrothermograph-calendar.kicad_pcb)（纯矩形 **`75.2 × 56.2 mm`**，无异形缺口/开槽，仅 **`H1–H4` 四角安装孔**，墨水屏驱动电路 100% 对齐 `DESPI-C02_SCH V1.0.pdf`）
   - **已通过全面校验：** `ERC = 0`（0 错误 0 警告）、`DRC = 0` 错误 / `0` 未连接、原理图-PCB 网表 `51/51` 器件 `0` 引脚差异、`LED1` 极性已修正、`other = 0` 纯 45° 布线
 - **电源与散热：** **`124065`（`4000 mAh`）带 5 重保护板软包锂电**，双条 **`3M VHB 4905`** 直粘后板中部（`Z ∈ [11.5, 51.5 mm]`）；后板上下共开 **12 条**对流散热槽（`Z = 7.80 / 55.50 / 59.50 mm`），完全避开电池与榫槽。
-- **显示与结构最简化：** 全套 **8 种图纸 / 14 片统一 `4.00 mm` 激光切割亚克力（PMMA）榫卯拼装**，**无内部支撑、无隔热 L 挡墙、取消钢化玻璃与胶环**，墨水屏直接压在实心透明前板内侧。
+- **显示与结构最简化：** 全套 **8 种图纸 / 14 片统一 `4.00 mm` 全透明激光切割亚克力（PMMA）单板榫卯拼装**（同料同色降本），**无内部支撑、无隔热 L 挡墙、取消钢化玻璃与胶环**，墨水屏直接压在实心透明前板内侧。
 - **方案 B 防脱工艺：** 仅四块侧壁四角榫卯采用环保无溶剂 **低粘度无影 UV 胶（`365 nm` 紫光固化）** 粘成一体中框，**前后板保留螺丝可随时拆装**。
 - **按键与接口：** 顶板开 2 个 **`Ø12.00 mm`** 精确通孔安装 **`PBS-33B`** 无锁自复位按钮（焊至 `J4`）；左侧壁开 USB-C 插头护套孔与 4 条 `GY-SHT40` 进气槽。
 - **全 `M2` 四角热熔紧固：** 仅使用 PCB 四角孔 **`H1–H4`** + 后板四角，共 **`8× M2×8` DIN912 杯头内六角螺丝 + `8× M2×4×3.2` 双斜滚花热熔螺母 + `8× M2×5×1` PA66 尼龙平垫片**。
 - **SolidCraft 1:1 真实 KiCad STEP 总装校验（`enclosure/`，纯数值校验 `143` 对检查：`Unchecked = 0`，仅 `10` 处 `Fpc*` 插入 `J2` ZIF 锁扣的预期重叠，零真实干涉）：**
   - [enclosure/front_plate.json](enclosure/front_plate.json) — 实心透明前板（`94.0 × 68.0 × 4.0 mm`，四角 `Ø2.85` 热熔孔）
-  - [enclosure/rear_plate.json](enclosure/rear_plate.json) — 平板磨砂后盖（上下 12 条对流散热槽）
+  - [enclosure/rear_plate.json](enclosure/rear_plate.json) — 平板全透明后盖（上下 12 条对流散热槽）
   - [enclosure/bottom_wall.json](enclosure/bottom_wall.json) / [enclosure/top_wall.json](enclosure/top_wall.json)（双 `Ø12.00 mm` 顶孔）
   - [enclosure/left_wall.json](enclosure/left_wall.json)（USB-C + 4 条 SHT40 进气槽） / [enclosure/right_wall.json](enclosure/right_wall.json)
   - [enclosure/pcb_spacer.json](enclosure/pcb_spacer.json)（×4，PCB 四角榫接垫块） / [enclosure/rear_lock_block.json](enclosure/rear_lock_block.json)（×4，后盖四角热熔锁块）

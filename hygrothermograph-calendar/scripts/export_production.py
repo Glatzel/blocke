@@ -79,14 +79,14 @@ LCSC_CATALOG: dict[str, tuple[str, float, str]] = {
 }
 
 ACRYLIC_PARTS: tuple[tuple[str, int, str, str, str], ...] = (
-    ("front_plate",     1, "高透透明",  "xz", "实心前板，四角 Ø2.85 mm 热熔螺母通孔，墨水屏直压内侧"),
-    ("rear_plate",      1, "磨砂/透明", "xz", "平板后盖，上下 12 条对流散热槽 + 四角 Ø2.30 mm 过孔"),
-    ("bottom_wall",     1, "磨砂/透明", "xy", "底侧壁，前后榫头 + 垫块/锁块榫槽"),
-    ("top_wall",        1, "磨砂/透明", "xy", "顶侧壁，双 Ø12.00 mm PBS-33B 按钮孔"),
-    ("left_wall",       1, "磨砂/透明", "yz", "左侧壁，USB-C 切口 + 4 条 SHT40 进气槽"),
-    ("right_wall",      1, "磨砂/透明", "yz", "右侧壁"),
-    ("pcb_spacer",      4, "磨砂/透明", "xz", "PCB 四角 H1-H4 榫接垫块（4.00 mm 厚）"),
-    ("rear_lock_block", 4, "磨砂/透明", "xz", "后盖四角 Ø2.85 mm 热熔螺母锁块（4.00 mm 厚）"),
+    ("front_plate",     1, "高透透明", "xz", "实心前板，四角 Ø2.85 mm 热熔螺母通孔，墨水屏直压内侧"),
+    ("rear_plate",      1, "高透透明", "xz", "平板后盖，上下 12 条对流散热槽 + 四角 Ø2.30 mm 过孔"),
+    ("bottom_wall",     1, "高透透明", "xy", "底侧壁，前后榫头 + 垫块/锁块榫槽"),
+    ("top_wall",        1, "高透透明", "xy", "顶侧壁，双 Ø12.00 mm PBS-33B 按钮孔"),
+    ("left_wall",       1, "高透透明", "yz", "左侧壁，USB-C 切口 + 4 条 SHT40 进气槽"),
+    ("right_wall",      1, "高透透明", "yz", "右侧壁"),
+    ("pcb_spacer",      4, "高透透明", "xz", "PCB 四角 H1-H4 榫接垫块（4.00 mm 厚）"),
+    ("rear_lock_block", 4, "高透透明", "xz", "后盖四角 Ø2.85 mm 热熔螺母锁块（4.00 mm 厚）"),
 )
 
 
@@ -570,36 +570,33 @@ def verify_and_export_acrylic() -> None:
         })
         print(f"  DXF VERIFIED {name:>15}: {p2.w:6.2f}x{p2.h:5.2f} mm | vol_2d={vol_2d:8.1f} vs 3d={vol_3d:8.1f} (dv={dv:.2f})")
 
-    # Nested Sheet 1: High-clarity clear PMMA (front_plate x1)
-    _write_r12_dxf(ACRYLIC_DIR / "sheet_clear_4mm_1pc.dxf", parts_2d["front_plate"].to_entities(5.0, 5.0))
-
-    # Nested Sheet 2: Remaining 13 pcs with >= 5.0 mm spacing (verify zero overlaps!)
+    # Single nested sheet: ALL 14 pieces in uniform 4.00 mm clear PMMA (lowest Taobao cost!)
     gap = 5.0
     placed: list[tuple[str, float, float, float, float]] = []
-    sheet2_ents: list[str] = []
+    sheet_ents: list[str] = []
 
     def place(pname: str, ox: float, oy: float) -> None:
         p = parts_2d[pname]
-        sheet2_ents.extend(p.to_entities(ox, oy))
+        sheet_ents.extend(p.to_entities(ox, oy))
         placed.append((pname, ox, oy, ox + p.w, oy + p.h))
 
-    # Row 0: rear_plate (94x68), left_wall (31.96x67.96), right_wall (31.96x67.96)
+    # Row 0 (y=5.0): front_plate, rear_plate, left_wall, right_wall
     x = gap
-    for pname in ("rear_plate", "left_wall", "right_wall"):
+    for pname in ("front_plate", "rear_plate", "left_wall", "right_wall"):
         place(pname, x, gap)
         x += parts_2d[pname].w + gap
-    # Row 1: bottom_wall (94x31.96), top_wall (94x31.96)
-    y1 = gap + max(parts_2d[n].h for n in ("rear_plate", "left_wall", "right_wall")) + gap
+    # Row 1 (y=78.0): bottom_wall, top_wall, and 4+4 small blocks to the right
+    y1 = gap + max(parts_2d[n].h for n in ("front_plate", "rear_plate", "left_wall", "right_wall")) + gap
     place("bottom_wall", gap, y1)
-    y2 = y1 + parts_2d["bottom_wall"].h + gap
-    place("top_wall", gap, y2)
-    # Small blocks column to the right of bottom_wall/top_wall
-    bx0 = gap + parts_2d["bottom_wall"].w + gap
+    x_top = gap + parts_2d["bottom_wall"].w + gap
+    place("top_wall", x_top, y1)
+    bx0 = x_top + parts_2d["top_wall"].w + gap
     for k in range(4):
         place("pcb_spacer", bx0 + k * (parts_2d["pcb_spacer"].w + gap), y1)
     for k in range(4):
         place("rear_lock_block", bx0 + k * (parts_2d["rear_lock_block"].w + gap), y1 + parts_2d["pcb_spacer"].h + gap)
 
+    assert len(placed) == 14, f"Expected 14 placed parts, got {len(placed)}"
     for i in range(len(placed)):
         for j in range(i + 1, len(placed)):
             _, ax0, ay0, ax1, ay1 = placed[i]
@@ -607,16 +604,16 @@ def verify_and_export_acrylic() -> None:
             overlap = ax0 < bx1_ and ax1 > bx0_ and ay0 < by1_ and ay1 > by0_
             assert not overlap, f"Nested sheet overlap between {placed[i]} and {placed[j]}"
 
-    s2_w = max(r[3] for r in placed) + gap
-    s2_h = max(r[4] for r in placed) + gap
-    _write_r12_dxf(ACRYLIC_DIR / "sheet_body_4mm_13pcs.dxf", sheet2_ents)
+    sw = max(r[3] for r in placed) + gap
+    sh = max(r[4] for r in placed) + gap
+    _write_r12_dxf(ACRYLIC_DIR / "sheet_clear_4mm_all_14pcs.dxf", sheet_ents)
 
     cut_path = ACRYLIC_DIR / "acrylic_cut_list.csv"
     with cut_path.open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(cut_rows[0].keys()))
         w.writeheader()
         w.writerows(cut_rows)
-    print(f"Exported Taobao acrylic DXFs ({total_pcs} pcs): sheet_clear (1 pc) + sheet_body ({len(placed)} pcs, {s2_w:.1f}x{s2_h:.1f} mm, 0 overlaps).")
+    print(f"Exported Taobao all-clear acrylic DXF ({total_pcs} pcs): sheet_clear_4mm_all_14pcs.dxf ({sw:.1f}x{sh:.1f} mm, 0 overlaps).")
 
 
 # ---------------------------------------------------------------------------
@@ -638,7 +635,7 @@ def export_taobao_parts(est_lcsc_rmb: float) -> None:
         {"类别": "胶水/胶带","名称": "低粘度无影 UV 胶 + 365 nm 紫光手电", "规格 / 参数": "环保无溶剂低气味 20-50 mL + 针头瓶", "单台用量": "1 套", "建议购买量": "1 套", "备注": "方案 B：仅粘接四侧壁四角榫卯中框，前后板不粘"},
         {"类别": "胶水/胶带","名称": "3M VHB 4905 透明丙烯酸泡棉胶", "规格 / 参数": "0.5 mm 厚, 10 mm 宽（3 m 卷）", "单台用量": "2 条", "建议购买量": "1 卷", "备注": "124065 电池居中直粘后板内壁"},
         {"类别": "胶水/胶带","名称": "低粘美纹纸胶带 + Kapton 高温胶带", "规格 / 参数": "10-15 mm 宽", "单台用量": "少量", "建议购买量": "各 1 卷", "备注": "UV 固化校方捆绑、防划伤与绝缘"},
-        {"类别": "外壳加工", "名称": "4.00 mm PMMA 亚克力激光切割", "规格 / 参数": "8 种图纸 / 14 片（见 ../taobao_acrylic/）", "单台用量": "1 套", "建议购买量": "1 套", "备注": "发 sheet_clear_4mm_1pc.dxf + sheet_body_4mm_13pcs.dxf"},
+        {"类别": "外壳加工", "名称": "4.00 mm 全透明 PMMA 亚克力激光切割", "规格 / 参数": "8 种图纸 / 14 片单张合并排料（见 ../taobao_acrylic/）", "单台用量": "1 套", "建议购买量": "1 套", "备注": "直接发单文件 sheet_clear_4mm_all_14pcs.dxf（全高透透明最省钱）"},
         {"类别": "焊接耗材", "名称": "Sn42Bi58 针筒锡膏 + 针头", "规格 / 参数": "138°C 低温锡膏 10cc + 22G/25G", "单台用量": "按需", "建议购买量": "1 支（已有工具可跳过）", "备注": "10x10 cm 加热台单面 F.Cu 无钢网回流"},
         {"类别": "焊接耗材", "名称": "免洗助焊膏 + 2.0 mm 吸锡带 + ESD 镊子", "规格 / 参数": "RMA/NC 10cc, 2mm 吸锡带, ESD-15/12", "单台用量": "按需", "建议购买量": "1 套（已有工具可跳过）", "备注": "焊 J2/U2/U3 等细间距脚"},
     ]
@@ -651,9 +648,8 @@ def export_taobao_parts(est_lcsc_rmb: float) -> None:
     guide = f"""# 淘宝 / 拼多多完整采购指南（零复用 Full BOM）
 
 ## 1. 淘宝激光切割亚克力（`../taobao_acrylic/`）
-直接把下面两个 **1:1 mm 原生 AutoCAD R12 DXF** 发给店家按 **`4.00 mm` PMMA 亚克力** 切割（若店家要单件则发 `dxf_individual/` 里的 8 个文件并附 `acrylic_cut_list.csv`）：
-- `sheet_clear_4mm_1pc.dxf` — **高透透明** `4.00 mm`（`front_plate` ×1）
-- `sheet_body_4mm_13pcs.dxf` — **磨砂或透明** `4.00 mm`（其余 13 片已自动排料，间距 `5.0 mm`，0 重叠）
+全部 14 片统一采用 **高透透明 `4.00 mm` PMMA 亚克力**（单料单色单张排料最省钱），直接把下面 **1 个 1:1 mm 原生 AutoCAD R12 DXF** 发给店家切割即可（若店家要单件则发 `dxf_individual/` 里的 8 个文件并附 `acrylic_cut_list.csv`）：
+- `sheet_clear_4mm_all_14pcs.dxf` — **高透透明** `4.00 mm`（全部 14 片已自动排料，间距 `5.0 mm`，0 重叠）
 
 > 提醒店家：**按 1:1 mm 实际尺寸直接切割，切勿缩放！** 8 个 DXF 均已与 SolidCraft 3D 模型做体积与外框数学核对（误差 `< 1.0 mm³` / `≤ 0.02 mm`）。
 
@@ -681,9 +677,8 @@ production/
 │   └── lcsc/
 │       ├── lcsc_bom_full_upload.csv            # 直接上传 szlcsc.com 的 Full BOM（24 SKU / 48 颗 SMD，忽略复用）
 │       └── lcsc_bom_full_detail.csv            # 完整 27 组清单（含 U1/U4/J4 淘宝件标注）
-├── taobao_acrylic/                             # 【淘宝 4.00 mm PMMA 亚克力激光切割（1:1 mm R12 DXF）】
-│   ├── sheet_clear_4mm_1pc.dxf                 # 高透透明 4.00 mm（front_plate x1）
-│   ├── sheet_body_4mm_13pcs.dxf                # 磨砂/透明 4.00 mm（其余 13 片已排料）
+├── taobao_acrylic/                             # 【淘宝 4.00 mm 全透明 PMMA 亚克力激光切割（1:1 mm R12 DXF）】
+│   ├── sheet_clear_4mm_all_14pcs.dxf           # 单张高透透明 4.00 mm 排料（全部 14 片，最省成本）
 │   ├── dxf_individual/                         # 8 个单件 DXF（1:1 mm）
 │   ├── step_reference/                         # 8 个对应 STEP 三维参考
 │   └── acrylic_cut_list.csv                    # 切割数量与颜色清单（共 14 片）
