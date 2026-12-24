@@ -77,6 +77,7 @@ Inspired by `KiSkill` (`kicad-layout/SKILL.md`) and `IxTechCrypto/kicad-skills` 
 ## 6. SolidCraft STEP Import Caveat (0.68 Shared-Instance Bug)
 
 Never pass a non-identity `matrix` directly to SolidCraft `file.insert_step` — SolidCraft 0.68 applies the matrix incorrectly to shared-instance `body_offsets`, displacing repeated SMD components (`R_0805`, `C_0805`, `D_SOD-123`). Always:
+
 1. Import the KiCad STEP at **identity** and save a wrapper `.json` (e.g. `enclosure/output/pcb_step.json`).
 2. Place that wrapper `.json` into `assembly.json` via `component.insert_design(matrix=...)`.
 3. Assert programmatically that every PCB sub-body bounding box stays strictly inside the transformed PCB envelope.
