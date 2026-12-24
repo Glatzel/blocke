@@ -44,10 +44,17 @@ Prefer `kicad-cli` for deterministic, non-interactive checks and exports:
 
 ## 3. Python Scripting (`pcbnew`)
 
-Use KiCad's bundled Python 3.11 interpreter rather than system `python`:
+Never hardcode user-specific absolute `.pixi` paths in the repo. Instead, declare `kicad = "*"` from `https://prefix.dev/glatzel` in the project's `pixi.toml` (under `[target.win-64.dependencies]` because that package is currently `win-64` only) and invoke its bundled Python via `$CONDA_PREFIX`:
 
-```text
-C:\Users\Glatzel\.pixi\envs\base\kicad\bin\python.exe
+```toml
+[workspace]
+channels = ["conda-forge", "https://prefix.dev/glatzel"]
+
+[target.win-64.dependencies]
+kicad = "*"
+
+[target.win-64.tasks]
+build-eda = "$CONDA_PREFIX/kicad/bin/python.exe eda/build_eda.py"
 ```
 
 ## 4. JLCPCB PCBA Conventions

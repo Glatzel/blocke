@@ -57,7 +57,7 @@ impl<SPI, DC, RST, BUSY, DLY> Ssd1680<SPI, DC, RST, BUSY, DLY> {
         (self.spi, self.dc, self.rst, self.busy, self.delay)
     }
 
-    fn validate_panel(&self) -> Result<(), Ssd1680Error> {
+    const fn validate_panel(&self) -> Result<(), Ssd1680Error> {
         if self.panel.bytes_per_row() > MAX_BYTES_PER_ROW {
             return Err(Ssd1680Error::UnsupportedPanelWidth {
                 width: self.panel.width,
@@ -67,7 +67,7 @@ impl<SPI, DC, RST, BUSY, DLY> Ssd1680<SPI, DC, RST, BUSY, DLY> {
         Ok(())
     }
 
-    fn validate_len(&self, actual: usize, expected: usize) -> Result<(), Ssd1680Error> {
+    const fn validate_len(&self, actual: usize, expected: usize) -> Result<(), Ssd1680Error> {
         if actual != expected {
             return Err(Ssd1680Error::InvalidBufferLength { actual, expected });
         }

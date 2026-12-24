@@ -20,7 +20,8 @@ esp_bootloader_esp_idf::esp_app_desc!();
 
 const MAX_CYCLES: u32 = 3;
 const STEP_DELAY_MS: u32 = 2_000;
-/// Confirmed hardware orientation: front face toward viewer, FPC ribbon on the right.
+/// Confirmed hardware orientation: front face toward viewer, FPC ribbon on the
+/// right.
 const ROTATION: Rotation = Rotation::LandscapeFpcRight;
 
 #[main]
@@ -33,7 +34,8 @@ fn main() -> ! {
 }
 
 /// Builds a lightweight procedural 264x176 test frame (border, crosshair, and
-/// corner blocks) to verify orientation and alignment without bundling `.bin` assets.
+/// corner blocks) to verify orientation and alignment without bundling `.bin`
+/// assets.
 fn build_test_pattern(out: &mut [u8; GDEY027T91_BUFFER_LEN]) {
     const W: usize = 264;
     const H: usize = 176;
@@ -87,7 +89,8 @@ fn app() -> mischief::Result<()> {
     let peripherals = esp_hal::init(esp_hal::Config::default());
     let delay = Delay::new();
 
-    // GDEY027T91 on SPI2: SCK = GPIO4, MOSI = GPIO5, CS = GPIO2, DC = GPIO6, RST = GPIO7, BUSY = GPIO10.
+    // GDEY027T91 on SPI2: SCK = GPIO4, MOSI = GPIO5, CS = GPIO2, DC = GPIO6,
+    // RST = GPIO7, BUSY = GPIO10.
     let spi_bus = Spi::new(
         peripherals.SPI2,
         SpiConfig::default()
@@ -106,7 +109,8 @@ fn app() -> mischief::Result<()> {
         InputConfig::default().with_pull(Pull::None),
     );
 
-    let spi_dev = ExclusiveDevice::new(spi_bus, cs, delay).map_err(|e| mischief::mischief!("{e}"))?;
+    let spi_dev =
+        ExclusiveDevice::new(spi_bus, cs, delay).map_err(|e| mischief::mischief!("{e}"))?;
     let mut epd = Ssd1680::new_gdey027t91(spi_dev, dc, rst, busy, delay);
 
     let mut landscape = [0xFFu8; GDEY027T91_BUFFER_LEN];

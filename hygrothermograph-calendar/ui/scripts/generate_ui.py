@@ -11,10 +11,10 @@ Usage:
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass
 import math
-from pathlib import Path
 import re
+from dataclasses import dataclass
+from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 UI_DIR = SCRIPT_DIR.parent
@@ -318,9 +318,9 @@ class Canvas:
         self.px = bytearray(w * h)
 
     def set(self, x: float, y: float, c: int = 1) -> None:
-        ix, iy = int(math.floor(x + 0.5)), int(math.floor(y + 0.5))
-        if 0 <= ix < self.w and 0 <= iy < self.h:
-            self.px[iy * self.w + ix] = 1 if c else 0
+        px, py = math.floor(x + 0.5), math.floor(y + 0.5)
+        if 0 <= px < self.w and 0 <= py < self.h:
+            self.px[py * self.w + px] = 1 if c else 0
 
     def rect(self, x: int, y: int, w: int, h: int, c: int = 1) -> None:
         for dy in range(h):
@@ -340,54 +340,96 @@ class Canvas:
                     if cx >= 0 and cy >= 0 and cx + cy >= 2:
                         inside = False
                 elif r >= 3:
-                    cx = r - 0.5 - dx if dx < r else (dx - (w - r - 0.5) if dx >= w - r else 0.0)
-                    cy = r - 0.5 - dy if dy < r else (dy - (h - r - 0.5) if dy >= h - r else 0.0)
+                    cx = (
+                        r - 0.5 - dx
+                        if dx < r
+                        else (dx - (w - r - 0.5) if dx >= w - r else 0.0)
+                    )
+                    cy = (
+                        r - 0.5 - dy
+                        if dy < r
+                        else (dy - (h - r - 0.5) if dy >= h - r else 0.0)
+                    )
                     if cx * cx + cy * cy > r * r:
                         inside = False
                 if inside:
                     self.set(x + dx, y + dy, c)
 
-    def round_rect_stroke(self, x: int, y: int, w: int, h: int, r: int, t: int = 1, c: int = 1) -> None:
+    def round_rect_stroke(
+        self, x: int, y: int, w: int, h: int, r: int, t: int = 1, c: int = 1
+    ) -> None:
         self.round_rect(x, y, w, h, r, c)
-        self.round_rect(x + t, y + t, w - 2 * t, h - 2 * t, max(0, r - t), 0 if c else 1)
+        self.round_rect(
+            x + t, y + t, w - 2 * t, h - 2 * t, max(0, r - t), 0 if c else 1
+        )
 
-    def line(self, x0: float, y0: float, x1: float, y1: float, c: int = 1, thick: int = 1) -> None:
-        ix0, iy0 = int(math.floor(x0 + 0.5)), int(math.floor(y0 + 0.5))
-        ix1, iy1 = int(math.floor(x1 + 0.5)), int(math.floor(y1 + 0.5))
-        dx = abs(ix1 - ix0)
-        sx = 1 if ix0 < ix1 else -1
-        dy = -abs(iy1 - iy0)
-        sy = 1 if iy0 < iy1 else -1
+    def line(
+        self, x0: float, y0: float, x1: float, y1: float, c: int = 1, thick: int = 1
+    ) -> None:
+        px0, py0 = math.floor(x0 + 0.5), math.floor(y0 + 0.5)
+        px1, py1 = math.floor(x1 + 0.5), math.floor(y1 + 0.5)
+        dx = abs(px1 - px0)
+        sx = 1 if px0 < px1 else -1
+        dy = -abs(py1 - py0)
+        sy = 1 if py0 < py1 else -1
         err = dx + dy
         off = thick // 2
         while True:
             if thick <= 1:
-                self.set(ix0, iy0, c)
+                self.set(px0, py0, c)
             else:
-                self.rect(ix0 - off, iy0 - off, thick, thick, c)
-            if ix0 == ix1 and iy0 == iy1:
+                self.rect(px0 - off, py0 - off, thick, thick, c)
+            if px0 == px1 and py0 == py1:
                 break
             e2 = 2 * err
             if e2 >= dy:
                 err += dy
-                ix0 += sx
+                px0 += sx
             if e2 <= dx:
                 err += dx
-                iy0 += sy
+                py0 += sy
 
-    def dashed_h_line(self, x0: int, x1: int, y: int, on_len: int = 2, off_len: int = 2, t: int = 1, c: int = 1) -> None:
+    def dashed_h_line(
+        self,
+        x0: int,
+        x1: int,
+        y: int,
+        on_len: int = 2,
+        off_len: int = 2,
+        t: int = 1,
+        c: int = 1,
+    ) -> None:
         period = on_len + off_len
         for x in range(x0, x1 + 1):
             if (x - x0) % period < on_len:
                 self.rect(x, y, 1, t, c)
 
-    def dashed_v_line(self, x: int, y0: int, y1: int, on_len: int = 2, off_len: int = 2, t: int = 1, c: int = 1) -> None:
+    def dashed_v_line(
+        self,
+        x: int,
+        y0: int,
+        y1: int,
+        on_len: int = 2,
+        off_len: int = 2,
+        t: int = 1,
+        c: int = 1,
+    ) -> None:
         period = on_len + off_len
         for y in range(y0, y1 + 1):
             if (y - y0) % period < on_len:
                 self.rect(x, y, t, 1, c)
 
-    def dashed_line(self, x0: float, y0: float, x1: float, y1: float, on_len: int = 4, off_len: int = 3, thick: int = 2, c: int = 1) -> None:
+    def dashed_line(
+        self,
+        x0: float,
+        y0: float,
+        x1: float,
+        y1: float,
+        on_len: int = 4,
+        off_len: int = 3,
+        thick: int = 2,
+        c: int = 1,
+    ) -> None:
         dx, dy = x1 - x0, y1 - y0
         dist = math.hypot(dx, dy)
         steps = math.ceil(dist)
@@ -395,7 +437,13 @@ class Canvas:
         off = thick // 2
         for i in range(steps + 1):
             if i % period < on_len:
-                self.rect(round(x0 + dx * i / dist) - off, round(y0 + dy * i / dist) - off, thick, thick, c)
+                self.rect(
+                    round(x0 + dx * i / dist) - off,
+                    round(y0 + dy * i / dist) - off,
+                    thick,
+                    thick,
+                    c,
+                )
 
     def circle_fill(self, cx: float, cy: float, r: float, c: int = 1) -> None:
         lim = math.ceil(r)
@@ -404,7 +452,9 @@ class Canvas:
                 if dx * dx + dy * dy <= r * r + 0.2:
                     self.set(cx + dx, cy + dy, c)
 
-    def circle_stroke(self, cx: float, cy: float, r: float, t: float = 1, c: int = 1) -> None:
+    def circle_stroke(
+        self, cx: float, cy: float, r: float, t: float = 1, c: int = 1
+    ) -> None:
         r_out = r + 0.2
         r_in = max(0.0, r - t)
         lim = math.ceil(r + 1)
@@ -425,7 +475,16 @@ class Canvas:
                 w += g.dwx
         return w + 1 if bold else w
 
-    def text(self, font: BitmapFont, s: str, x: float, baseline_y: int, c: int = 1, align: str = "left", bold: bool = False) -> int:
+    def text(
+        self,
+        font: BitmapFont,
+        s: str,
+        x: float,
+        baseline_y: int,
+        c: int = 1,
+        align: str = "left",
+        bold: bool = False,
+    ) -> int:
         total_w = self.measure(font, s, bold)
         if align == "center":
             cx = round(x - total_w / 2)
@@ -449,49 +508,112 @@ class Canvas:
             cx += g.dwx
         return cx
 
-    def solid_digit(self, ch: str, x: int, y: int, w: int, h: int, t: int, chamfer: int = 2, c: int = 1) -> None:
+    def solid_digit(
+        self,
+        ch: str,
+        x: int,
+        y: int,
+        w: int,
+        h: int,
+        t: int,
+        chamfer: int = 2,
+        c: int = 1,
+    ) -> None:
         mid_y = round((h - t) / 2)
 
         def bar(bx: int, by: int, bw: int, bh: int) -> None:
             self.rect(x + bx, y + by, bw, bh, c)
 
         if ch == "0":
-            bar(0, 0, w, t); bar(0, h - t, w, t); bar(0, 0, t, h); bar(w - t, 0, t, h)
+            bar(0, 0, w, t)
+            bar(0, h - t, w, t)
+            bar(0, 0, t, h)
+            bar(w - t, 0, t, h)
         elif ch == "1":
             bar(w - t, 0, t, h)
         elif ch == "2":
-            bar(0, 0, w, t); bar(w - t, 0, t, mid_y + t); bar(0, mid_y, w, t); bar(0, mid_y, t, h - mid_y); bar(0, h - t, w, t)
+            bar(0, 0, w, t)
+            bar(w - t, 0, t, mid_y + t)
+            bar(0, mid_y, w, t)
+            bar(0, mid_y, t, h - mid_y)
+            bar(0, h - t, w, t)
         elif ch == "3":
             ind = round(t * 0.4)
-            bar(0, 0, w, t); bar(w - t, 0, t, h); bar(ind, mid_y, w - ind, t); bar(0, h - t, w, t)
+            bar(0, 0, w, t)
+            bar(w - t, 0, t, h)
+            bar(ind, mid_y, w - ind, t)
+            bar(0, h - t, w, t)
         elif ch == "4":
-            bar(0, 0, t, mid_y + t); bar(0, mid_y, w, t); bar(w - t, 0, t, h)
+            bar(0, 0, t, mid_y + t)
+            bar(0, mid_y, w, t)
+            bar(w - t, 0, t, h)
         elif ch == "5":
-            bar(0, 0, w, t); bar(0, 0, t, mid_y + t); bar(0, mid_y, w, t); bar(w - t, mid_y, t, h - mid_y); bar(0, h - t, w, t)
+            bar(0, 0, w, t)
+            bar(0, 0, t, mid_y + t)
+            bar(0, mid_y, w, t)
+            bar(w - t, mid_y, t, h - mid_y)
+            bar(0, h - t, w, t)
         elif ch == "6":
-            bar(0, 0, w, t); bar(0, 0, t, h); bar(0, mid_y, w, t); bar(w - t, mid_y, t, h - mid_y); bar(0, h - t, w, t)
+            bar(0, 0, w, t)
+            bar(0, 0, t, h)
+            bar(0, mid_y, w, t)
+            bar(w - t, mid_y, t, h - mid_y)
+            bar(0, h - t, w, t)
         elif ch == "7":
-            bar(0, 0, w, t); bar(w - t, 0, t, h)
+            bar(0, 0, w, t)
+            bar(w - t, 0, t, h)
         elif ch == "8":
-            bar(0, 0, w, t); bar(0, mid_y, w, t); bar(0, h - t, w, t); bar(0, 0, t, h); bar(w - t, 0, t, h)
+            bar(0, 0, w, t)
+            bar(0, mid_y, w, t)
+            bar(0, h - t, w, t)
+            bar(0, 0, t, h)
+            bar(w - t, 0, t, h)
         elif ch == "9":
-            bar(0, 0, w, t); bar(0, 0, t, mid_y + t); bar(0, mid_y, w, t); bar(w - t, 0, t, h); bar(0, h - t, w, t)
+            bar(0, 0, w, t)
+            bar(0, 0, t, mid_y + t)
+            bar(0, mid_y, w, t)
+            bar(w - t, 0, t, h)
+            bar(0, h - t, w, t)
         else:
             return
 
         bg = 0 if c else 1
         if chamfer >= 1:
-            if ch in "0235689": self.set(x, y, bg)
-            if ch in "02356789": self.set(x + w - 1, y, bg)
-            if ch in "0235689": self.set(x, y + h - 1, bg)
-            if ch in "0235689": self.set(x + w - 1, y + h - 1, bg)
+            if ch in "0235689":
+                self.set(x, y, bg)
+            if ch in "02356789":
+                self.set(x + w - 1, y, bg)
+            if ch in "0235689":
+                self.set(x, y + h - 1, bg)
+            if ch in "0235689":
+                self.set(x + w - 1, y + h - 1, bg)
         if chamfer >= 2:
-            if ch in "0235689": self.set(x + 1, y, bg); self.set(x, y + 1, bg)
-            if ch in "02356789": self.set(x + w - 2, y, bg); self.set(x + w - 1, y + 1, bg)
-            if ch in "0235689": self.set(x + 1, y + h - 1, bg); self.set(x, y + h - 2, bg)
-            if ch in "0235689": self.set(x + w - 2, y + h - 1, bg); self.set(x + w - 1, y + h - 2, bg)
+            if ch in "0235689":
+                self.set(x + 1, y, bg)
+                self.set(x, y + 1, bg)
+            if ch in "02356789":
+                self.set(x + w - 2, y, bg)
+                self.set(x + w - 1, y + 1, bg)
+            if ch in "0235689":
+                self.set(x + 1, y + h - 1, bg)
+                self.set(x, y + h - 2, bg)
+            if ch in "0235689":
+                self.set(x + w - 2, y + h - 1, bg)
+                self.set(x + w - 1, y + h - 2, bg)
 
-    def solid_number(self, s: str, x: int, y: int, w: int, h: int, t: int, gap: int, dot_size: int, chamfer: int = 2, c: int = 1) -> int:
+    def solid_number(
+        self,
+        s: str,
+        x: int,
+        y: int,
+        w: int,
+        h: int,
+        t: int,
+        gap: int,
+        dot_size: int,
+        chamfer: int = 2,
+        c: int = 1,
+    ) -> int:
         cx = x
         for ch in s:
             if ch == ".":
@@ -553,8 +675,10 @@ def draw_wifi_icon(cv: Canvas, cx: int, cy: int, c: int = 1) -> None:
         rad = math.radians(a)
         x1, y1 = cx + math.sin(rad) * 4.5, cy + 5 - math.cos(rad) * 4.5
         x2, y2 = cx + math.sin(rad) * 8.5, cy + 5 - math.cos(rad) * 8.5
-        cv.set(x1, y1, c); cv.set(x1, y1 + 1, c)
-        cv.set(x2, y2, c); cv.set(x2, y2 + 1, c)
+        cv.set(x1, y1, c)
+        cv.set(x1, y1 + 1, c)
+        cv.set(x2, y2, c)
+        cv.set(x2, y2 + 1, c)
 
 
 def draw_battery_icon(cv: Canvas, x: int, y: int, level: int = 3, c: int = 1) -> None:
@@ -565,76 +689,94 @@ def draw_battery_icon(cv: Canvas, x: int, y: int, level: int = 3, c: int = 1) ->
 
 
 def draw_droplet_large(cv: Canvas, cx: int, cy: int) -> None:
-    cv.sprite(cx - 8, cy - 9, [
-        "       ##       ",
-        "      ####      ",
-        "     ##..##     ",
-        "     #....#     ",
-        "    ##....##    ",
-        "   ##......##   ",
-        "   #........#   ",
-        "  ##........##  ",
-        "  #..........#  ",
-        " ##..........## ",
-        " #...#........# ",
-        " #..##........# ",
-        " #..##........# ",
-        " ##..##......## ",
-        " ##...###....## ",
-        "  ##........##  ",
-        "   ###....###   ",
-        "     ######     ",
-    ])
+    cv.sprite(
+        cx - 8,
+        cy - 9,
+        [
+            "       ##       ",
+            "      ####      ",
+            "     ##..##     ",
+            "     #....#     ",
+            "    ##....##    ",
+            "   ##......##   ",
+            "   #........#   ",
+            "  ##........##  ",
+            "  #..........#  ",
+            " ##..........## ",
+            " #...#........# ",
+            " #..##........# ",
+            " #..##........# ",
+            " ##..##......## ",
+            " ##...###....## ",
+            "  ##........##  ",
+            "   ###....###   ",
+            "     ######     ",
+        ],
+    )
 
 
 def draw_droplet_small(cv: Canvas, cx: int, cy: int) -> None:
-    cv.sprite(cx - 4, cy - 5, [
-        "    #    ",
-        "   ###   ",
-        "  ##.##  ",
-        " ##...## ",
-        " #.....# ",
-        "##.....##",
-        "#..#....#",
-        "#..#....#",
-        "##.#...##",
-        " ###.### ",
-        "   ###   ",
-    ])
+    cv.sprite(
+        cx - 4,
+        cy - 5,
+        [
+            "    #    ",
+            "   ###   ",
+            "  ##.##  ",
+            " ##...## ",
+            " #.....# ",
+            "##.....##",
+            "#..#....#",
+            "#..#....#",
+            "##.#...##",
+            " ###.### ",
+            "   ###   ",
+        ],
+    )
 
 
 def draw_thermometer_small(cv: Canvas, cx: int, cy: int) -> None:
-    cv.sprite(cx - 3, cy - 7, [
-        "  ###  ",
-        " #...# ",
-        " #...# ",
-        " #.#.# ",
-        " #.#.# ",
-        " #.#.# ",
-        " #.#.# ",
-        "##.#.##",
-        "#..#..#",
-        "#.###.#",
-        "#.###.#",
-        "#..#..#",
-        " ## ## ",
-        "  ###  ",
-    ])
+    cv.sprite(
+        cx - 3,
+        cy - 7,
+        [
+            "  ###  ",
+            " #...# ",
+            " #...# ",
+            " #.#.# ",
+            " #.#.# ",
+            " #.#.# ",
+            " #.#.# ",
+            "##.#.##",
+            "#..#..#",
+            "#.###.#",
+            "#.###.#",
+            "#..#..#",
+            " ## ## ",
+            "  ###  ",
+        ],
+    )
 
 
 def draw_umbrella_small(cv: Canvas, x: int, y: int, fg: int = 0) -> None:
-    cv.sprite(x, y, [
-        "     #     ",
-        "   #####   ",
-        " ######### ",
-        "###########",
-        "###########",
-        "     #     ",
-        "     #     ",
-        "     #     ",
-        "   # #     ",
-        "    #      ",
-    ], fg, 0 if fg else 1)
+    cv.sprite(
+        x,
+        y,
+        [
+            "     #     ",
+            "   #####   ",
+            " ######### ",
+            "###########",
+            "###########",
+            "     #     ",
+            "     #     ",
+            "     #     ",
+            "   # #     ",
+            "    #      ",
+        ],
+        fg,
+        0 if fg else 1,
+    )
 
 
 def draw_big_celsius(cv: Canvas, x: int, y: int) -> None:
@@ -643,8 +785,10 @@ def draw_big_celsius(cv: Canvas, x: int, y: int) -> None:
     cv.rect(cx, cy, w, t, 1)
     cv.rect(cx, cy, t, h, 1)
     cv.rect(cx, cy + h - t, w, t, 1)
-    cv.set(cx, cy, 0); cv.set(cx + w - 1, cy, 0)
-    cv.set(cx, cy + h - 1, 0); cv.set(cx + w - 1, cy + h - 1, 0)
+    cv.set(cx, cy, 0)
+    cv.set(cx + w - 1, cy, 0)
+    cv.set(cx, cy + h - 1, 0)
+    cv.set(cx + w - 1, cy + h - 1, 0)
 
 
 def draw_big_percent(cv: Canvas, x: int, y: int, size: int = 18) -> None:
@@ -680,8 +824,10 @@ def draw_cloud_base(cv: Canvas, ox: int, oy: int, w: int = 44) -> None:
         ]
         for r, row in enumerate(rows):
             for c, ch in enumerate(row):
-                if ch == "#": cv.rect(ox + c, oy + r, 2, 2, 1)
-                elif ch == ".": cv.set(ox + c, oy + r, 0)
+                if ch == "#":
+                    cv.rect(ox + c, oy + r, 2, 2, 1)
+                elif ch == ".":
+                    cv.set(ox + c, oy + r, 0)
     else:
         rows = [
             "          ######            ",
@@ -699,8 +845,10 @@ def draw_cloud_base(cv: Canvas, ox: int, oy: int, w: int = 44) -> None:
         ]
         for r, row in enumerate(rows):
             for c, ch in enumerate(row):
-                if ch == "#": cv.rect(ox + c, oy + r, 1, 2, 1)
-                elif ch == ".": cv.set(ox + c, oy + r, 0)
+                if ch == "#":
+                    cv.rect(ox + c, oy + r, 1, 2, 1)
+                elif ch == ".":
+                    cv.set(ox + c, oy + r, 0)
 
 
 def draw_weather_big_rain(cv: Canvas, ox: int, oy: int) -> None:
@@ -737,7 +885,16 @@ def draw_weather_med_cloudy(cv: Canvas, ox: int, oy: int) -> None:
 def draw_weather_med_sun(cv: Canvas, ox: int, oy: int) -> None:
     cx, cy = ox + 14, oy + 11
     cv.circle_stroke(cx, cy, 5.5, 2, 1)
-    for x0, y0, x1, y1 in [(0,-10,0,-8),(0,8,0,10),(-10,0,-8,0),(8,0,10,0),(-7,-7,-5,-5),(5,5,7,7),(7,-7,5,-5),(-7,7,-5,5)]:
+    for x0, y0, x1, y1 in [
+        (0, -10, 0, -8),
+        (0, 8, 0, 10),
+        (-10, 0, -8, 0),
+        (8, 0, 10, 0),
+        (-7, -7, -5, -5),
+        (5, 5, 7, 7),
+        (7, -7, 5, -5),
+        (-7, 7, -5, 5),
+    ]:
         cv.line(cx + x0, cy + y0, cx + x1, cy + y1, 1, 2)
 
 
@@ -757,10 +914,14 @@ def draw_qr(cv: Canvas, ox: int, oy: int, payload: str) -> None:
     for r in range(size):
         for c in range(size):
             if m[r][c]:
-                cv.rect(ox + (c + quiet) * scale, oy + (r + quiet) * scale, scale, scale, 1)
+                cv.rect(
+                    ox + (c + quiet) * scale, oy + (r + quiet) * scale, scale, scale, 1
+                )
 
 
-def build_home(f12: BitmapFont, f16: BitmapFont, has_rain: bool, solar_term: str | None = None) -> Canvas:
+def build_home(
+    f12: BitmapFont, f16: BitmapFont, has_rain: bool, solar_term: str | None = None
+) -> Canvas:
     """Locked Home Scheme B: weather forecast on top, oversized temp/humidity bottom-left,
     desk-calendar date/weekday/lunar/(optional solar term) bottom-right. No page dots."""
     cv = Canvas(264, 176)
@@ -890,7 +1051,9 @@ def build_forecast(f12: BitmapFont, f16: BitmapFont) -> Canvas:
 
     for i in range(3):
         cv.line(cols[i], y_of(highs[i]), cols[i + 1], y_of(highs[i + 1]), 1, 2)
-        cv.dashed_line(cols[i], y_of(lows[i]), cols[i + 1], y_of(lows[i + 1]), 4, 3, 2, 1)
+        cv.dashed_line(
+            cols[i], y_of(lows[i]), cols[i + 1], y_of(lows[i + 1]), 4, 3, 2, 1
+        )
     for i, t in enumerate(highs):
         y = y_of(t)
         cv.circle_fill(cols[i], y, 3.5, 1)
@@ -940,8 +1103,14 @@ def inner_svg(svg_path: Path) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate 1-bit pixel SVGs and optional .bin frames.")
-    parser.add_argument("--export-frames", type=Path, help="Directory to write packed 1-bit .bin framebuffers.")
+    parser = argparse.ArgumentParser(
+        description="Generate 1-bit pixel SVGs and optional .bin frames."
+    )
+    parser.add_argument(
+        "--export-frames",
+        type=Path,
+        help="Directory to write packed 1-bit .bin framebuffers.",
+    )
     args = parser.parse_args()
 
     f12 = load_bdf(BDF_12)
@@ -949,11 +1118,27 @@ def main() -> None:
     print(f"Loaded F12 ({len(f12.glyphs)} glyphs) & F16 ({len(f16.glyphs)} glyphs)")
 
     items = [
-        ("01-home-rain.svg", "主页（有降水+节气）— 264×176 点阵像素版", build_home(f12, f16, True, "冬至")),
-        ("02-home-clear.svg", "主页（无降水，无节气）— 264×176 点阵像素版", build_home(f12, f16, False, None)),
+        (
+            "01-home-rain.svg",
+            "主页（有降水+节气）— 264×176 点阵像素版",
+            build_home(f12, f16, True, "冬至"),
+        ),
+        (
+            "02-home-clear.svg",
+            "主页（无降水，无节气）— 264×176 点阵像素版",
+            build_home(f12, f16, False, None),
+        ),
         ("03-calendar.svg", "副一屏：月历 — 264×176 点阵像素版", build_calendar(f16)),
-        ("04-forecast.svg", "副二屏：未来4天预报 — 264×176 点阵像素版", build_forecast(f12, f16)),
-        ("05-wifi.svg", "副三屏：无线网络配网 — 264×176 点阵像素版", build_wifi(f12, f16)),
+        (
+            "04-forecast.svg",
+            "副二屏：未来4天预报 — 264×176 点阵像素版",
+            build_forecast(f12, f16),
+        ),
+        (
+            "05-wifi.svg",
+            "副三屏：无线网络配网 — 264×176 点阵像素版",
+            build_wifi(f12, f16),
+        ),
     ]
 
     for name, title, cv in items:
@@ -1015,7 +1200,7 @@ def main() -> None:
 
     preview_svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{total_w}" height="{total_h}" '
-        f'viewBox="0 0 {total_w} {total_h}" font-family="\'Microsoft YaHei UI\', \'Microsoft YaHei\', sans-serif">\n'
+        f"viewBox=\"0 0 {total_w} {total_h}\" font-family=\"'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif\">\n"
         "  <title>温湿度计带日历 — 1:1 点阵像素总览</title>\n"
         f'  <rect width="{total_w}" height="{total_h}" fill="#EDEDEA"/>\n'
         f'  <text x="{pad}" y="{pad + 14}" font-size="14" font-weight="700" fill="#1A1A1A">'

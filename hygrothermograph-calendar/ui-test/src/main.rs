@@ -27,12 +27,28 @@ const ROTATION: Rotation = Rotation::LandscapeFpcRight;
 
 // Generated locally (gitignored) via:
 //   pixi run --manifest-path hygrothermograph-calendar/pixi.toml export-frames
+// When absent (e.g. clean CI checkouts), build.rs writes blank white placeholders.
 const SCREENS: [(&str, &[u8; GDEY027T91_BUFFER_LEN]); 5] = [
-    ("01-home-rain", include_bytes!("../frames/01_home_rain.bin")),
-    ("02-home-clear", include_bytes!("../frames/02_home_clear.bin")),
-    ("03-calendar", include_bytes!("../frames/03_calendar.bin")),
-    ("04-forecast", include_bytes!("../frames/04_forecast.bin")),
-    ("05-wifi", include_bytes!("../frames/05_wifi.bin")),
+    (
+        "01-home-rain",
+        include_bytes!(concat!(env!("OUT_DIR"), "/01_home_rain.bin")),
+    ),
+    (
+        "02-home-clear",
+        include_bytes!(concat!(env!("OUT_DIR"), "/02_home_clear.bin")),
+    ),
+    (
+        "03-calendar",
+        include_bytes!(concat!(env!("OUT_DIR"), "/03_calendar.bin")),
+    ),
+    (
+        "04-forecast",
+        include_bytes!(concat!(env!("OUT_DIR"), "/04_forecast.bin")),
+    ),
+    (
+        "05-wifi",
+        include_bytes!(concat!(env!("OUT_DIR"), "/05_wifi.bin")),
+    ),
 ];
 
 #[main]
@@ -74,7 +90,8 @@ fn app() -> mischief::Result<()> {
         InputConfig::default().with_pull(Pull::None),
     );
 
-    let spi_dev = ExclusiveDevice::new(spi_bus, cs, delay).map_err(|e| mischief::mischief!("{e}"))?;
+    let spi_dev =
+        ExclusiveDevice::new(spi_bus, cs, delay).map_err(|e| mischief::mischief!("{e}"))?;
     let mut epd = Ssd1680::new_gdey027t91(spi_dev, dc, rst, busy, delay);
     let mut native_buf = [0xFFu8; GDEY027T91_BUFFER_LEN];
 

@@ -1,8 +1,8 @@
 [workspace]
 resolver = "3"
 members = [
-  "./crates/*",
   "../hygrothermograph-calendar/ui-test",
+  "./crates/*",
 ]
 
 [workspace.package]

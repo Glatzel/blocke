@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import gzip
 import hashlib
-from pathlib import Path
 import urllib.request
 import zipfile
+from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 FONTS_DIR = SCRIPT_DIR.parent / "fonts"

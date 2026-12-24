@@ -19,6 +19,7 @@ environments:
   default:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
+    - url: https://prefix.dev/glatzel/
     packages:
       linux-64:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
@@ -128,6 +129,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/vc14_runtime-14.52.37029-h0e191be_46.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/vcomp14-14.52.37029-h54d7a3b_46.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
+      - conda: https://prefix.dev/glatzel/win-64/kicad-10.0.9-h9490d1a_0.conda
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
   build_number: 20
@@ -1535,3 +1537,10 @@ packages:
     - zstd >=1.6.0,<1.7.0a0
   size: 368181
   timestamp: 1795494307922
+- conda: https://prefix.dev/glatzel/win-64/kicad-10.0.9-h9490d1a_0.conda
+  sha256: 7e4bd491a4746d1bc55b242c7da769fc77f34ec92c628c00c20aeecc861299f7
+  md5: 9349085260fea688a7a42d94d03ff5f5
+  license: GPL-3.0-or-later
+  run_exports: {}
+  size: 431732005
+  timestamp: 1797381408153

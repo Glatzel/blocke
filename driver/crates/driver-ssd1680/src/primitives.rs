@@ -1,8 +1,8 @@
 /// Maximum supported native row stride in bytes (`512 px / 8`).
-pub(crate) const MAX_BYTES_PER_ROW: usize = 64;
+pub const MAX_BYTES_PER_ROW: usize = 64;
 /// Maximum `BUSY` polling duration in milliseconds.
 #[cfg(not(feature = "async"))]
-pub(crate) const BUSY_TIMEOUT_MS: u32 = 10_000;
+pub const BUSY_TIMEOUT_MS: u32 = 10_000;
 
 /// Convenience constants for the Dalian Good Display `GDEY027T91` panel.
 pub const GDEY027T91_WIDTH: usize = 176;
@@ -12,7 +12,7 @@ pub const GDEY027T91_BUFFER_LEN: usize = (GDEY027T91_WIDTH / 8) * GDEY027T91_HEI
 /// `SSD1680` command opcodes.
 #[repr(u8)]
 #[derive(Debug, Clone, Copy, Eq, PartialEq)]
-pub(crate) enum Command {
+pub enum Command {
     DriverOutputControl = 0x01,
     DeepSleepMode = 0x10,
     DataEntryMode = 0x11,

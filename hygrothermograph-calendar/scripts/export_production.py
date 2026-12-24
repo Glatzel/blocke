@@ -6,22 +6,22 @@ Generates ``hygrothermograph-calendar/production/`` (gitignored) with three clea
                           mathematically verified against SolidCraft 3D volumes & bounding boxes
   - ``taobao_parts/``   : FULL zero-reuse external buy list (modules, fasteners, UV glue, EVA, tools)
 
-Run via KiCad bundled Python (for ``pcbnew``):
-    C:\\Users\\Glatzel\\.pixi\\envs\\base\\kicad\\bin\\python.exe scripts/export_production.py
+Run via Pixi (uses the ``kicad`` package's bundled Python for ``pcbnew``):
+    pixi run export-production
 """
 
 from __future__ import annotations
 
-from collections import defaultdict
 import csv
 import json
 import math
-from pathlib import Path
 import re
 import shutil
 import subprocess
 import sys
 import zipfile
+from collections import defaultdict
+from pathlib import Path
 
 PROJ_DIR = Path(__file__).resolve().parent.parent
 EDA_DIR = PROJ_DIR / "eda"
@@ -45,48 +45,68 @@ STEP_REF_DIR = ACRYLIC_DIR / "step_reference"
 TAOBAO_DIR = PROD_DIR / "taobao_parts"
 
 PROJECT_NAME = "hygrothermograph-calendar"
-GERBER_LAYERS = "F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts"
+GERBER_LAYERS = (
+    "F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts"
+)
 GERBER_ZIP = PCB_OUT_DIR / f"{PROJECT_NAME}_gerber_jlcpcb.zip"
 
 NON_LCSC_PCB_REFS = {"U1", "U4", "J4"}
 
 # Verified LCSC catalog metadata (MPN, approximate single/small-batch RMB unit price, note)
 LCSC_CATALOG: dict[str, tuple[str, float, str]] = {
-    "C11092":   ("AFC07-S24ECC-00",        0.70, "24P 0.5mm 上接式 ZIF 排线座（触点朝上）"),
-    "C350665":  ("CDRH4D28NP-100NC",       1.60, "10uH 1A 屏蔽功率电感（DESPI-C02 V1.0）"),
-    "C283540":  ("TYPE-C-31-M-17",         0.45, "USB-C 6P 充电母座"),
-    "C295747":  ("S2B-PH-SM4-TB(LF)(SN)",  1.50, "JST-PH 2.0mm 2P 卧贴电池座"),
-    "C382139":  ("TP4056",                 0.40, "1S 锂电线性充电 IC（ESOP-8）"),
-    "C2869734": ("LM66100DCKR",            1.45, "低静态电流理想二极管（SC-70-6）"),
-    "C20917":   ("AO3400A",                0.15, "N-MOSFET 30V 5.7A（SOT-23，升压开关）"),
-    "C15127":   ("AO3401A",                0.15, "P-MOSFET -30V -4A（SOT-23，防反接）"),
-    "C8598":    ("B5819W SL",              0.10, "肖特基二极管 40V 1A（SOD-123）"),
-    "C2892549": ("KNTC0805/10KF3950",      0.30, "10kΩ ±1% B3950 NTC 热敏电阻（0805）"),
-    "C84256":   ("NCD0805R1",              0.08, "红光 LED（0805，充电指示）"),
-    "C2297":    ("KT-0805G",               0.08, "翠绿 LED（0805，充满指示）"),
-    "C15850":   ("CL21A106KAYNNNE",        0.12, "10uF 25V X5R MLCC（0805）"),
-    "C49678":   ("CC0805KRX7R9BB104",      0.04, "100nF 50V X7R MLCC（0805）"),
-    "C28323":   ("CL21B105KBFNNNE",        0.06, "1uF 50V X7R MLCC（0805）"),
-    "C1779":    ("CL21A475KAQNNNE",        0.08, "4.7uF 25V X5R MLCC（0805，DESPI-C02 V1.0）"),
-    "C17660":   ("0805W8F300KT5E",         0.02, "3Ω ±1% 1/8W 贴片电阻（0805）"),
-    "C17513":   ("0805W8F1001T5E",         0.01, "1kΩ ±1% 1/8W 贴片电阻（0805）"),
-    "C17526":   ("0805W8F2401T5E",         0.01, "2.4kΩ ±1% 1/8W 贴片电阻（0805）"),
-    "C27834":   ("0805W8F5101T5E",         0.01, "5.1kΩ ±1% 1/8W 贴片电阻（0805）"),
-    "C17414":   ("0805W8F1002T5E",         0.01, "10kΩ ±1% 1/8W 贴片电阻（0805）"),
-    "C17737":   ("0805W8F5102T5E",         0.01, "51kΩ ±1% 1/8W 贴片电阻（0805）"),
-    "C149504":  ("0805W8F1003T5E",         0.01, "100kΩ ±1% 1/8W 贴片电阻（0805）"),
-    "C17709":   ("0805W8F4703T5E",         0.01, "470kΩ ±1% 1/8W 贴片电阻（0805）"),
+    "C11092": ("AFC07-S24ECC-00", 0.70, "24P 0.5mm 上接式 ZIF 排线座（触点朝上）"),
+    "C350665": ("CDRH4D28NP-100NC", 1.60, "10uH 1A 屏蔽功率电感（DESPI-C02 V1.0）"),
+    "C283540": ("TYPE-C-31-M-17", 0.45, "USB-C 6P 充电母座"),
+    "C295747": ("S2B-PH-SM4-TB(LF)(SN)", 1.50, "JST-PH 2.0mm 2P 卧贴电池座"),
+    "C382139": ("TP4056", 0.40, "1S 锂电线性充电 IC（ESOP-8）"),
+    "C2869734": ("LM66100DCKR", 1.45, "低静态电流理想二极管（SC-70-6）"),
+    "C20917": ("AO3400A", 0.15, "N-MOSFET 30V 5.7A（SOT-23，升压开关）"),
+    "C15127": ("AO3401A", 0.15, "P-MOSFET -30V -4A（SOT-23，防反接）"),
+    "C8598": ("B5819W SL", 0.10, "肖特基二极管 40V 1A（SOD-123）"),
+    "C2892549": ("KNTC0805/10KF3950", 0.30, "10kΩ ±1% B3950 NTC 热敏电阻（0805）"),
+    "C84256": ("NCD0805R1", 0.08, "红光 LED（0805，充电指示）"),
+    "C2297": ("KT-0805G", 0.08, "翠绿 LED（0805，充满指示）"),
+    "C15850": ("CL21A106KAYNNNE", 0.12, "10uF 25V X5R MLCC（0805）"),
+    "C49678": ("CC0805KRX7R9BB104", 0.04, "100nF 50V X7R MLCC（0805）"),
+    "C28323": ("CL21B105KBFNNNE", 0.06, "1uF 50V X7R MLCC（0805）"),
+    "C1779": ("CL21A475KAQNNNE", 0.08, "4.7uF 25V X5R MLCC（0805，DESPI-C02 V1.0）"),
+    "C17660": ("0805W8F300KT5E", 0.02, "3Ω ±1% 1/8W 贴片电阻（0805）"),
+    "C17513": ("0805W8F1001T5E", 0.01, "1kΩ ±1% 1/8W 贴片电阻（0805）"),
+    "C17526": ("0805W8F2401T5E", 0.01, "2.4kΩ ±1% 1/8W 贴片电阻（0805）"),
+    "C27834": ("0805W8F5101T5E", 0.01, "5.1kΩ ±1% 1/8W 贴片电阻（0805）"),
+    "C17414": ("0805W8F1002T5E", 0.01, "10kΩ ±1% 1/8W 贴片电阻（0805）"),
+    "C17737": ("0805W8F5102T5E", 0.01, "51kΩ ±1% 1/8W 贴片电阻（0805）"),
+    "C149504": ("0805W8F1003T5E", 0.01, "100kΩ ±1% 1/8W 贴片电阻（0805）"),
+    "C17709": ("0805W8F4703T5E", 0.01, "470kΩ ±1% 1/8W 贴片电阻（0805）"),
 }
 
 ACRYLIC_PARTS: tuple[tuple[str, int, str, str, str], ...] = (
-    ("front_plate",     1, "高透透明", "xz", "实心前板，四角 Ø2.85 mm 热熔螺母通孔，墨水屏直压内侧"),
-    ("rear_plate",      1, "高透透明", "xz", "平板后盖，上下 12 条对流散热槽 + 四角 Ø2.30 mm 过孔"),
-    ("bottom_wall",     1, "高透透明", "xy", "底侧壁，前后榫头 + 垫块/锁块榫槽"),
-    ("top_wall",        1, "高透透明", "xy", "顶侧壁，双 Ø12.00 mm PBS-33B 按钮孔"),
-    ("left_wall",       1, "高透透明", "yz", "左侧壁，USB-C 切口 + 4 条 SHT40 进气槽"),
-    ("right_wall",      1, "高透透明", "yz", "右侧壁"),
-    ("pcb_spacer",      4, "高透透明", "xz", "PCB 四角 H1-H4 榫接垫块（4.00 mm 厚）"),
-    ("rear_lock_block", 4, "高透透明", "xz", "后盖四角 Ø2.85 mm 热熔螺母锁块（4.00 mm 厚）"),
+    (
+        "front_plate",
+        1,
+        "高透透明",
+        "xz",
+        "实心前板，四角 Ø2.85 mm 热熔螺母通孔，墨水屏直压内侧",
+    ),
+    (
+        "rear_plate",
+        1,
+        "高透透明",
+        "xz",
+        "平板后盖，上下 12 条对流散热槽 + 四角 Ø2.30 mm 过孔",
+    ),
+    ("bottom_wall", 1, "高透透明", "xy", "底侧壁，前后榫头 + 垫块/锁块榫槽"),
+    ("top_wall", 1, "高透透明", "xy", "顶侧壁，双 Ø12.00 mm PBS-33B 按钮孔"),
+    ("left_wall", 1, "高透透明", "yz", "左侧壁，USB-C 切口 + 4 条 SHT40 进气槽"),
+    ("right_wall", 1, "高透透明", "yz", "右侧壁"),
+    ("pcb_spacer", 4, "高透透明", "xz", "PCB 四角 H1-H4 榫接垫块（4.00 mm 厚）"),
+    (
+        "rear_lock_block",
+        4,
+        "高透透明",
+        "xz",
+        "后盖四角 Ø2.85 mm 热熔螺母锁块（4.00 mm 厚）",
+    ),
 )
 
 
@@ -97,8 +117,17 @@ def natural_ref_key(ref: str) -> tuple[str, int, str]:
     return (ref, 0, "")
 
 
+def find_kicad_cli() -> str:
+    sibling = Path(sys.executable).with_name(
+        "kicad-cli.exe" if sys.platform == "win32" else "kicad-cli"
+    )
+    if sibling.exists():
+        return str(sibling)
+    return shutil.which("kicad-cli") or "kicad-cli"
+
+
 def run_cmd(args: list[str], desc: str) -> None:
-    r = subprocess.run(args, capture_output=True, text=True)
+    r = subprocess.run(args, check=False, capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError(
             f"{desc} failed (rc={r.returncode}):\nCMD: {' '.join(args)}\n"
@@ -118,12 +147,16 @@ def load_pcb_components() -> list[dict[str, str]]:
         ref = str(fp.GetReference()).strip()
         if not ref or re.match(r"^H\d+$", ref):
             continue
-        comps.append({
-            "ref": ref,
-            "value": str(fp.GetValue()).strip(),
-            "footprint": str(fp.GetFPID().GetLibItemName()).strip(),
-            "lcsc": str(fp.GetFieldText("LCSC")).strip() if fp.HasField("LCSC") else "",
-        })
+        comps.append(
+            {
+                "ref": ref,
+                "value": str(fp.GetValue()).strip(),
+                "footprint": str(fp.GetFPID().GetLibItemName()).strip(),
+                "lcsc": str(fp.GetFieldText("LCSC")).strip()
+                if fp.HasField("LCSC")
+                else "",
+            }
+        )
     comps.sort(key=lambda c: natural_ref_key(c["ref"]))
     return comps
 
@@ -133,28 +166,48 @@ def load_pcb_components() -> list[dict[str, str]]:
 # ---------------------------------------------------------------------------
 def export_gerbers_and_drill() -> None:
     GERBERS_DIR.mkdir(parents=True, exist_ok=True)
-    run_cmd([
-        "kicad-cli", "pcb", "export", "gerbers",
-        "--layers", GERBER_LAYERS,
-        "--subtract-soldermask",
-        "--use-drill-file-origin",
-        "--no-x2",
-        "--check-zones",
-        "-o", str(GERBERS_DIR),
-        str(PCB_FILE),
-    ], "Export Gerbers")
+    kicad_cli = find_kicad_cli()
+    run_cmd(
+        [
+            kicad_cli,
+            "pcb",
+            "export",
+            "gerbers",
+            "--layers",
+            GERBER_LAYERS,
+            "--subtract-soldermask",
+            "--use-drill-file-origin",
+            "--no-x2",
+            "--check-zones",
+            "-o",
+            str(GERBERS_DIR),
+            str(PCB_FILE),
+        ],
+        "Export Gerbers",
+    )
 
-    run_cmd([
-        "kicad-cli", "pcb", "export", "drill",
-        "--format", "excellon",
-        "--drill-origin", "plot",
-        "--excellon-units", "mm",
-        "--excellon-separate-th",
-        "--generate-map",
-        "--map-format", "gerberx2",
-        "-o", str(GERBERS_DIR),
-        str(PCB_FILE),
-    ], "Export Drill files")
+    run_cmd(
+        [
+            kicad_cli,
+            "pcb",
+            "export",
+            "drill",
+            "--format",
+            "excellon",
+            "--drill-origin",
+            "plot",
+            "--excellon-units",
+            "mm",
+            "--excellon-separate-th",
+            "--generate-map",
+            "--map-format",
+            "gerberx2",
+            "-o",
+            str(GERBERS_DIR),
+            str(PCB_FILE),
+        ],
+        "Export Drill files",
+    )
 
     files = sorted(p for p in GERBERS_DIR.iterdir() if p.is_file())
     if not files:
@@ -185,7 +238,9 @@ def export_gerbers_and_drill() -> None:
     missing = [k for k, ok in checks.items() if not ok]
     if missing:
         raise RuntimeError(f"Gerber zip missing required layer(s): {missing}")
-    print(f"Exported {GERBER_ZIP.name}: {len(names)} files, 11/11 required layers verified.")
+    print(
+        f"Exported {GERBER_ZIP.name}: {len(names)} files, 11/11 required layers verified."
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -215,7 +270,9 @@ def export_lcsc_full_boms(comps: list[dict[str, str]]) -> float:
 
     for lcsc, items in sorted(
         by_lcsc.items(),
-        key=lambda kv: natural_ref_key(sorted(kv[1], key=lambda x: natural_ref_key(x["ref"]))[0]["ref"]),
+        key=lambda kv: natural_ref_key(
+            min(kv[1], key=lambda x: natural_ref_key(x["ref"]))["ref"]
+        ),
     ):
         if lcsc not in LCSC_CATALOG:
             raise RuntimeError(f"Unlisted LCSC part # in LCSC_CATALOG: {lcsc}")
@@ -225,25 +282,29 @@ def export_lcsc_full_boms(comps: list[dict[str, str]]) -> float:
         total_smd_pcs += qty
         est_total_rmb += qty * unit_rmb
         fp_name = items[0]["footprint"]
-        upload_rows.append({
-            "商品编号": lcsc,
-            "型号 / 规格": f"{mpn} ({items[0]['value']})",
-            "封装": fp_name,
-            "位号": ",".join(refs_sorted),
-            "单台用量": str(qty),
-            "参考单价(RMB)": f"{unit_rmb:.2f}",
-            "备注": note,
-        })
-        detail_rows.append({
-            "采购渠道": "立创商城",
-            "商品编号": lcsc,
-            "位号": ",".join(refs_sorted),
-            "型号 / 规格": f"{mpn} ({items[0]['value']})",
-            "封装": fp_name,
-            "单台用量": str(qty),
-            "参考单价(RMB)": f"{unit_rmb:.2f}",
-            "备注": note,
-        })
+        upload_rows.append(
+            {
+                "商品编号": lcsc,
+                "型号 / 规格": f"{mpn} ({items[0]['value']})",
+                "封装": fp_name,
+                "位号": ",".join(refs_sorted),
+                "单台用量": str(qty),
+                "参考单价(RMB)": f"{unit_rmb:.2f}",
+                "备注": note,
+            }
+        )
+        detail_rows.append(
+            {
+                "采购渠道": "立创商城",
+                "商品编号": lcsc,
+                "位号": ",".join(refs_sorted),
+                "型号 / 规格": f"{mpn} ({items[0]['value']})",
+                "封装": fp_name,
+                "单台用量": str(qty),
+                "参考单价(RMB)": f"{unit_rmb:.2f}",
+                "备注": note,
+            }
+        )
 
     for c in sorted(non_lcsc, key=lambda x: natural_ref_key(x["ref"])):
         note_map = {
@@ -251,16 +312,18 @@ def export_lcsc_full_boms(comps: list[dict[str, str]]) -> float:
             "U4": "GY-SHT40 温湿度模块 + 2.54mm 1x4P 90° 裸弯排针",
             "J4": "2x PBS-33B 面板安装按钮飞线焊盘（PCB 无需贴件）",
         }
-        detail_rows.append({
-            "采购渠道": "淘宝/拼多多采购",
-            "商品编号": "",
-            "位号": c["ref"],
-            "型号 / 规格": c["value"],
-            "封装": c["footprint"],
-            "单台用量": "1" if c["ref"] != "J4" else "2",
-            "参考单价(RMB)": "-",
-            "备注": note_map.get(c["ref"], ""),
-        })
+        detail_rows.append(
+            {
+                "采购渠道": "淘宝/拼多多采购",
+                "商品编号": "",
+                "位号": c["ref"],
+                "型号 / 规格": c["value"],
+                "封装": c["footprint"],
+                "单台用量": "1" if c["ref"] != "J4" else "2",
+                "参考单价(RMB)": "-",
+                "备注": note_map.get(c["ref"], ""),
+            }
+        )
 
     upload_path = LCSC_DIR / "lcsc_bom_full_upload.csv"
     with upload_path.open("w", encoding="utf-8-sig", newline="") as f:
@@ -276,7 +339,9 @@ def export_lcsc_full_boms(comps: list[dict[str, str]]) -> float:
 
     assert total_smd_pcs == 48, f"Expected 48 SMD parts, got {total_smd_pcs}"
     assert len(upload_rows) == 24, f"Expected 24 LCSC SKUs, got {len(upload_rows)}"
-    print(f"Exported FULL LCSC BOM: {len(upload_rows)} SKUs / {total_smd_pcs} SMD pcs (est. ~{est_total_rmb:.2f} RMB/board unit cost, ignoring MOQ).")
+    print(
+        f"Exported FULL LCSC BOM: {len(upload_rows)} SKUs / {total_smd_pcs} SMD pcs (est. ~{est_total_rmb:.2f} RMB/board unit cost, ignoring MOQ)."
+    )
     return est_total_rmb
 
 
@@ -288,7 +353,9 @@ RoundedRect = tuple[float, float, float, float, float]  # (cx, cy, w, h, r)
 Circle = tuple[float, float, float]  # (cx, cy, r)
 
 
-def _trace_rectilinear_boundary(adds: list[Rect], cuts: list[Rect]) -> list[list[tuple[float, float]]]:
+def _trace_rectilinear_boundary(
+    adds: list[Rect], cuts: list[Rect]
+) -> list[list[tuple[float, float]]]:
     """Exact grid-cell union(adds) - union(cuts) returning merged closed polygon loops."""
     xs = sorted({round(v, 4) for r in (adds + cuts) for v in (r[0], r[2])})
     ys = sorted({round(v, 4) for r in (adds + cuts) for v in (r[1], r[3])})
@@ -331,8 +398,14 @@ def _trace_rectilinear_boundary(adds: list[Rect], cuts: list[Rect]) -> list[list
             cands = [w for w in adj[cur] if (cur, w) in remaining]
             if not cands:
                 raise RuntimeError(f"Open boundary loop at {cur}")
+
             # Prefer straight, then left turn (keeps loops clean at pinch corners)
-            def score(w: tuple[float, float]) -> int:
+            def score(
+                w: tuple[float, float],
+                cur: tuple[float, float] = cur,
+                dx_p: float = dx_p,
+                dy_p: float = dy_p,
+            ) -> int:
                 dx_n, dy_n = w[0] - cur[0], w[1] - cur[1]
                 cross = dx_p * dy_n - dy_p * dx_n
                 dot = dx_p * dx_n + dy_p * dy_n
@@ -340,7 +413,7 @@ def _trace_rectilinear_boundary(adds: list[Rect], cuts: list[Rect]) -> list[list
                     return 0  # left turn
                 if dot > 0:
                     return 1  # straight
-                return 2      # right turn
+                return 2  # right turn
 
             nxt = min(cands, key=score)
             remaining.remove((cur, nxt))
@@ -361,7 +434,10 @@ def _trace_rectilinear_boundary(adds: list[Rect], cuts: list[Rect]) -> list[list
 
 
 def _poly_area(pts: list[tuple[float, float]]) -> float:
-    return 0.5 * sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
+    return 0.5 * sum(
+        pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1]
+        for i in range(len(pts))
+    )
 
 
 def _rounded_rect_area(w: float, h: float, r: float) -> float:
@@ -376,11 +452,15 @@ def _dxf_circle(cx: float, cy: float, r: float, layer: str = "CUT") -> str:
     return f"0\nCIRCLE\n8\n{layer}\n10\n{cx:.4f}\n20\n{cy:.4f}\n30\n0.0\n40\n{r:.4f}\n"
 
 
-def _dxf_arc(cx: float, cy: float, r: float, a0_deg: float, a1_deg: float, layer: str = "CUT") -> str:
+def _dxf_arc(
+    cx: float, cy: float, r: float, a0_deg: float, a1_deg: float, layer: str = "CUT"
+) -> str:
     return f"0\nARC\n8\n{layer}\n10\n{cx:.4f}\n20\n{cy:.4f}\n30\n0.0\n40\n{r:.4f}\n50\n{a0_deg:.4f}\n51\n{a1_deg:.4f}\n"
 
 
-def _dxf_rounded_rect(cx: float, cy: float, w: float, h: float, r: float, layer: str = "CUT") -> str:
+def _dxf_rounded_rect(
+    cx: float, cy: float, w: float, h: float, r: float, layer: str = "CUT"
+) -> str:
     hx, hy = w / 2.0, h / 2.0
     out = [
         _dxf_line(cx - hx + r, cy - hy, cx + hx - r, cy - hy, layer),
@@ -400,15 +480,20 @@ def _write_r12_dxf(path: Path, entities: list[str]) -> None:
         "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n"
         "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n1\n"
         "0\nLAYER\n2\nCUT\n70\n0\n62\n7\n6\nCONTINUOUS\n0\nENDTAB\n0\nENDSEC\n"
-        "0\nSECTION\n2\nENTITIES\n"
-        + "".join(entities)
-        + "0\nENDSEC\n0\nEOF\n"
+        "0\nSECTION\n2\nENTITIES\n" + "".join(entities) + "0\nENDSEC\n0\nEOF\n"
     )
     path.write_text(content, encoding="ascii")
 
 
 class Part2D:
-    def __init__(self, name: str, adds: list[Rect], cuts: list[Rect], circles: list[Circle], rrects: list[RoundedRect]):
+    def __init__(
+        self,
+        name: str,
+        adds: list[Rect],
+        cuts: list[Rect],
+        circles: list[Circle],
+        rrects: list[RoundedRect],
+    ):
         self.name = name
         self.loops = _trace_rectilinear_boundary(adds, cuts)
         self.circles = circles
@@ -455,8 +540,11 @@ def build_acrylic_2d_parts() -> dict[str, Part2D]:
         fp_cuts.append((-47.0, z0 - cs, -42.95, z1 + cs))
         fp_cuts.append((42.95, z0 - cs, 47.0, z1 + cs))
     parts["front_plate"] = Part2D(
-        "front_plate", [(-47.0, 0.0, 47.0, va.OUTER_H)], fp_cuts,
-        [(px, pz, 1.425) for px, pz in va.PCB_XZ], [],
+        "front_plate",
+        [(-47.0, 0.0, 47.0, va.OUTER_H)],
+        fp_cuts,
+        [(px, pz, 1.425) for px, pz in va.PCB_XZ],
+        [],
     )
 
     # 2. rear_plate (XZ)
@@ -475,8 +563,11 @@ def build_acrylic_2d_parts() -> dict[str, Part2D]:
         for vcx in (-24.00, -8.00, 8.00, 24.00)
     ]
     parts["rear_plate"] = Part2D(
-        "rear_plate", [(-47.0, 0.0, 47.0, va.OUTER_H)], rp_cuts,
-        [(rx, rz, 1.15) for rx, rz in va.RC_XZ], rp_vents,
+        "rear_plate",
+        [(-47.0, 0.0, 47.0, va.OUTER_H)],
+        rp_cuts,
+        [(rx, rz, 1.15) for rx, rz in va.RC_XZ],
+        rp_vents,
     )
 
     # 3. bottom_wall & 4. top_wall (XY)
@@ -499,7 +590,11 @@ def build_acrylic_2d_parts() -> dict[str, Part2D]:
 
     # 5. left_wall & 6. right_wall (YZ)
     for name, is_left in (("left_wall", True), ("right_wall", False)):
-        adds = [(4.02, 4.02, 27.98, 63.98), (12.00, 0.02, 20.00, 4.02), (12.00, 63.98, 20.00, 67.98)]
+        adds = [
+            (4.02, 4.02, 27.98, 63.98),
+            (12.00, 0.02, 20.00, 4.02),
+            (12.00, 63.98, 20.00, 67.98),
+        ]
         adds.extend((0.02, z0, 4.02, z1) for z0, z1 in va.LR_FRONT_TENONS)
         adds.extend((27.98, z0, 31.98, z1) for z0, z1 in va.LR_REAR_TENONS)
         cuts = [(23.93, 6.17, 28.03, 10.27), (23.93, 57.73, 28.03, 61.83)]
@@ -511,12 +606,24 @@ def build_acrylic_2d_parts() -> dict[str, Part2D]:
 
     # 7. pcb_spacer (XZ)
     parts["pcb_spacer"] = Part2D(
-        "pcb_spacer", [(-4.00, 0.00, 4.00, 6.78), (-2.00, -4.00, 2.00, 0.00)], [], [(0.00, 3.98, 1.15)], [],
+        "pcb_spacer",
+        [(-4.00, 0.00, 4.00, 6.78), (-2.00, -4.00, 2.00, 0.00)],
+        [],
+        [(0.00, 3.98, 1.15)],
+        [],
     )
 
     # 8. rear_lock_block (XZ)
     parts["rear_lock_block"] = Part2D(
-        "rear_lock_block", [(0.00, 0.00, 7.16, 7.16), (2.20, -4.00, 6.20, 0.00), (-4.00, 2.20, 0.00, 6.20)], [], [(3.58, 3.58, 1.425)], [],
+        "rear_lock_block",
+        [
+            (0.00, 0.00, 7.16, 7.16),
+            (2.20, -4.00, 6.20, 0.00),
+            (-4.00, 2.20, 0.00, 6.20),
+        ],
+        [],
+        [(3.58, 3.58, 1.425)],
+        [],
     )
     return parts
 
@@ -533,7 +640,9 @@ def verify_and_export_acrylic() -> None:
         # Mathematical verification against SolidCraft 3D JSON volume & bbox
         ev_r = subprocess.run(
             ["solidcraft", "eval", "--in", str(ENC_DIR / f"{name}.json")],
-            capture_output=True, text=True, check=True,
+            capture_output=True,
+            text=True,
+            check=True,
         )
         b = json.loads(ev_r.stdout)["bodies"][0]
         vol_3d = b["volume_mm3"]
@@ -558,17 +667,21 @@ def verify_and_export_acrylic() -> None:
         shutil.copy2(step_src, STEP_REF_DIR / f"{name}.step")
 
         total_pcs += qty
-        cut_rows.append({
-            "序号": str(idx),
-            "零件名": name,
-            "DXF 文件": f"dxf_individual/{name}.dxf",
-            "材料与板厚": "4.00 mm PMMA 亚克力",
-            "推荐颜色": color,
-            "数量": str(qty),
-            "外形尺寸(mm)": f"{p2.w:.2f} x {p2.h:.2f}",
-            "备注": note,
-        })
-        print(f"  DXF VERIFIED {name:>15}: {p2.w:6.2f}x{p2.h:5.2f} mm | vol_2d={vol_2d:8.1f} vs 3d={vol_3d:8.1f} (dv={dv:.2f})")
+        cut_rows.append(
+            {
+                "序号": str(idx),
+                "零件名": name,
+                "DXF 文件": f"dxf_individual/{name}.dxf",
+                "材料与板厚": "4.00 mm PMMA 亚克力",
+                "推荐颜色": color,
+                "数量": str(qty),
+                "外形尺寸(mm)": f"{p2.w:.2f} x {p2.h:.2f}",
+                "备注": note,
+            }
+        )
+        print(
+            f"  DXF VERIFIED {name:>15}: {p2.w:6.2f}x{p2.h:5.2f} mm | vol_2d={vol_2d:8.1f} vs 3d={vol_3d:8.1f} (dv={dv:.2f})"
+        )
 
     # Single nested sheet: ALL 14 pieces in uniform 4.00 mm clear PMMA (lowest Taobao cost!)
     gap = 5.0
@@ -586,7 +699,14 @@ def verify_and_export_acrylic() -> None:
         place(pname, x, gap)
         x += parts_2d[pname].w + gap
     # Row 1 (y=78.0): bottom_wall, top_wall, and 4+4 small blocks to the right
-    y1 = gap + max(parts_2d[n].h for n in ("front_plate", "rear_plate", "left_wall", "right_wall")) + gap
+    y1 = (
+        gap
+        + max(
+            parts_2d[n].h
+            for n in ("front_plate", "rear_plate", "left_wall", "right_wall")
+        )
+        + gap
+    )
     place("bottom_wall", gap, y1)
     x_top = gap + parts_2d["bottom_wall"].w + gap
     place("top_wall", x_top, y1)
@@ -594,7 +714,11 @@ def verify_and_export_acrylic() -> None:
     for k in range(4):
         place("pcb_spacer", bx0 + k * (parts_2d["pcb_spacer"].w + gap), y1)
     for k in range(4):
-        place("rear_lock_block", bx0 + k * (parts_2d["rear_lock_block"].w + gap), y1 + parts_2d["pcb_spacer"].h + gap)
+        place(
+            "rear_lock_block",
+            bx0 + k * (parts_2d["rear_lock_block"].w + gap),
+            y1 + parts_2d["pcb_spacer"].h + gap,
+        )
 
     assert len(placed) == 14, f"Expected 14 placed parts, got {len(placed)}"
     for i in range(len(placed)):
@@ -602,7 +726,9 @@ def verify_and_export_acrylic() -> None:
             _, ax0, ay0, ax1, ay1 = placed[i]
             _, bx0_, by0_, bx1_, by1_ = placed[j]
             overlap = ax0 < bx1_ and ax1 > bx0_ and ay0 < by1_ and ay1 > by0_
-            assert not overlap, f"Nested sheet overlap between {placed[i]} and {placed[j]}"
+            assert not overlap, (
+                f"Nested sheet overlap between {placed[i]} and {placed[j]}"
+            )
 
     sw = max(r[3] for r in placed) + gap
     sh = max(r[4] for r in placed) + gap
@@ -613,7 +739,9 @@ def verify_and_export_acrylic() -> None:
         w = csv.DictWriter(f, fieldnames=list(cut_rows[0].keys()))
         w.writeheader()
         w.writerows(cut_rows)
-    print(f"Exported Taobao all-clear acrylic DXF ({total_pcs} pcs): sheet_clear_4mm_all_14pcs.dxf ({sw:.1f}x{sh:.1f} mm, 0 overlaps).")
+    print(
+        f"Exported Taobao all-clear acrylic DXF ({total_pcs} pcs): sheet_clear_4mm_all_14pcs.dxf ({sw:.1f}x{sh:.1f} mm, 0 overlaps)."
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -622,22 +750,134 @@ def verify_and_export_acrylic() -> None:
 def export_taobao_parts(est_lcsc_rmb: float) -> None:
     TAOBAO_DIR.mkdir(parents=True, exist_ok=True)
     rows = [
-        {"类别": "电子模块", "名称": "ESP32-C3 SuperMini 开发板", "规格 / 参数": "4MB Flash, 2x8P 2.54mm 邮票孔/排针, USB-C", "单台用量": "1", "建议购买量": "1-2 片", "备注": "U1 主控，手焊（勿插排母以免超厚）"},
-        {"类别": "电子模块", "名称": "GY-SHT40 温湿度传感器模块", "规格 / 参数": "13.0x12.0 mm, 左侧 4 针 VIN/GND/SCL/SDA", "单台用量": "1", "建议购买量": "1 个", "备注": "U4，芯片朝左侧透气格栅"},
-        {"类别": "电子模块", "名称": "2.54 mm 1x4P 90° 裸弯排针", "规格 / 参数": "单排无胶壳 90° 弯针", "单台用量": "1", "建议购买量": "1 排(40P)", "备注": "掰 4P 使用，竖焊 GY-SHT40"},
-        {"类别": "电子模块", "名称": "PBS-33B 面板安装自复位按钮", "规格 / 参数": "M12x0.75 无锁圆形（Ø17.5 面圈, Ø12.00 孔）", "单台用量": "2", "建议购买量": "2-4 个", "备注": "装入 TopWall 双 Ø12.00 mm 顶孔，飞线焊至 J4"},
-        {"类别": "电子模块", "名称": "124065 带保护板 3.7V 软包锂电", "规格 / 参数": "4000 mAh, 65x40x12 mm, PHR-2 插头", "单台用量": "1", "建议购买量": "1 块", "备注": "插 J3 前务必核对红黑线极性与 PCB +/- 一致！"},
-        {"类别": "显示屏",   "名称": "大连佳显 GDEY027T91 裸屏", "规格 / 参数": "2.7 寸 264x176 黑白墨水屏, SSD1680", "单台用量": "1", "建议购买量": "1 块", "备注": "Full BOM 列入（如已购 2 块可跳过）；直压透明前板"},
-        {"类别": "紧固件",   "名称": "M2x8 DIN912 304不锈钢杯头内六角螺丝", "规格 / 参数": "M2 x 8 mm", "单台用量": "8", "建议购买量": "20-50 颗", "备注": "PCB 四角 H1-H4 x4 + 后板四角 x4"},
-        {"类别": "紧固件",   "名称": "M2x4x3.2 双斜滚花黄铜热熔螺母", "规格 / 参数": "L=4.0 mm, OD=3.2 mm（网纹滚花）", "单台用量": "8", "建议购买量": "20-50 颗", "备注": "FrontPlate x4 + RearLockBlock x4，与 4.00 mm 板齐平"},
-        {"类别": "紧固件",   "名称": "M2x5x1 PA66 尼龙平垫片", "规格 / 参数": "ID=2.2, OD=5.0, T=1.0 mm", "单台用量": "8", "建议购买量": "50-100 片", "备注": "垫在 8 颗 M2x8 螺丝头下，保护亚克力与 PCB"},
-        {"类别": "结构缓冲", "名称": "1.5 mm 单面背胶黑色 EVA 泡棉片", "规格 / 参数": "1.5 mm 厚（裁 64x36 mm x2 层）", "单台用量": "2 片", "建议购买量": "1-2 张", "备注": "叠厚 ~2.94 mm 顶托墨水屏直压前板"},
-        {"类别": "胶水/胶带","名称": "低粘度无影 UV 胶 + 365 nm 紫光手电", "规格 / 参数": "环保无溶剂低气味 20-50 mL + 针头瓶", "单台用量": "1 套", "建议购买量": "1 套", "备注": "方案 B：仅粘接四侧壁四角榫卯中框，前后板不粘"},
-        {"类别": "胶水/胶带","名称": "3M VHB 4905 透明丙烯酸泡棉胶", "规格 / 参数": "0.5 mm 厚, 10 mm 宽（3 m 卷）", "单台用量": "2 条", "建议购买量": "1 卷", "备注": "124065 电池居中直粘后板内壁"},
-        {"类别": "胶水/胶带","名称": "低粘美纹纸胶带 + Kapton 高温胶带", "规格 / 参数": "10-15 mm 宽", "单台用量": "少量", "建议购买量": "各 1 卷", "备注": "UV 固化校方捆绑、防划伤与绝缘"},
-        {"类别": "外壳加工", "名称": "4.00 mm 全透明 PMMA 亚克力激光切割", "规格 / 参数": "8 种图纸 / 14 片单张合并排料（见 ../taobao_acrylic/）", "单台用量": "1 套", "建议购买量": "1 套", "备注": "直接发单文件 sheet_clear_4mm_all_14pcs.dxf（全高透透明最省钱）"},
-        {"类别": "焊接耗材", "名称": "Sn42Bi58 针筒锡膏 + 针头", "规格 / 参数": "138°C 低温锡膏 10cc + 22G/25G", "单台用量": "按需", "建议购买量": "1 支（已有工具可跳过）", "备注": "10x10 cm 加热台单面 F.Cu 无钢网回流"},
-        {"类别": "焊接耗材", "名称": "免洗助焊膏 + 2.0 mm 吸锡带 + ESD 镊子", "规格 / 参数": "RMA/NC 10cc, 2mm 吸锡带, ESD-15/12", "单台用量": "按需", "建议购买量": "1 套（已有工具可跳过）", "备注": "焊 J2/U2/U3 等细间距脚"},
+        {
+            "类别": "电子模块",
+            "名称": "ESP32-C3 SuperMini 开发板",
+            "规格 / 参数": "4MB Flash, 2x8P 2.54mm 邮票孔/排针, USB-C",
+            "单台用量": "1",
+            "建议购买量": "1-2 片",
+            "备注": "U1 主控，手焊（勿插排母以免超厚）",
+        },
+        {
+            "类别": "电子模块",
+            "名称": "GY-SHT40 温湿度传感器模块",
+            "规格 / 参数": "13.0x12.0 mm, 左侧 4 针 VIN/GND/SCL/SDA",
+            "单台用量": "1",
+            "建议购买量": "1 个",
+            "备注": "U4，芯片朝左侧透气格栅",
+        },
+        {
+            "类别": "电子模块",
+            "名称": "2.54 mm 1x4P 90° 裸弯排针",
+            "规格 / 参数": "单排无胶壳 90° 弯针",
+            "单台用量": "1",
+            "建议购买量": "1 排(40P)",
+            "备注": "掰 4P 使用，竖焊 GY-SHT40",
+        },
+        {
+            "类别": "电子模块",
+            "名称": "PBS-33B 面板安装自复位按钮",
+            "规格 / 参数": "M12x0.75 无锁圆形（Ø17.5 面圈, Ø12.00 孔）",
+            "单台用量": "2",
+            "建议购买量": "2-4 个",
+            "备注": "装入 TopWall 双 Ø12.00 mm 顶孔，飞线焊至 J4",
+        },
+        {
+            "类别": "电子模块",
+            "名称": "124065 带保护板 3.7V 软包锂电",
+            "规格 / 参数": "4000 mAh, 65x40x12 mm, PHR-2 插头",
+            "单台用量": "1",
+            "建议购买量": "1 块",
+            "备注": "插 J3 前务必核对红黑线极性与 PCB +/- 一致！",
+        },
+        {
+            "类别": "显示屏",
+            "名称": "大连佳显 GDEY027T91 裸屏",
+            "规格 / 参数": "2.7 寸 264x176 黑白墨水屏, SSD1680",
+            "单台用量": "1",
+            "建议购买量": "1 块",
+            "备注": "Full BOM 列入（如已购 2 块可跳过）；直压透明前板",
+        },
+        {
+            "类别": "紧固件",
+            "名称": "M2x8 DIN912 304不锈钢杯头内六角螺丝",
+            "规格 / 参数": "M2 x 8 mm",
+            "单台用量": "8",
+            "建议购买量": "20-50 颗",
+            "备注": "PCB 四角 H1-H4 x4 + 后板四角 x4",
+        },
+        {
+            "类别": "紧固件",
+            "名称": "M2x4x3.2 双斜滚花黄铜热熔螺母",
+            "规格 / 参数": "L=4.0 mm, OD=3.2 mm（网纹滚花）",
+            "单台用量": "8",
+            "建议购买量": "20-50 颗",
+            "备注": "FrontPlate x4 + RearLockBlock x4，与 4.00 mm 板齐平",
+        },
+        {
+            "类别": "紧固件",
+            "名称": "M2x5x1 PA66 尼龙平垫片",
+            "规格 / 参数": "ID=2.2, OD=5.0, T=1.0 mm",
+            "单台用量": "8",
+            "建议购买量": "50-100 片",
+            "备注": "垫在 8 颗 M2x8 螺丝头下，保护亚克力与 PCB",
+        },
+        {
+            "类别": "结构缓冲",
+            "名称": "1.5 mm 单面背胶黑色 EVA 泡棉片",
+            "规格 / 参数": "1.5 mm 厚（裁 64x36 mm x2 层）",
+            "单台用量": "2 片",
+            "建议购买量": "1-2 张",
+            "备注": "叠厚 ~2.94 mm 顶托墨水屏直压前板",
+        },
+        {
+            "类别": "胶水/胶带",
+            "名称": "低粘度无影 UV 胶 + 365 nm 紫光手电",
+            "规格 / 参数": "环保无溶剂低气味 20-50 mL + 针头瓶",
+            "单台用量": "1 套",
+            "建议购买量": "1 套",
+            "备注": "方案 B：仅粘接四侧壁四角榫卯中框，前后板不粘",
+        },
+        {
+            "类别": "胶水/胶带",
+            "名称": "3M VHB 4905 透明丙烯酸泡棉胶",
+            "规格 / 参数": "0.5 mm 厚, 10 mm 宽（3 m 卷）",
+            "单台用量": "2 条",
+            "建议购买量": "1 卷",
+            "备注": "124065 电池居中直粘后板内壁",
+        },
+        {
+            "类别": "胶水/胶带",
+            "名称": "低粘美纹纸胶带 + Kapton 高温胶带",
+            "规格 / 参数": "10-15 mm 宽",
+            "单台用量": "少量",
+            "建议购买量": "各 1 卷",
+            "备注": "UV 固化校方捆绑、防划伤与绝缘",
+        },
+        {
+            "类别": "外壳加工",
+            "名称": "4.00 mm 全透明 PMMA 亚克力激光切割",
+            "规格 / 参数": "8 种图纸 / 14 片单张合并排料（见 ../taobao_acrylic/）",
+            "单台用量": "1 套",
+            "建议购买量": "1 套",
+            "备注": "直接发单文件 sheet_clear_4mm_all_14pcs.dxf（全高透透明最省钱）",
+        },
+        {
+            "类别": "焊接耗材",
+            "名称": "Sn42Bi58 针筒锡膏 + 针头",
+            "规格 / 参数": "138°C 低温锡膏 10cc + 22G/25G",
+            "单台用量": "按需",
+            "建议购买量": "1 支（已有工具可跳过）",
+            "备注": "10x10 cm 加热台单面 F.Cu 无钢网回流",
+        },
+        {
+            "类别": "焊接耗材",
+            "名称": "免洗助焊膏 + 2.0 mm 吸锡带 + ESD 镊子",
+            "规格 / 参数": "RMA/NC 10cc, 2mm 吸锡带, ESD-15/12",
+            "单台用量": "按需",
+            "建议购买量": "1 套（已有工具可跳过）",
+            "备注": "焊 J2/U2/U3 等细间距脚",
+        },
     ]
     buy_path = TAOBAO_DIR / "taobao_full_buy_list.csv"
     with buy_path.open("w", encoding="utf-8-sig", newline="") as f:
@@ -661,7 +901,9 @@ def export_taobao_parts(est_lcsc_rmb: float) -> None:
 - 重点核对：`124065` 电池插 `J3` 前核对红黑线极性；`PBS-33B` 确认 `M12×0.75` 安装孔 `Ø12.00 mm`；UV 胶选 **低粘度无影 UV 胶 + 365 nm 紫光手电**（方案 B 只粘四侧壁四角中框，前后板不粘）。
 """
     (TAOBAO_DIR / "shopping_guide.md").write_text(guide, encoding="utf-8")
-    print(f"Exported FULL zero-reuse Taobao buy list: {len(rows)} rows + shopping_guide.md.")
+    print(
+        f"Exported FULL zero-reuse Taobao buy list: {len(rows)} rows + shopping_guide.md."
+    )
 
 
 def write_readme(est_lcsc_rmb: float) -> None:
