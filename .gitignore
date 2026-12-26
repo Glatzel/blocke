@@ -7,6 +7,8 @@ dist
 rattler/output
 .worktree
 node_modules/
+*.pyc
+*.pyd
 
 # bike-speedometer generated outputs & binary files
 bike-speedometer/temp/
@@ -39,6 +41,24 @@ bike-speedometer/**/*.png
 bike-speedometer/**/*.gbr
 bike-speedometer/**/*.drl
 
+# hygrothermograph-calendar generated preview images, exported bins, CAD outputs & downloaded fonts
+hygrothermograph-calendar/.pixi/
+hygrothermograph-calendar/eda/output/
+hygrothermograph-calendar/production/
+hygrothermograph-calendar/eda/**/production/
+hygrothermograph-calendar/eda/**/jlcpcb/
+hygrothermograph-calendar/eda/**/gerber*/
+hygrothermograph-calendar/**/*.bin
+hygrothermograph-calendar/**/*.png
+hygrothermograph-calendar/**/*.step
+hygrothermograph-calendar/**/*.stl
+hygrothermograph-calendar/**/*.3mf
+hygrothermograph-calendar/**/*.zip
+hygrothermograph-calendar/**/*.gbr
+hygrothermograph-calendar/**/*.drl
+hygrothermograph-calendar/enclosure/output/
+hygrothermograph-calendar/ui/fonts/
+
 # Shared SolidCraft component models (generated outputs)
 model/output/
 model/*.sc
@@ -47,4 +67,6 @@ model/**/*.step
 model/**/*.stp
 model/**/*.stl
 model/**/*.png
+model/*.dxf
+model/*.dwg
 *.json.lock

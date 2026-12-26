@@ -97,6 +97,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "driver-ssd1680"
+version = "0.1.0"
+dependencies = [
+ "defmt",
+ "embedded-hal",
+ "embedded-hal-async",
+ "mischief-api",
+]
+
+[[package]]
 name = "embedded-hal"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

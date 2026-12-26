@@ -1,0 +1,224 @@
+{
+  "format": "solidcraft/98",
+  "name": "right_wall",
+  "units": "mm",
+  "params": [],
+  "features": [
+    {
+      "id": 1,
+      "name": "RightWallMain",
+      "suppressed": false,
+      "body_names": [
+        "RightWall"
+      ],
+      "requested_body_names": [
+        "RightWall"
+      ],
+      "param_names": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "type": "box",
+      "corner": [45.0, 16.0, 34.0],
+      "length": "4",
+      "width": "23.96",
+      "height": "59.96",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 2,
+      "name": "RightWallCornerB",
+      "suppressed": false,
+      "param_names": [
+        "d4",
+        "d5",
+        "d6"
+      ],
+      "participants": [
+        "RightWall"
+      ],
+      "type": "box",
+      "corner": [45.0, 16.0, 2.51],
+      "length": "4",
+      "width": "8",
+      "height": "4.98",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 3,
+      "name": "RightWallCornerT",
+      "suppressed": false,
+      "param_names": [
+        "d7",
+        "d8",
+        "d9"
+      ],
+      "participants": [
+        "RightWall"
+      ],
+      "type": "box",
+      "corner": [45.0, 16.0, 65.49],
+      "length": "4",
+      "width": "8",
+      "height": "4.98",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 4,
+      "name": "RightWallFTen_1",
+      "suppressed": false,
+      "param_names": [
+        "d10",
+        "d11",
+        "d12"
+      ],
+      "participants": [
+        "RightWall"
+      ],
+      "type": "box",
+      "corner": [45.0, 2.51, 20.0],
+      "length": "4",
+      "width": "4.98",
+      "height": "12",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 5,
+      "name": "RightWallFTen_2",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14",
+        "d15"
+      ],
+      "participants": [
+        "RightWall"
+      ],
+      "type": "box",
+      "corner": [45.0, 2.51, 48.0],
+      "length": "4",
+      "width": "4.98",
+      "height": "12",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 6,
+      "name": "RightWallRTen_1",
+      "suppressed": false,
+      "param_names": [
+        "d16",
+        "d17",
+        "d18"
+      ],
+      "participants": [
+        "RightWall"
+      ],
+      "type": "box",
+      "corner": [45.0, 29.49, 8.12],
+      "length": "4",
+      "width": "4.98",
+      "height": "8.2",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 7,
+      "name": "RightWallRTen_2",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20",
+        "d21"
+      ],
+      "participants": [
+        "RightWall"
+      ],
+      "type": "box",
+      "corner": [45.0, 29.49, 34.0],
+      "length": "4",
+      "width": "4.98",
+      "height": "12",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 8,
+      "name": "RightWallRTen_3",
+      "suppressed": false,
+      "param_names": [
+        "d22",
+        "d23",
+        "d24"
+      ],
+      "participants": [
+        "RightWall"
+      ],
+      "type": "box",
+      "corner": [45.0, 29.49, 59.88],
+      "length": "4",
+      "width": "4.98",
+      "height": "8.2",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 9,
+      "name": "RightWallRcSlot_1",
+      "suppressed": false,
+      "param_names": [
+        "d25",
+        "d26",
+        "d27"
+      ],
+      "participants": [
+        "RightWall"
+      ],
+      "name_kept_by": [],
+      "type": "box",
+      "corner": [45.0, 25.98, 8.22],
+      "length": "5",
+      "width": "4.1",
+      "height": "4.1",
+      "operation": "cut",
+      "centred": true
+    },
+    {
+      "id": 10,
+      "name": "RightWallRcSlot_2",
+      "suppressed": false,
+      "param_names": [
+        "d28",
+        "d29",
+        "d30"
+      ],
+      "participants": [
+        "RightWall"
+      ],
+      "name_kept_by": [],
+      "type": "box",
+      "corner": [45.0, 25.98, 59.78],
+      "length": "5",
+      "width": "4.1",
+      "height": "4.1",
+      "operation": "cut",
+      "centred": true
+    }
+  ],
+  "next_id": 11,
+  "next_component_color_index": 0,
+  "appearances": {
+    "bodies": {
+      "RightWall": {
+        "name": "Custom",
+        "color": [248, 250, 252],
+        "opacity": 0.3
+      }
+    }
+  }
+}

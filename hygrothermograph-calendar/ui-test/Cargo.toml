@@ -1,0 +1,17 @@
+[package]
+name = "hygrothermograph-calendar-ui-test"
+version = "0.1.0"
+edition.workspace = true
+workspace = "../../esp32-c3"
+
+[dependencies]
+driver-sht4x.workspace = true
+driver-ssd1680.workspace = true
+embedded-hal-bus.workspace = true
+esp-alloc.workspace = true
+esp-bootloader-esp-idf.workspace = true
+esp-hal.workspace = true
+esp-println.workspace = true
+mischief.workspace = true
+pain.workspace = true
+riscv.workspace = true

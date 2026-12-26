@@ -303,6 +303,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "driver-ssd1680"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "mischief-api",
+]
+
+[[package]]
 name = "embassy-embedded-hal"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -755,6 +763,8 @@ dependencies = [
  "defmt 1.2.0",
  "driver-i2c-char-lcd",
  "driver-sht4x",
+ "driver-ssd1680",
+ "embedded-hal-bus",
  "esp-alloc",
  "esp-bootloader-esp-idf",
  "esp-hal",
@@ -1016,6 +1026,22 @@ version = "0.1.0"
 dependencies = [
  "driver-i2c-char-lcd",
  "driver-sht4x",
+ "embedded-hal-bus",
+ "esp-alloc",
+ "esp-bootloader-esp-idf",
+ "esp-hal",
+ "esp-println",
+ "mischief",
+ "pain",
+ "riscv 0.16.1",
+]
+
+[[package]]
+name = "hygrothermograph-calendar-ui-test"
+version = "0.1.0"
+dependencies = [
+ "driver-sht4x",
+ "driver-ssd1680",
  "embedded-hal-bus",
  "esp-alloc",
  "esp-bootloader-esp-idf",
