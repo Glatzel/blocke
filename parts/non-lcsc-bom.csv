@@ -1,5 +1,4 @@
 Item,Spec,Package / Form,Suggested Stock Qty,Source,Category,Notes
-0805 1% Resistor Sample Book,"170 values (0 ohm to 10 Mohm), 25-50 pcs/value",0805 SMD,1 book,Taobao / PDD,Resistor,"Covers virtually all pull-up, divider, LED, and bias resistors across projects"
 ESP32-C3 SuperMini,"ESP32-C3, 4 MB Flash, 2x8P 2.54 mm, onboard 3.3V LDO, USB-C",22.5x18 mm SMD/THT module,2-3 pcs,Taobao / PDD,MCU,"Lower-cost compact default MCU for future DIY projects (cheaper than ESP32-C3-Zero)"
 Waveshare ESP32-C3-Zero,"ESP32-C3, 4 MB Flash, 2x9P 2.54 mm, onboard ME6217 3.3V LDO, USB-C",Castellated SMD module,1-2 pcs,Taobao / PDD,MCU,"Owned compact castellated MCU (3D envelope in model/esp32_c3_zero.json)"
 EC11 Rotary Encoder + Knob,"Vertical through-hole (THT), 5-pin with push switch, 15 mm knurled shaft, 20 detents（定位档位） / 20 pulses, positive pulse + matching 6 mm aluminum knob",THT vertical + 2 mounting tabs,3-5 sets,Taobao / PDD,UI,"Hand-solder after reflow; THT tabs resist torque and push force; positive pulse avoids sleep pull-up leakage"
