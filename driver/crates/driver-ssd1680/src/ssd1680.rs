@@ -193,6 +193,26 @@ where
         self.trigger_full_refresh()
     }
 
+    /// Performs a fast differential partial refresh (`~0.3-0.5 s`) from `prev` to `next`.
+    pub fn display_frame_partial(&mut self, prev: &[u8], next: &[u8]) -> Result<(), Ssd1680Error> {
+        self.validate_len(prev.len(), self.panel.buffer_len())?;
+        self.validate_len(next.len(), self.panel.buffer_len())?;
+        self.write_cmd_data(
+            Command::BorderWaveformControl,
+            &[self.panel.partial_border_waveform],
+        )?;
+        self.reset_window()?;
+        self.write_cmd_data(Command::WriteRamRed, prev)?;
+        self.reset_window()?;
+        self.write_cmd_data(Command::WriteRamBw, next)?;
+        self.write_cmd_data(
+            Command::DisplayUpdateControl2,
+            &[self.panel.partial_update_ctrl2],
+        )?;
+        self.write_cmd(Command::MasterActivation)?;
+        self.wait_busy()
+    }
+
     /// Streams a packed landscape framebuffer row-by-row (zero heap allocation)
     /// into native portrait RAM and performs a full refresh.
     pub fn display_landscape_frame(
@@ -366,6 +386,32 @@ where
         self.reset_window().await?;
         self.write_cmd_data(Command::WriteRamBw, buffer).await?;
         self.trigger_full_refresh().await
+    }
+
+    /// Performs a fast differential partial refresh (`~0.3-0.5 s`) from `prev` to `next`.
+    pub async fn display_frame_partial(
+        &mut self,
+        prev: &[u8],
+        next: &[u8],
+    ) -> Result<(), Ssd1680Error> {
+        self.validate_len(prev.len(), self.panel.buffer_len())?;
+        self.validate_len(next.len(), self.panel.buffer_len())?;
+        self.write_cmd_data(
+            Command::BorderWaveformControl,
+            &[self.panel.partial_border_waveform],
+        )
+        .await?;
+        self.reset_window().await?;
+        self.write_cmd_data(Command::WriteRamRed, prev).await?;
+        self.reset_window().await?;
+        self.write_cmd_data(Command::WriteRamBw, next).await?;
+        self.write_cmd_data(
+            Command::DisplayUpdateControl2,
+            &[self.panel.partial_update_ctrl2],
+        )
+        .await?;
+        self.write_cmd(Command::MasterActivation).await?;
+        self.wait_busy().await
     }
 
     /// Streams a packed landscape framebuffer row-by-row (zero heap allocation)
@@ -616,6 +662,30 @@ mod tests {
         assert!(state.cmds.contains(&(Command::MasterActivation as u8)));
         assert!(state.cmds.contains(&(Command::DeepSleepMode as u8)));
         assert!(state.data_bytes >= GDEY027T91_BUFFER_LEN * 4);
+    }
+
+    #[cfg(not(feature = "async"))]
+    #[test]
+    fn sync_partial_refresh_sequence() {
+        let log = Rc::new(RefCell::new(SharedLog::default()));
+        let mut epd = Ssd1680::new_gdey027t91(
+            MockSpi(log.clone()),
+            MockDc(log.clone()),
+            MockRst(log.clone()),
+            MockBusy(false),
+            MockDelay,
+        );
+
+        let prev = [0xFFu8; GDEY027T91_BUFFER_LEN];
+        let next = [0x00u8; GDEY027T91_BUFFER_LEN];
+        epd.display_frame_partial(&prev, &next).unwrap();
+
+        let state = log.borrow();
+        assert!(state.cmds.contains(&(Command::BorderWaveformControl as u8)));
+        assert!(state.cmds.contains(&(Command::WriteRamRed as u8)));
+        assert!(state.cmds.contains(&(Command::WriteRamBw as u8)));
+        assert!(state.cmds.contains(&(Command::DisplayUpdateControl2 as u8)));
+        assert!(state.cmds.contains(&(Command::MasterActivation as u8)));
     }
 
     #[cfg(not(feature = "async"))]

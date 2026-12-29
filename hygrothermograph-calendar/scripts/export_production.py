@@ -1,4 +1,4 @@
-"""Export FULL zero-reuse production & procurement package for hygrothermograph-calendar v8.0.
+"""Export FULL zero-reuse production & procurement package for hygrothermograph-calendar v8.1.
 
 Generates ``hygrothermograph-calendar/production/`` (gitignored) with three clearly separated areas:
   - ``jlcpcb/``         : Bare PCB Gerbers/Drill zip + FULL 24-SKU LCSC upload BOM (48 SMD pcs, zero reuse)
@@ -907,7 +907,7 @@ def export_taobao_parts(est_lcsc_rmb: float) -> None:
 
 
 def write_readme(est_lcsc_rmb: float) -> None:
-    readme = f"""hygrothermograph-calendar v8.0 完整生产与采购导出包（零复用 Full BOM，已加入 .gitignore）
+    readme = f"""hygrothermograph-calendar v8.1 完整生产与采购导出包（零复用 Full BOM，已加入 .gitignore）
 ================================================================================
 
 production/

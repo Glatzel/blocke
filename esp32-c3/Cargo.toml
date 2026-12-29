@@ -16,7 +16,12 @@ driver-ssd1680 = { path = "../driver/crates/driver-ssd1680" }
 mischief = { git = "https://github.com/Glatzel/toolbox", tag = "v2026.12.0", default-features = false, features = ["macros"] }
 pain = { path = "./crates/pain" }
 
+critical-section = "1.2.0"
 defmt = "1.2.0"
+embassy-executor = { version = "0.10.0", default-features = false }
+embassy-futures = "0.1.2"
+embassy-net = { version = "0.9.1", default-features = false, features = ["dhcpv4", "dns", "medium-ethernet", "proto-ipv4", "tcp", "udp"] }
+embassy-time = "0.5.2"
 embedded-hal-bus = "0.3.0"
 esp-alloc = { version = "0.11.0", features = ["defmt", "esp32c3"] }
 esp-backtrace = {
@@ -37,11 +42,15 @@ esp-hal = {
   ]
 }
 esp-hal-smartled = { version = "0.18.0", features = ["esp32c3"] }
-esp-println = { version = "0.18.0", features = ["defmt-espflash", "esp32c3"] }
+esp-println = { version = "0.18.0", default-features = false, features = ["colors", "critical-section", "defmt-espflash", "esp32c3", "jtag-serial"] }
+esp-radio = { version = "=1.0.0-beta.1", default-features = false, features = ["esp-alloc", "esp32c3", "unstable", "wifi"] }
+esp-rtos = { version = "0.4.0", default-features = false, features = ["embassy", "esp-alloc", "esp-radio", "esp32c3"] }
+esp-storage = { version = "0.10.0", features = ["esp32c3"] }
 micromath = "2.2.0"
 panic-halt = "1.0.0"
 riscv = "0.16.1"
 smart-leds = "0.4"
+static_cell = "2.1.1"
 
 [profile.dev]
 opt-level = 3

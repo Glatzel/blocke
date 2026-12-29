@@ -65,14 +65,20 @@ cd esp32-c3
 cargo run --bin ssd1680
 ```
 
-## 外壳、PCB 与文档清单（v8.0 等厚 `4.00 mm` 亚克力榫卯拼装 + 实装 KiCad 10 PCB 总装）
+## 外壳、PCB 与文档清单（外壳 v8.0 / PCB v8.1）
 
 - **物料清单（分立创 / 额外购买 / 库存复用）：** [docs/bom.md](docs/bom.md)
 - **手工装配指南：** [docs/assembly.zh-CN.md](docs/assembly.zh-CN.md)
 - **UI 流程与状态图：** [docs/ui-flows.md](docs/ui-flows.md)
-- **KiCad 10 原理图与单面 `F.Cu` 纯矩形双层 PCB（`eda/`，v8.0）：**
+- **KiCad 10 原理图与单面 `F.Cu` 纯矩形双层 PCB（`eda/`，v8.1，BOM 较 v8.0 零改动）：**
   - [hygrothermograph-calendar.kicad_sch](eda/hygrothermograph-calendar.kicad_sch) / [hygrothermograph-calendar.kicad_pcb](eda/hygrothermograph-calendar.kicad_pcb)（纯矩形 **`75.2 × 56.2 mm`**，无异形缺口/开槽，仅 **`H1–H4` 四角安装孔**，墨水屏驱动电路 100% 对齐 `DESPI-C02_SCH V1.0.pdf`）
+  - **`v8.1` 改进：** `U3`（`LM66100DCKR`）Pin 3（`CE`）改接 **`VSYS`** 防反灌；`L1` 左右外侧新增电极方向竖杠丝印，防正方形电感旋转 90° 短接。
   - **已通过全面校验：** `ERC = 0`（0 错误 0 警告）、`DRC = 0` 错误 / `0` 未连接、原理图-PCB 网表 `51/51` 器件 `0` 引脚差异、`LED1` 极性已修正、`other = 0` 纯 45° 布线
+
+> [!WARNING]
+>
+> **旧版 `PCB v8.0` 切勿同时连接电池（`J3`）与 `ESP32-C3 SuperMini` 调试 USB！**
+> `v8.0` 烧录调试前务必先拔掉电池（平时插主板左侧 `J1` 充电口可正常充电）；**`PCB v8.1` 已修复此防反灌问题**。
 - **电源与散热：** **`124065`（`4000 mAh`）带 5 重保护板软包锂电**，双条 **`3M VHB 4905`** 直粘后板中部（`Z ∈ [11.5, 51.5 mm]`）；后板上下共开 **12 条**对流散热槽（`Z = 7.80 / 55.50 / 59.50 mm`），完全避开电池与榫槽。
 - **显示与结构最简化：** 全套 **8 种图纸 / 14 片统一 `4.00 mm` 全透明激光切割亚克力（PMMA）单板榫卯拼装**（同料同色降本），**无内部支撑、无隔热 L 挡墙、取消钢化玻璃与胶环**，墨水屏直接压在实心透明前板内侧。
 - **方案 B 防脱工艺：** 仅四块侧壁四角榫卯采用环保无溶剂 **低粘度无影 UV 胶（`365 nm` 紫光固化）** 粘成一体中框，**前后板保留螺丝可随时拆装**。

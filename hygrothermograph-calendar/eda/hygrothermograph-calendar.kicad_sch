@@ -5,7 +5,8 @@
 	(uuid "51177c86-f011-52d9-b4fd-80bb69277f2c")
 	(paper "A2")
 	(title_block
-		(title "hygrothermograph-calendar v8.0 (Single-Sided F.Cu PCB, Pure Rect 75.2x56.2mm)")
+		(title "hygrothermograph-calendar v8.1 (Single-Sided F.Cu PCB, Pure Rect 75.2x56.2mm)")
+		(rev "v8.1")
 		(comment 1 "ESP32-C3 SuperMini + GDEY027T91 (DESPI-C02 V1.0 exact) + GY-SHT40 + J4 PBS-33B x2 + 124065 LiPo + AO3401A + TP4056 + LM66100")
 	)
 	(lib_symbols
@@ -1549,7 +1550,7 @@
 		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 101.6 302.26 0) (hide yes) (effects (font (size 1.016 1.016))))
 	)
 	(wire (pts (xy 104.14 304.8) (xy 101.6 304.8)) (stroke (width 0) (type default)) (uuid "b0bda9c1-d078-57a7-997f-3245ad907d7f"))
-	(global_label "VBUS" (shape bidirectional) (at 101.6 304.8 180) (fields_autoplaced yes)
+	(global_label "VSYS" (shape bidirectional) (at 101.6 304.8 180) (fields_autoplaced yes)
 		(effects (font (size 1.016 1.016)) (justify right)) (uuid "21d5be33-5a61-5ae4-86bf-d70ce4b3f1a8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 101.6 304.8 0) (hide yes) (effects (font (size 1.016 1.016))))
 	)

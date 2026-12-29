@@ -1,7 +1,7 @@
 """Generate KiCad 10 schematic, symbol library, footprints, and PCB.
 
 Produces a Freerouting 45-deg routed 2-layer PCB for hygrothermograph-calendar
-v8.0 (pure rectangular 75.2 x 56.2 mm PCB, 4 corner mounting holes H1..H4 only,
+v8.1 (pure rectangular 75.2 x 56.2 mm PCB, 4 corner mounting holes H1..H4 only,
 E-ink circuit 100% aligned with DESPI-C02_SCH V1.0.pdf).
 
 Board: 75.2 x 56.2 x 1.6 mm (aux_axis_origin at 100.0, 100.0; JLCPCB <=100x100 free tier)
@@ -11,11 +11,12 @@ Board: 75.2 x 56.2 x 1.6 mm (aux_axis_origin at 100.0, 100.0; JLCPCB <=100x100 f
   - 100% single-sided F.Cu SMD/THT assembly (ZERO components on B.Cu!).
   - Pure 4-vertex rectangular outline (no internal cutouts, no corner reliefs, no thermal slot).
   - 4x M2.2 NPTH corner mounting holes at (+32.0, +-26.0), (-29.5, +26.0), (-29.8, -26.0).
-  - Key v8.0 updates:
+  - Key v8.1 updates (zero BOM changes vs v8.0):
       * E-ink circuit 100% matched to DESPI-C02_SCH V1.0.pdf:
-        L1=10uH 1A (C350665), R15=3R (RESE), R16=10k (GDR pull-down), R17=3R (BS->GND 4-wire SPI),
+        L1=10uH 1A (C350665, left/right electrode silkscreen bars), Q1=AO3400A (C20917), R15=3R (RESE, C17660), R16=10k (GDR pull-down), R17=3R (BS->GND 4-wire SPI),
         C8/C13/C14/C19=1uF 50V (C28323), C9/C10/C11/C12/C15/C16/C17/C18=4.7uF 25V (C1779)
       * LED1 (LED_CHRG) symbol polarity fixed to match LED0805-RD.kicad_mod (1=A, 2=K)
+      * U3 (LM66100DCKR): Pin 3 (CE) tied to VSYS (VOUT) for automatic reverse-current blocking (fixes v8.0 backfeed when SuperMini USB is plugged in with battery attached)
       * U4 (GY-SHT40): Unshrouded 1x4P 2.54 mm 90-deg bent pin header (SDA/SCL/GND/VIN)
       * J4 (PBS-33B x2): 1x4P 2.54 mm PTH wire pads (CAL/GND/GND/FCST)
       * J2 (AFC07-S24ECC-00, C11092): F.Cu, mouth facing -dx edge
@@ -376,26 +377,44 @@ def patch_local_footprint(fn: str, txt: str) -> str:
             r'(\t\(fp_line\b.*?\(layer "F\.CrtYd"\).*?\n\t\)\n)(?=\t\(pad "1")',
             (
                 "\t(fp_line\n"
-                "\t\t(start -2.4 -2.65)\n"
-                "\t\t(end 2.4 -2.65)\n"
+                "\t\t(start -1.2 -2.65)\n"
+                "\t\t(end 1.2 -2.65)\n"
                 "\t\t(stroke\n"
-                "\t\t\t(width 0.2)\n"
+                "\t\t\t(width 0.15)\n"
                 "\t\t\t(type solid)\n"
                 "\t\t)\n"
                 '\t\t(layer "F.SilkS")\n'
                 "\t)\n"
                 "\t(fp_line\n"
-                "\t\t(start -2.4 2.65)\n"
-                "\t\t(end 2.4 2.65)\n"
+                "\t\t(start -1.2 2.65)\n"
+                "\t\t(end 1.2 2.65)\n"
                 "\t\t(stroke\n"
-                "\t\t\t(width 0.2)\n"
+                "\t\t\t(width 0.15)\n"
+                "\t\t\t(type solid)\n"
+                "\t\t)\n"
+                '\t\t(layer "F.SilkS")\n'
+                "\t)\n"
+                "\t(fp_line\n"
+                "\t\t(start -2.95 -1.6)\n"
+                "\t\t(end -2.95 1.6)\n"
+                "\t\t(stroke\n"
+                "\t\t\t(width 0.25)\n"
+                "\t\t\t(type solid)\n"
+                "\t\t)\n"
+                '\t\t(layer "F.SilkS")\n'
+                "\t)\n"
+                "\t(fp_line\n"
+                "\t\t(start 2.95 -1.6)\n"
+                "\t\t(end 2.95 1.6)\n"
+                "\t\t(stroke\n"
+                "\t\t\t(width 0.25)\n"
                 "\t\t\t(type solid)\n"
                 "\t\t)\n"
                 '\t\t(layer "F.SilkS")\n'
                 "\t)\n"
                 "\t(fp_rect\n"
-                "\t\t(start -2.9 -2.6)\n"
-                "\t\t(end 2.9 2.6)\n"
+                "\t\t(start -3.2 -2.85)\n"
+                "\t\t(end 3.2 2.85)\n"
                 "\t\t(stroke\n"
                 "\t\t\t(width 0.05)\n"
                 "\t\t\t(type solid)\n"
@@ -796,7 +815,7 @@ class SchematicBuilder:
         return (
             f'(kicad_sch\n\t(version 20260306)\n\t(generator "eeschema")\n\t(generator_version "10.0")\n'
             f'\t(uuid "{self.root_uuid}")\n\t(paper "A2")\n'
-            f'\t(title_block\n\t\t(title "{self.title}")\n\t\t(comment 1 "{self.comment}")\n\t)\n'
+            f'\t(title_block\n\t\t(title "{self.title}")\n\t\t(rev "v8.1")\n\t\t(comment 1 "{self.comment}")\n\t)\n'
             f"\t(lib_symbols\n{embedded}\n\t)\n"
             + "\n".join(self.items)
             + '\n\t(sheet_instances (path "/" (page "1")))\n\t(embedded_fonts no)\n)\n'
@@ -806,7 +825,7 @@ class SchematicBuilder:
 def build_main_schematic() -> None:
     s = SchematicBuilder(
         PROJECT_NAME,
-        "hygrothermograph-calendar v8.0 (Single-Sided F.Cu PCB, Pure Rect 75.2x56.2mm)",
+        "hygrothermograph-calendar v8.1 (Single-Sided F.Cu PCB, Pure Rect 75.2x56.2mm)",
         "ESP32-C3 SuperMini + GDEY027T91 (DESPI-C02 V1.0 exact) + GY-SHT40 + J4 PBS-33B x2 + 124065 LiPo + AO3401A + TP4056 + LM66100",
     )
 
@@ -999,7 +1018,7 @@ def build_main_schematic() -> None:
         "SOT-363_SC-70-6",
         115,
         305,
-        {"1": "VBAT", "3": "VBUS", "2": "GND", "6": "VSYS", "5": "NC", "4": "NC"},
+        {"1": "VBAT", "3": "VSYS", "2": "GND", "6": "VSYS", "5": "NC", "4": "NC"},
         lcsc="C2869734",
     )
     s.add_sym(
@@ -1961,7 +1980,7 @@ def build_pcb() -> None:
         ox + 22.0,
         oy + 4.5,
         0,
-        {"1": "VBAT", "3": "VBUS", "2": "GND", "6": "VSYS", "5": "NC", "4": "NC"},
+        {"1": "VBAT", "3": "VSYS", "2": "GND", "6": "VSYS", "5": "NC", "4": "NC"},
         net_map,
         lcsc="C2869734",
         ref_offset=(0, -2.1),
@@ -2252,7 +2271,7 @@ def build_pcb() -> None:
 
     # Clear F.SilkS markings (strictly >=0.80 mm height, away from pads and edges)
     add_silk_text(
-        b, "hygrothermograph-calendar v8.0", ox - 8.5, oy + 26.2, 0.85, pcbnew.F_SilkS
+        b, "hygrothermograph-calendar v8.1", ox - 8.5, oy + 26.2, 0.85, pcbnew.F_SilkS
     )
     add_silk_text(b, "BAT + / -", ox + 28.5, oy + 22.8, 0.80, pcbnew.F_SilkS)
     add_silk_text(b, "GY-SHT40 BENT 90", ox + 31.0, oy + 1.5, 0.80, pcbnew.F_SilkS)
@@ -2557,7 +2576,7 @@ def build_pcb() -> None:
         else:
             n_other += 1
     print(f"Track angle audit: ortho={n_ortho}, 45deg={n_45}, other={n_other}")
-    print("Saved v8.0 Freerouting-routed PCB and schematic.")
+    print("Saved v8.1 Freerouting-routed PCB and schematic.")
 
 
 def main() -> None:

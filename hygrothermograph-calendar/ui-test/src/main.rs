@@ -64,11 +64,11 @@ fn app() -> mischief::Result<()> {
     let peripherals = esp_hal::init(esp_hal::Config::default());
     let mut delay = Delay::new();
 
-    // SHT40 on I2C0: SDA = GPIO0, SCL = GPIO1.
+    // SHT40 on I2C0: SDA = GPIO20, SCL = GPIO21.
     let i2c = I2c::new(peripherals.I2C0, I2cConfig::default())
         .map_err(|e| mischief::mischief!("{e}"))?
-        .with_sda(peripherals.GPIO0)
-        .with_scl(peripherals.GPIO1);
+        .with_sda(peripherals.GPIO20)
+        .with_scl(peripherals.GPIO21);
     let mut sht40 = Sht4x::new(i2c);
 
     // GDEY027T91 on SPI2: SCK = GPIO4, MOSI = GPIO5, CS = GPIO2, DC = GPIO6, RST = GPIO7, BUSY = GPIO10.

@@ -71,6 +71,10 @@ pub struct PanelSpec {
     pub data_entry_mode: u8,
     /// Value written to `DisplayUpdateControl2` (`0x22`) for a full refresh.
     pub full_update_ctrl2: u8,
+    /// Value written to `BorderWaveformControl` (`0x3C`) for a partial refresh.
+    pub partial_border_waveform: u8,
+    /// Value written to `DisplayUpdateControl2` (`0x22`) for a partial refresh.
+    pub partial_update_ctrl2: u8,
 }
 
 impl PanelSpec {
@@ -82,6 +86,8 @@ impl PanelSpec {
         display_update_ctrl1: None,
         data_entry_mode: 0x03,
         full_update_ctrl2: 0xF7,
+        partial_border_waveform: 0x80,
+        partial_update_ctrl2: 0xFF,
     };
 
     /// Bytes per native portrait RAM row (`ceil(width / 8)`).
