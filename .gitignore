@@ -9,6 +9,10 @@ rattler/output
 node_modules/
 *.pyc
 *.pyd
+__pycache__/
+
+# Shared KiCad EDA library generated verification outputs
+eda-lib/output/
 
 # bike-speedometer generated outputs & binary files
 bike-speedometer/temp/
