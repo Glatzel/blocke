@@ -40,7 +40,7 @@ use static_cell::StaticCell;
 use crate::calendar::{DateTime, from_unix_beijing};
 use crate::config::{
     ADC_SAMPLES, BOOT_DELAY_MS, BUTTON_DEBOUNCE_MS, BUTTON_LONG_PRESS_MS, BUTTON_POLL_INTERVAL_MS,
-    FULL_REFRESH_EVERY_N, NET_FAIL_TO_WIFI_COUNT, RH_REFRESH_THRESHOLD_PCT,
+    FULL_REFRESH_EVERY_N, NET_FAST_RETRY_MAX, NET_RETRY_AFTER_FAIL_SECS, RH_REFRESH_THRESHOLD_PCT,
     SENSOR_SAMPLE_INTERVAL_SECS, SUB_SCREEN_AUTO_HOME_SECS, TEMP_REFRESH_THRESHOLD_TENTHS,
     WIFI_TX_POWER_QUARTER_DBM, net_sync_interval_secs,
 };
@@ -379,14 +379,14 @@ async fn run_net_sync(
 ) -> Result<crate::net::SyncResult, &'static str> {
     let on_battery = vbat_mv >= 2_500;
     match with_timeout(
-        Duration::from_secs(75),
+        Duration::from_secs(95),
         sync_network_once(wifi, stack, cfg, on_battery),
     )
     .await
     {
         Ok(res) => res,
         Err(_) => {
-            println!("[NET] Outer 75s sync timeout");
+            println!("[NET] Outer 95s sync timeout");
             Err("timeout")
         }
     }
@@ -546,23 +546,13 @@ async fn main(spawner: Spawner) {
                 Screen::Home
             }
             Err(e) => {
-                println!("[BOOT] Initial sync failed ({e}) -> auto-entering Wifi provisioning");
+                println!(
+                    "[BOOT] Initial sync failed ({e}) -> staying on Home, silent retry in {NET_RETRY_AFTER_FAIL_SECS}s"
+                );
                 wifi_status = WifiStatus::ConnectFailed;
                 last_net_err = e;
-                scanned_ssids = start_softap(&mut wifi).await;
-                update_portal_state(
-                    reading,
-                    &scanned_ssids,
-                    cfg.ssid_str(),
-                    !cfg.pass_str().is_empty(),
-                    cfg.city_str(),
-                    cfg.lat_e4,
-                    cfg.lon_e4,
-                    vbat_mv,
-                    last_net_err,
-                );
-                ap_active = true;
-                Screen::Wifi
+                net_fail_count = 1;
+                Screen::Home
             }
         }
     } else {
@@ -594,7 +584,9 @@ async fn main(spawner: Spawner) {
         last_net_err,
     };
     let force_initial_full = pre_refreshed_screen != Some(screen);
-    let mut screen_shown_at = if pre_refreshed_screen == Some(screen) && screen == Screen::Wifi {
+    let mut screen_shown_at = if pre_refreshed_screen == Some(screen)
+        && (screen == Screen::Wifi || wifi_status != WifiStatus::Connected)
+    {
         Instant::now()
     } else {
         display.refresh(&mut epd, screen, &ctx, vbat_mv, force_initial_full)
@@ -767,10 +759,14 @@ async fn main(spawner: Spawner) {
             }
         }
 
-        // Day (15 min) / Night 00:00–05:00 (30 min) network sync.
+        // Day (15 min) / Night 00:00–05:00 (30 min) network sync, with 2-min silent fast retry after failure.
         if cfg.is_configured() && !ap_active {
             let hour = current_datetime(clock_anchor).map(|d| d.hour).unwrap_or(12);
-            let interval = net_sync_interval_secs(hour);
+            let interval = if net_fail_count > 0 && net_fail_count <= NET_FAST_RETRY_MAX {
+                NET_RETRY_AFTER_FAIL_SECS
+            } else {
+                net_sync_interval_secs(hour)
+            };
             if last_net_at.elapsed().as_secs() >= interval {
                 last_net_at = Instant::now();
                 led.set_low();
@@ -806,36 +802,10 @@ async fn main(spawner: Spawner) {
                     Err(e) => {
                         net_fail_count = net_fail_count.saturating_add(1);
                         last_net_err = e;
+                        wifi_status = WifiStatus::ConnectFailed;
                         println!(
-                            "[NET] Sync failed ({e}) [{net_fail_count}/{NET_FAIL_TO_WIFI_COUNT}]"
+                            "[NET] Sync failed ({e}) [fail #{net_fail_count}] -> staying on Home, silent retry"
                         );
-                        if net_fail_count >= NET_FAIL_TO_WIFI_COUNT {
-                            wifi_status = WifiStatus::ConnectFailed;
-                            scanned_ssids = start_softap(&mut wifi).await;
-                            update_portal_state(
-                                reading,
-                                &scanned_ssids,
-                                cfg.ssid_str(),
-                                !cfg.pass_str().is_empty(),
-                                cfg.city_str(),
-                                cfg.lat_e4,
-                                cfg.lon_e4,
-                                vbat_mv,
-                                last_net_err,
-                            );
-                            ap_active = true;
-                            screen = Screen::Wifi;
-                            let ctx = RenderContext {
-                                reading,
-                                now: current_datetime(clock_anchor),
-                                weather: weather.as_ref(),
-                                city: if cfg.has_city() { cfg.city_str() } else { "" },
-                                wifi_status,
-                                vbat_mv,
-                                last_net_err,
-                            };
-                            screen_shown_at = display.refresh(&mut epd, screen, &ctx, vbat_mv, true);
-                        }
                     }
                 }
             }

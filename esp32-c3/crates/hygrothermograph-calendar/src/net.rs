@@ -18,7 +18,7 @@ use embassy_net::{IpAddress, IpEndpoint, Ipv4Address, Stack};
 use embassy_time::{Duration, Timer, with_timeout};
 use esp_println::println;
 use esp_radio::wifi::ap::AccessPointConfig;
-use esp_radio::wifi::scan::ScanConfig;
+use esp_radio::wifi::scan::{ScanConfig, ScanTypeConfig};
 use esp_radio::wifi::sta::{ScanMethod, StationConfig};
 use esp_radio::wifi::{
     AuthenticationMethodConfig, Config as WifiConfig, ConnectionError, DisconnectReason,
@@ -28,7 +28,7 @@ use esp_radio::wifi::{
 use crate::calendar::days_from_ymd;
 use crate::config::{
     NTP_FALLBACK_IP, NTP_SERVER_HOST, SOFTAP_PASSWORD, SOFTAP_SSID, STA_TX_POWER_BAT,
-    STA_TX_POWER_USB, WIFI_CONNECT_TIMEOUT_SECS, WIFI_TX_POWER_QUARTER_DBM,
+    STA_TX_POWER_USB, WIFI_CONNECT_TIMEOUT_SECS, WIFI_DHCP_TIMEOUT_SECS,
 };
 use crate::storage::DeviceConfig;
 use crate::ui::{DayForecast, PrecipAlert, SensorReading, WeatherData, wmo_kind};
@@ -145,10 +145,15 @@ pub async fn scan_nearby_ssids(wifi: &mut WifiController<'_>) -> Vec<(String, i8
         println!("[AP] scan set_config failed");
         return Vec::new();
     }
-    let _ = wifi.set_max_tx_power(WIFI_TX_POWER_QUARTER_DBM);
+    let _ = wifi.set_max_tx_power(STA_TX_POWER_BAT[0]);
 
-    let scan_cfg = ScanConfig::default().with_max(15);
-    let Ok(Ok(aps)) = with_timeout(Duration::from_secs(5), wifi.scan_async(&scan_cfg)).await else {
+    let scan_cfg = ScanConfig::default()
+        .with_max(15)
+        .with_scan_type(ScanTypeConfig::Active {
+            min: esp_hal::time::Duration::from_millis(80),
+            max: esp_hal::time::Duration::from_millis(150),
+        });
+    let Ok(Ok(aps)) = with_timeout(Duration::from_secs(8), wifi.scan_async(&scan_cfg)).await else {
         println!("[AP] Wi-Fi scan timed out or failed");
         return Vec::new();
     };
@@ -159,6 +164,10 @@ pub async fn scan_nearby_ssids(wifi: &mut WifiController<'_>) -> Vec<(String, i8
         if name.is_empty() {
             continue;
         }
+        println!(
+            "[AP]   AP '{}' rssi={} ch={} auth={:?}",
+            name, ap.signal_strength, ap.channel, ap.auth_method
+        );
         if let Some(existing) = out.iter_mut().find(|(s, _)| s == name) {
             if ap.signal_strength > existing.1 {
                 existing.1 = ap.signal_strength;
@@ -211,7 +220,9 @@ pub async fn sync_network_once(
     let mut last_err: &'static str = "wifi_conn";
     for (idx, &tx_pwr) in steps.iter().enumerate() {
         let attempt = idx + 1;
-        let _ = wifi.set_max_tx_power(tx_pwr);
+        if let Err(e) = wifi.set_max_tx_power(tx_pwr) {
+            println!("[NET] set_max_tx_power({tx_pwr}) err: {e:?}");
+        }
         println!(
             "[NET] STA attempt {attempt}/{} (tx_pwr={tx_pwr})",
             steps.len()
@@ -227,8 +238,26 @@ pub async fn sync_network_once(
                     "[NET] STA connected (attempt {attempt}, tx_pwr={tx_pwr}, ch={}, auth={:?})",
                     info.channel, info.authmode
                 );
-                connected = true;
-                break;
+                let link_ok = with_timeout(Duration::from_secs(5), stack.wait_link_up())
+                    .await
+                    .is_ok();
+                let ip_ok = with_timeout(
+                    Duration::from_secs(WIFI_DHCP_TIMEOUT_SECS),
+                    stack.wait_config_up(),
+                )
+                .await
+                .is_ok();
+                if ip_ok {
+                    connected = true;
+                    break;
+                }
+                println!(
+                    "[NET] DHCP timeout (attempt {attempt}, tx_pwr={tx_pwr}, link_before={link_ok}, link_after={})",
+                    stack.is_link_up()
+                );
+                last_err = "dhcp";
+                safe_disconnect(wifi).await;
+                Timer::after_millis(300).await;
             }
             Ok(Err(e)) => {
                 println!("[NET] STA connect error (attempt {attempt}, tx_pwr={tx_pwr}): {e:?}");
@@ -264,15 +293,6 @@ pub async fn sync_network_once(
         return Err(last_err);
     }
 
-    let _ = with_timeout(Duration::from_secs(5), stack.wait_link_up()).await;
-    let ip_ok = with_timeout(Duration::from_secs(20), stack.wait_config_up())
-        .await
-        .is_ok();
-    if !ip_ok {
-        println!("[NET] DHCP wait_config_up timeout");
-        safe_disconnect(wifi).await;
-        return Err("dhcp");
-    }
     if let Some(v4) = stack.config_v4() {
         println!("[NET] IP: {} | DNS: {:?}", v4.address, v4.dns_servers);
     }
