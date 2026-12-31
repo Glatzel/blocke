@@ -5,9 +5,9 @@
 	(layer "F.Cu")
 	(descr ";-;SMD,5.1x5.1mm")
 	(property "Reference" "REF**"
-		(at 0 -2 0)
+		(at 0 -3.5 0)
 		(layer "F.SilkS")
-		(uuid "bac490ac-f95c-4521-b0f4-cefc33a532b1")
+		(uuid "1138d2f6-ef15-4728-b4c7-80ca91bfd388")
 		(effects
 			(font
 				(size 1 1)
@@ -18,7 +18,7 @@
 	(property "Value" "IND-SMD_L4.9-W4.9_CDRH4D28C"
 		(at 0 2 0)
 		(layer "F.Fab")
-		(uuid "ca12deea-3163-4e46-9dd2-6f545511a92f")
+		(uuid "446d042b-da17-424a-9e5f-dba874681ed1")
 		(effects
 			(font
 				(size 1 1)
@@ -30,7 +30,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "dd9e1ffb-a271-40b7-9c4f-5e934d90bdb7")
+		(uuid "f0a00841-e791-468d-aa2f-eea095cbbb61")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -41,7 +41,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "4aa8de48-70c3-4295-b4ca-9681155e9805")
+		(uuid "7c9f7f50-4902-4619-88de-8b7959656462")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -51,6 +51,16 @@
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
+		(start -2.95 -1.6)
+		(end -2.95 1.6)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4fa9fe6c-9855-4fc3-922e-cdb05ab141d1")
+	)
+	(fp_line
 		(start -1.2 -2.65)
 		(end 1.2 -2.65)
 		(stroke
@@ -58,6 +68,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "f7dc4b09-f502-496b-81ba-06d9c6228c72")
 	)
 	(fp_line
 		(start -1.2 2.65)
@@ -67,15 +78,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -2.95 -1.6)
-		(end -2.95 1.6)
-		(stroke
-			(width 0.25)
-			(type solid)
-		)
-		(layer "F.SilkS")
+		(uuid "0831399f-6aa7-4ab6-a00f-eaf7709515d0")
 	)
 	(fp_line
 		(start 2.95 -1.6)
@@ -85,6 +88,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "df104475-131c-439a-9338-9b6e5d8b553d")
 	)
 	(fp_rect
 		(start -3.2 -2.85)
@@ -95,18 +99,19 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
+		(uuid "9f25b024-7be7-49dd-a922-31e567bda60f")
 	)
 	(pad "1" smd rect
 		(at -1.7 0)
 		(size 1.9 4.5)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "bf28213a-20d3-41fb-84f4-16926e72334e")
+		(uuid "98f4a8c1-8eed-470d-a43f-ef9ac70fdbc2")
 	)
 	(pad "2" smd rect
 		(at 1.7 0)
 		(size 1.9 4.5)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "96ac08ad-74dc-4f20-bd46-5ffd036c84c3")
+		(uuid "1acbffe2-0809-4471-befe-096273645424")
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Changjiang_FNR5030S.step"
