@@ -115,7 +115,9 @@ class SchematicBuilder:
 
         self.boxes.append(PlacedBox("text", f"{label}='{text}'", x0, y0, x1, y1))
 
-    def add_note(self, x: float, y: float, text: str, size: float = 1.27, bold: bool = False) -> None:
+    def add_note(
+        self, x: float, y: float, text: str, size: float = 1.27, bold: bool = False
+    ) -> None:
         x, y = snap(x), snap(y)
         esc = text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
         bold_str = " (bold yes)" if bold else ""
@@ -128,7 +130,7 @@ class SchematicBuilder:
     def add_box(self, x0: float, y0: float, x1: float, y1: float, title: str) -> None:
         x0, y0, x1, y1 = snap(x0), snap(y0), snap(x1), snap(y1)
         self.items.append(
-            f'\t(rectangle (start {x0} {y0}) (end {x1} {y1}) '
+            f"\t(rectangle (start {x0} {y0}) (end {x1} {y1}) "
             f'(stroke (width 0.25) (type dash)) (fill (type none)) (uuid "{self._u("rect")}"))'
         )
         self.add_note(x0 + 2.54, y0 + 2.54, title, size=1.6, bold=True)
@@ -156,7 +158,9 @@ class SchematicBuilder:
                 f"\t)"
             )
             flag_h = "right" if side == "L" else ("left" if side == "R" else "center")
-            self._record_text("glabel", net, x, y, 1.016, just_h=flag_h, just_v="center", rot=rot)
+            self._record_text(
+                "glabel", net, x, y, 1.016, just_h=flag_h, just_v="center", rot=rot
+            )
             return
 
         # KiCad 10 local labels: NEVER use rot=180 on horizontal labels (rot=180 flips text back
@@ -168,30 +172,40 @@ class SchematicBuilder:
                 f'\t\t(effects (font (size 1.016 1.016)) (justify right bottom)) (uuid "{self._u("lbl")}")\n'
                 f"\t)"
             )
-            self._record_text("label", net, x, y - 0.15, 1.016, just_h="right", just_v="bottom")
+            self._record_text(
+                "label", net, x, y - 0.15, 1.016, just_h="right", just_v="bottom"
+            )
         elif side == "R":
             self.items.append(
                 f'\t(label "{net}" (at {x} {y} 0)\n'
                 f'\t\t(effects (font (size 1.016 1.016)) (justify left bottom)) (uuid "{self._u("lbl")}")\n'
                 f"\t)"
             )
-            self._record_text("label", net, x, y - 0.15, 1.016, just_h="left", just_v="bottom")
+            self._record_text(
+                "label", net, x, y - 0.15, 1.016, just_h="left", just_v="bottom"
+            )
         elif side == "U":
             self.items.append(
                 f'\t(label "{net}" (at {x} {y} 90)\n'
                 f'\t\t(effects (font (size 1.016 1.016)) (justify left bottom)) (uuid "{self._u("lbl")}")\n'
                 f"\t)"
             )
-            self._record_text("label", net, x, y, 1.016, just_h="center", just_v="bottom", rot=90)
+            self._record_text(
+                "label", net, x, y, 1.016, just_h="center", just_v="bottom", rot=90
+            )
         else:
             self.items.append(
                 f'\t(label "{net}" (at {x} {y} 0)\n'
                 f'\t\t(effects (font (size 1.016 1.016)) (justify left top)) (uuid "{self._u("lbl")}")\n'
                 f"\t)"
             )
-            self._record_text("label", net, x, y + 0.15, 1.016, just_h="left", just_v="top")
+            self._record_text(
+                "label", net, x, y + 0.15, 1.016, just_h="left", just_v="top"
+            )
 
-    def add_port(self, port: PortDef, x: float, y: float, net: str | None = None) -> None:
+    def add_port(
+        self, port: PortDef, x: float, y: float, net: str | None = None
+    ) -> None:
         """Exposes a sheet port via hierarchical_label + 2.54mm stub + matching local label."""
         self.ports.append(port)
         if self.label_mode != "local":
@@ -209,7 +223,9 @@ class SchematicBuilder:
                 f'\t\t(effects (font (size 1.016 1.016)) (justify right)) (uuid "{self._u("hl")}")\n'
                 f"\t)"
             )
-            self._record_text("hlabel", port.name, x, y, 1.016, just_h="right", just_v="center")
+            self._record_text(
+                "hlabel", port.name, x, y, 1.016, just_h="right", just_v="center"
+            )
             self._emit_label(wire_net, wx, y, "R")
         else:
             # hierarchical_label extends RIGHT from x; wire goes LEFT to wx; local label extends LEFT from wx
@@ -222,7 +238,9 @@ class SchematicBuilder:
                 f'\t\t(effects (font (size 1.016 1.016)) (justify left)) (uuid "{self._u("hl")}")\n'
                 f"\t)"
             )
-            self._record_text("hlabel", port.name, x, y, 1.016, just_h="left", just_v="center")
+            self._record_text(
+                "hlabel", port.name, x, y, 1.016, just_h="left", just_v="center"
+            )
             self._emit_label(wire_net, wx, y, "L")
 
     def add_part(
@@ -265,7 +283,9 @@ class SchematicBuilder:
         in_bom: bool = True,
     ) -> None:
         if ref in self.refs_used:
-            raise ValueError(f"Duplicate reference designator '{ref}' in sheet '{self.sheet_id}'")
+            raise ValueError(
+                f"Duplicate reference designator '{ref}' in sheet '{self.sheet_id}'"
+            )
         self.refs_used.add(ref)
 
         x, y = snap(x), snap(y)
@@ -307,8 +327,12 @@ class SchematicBuilder:
         )
         self.boxes.append(PlacedBox("sym_body", ref, x - hw, y - hh, x + hw, y + hh))
         if sym != "PWR_FLAG":
-            self._record_text(f"ref({ref})", ref, x, ref_y, 1.016, just_h="center", just_v="center")
-        self._record_text(f"val({ref})", val, x, val_y, 1.016, just_h="center", just_v="center")
+            self._record_text(
+                f"ref({ref})", ref, x, ref_y, 1.016, just_h="center", just_v="center"
+            )
+        self._record_text(
+            f"val({ref})", val, x, val_y, 1.016, just_h="center", just_v="center"
+        )
 
         for pnum, (dx, dy, side) in SYM_PINS[sym].items():
             px, py = sch_pin(dx, dy, x, y)
@@ -363,7 +387,9 @@ class SchematicBuilder:
             )
             net = port_nets.get(p.name, "NC")
             if net == "NC":
-                wire_blocks.append(f'\t(no_connect (at {x} {py}) (uuid "{self._u("snc")}"))')
+                wire_blocks.append(
+                    f'\t(no_connect (at {x} {py}) (uuid "{self._u("snc")}"))'
+                )
             else:
                 wx = round(x - 5.08, 2)
                 wire_blocks.append(
@@ -381,7 +407,9 @@ class SchematicBuilder:
             )
             net = port_nets.get(p.name, "NC")
             if net == "NC":
-                wire_blocks.append(f'\t(no_connect (at {px} {py}) (uuid "{self._u("snc")}"))')
+                wire_blocks.append(
+                    f'\t(no_connect (at {px} {py}) (uuid "{self._u("snc")}"))'
+                )
             else:
                 wx = round(px + 5.08, 2)
                 wire_blocks.append(
@@ -405,8 +433,24 @@ class SchematicBuilder:
             f"\t)"
         )
         self.boxes.append(PlacedBox("sheet_body", sheet_name, x, y, x + w, y + h))
-        self._record_text(f"sheet_name({sheet_name})", sheet_name, x, name_y, 1.27, just_h="left", just_v="bottom")
-        self._record_text(f"sheet_file({sheet_name})", sheet_file, x, file_y, 1.016, just_h="left", just_v="top")
+        self._record_text(
+            f"sheet_name({sheet_name})",
+            sheet_name,
+            x,
+            name_y,
+            1.27,
+            just_h="left",
+            just_v="bottom",
+        )
+        self._record_text(
+            f"sheet_file({sheet_name})",
+            sheet_file,
+            x,
+            file_y,
+            1.016,
+            just_h="left",
+            just_v="top",
+        )
         self.items.extend(wire_blocks)
 
     def find_overlaps(self) -> list[str]:

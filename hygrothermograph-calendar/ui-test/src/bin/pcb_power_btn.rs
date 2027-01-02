@@ -69,8 +69,8 @@ fn app() -> ! {
 
     // VBAT_ADC on GPIO3 via R13/R14 = 470k/470k (1:1 divider, VBAT = 2 * V_ADC).
     let mut adc_cfg = AdcConfig::new();
-    let mut vbat_pin =
-        adc_cfg.enable_pin_with_cal::<_, AdcCalCurve<ADC1<'_>>>(peripherals.GPIO3, Attenuation::_11dB);
+    let mut vbat_pin = adc_cfg
+        .enable_pin_with_cal::<_, AdcCalCurve<ADC1<'_>>>(peripherals.GPIO3, Attenuation::_11dB);
     let mut adc1 = Adc::new(peripherals.ADC1, adc_cfg);
 
     let mut prev_cal = btn_cal.is_high();

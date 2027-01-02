@@ -44,7 +44,7 @@ def _box_symbol(
     for p in pins:
         rot = _rot_for_side(p.side)
         pin_lines.append(
-            f'\t\t\t(pin {p.etype} line (at {p.x} {p.y} {rot}) (length {p.length}) '
+            f"\t\t\t(pin {p.etype} line (at {p.x} {p.y} {rot}) (length {p.length}) "
             f'(name "{p.name}" (effects (font (size 1.016 1.016)))) '
             f'(number "{p.number}" (effects (font (size 1.016 1.016)))))'
         )
@@ -72,7 +72,13 @@ def _box_symbol(
 
 
 def _two_pin_passive(
-    name: str, ref: str, val: str, footprint: str, desc: str, lcsc: str = "", prefix: str = ""
+    name: str,
+    ref: str,
+    val: str,
+    footprint: str,
+    desc: str,
+    lcsc: str = "",
+    prefix: str = "",
 ) -> str:
     fp_full = f"{LIB_NAME}:{footprint}" if footprint else ""
     lcsc_line = (
@@ -607,8 +613,12 @@ SYM_BOXES: dict[str, tuple[float, float]] = build_sym_boxes()
 
 def build_symbol_entries(prefix: str = "") -> str:
     parts_list = [
-        _two_pin_passive("R_0805", "R", "R", "R0805", "0805 Thick Film Resistor", prefix=prefix),
-        _two_pin_passive("C_0805", "C", "C", "C0805", "0805 MLCC Capacitor", prefix=prefix),
+        _two_pin_passive(
+            "R_0805", "R", "R", "R0805", "0805 Thick Film Resistor", prefix=prefix
+        ),
+        _two_pin_passive(
+            "C_0805", "C", "C", "C0805", "0805 MLCC Capacitor", prefix=prefix
+        ),
         _two_pin_passive(
             "NTC_0805",
             "RT",
@@ -666,7 +676,9 @@ def build_symbol_entries(prefix: str = "") -> str:
     ]
     for name, ref, val, fp, desc, hw, hh, pdefs, lcsc in BOX_SPECS:
         parts_list.append(
-            _box_symbol(name, ref, val, fp, desc, hw, hh, pdefs, lcsc=lcsc, prefix=prefix)
+            _box_symbol(
+                name, ref, val, fp, desc, hw, hh, pdefs, lcsc=lcsc, prefix=prefix
+            )
         )
     parts_list.append(_pwr_flag_symbol(prefix=prefix))
     return "\n".join(parts_list)

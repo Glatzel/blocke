@@ -50,13 +50,13 @@ use crate::net::{
 };
 use crate::storage::{ConfigStore, DeviceConfig};
 use crate::ui::{
-    FIRMWARE_BUILD_ID, RenderContext, Screen, SensorReading, WeatherData, WifiStatus,
-    render_screen,
+    FIRMWARE_BUILD_ID, RenderContext, Screen, SensorReading, WeatherData, WifiStatus, render_screen,
 };
 
 esp_bootloader_esp_idf::esp_app_desc!();
 
-/// Confirmed hardware orientation: front face toward viewer, FPC ribbon on the right.
+/// Confirmed hardware orientation: front face toward viewer, FPC ribbon on the
+/// right.
 const ROTATION: Rotation = Rotation::LandscapeFpcRight;
 
 const fn ms_to_ticks(ms: u64) -> u32 {
@@ -309,8 +309,7 @@ impl DisplayState {
             &mut *self.curr_native,
         );
 
-        let use_partial =
-            self.has_base && !force_full && self.partial_count < FULL_REFRESH_EVERY_N;
+        let use_partial = self.has_base && !force_full && self.partial_count < FULL_REFRESH_EVERY_N;
 
         let res = (|| -> Result<(), driver_ssd1680::Ssd1680Error> {
             epd.init()?;
@@ -401,7 +400,8 @@ async fn main(spawner: Spawner) {
     let timg0 = TimerGroup::new(peripherals.TIMG0);
     esp_rtos::start(timg0.timer0, peripherals.FROM_CPU_INTR0);
 
-    // SuperMini onboard Blue LED (GPIO8, active-LOW): 2 quick blinks prove CPU entered main().
+    // SuperMini onboard Blue LED (GPIO8, active-LOW): 2 quick blinks prove CPU
+    // entered main().
     let mut led = Output::new(peripherals.GPIO8, Level::High, OutputConfig::default());
     for _ in 0..2 {
         led.set_low();
@@ -423,7 +423,8 @@ async fn main(spawner: Spawner) {
         cfg.city_str()
     );
 
-    // On-demand SHT40 sampler on I2C0 (SDA=GPIO20, SCL=GPIO21 parked HIGH when idle).
+    // On-demand SHT40 sampler on I2C0 (SDA=GPIO20, SCL=GPIO21 parked HIGH when
+    // idle).
     let mut sht40 = Sht40Sampler::new(peripherals.I2C0, peripherals.GPIO20, peripherals.GPIO21);
 
     // Buttons (external 100k pull-up + 100nF debounce).
@@ -465,7 +466,8 @@ async fn main(spawner: Spawner) {
     let mut epd = Ssd1680::new_gdey027t91(spi_dev, dc, rst, busy, delay);
 
     let mut display = DisplayState::new();
-    let (mut reading, mut vbat_mv) = sample_sensors(&mut sht40, &mut adc1, &mut vbat_pin, &mut delay);
+    let (mut reading, mut vbat_mv) =
+        sample_sensors(&mut sht40, &mut adc1, &mut vbat_pin, &mut delay);
     let mut clock_anchor: Option<(i64, Instant)> = None;
     let mut weather: Option<WeatherData> = None;
     let mut wifi_status = WifiStatus::Waiting;
@@ -474,8 +476,9 @@ async fn main(spawner: Spawner) {
     let mut net_fail_count: u8 = 0;
     let mut scanned_ssids: Vec<(String, i8)> = Vec::new();
 
-    // Render initial screen immediately BEFORE Wi-Fi PHY init so both battery boot
-    // and SoftAP boot always refresh the e-ink display cleanly with zero RF load/IRQs.
+    // Render initial screen immediately BEFORE Wi-Fi PHY init so both battery
+    // boot and SoftAP boot always refresh the e-ink display cleanly with zero
+    // RF load/IRQs.
     let boot_screen = if cfg.is_configured() {
         Screen::Home
     } else {
@@ -498,8 +501,8 @@ async fn main(spawner: Spawner) {
     // Blue LED ON during Wi-Fi init and initial sync/SoftAP startup.
     led.set_low();
     // Wi-Fi controller + STA/AP embassy-net stacks.
-    let mut wifi = WifiController::new(peripherals.WIFI, Default::default())
-        .expect("init WifiController");
+    let mut wifi =
+        WifiController::new(peripherals.WIFI, Default::default()).expect("init WifiController");
     let sta_iface = Interface::station();
     let ap_iface = Interface::access_point();
 
@@ -705,7 +708,8 @@ async fn main(spawner: Spawner) {
             screen_shown_at = display.refresh(&mut epd, screen, &ctx, vbat_mv, force_full);
         }
 
-        // Auto-return from Calendar/Forecast strictly after page finishes appearing!
+        // Auto-return from Calendar/Forecast strictly after page finishes
+        // appearing!
         if matches!(screen, Screen::Calendar | Screen::Forecast)
             && screen_shown_at.elapsed().as_secs() >= SUB_SCREEN_AUTO_HOME_SECS
         {
@@ -723,7 +727,8 @@ async fn main(spawner: Spawner) {
             screen_shown_at = display.refresh(&mut epd, screen, &ctx, vbat_mv, false);
         }
 
-        // 1-minute SHT40 + VBAT poll (fast partial refresh only on visible delta).
+        // 1-minute SHT40 + VBAT poll (fast partial refresh only on visible
+        // delta).
         if last_sensor_at.elapsed().as_secs() >= SENSOR_SAMPLE_INTERVAL_SECS {
             last_sensor_at = Instant::now();
             let (nr, nv) = sample_sensors(&mut sht40, &mut adc1, &mut vbat_pin, &mut delay);
@@ -759,7 +764,8 @@ async fn main(spawner: Spawner) {
             }
         }
 
-        // Day (15 min) / Night 00:00–05:00 (30 min) network sync, with 2-min silent fast retry after failure.
+        // Day (15 min) / Night 00:00–05:00 (30 min) network sync, with 2-min
+        // silent fast retry after failure.
         if cfg.is_configured() && !ap_active {
             let hour = current_datetime(clock_anchor).map(|d| d.hour).unwrap_or(12);
             let interval = if net_fail_count > 0 && net_fail_count <= NET_FAST_RETRY_MAX {
@@ -796,7 +802,8 @@ async fn main(spawner: Spawner) {
                                 vbat_mv,
                                 last_net_err,
                             };
-                            screen_shown_at = display.refresh(&mut epd, screen, &ctx, vbat_mv, false);
+                            screen_shown_at =
+                                display.refresh(&mut epd, screen, &ctx, vbat_mv, false);
                         }
                     }
                     Err(e) => {
@@ -819,7 +826,12 @@ async fn main(spawner: Spawner) {
                 if let Some(sub) = take_portal_submission() {
                     println!(
                         "[AP] Received config: ssid='{}', city='{}', lat={}, lon={}, pw_empty={}, clear_pass={}",
-                        sub.ssid, sub.city, sub.lat_e4, sub.lon_e4, sub.password.is_empty(), sub.clear_pass
+                        sub.ssid,
+                        sub.city,
+                        sub.lat_e4,
+                        sub.lon_e4,
+                        sub.password.is_empty(),
+                        sub.clear_pass
                     );
                     let same_ssid = sub.ssid == cfg.ssid_str();
                     cfg.set_ssid(&sub.ssid);

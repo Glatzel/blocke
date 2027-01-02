@@ -12,23 +12,74 @@ from pathlib import Path
 
 # 1. Verified footprints copied directly from tested projects in this repo.
 VERIFIED_PROJECT_COPIES: list[tuple[str, str]] = [
-    ("hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty", "R0805.kicad_mod"),
-    ("hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty", "C0805.kicad_mod"),
-    ("hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty", "SOD-123_L2.7-W1.6-LS3.7-RD-1.kicad_mod"),
-    ("hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty", "LED0805-RD.kicad_mod"),
-    ("hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty", "LED0805-R-RD.kicad_mod"),
-    ("hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty", "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR.kicad_mod"),
-    ("hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty", "SOT-363_SC-70-6.kicad_mod"),
-    ("hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty", "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP.kicad_mod"),
-    ("hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty", "USB-C-SMD_10P-P1.00-L6.8-W8.9.kicad_mod"),
-    ("hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty", "CONN-SMD_P2.00_S2B-PH-SM4-TB-LF-SN.kicad_mod"),
-    ("hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty", "FPC-SMD_24P-P0.50_AFC07-S24ECC-00.kicad_mod"),
-    ("hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty", "IND-SMD_L4.9-W4.9_CDRH4D28C.kicad_mod"),
-    ("hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty", "PinHeader_1x04_P2.54mm_Horizontal_SHT40.kicad_mod"),
-    ("hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty", "PinHeader_1x04_P2.54mm_Buttons.kicad_mod"),
-    ("hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty", "MountingHole_2.2mm_M2_NPTH.kicad_mod"),
-    ("bike-speedometer/eda/bike-speedometer.pretty", "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5.kicad_mod"),
-    ("bike-speedometer/eda/bike-speedometer.pretty", "ESP32-C3-Zero_Castellated.kicad_mod"),
+    (
+        "hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty",
+        "R0805.kicad_mod",
+    ),
+    (
+        "hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty",
+        "C0805.kicad_mod",
+    ),
+    (
+        "hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty",
+        "SOD-123_L2.7-W1.6-LS3.7-RD-1.kicad_mod",
+    ),
+    (
+        "hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty",
+        "LED0805-RD.kicad_mod",
+    ),
+    (
+        "hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty",
+        "LED0805-R-RD.kicad_mod",
+    ),
+    (
+        "hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty",
+        "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR.kicad_mod",
+    ),
+    (
+        "hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty",
+        "SOT-363_SC-70-6.kicad_mod",
+    ),
+    (
+        "hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty",
+        "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP.kicad_mod",
+    ),
+    (
+        "hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty",
+        "USB-C-SMD_10P-P1.00-L6.8-W8.9.kicad_mod",
+    ),
+    (
+        "hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty",
+        "CONN-SMD_P2.00_S2B-PH-SM4-TB-LF-SN.kicad_mod",
+    ),
+    (
+        "hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty",
+        "FPC-SMD_24P-P0.50_AFC07-S24ECC-00.kicad_mod",
+    ),
+    (
+        "hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty",
+        "IND-SMD_L4.9-W4.9_CDRH4D28C.kicad_mod",
+    ),
+    (
+        "hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty",
+        "PinHeader_1x04_P2.54mm_Horizontal_SHT40.kicad_mod",
+    ),
+    (
+        "hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty",
+        "PinHeader_1x04_P2.54mm_Buttons.kicad_mod",
+    ),
+    (
+        "hygrothermograph-calendar/eda/hygrothermograph-calendar.pretty",
+        "MountingHole_2.2mm_M2_NPTH.kicad_mod",
+    ),
+    (
+        "bike-speedometer/eda/bike-speedometer.pretty",
+        "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5.kicad_mod",
+    ),
+    (
+        "bike-speedometer/eda/bike-speedometer.pretty",
+        "ESP32-C3-Zero_Castellated.kicad_mod",
+    ),
 ]
 
 # 2. Official KiCad 10 standard library footprints copied verbatim (zero manual guesswork!).
@@ -47,7 +98,9 @@ OFFICIAL_KICAD_COPIES: list[str] = [
 def find_kicad_footprints_dir(repo_root: Path) -> Path | None:
     candidates: list[Path] = []
     if conda_prefix := os.environ.get("CONDA_PREFIX"):
-        candidates.append(Path(conda_prefix) / "kicad" / "share" / "kicad" / "footprints")
+        candidates.append(
+            Path(conda_prefix) / "kicad" / "share" / "kicad" / "footprints"
+        )
         candidates.append(Path(conda_prefix) / "share" / "kicad" / "footprints")
     candidates.append(
         repo_root
@@ -80,9 +133,11 @@ def _fp_wrap(name: str, descr: str, attr: str, body: str) -> str:
     )
 
 
-def _rect(x0: float, y0: float, x1: float, y1: float, layer: str, width: float = 0.12) -> str:
+def _rect(
+    x0: float, y0: float, x1: float, y1: float, layer: str, width: float = 0.12
+) -> str:
     return (
-        f'\t(fp_rect (start {x0} {y0}) (end {x1} {y1}) '
+        f"\t(fp_rect (start {x0} {y0}) (end {x1} {y1}) "
         f'(stroke (width {width}) (type solid)) (fill none) (layer "{layer}"))'
     )
 

@@ -182,7 +182,10 @@ fn app() -> mischief::Result<()> {
         let t = Instant::now();
         epd.display_frame(&native)
             .map_err(|e| mischief::mischief!("{e}"))?;
-        println!("[cycle {cycle}] pattern Ok ({} ms)", t.elapsed().as_millis());
+        println!(
+            "[cycle {cycle}] pattern Ok ({} ms)",
+            t.elapsed().as_millis()
+        );
         delay.delay_millis(STEP_DELAY_MS);
 
         cycle = cycle.saturating_add(1);

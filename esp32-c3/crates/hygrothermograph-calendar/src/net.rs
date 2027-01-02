@@ -11,7 +11,6 @@ use core::cell::RefCell;
 use core::fmt::Write as _;
 
 use critical_section::Mutex;
-
 use embassy_net::tcp::TcpSocket;
 use embassy_net::udp::{PacketMetadata, UdpSocket};
 use embassy_net::{IpAddress, IpEndpoint, Ipv4Address, Stack};
@@ -70,7 +69,10 @@ struct PortalShared {
 static PORTAL_STATE: Mutex<RefCell<Option<PortalShared>>> = Mutex::new(RefCell::new(None));
 
 /// Updates the snapshot rendered by concurrent HTTP portal workers.
-#[allow(clippy::too_many_arguments, reason = "flat snapshot of portal UI state")]
+#[allow(
+    clippy::too_many_arguments,
+    reason = "flat snapshot of portal UI state"
+)]
 pub fn update_portal_state(
     reading: SensorReading,
     scanned: &[(String, i8)],
@@ -186,7 +188,8 @@ async fn safe_disconnect(wifi: &mut WifiController<'_>) {
     let _ = with_timeout(Duration::from_secs(2), wifi.disconnect_async()).await;
 }
 
-/// Starts Wi-Fi STA, connects, syncs SNTP + Open-Meteo, and cleanly stops Wi-Fi.
+/// Starts Wi-Fi STA, connects, syncs SNTP + Open-Meteo, and cleanly stops
+/// Wi-Fi.
 pub async fn sync_network_once(
     wifi: &mut WifiController<'_>,
     stack: Stack<'_>,
@@ -208,7 +211,8 @@ pub async fn sync_network_once(
         &STA_TX_POWER_USB
     };
     let _ = wifi.set_max_tx_power(steps[0]);
-    // Allow VSYS / 3V3 rail to settle after PHY init before TX bursts (battery mode).
+    // Allow VSYS / 3V3 rail to settle after PHY init before TX bursts (battery
+    // mode).
     Timer::after_millis(200).await;
     println!(
         "[NET] Connecting STA to '{}' (pw_len={})...",
@@ -309,7 +313,10 @@ pub async fn sync_network_once(
     let mut config_updated = false;
     if cfg.lat_e4 == 0 && cfg.lon_e4 == 0 {
         if let Some((lat, lon)) = fetch_geocode(stack, cfg.city_str()).await {
-            println!("[NET] Geocoded '{}' -> lat={lat}, lon={lon}", cfg.city_str());
+            println!(
+                "[NET] Geocoded '{}' -> lat={lat}, lon={lon}",
+                cfg.city_str()
+            );
             cfg.lat_e4 = lat;
             cfg.lon_e4 = lon;
             config_updated = true;
@@ -377,7 +384,8 @@ async fn sync_sntp(stack: Stack<'_>) -> Option<i64> {
     let mut pkt = [0u8; 48];
     pkt[0] = 0x1B; // LI=0, VN=3, Mode=3 (client)
 
-    // Deduplicate consecutive identical IP if DNS resolved to the same fallback IP.
+    // Deduplicate consecutive identical IP if DNS resolved to the same fallback
+    // IP.
     if servers[1] == servers[0] {
         servers[1] = tencent;
     }
@@ -600,9 +608,7 @@ fn parse_iso_beijing_to_unix(s: &str) -> Option<i64> {
     Some(days * 86_400 + hh * 3_600 + mm * 60 - 8 * 3_600)
 }
 
-fn strip_admin_suffix(s: &str) -> &str {
-    s.trim_end_matches(['省', '市', '区', '县', '镇'])
-}
+fn strip_admin_suffix(s: &str) -> &str { s.trim_end_matches(['省', '市', '区', '县', '镇']) }
 
 fn parse_direct_lat_lon(input: &str) -> Option<(i32, i32)> {
     let (a, b) = input.split_once(',').or_else(|| input.split_once('，'))?;
@@ -617,7 +623,9 @@ fn parse_direct_lat_lon(input: &str) -> Option<(i32, i32)> {
 
 fn pick_geocode_match(body: &str, filter_hint: Option<&str>) -> Option<(i32, i32)> {
     let arr = find_json_array_slice(body, "results")?;
-    let hint = filter_hint.map(strip_admin_suffix).filter(|s| !s.is_empty());
+    let hint = filter_hint
+        .map(strip_admin_suffix)
+        .filter(|s| !s.is_empty());
 
     let mut first: Option<(i32, i32)> = None;
     for obj in arr.split("},{") {
@@ -721,13 +729,11 @@ async fn fetch_weather(
     };
 
     // Backup clock from "current":{"time":"YYYY-MM-DDTHH:MM"
-    let api_ts = body
-        .find("\"current\":")
-        .and_then(|i| {
-            let sub = &body[i..];
-            let tk = sub.find("\"time\":\"")? + 8;
-            parse_iso_beijing_to_unix(&sub[tk..])
-        });
+    let api_ts = body.find("\"current\":").and_then(|i| {
+        let sub = &body[i..];
+        let tk = sub.find("\"time\":\"")? + 8;
+        parse_iso_beijing_to_unix(&sub[tk..])
+    });
 
     let current_wmo = body
         .find("\"current\":")
@@ -749,7 +755,10 @@ async fn fetch_weather(
                 let ws = w_it.next().unwrap_or("0").trim();
                 let has_precip = !matches!(ps, "0" | "0.0" | "0.00" | "null" | "");
                 let code = ws.parse::<u8>().unwrap_or(0);
-                let is_wet = matches!(wmo_kind(code), crate::ui::WeatherKind::Rain | crate::ui::WeatherKind::Snow);
+                let is_wet = matches!(
+                    wmo_kind(code),
+                    crate::ui::WeatherKind::Rain | crate::ui::WeatherKind::Snow
+                );
                 if has_precip || is_wet {
                     precip_alert = Some(PrecipAlert {
                         hours_ahead: hr,
@@ -778,7 +787,10 @@ async fn fetch_weather(
             let mut hi = hi_arr.split(',');
             let mut li = lo_arr.split(',');
             for slot in &mut days {
-                let wc = wi.next().and_then(|s| s.trim().parse::<u8>().ok()).unwrap_or(2);
+                let wc = wi
+                    .next()
+                    .and_then(|s| s.trim().parse::<u8>().ok())
+                    .unwrap_or(2);
                 let h = hi.next().map(parse_f32_round_i8).unwrap_or(0);
                 let l = li.next().map(parse_f32_round_i8).unwrap_or(0);
                 *slot = DayForecast {
@@ -858,7 +870,9 @@ pub async fn dhcp_server_task(stack: Stack<'_>) -> ! {
         };
 
         let offered = match req_ip {
-            Some(ip) if ip[0] == 192 && ip[1] == 168 && ip[2] == 4 && (2..=250).contains(&ip[3]) => {
+            Some(ip)
+                if ip[0] == 192 && ip[1] == 168 && ip[2] == 4 && (2..=250).contains(&ip[3]) =>
+            {
                 ip
             }
             _ => {
@@ -870,7 +884,10 @@ pub async fn dhcp_server_task(stack: Stack<'_>) -> ! {
             }
         };
         let label = if reply_type == 2 { "OFFER" } else { "ACK" };
-        println!("[AP] DHCP {label} -> {}.{}.{}.{}", offered[0], offered[1], offered[2], offered[3]);
+        println!(
+            "[AP] DHCP {label} -> {}.{}.{}.{}",
+            offered[0], offered[1], offered[2], offered[3]
+        );
 
         let mut resp = [0u8; 300];
         resp[0] = 2; // BOOTREPLY
@@ -1041,7 +1058,10 @@ fn escape_html(s: &str) -> String {
     out
 }
 
-#[allow(clippy::too_many_arguments, reason = "flat snapshot of portal UI state")]
+#[allow(
+    clippy::too_many_arguments,
+    reason = "flat snapshot of portal UI state"
+)]
 fn portal_html(
     reading: SensorReading,
     scanned: &[(String, i8)],
@@ -1086,13 +1106,19 @@ fn portal_html(
     let city_prefill = escape_html(saved_city);
     let err_esc = escape_html(last_net_err);
     let saved_info = if !saved_ssid.is_empty() {
-        let pw_state = if has_saved_pass { "已存密码" } else { "无密码" };
+        let pw_state = if has_saved_pass {
+            "已存密码"
+        } else {
+            "无密码"
+        };
         let err_part = if !last_net_err.is_empty() {
             format!(" · 上次失败：{err_esc}")
         } else {
             String::new()
         };
-        format!("<div class='meta'>已保存：{prefill}（{pw_state}） · {city_prefill}{err_part}</div>")
+        format!(
+            "<div class='meta'>已保存：{prefill}（{pw_state}） · {city_prefill}{err_part}</div>"
+        )
     } else {
         String::new()
     };
@@ -1196,9 +1222,9 @@ fn parse_content_length(headers: &str) -> usize {
     0
 }
 
-/// Persistent HTTP captive portal worker serving `/`, `/regions.js`, `/favicon.ico`,
-/// and `POST /save`. Spawn multiple instances (`pool_size = 2`) so phones can fetch
-/// `/` and `/regions.js` concurrently.
+/// Persistent HTTP captive portal worker serving `/`, `/regions.js`,
+/// `/favicon.ico`, and `POST /save`. Spawn multiple instances (`pool_size = 2`)
+/// so phones can fetch `/` and `/regions.js` concurrently.
 pub async fn http_portal_worker(stack: Stack<'_>) -> ! {
     let mut rx_buf = alloc::vec![0u8; 1024];
     let mut tx_buf = alloc::vec![0u8; 2048];
@@ -1213,7 +1239,8 @@ pub async fn http_portal_worker(stack: Stack<'_>) -> ! {
             continue;
         }
 
-        // Read full HTTP headers + optional Content-Length body across multiple TCP packets.
+        // Read full HTTP headers + optional Content-Length body across multiple
+        // TCP packets.
         let mut total = 0usize;
         let mut header_end: Option<usize> = None;
         let mut content_len = 0usize;
@@ -1265,7 +1292,11 @@ pub async fn http_portal_worker(stack: Stack<'_>) -> ! {
         }
 
         if first_line.starts_with("GET /favicon.ico") {
-            let _ = write_all(&mut sock, b"HTTP/1.1 204 No Content\r\nConnection: close\r\n\r\n").await;
+            let _ = write_all(
+                &mut sock,
+                b"HTTP/1.1 204 No Content\r\nConnection: close\r\n\r\n",
+            )
+            .await;
             let _ = sock.flush().await;
             sock.close();
             continue;
@@ -1301,8 +1332,8 @@ pub async fn http_portal_worker(stack: Stack<'_>) -> ! {
                 let _ = sock.flush().await;
                 Timer::after_millis(250).await;
                 sock.close();
-                // Publish submission only AFTER closing the HTTP response socket so main
-                // does not tear down SoftAP mid-flush.
+                // Publish submission only AFTER closing the HTTP response
+                // socket so main does not tear down SoftAP mid-flush.
                 critical_section::with(|cs| {
                     if let Some(st) = PORTAL_STATE.borrow_ref_mut(cs).as_mut() {
                         st.pending_sub = Some(sub);

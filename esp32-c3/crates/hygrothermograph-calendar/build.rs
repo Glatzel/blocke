@@ -1,11 +1,9 @@
 use std::collections::BTreeSet;
-use std::env;
 use std::fmt::Write as _;
-use std::fs;
 use std::path::PathBuf;
+use std::{env, fs};
 
-const BDF_12_REL: &str =
-    "../../../hygrothermograph-calendar/ui/fonts/fusion12/fusion-pixel-12px-proportional-zh_hans.bdf";
+const BDF_12_REL: &str = "../../../hygrothermograph-calendar/ui/fonts/fusion12/fusion-pixel-12px-proportional-zh_hans.bdf";
 const BDF_16_REL: &str = "../../../hygrothermograph-calendar/ui/fonts/unifont/unifont-16.bdf";
 const REGIONS_REL: &str = "data/cn_regions.txt";
 
@@ -20,7 +18,8 @@ const EXTRA_CHARS: &str = concat!(
     "晴少云多云阴雾冻雾毛毛雨小雨中雨大雨暴雨阵雨雷阵雨冻雨雨夹雪小雪中雪大雪暴雪正在降近期无水预报高低未来",
     // Wi-Fi provisioning & status labels
     "无线网络配网请家人协助扫码连接热点等待手机成功失败请重试正在同步天气密码打开后自动校时返回主页暖居未连暂无数据",
-    // China provinces, municipalities, SARs, and major/prefecture-level city Hanzi
+    // China provinces, municipalities, SARs, and major/prefecture-level city
+    // Hanzi
     "北京天津上海重庆河北山西辽宁吉林黑龙江江苏浙江安徽福建江西山东河南湖北湖南广东海南四川贵州云南陕西甘肃青海台湾内蒙古广西西藏宁夏新疆香港澳门",
     "市省区县自治州盟旗石家庄唐山秦皇岛邯郸邢台保定张家口承德沧州廊坊衡水太原大同阳泉长治晋城朔州晋中运城忻州临汾吕梁",
     "呼和浩特包头乌海赤峰通辽鄂尔多斯呼伦贝尔巴彦淖尔乌兰察布沈阳大连鞍山抚顺本溪丹东锦州营口阜新辽阳盘锦铁岭朝阳葫芦岛",

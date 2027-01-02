@@ -17,7 +17,8 @@ const MAX_SSID_LEN: usize = 32;
 const MAX_PASS_LEN: usize = 64;
 const MAX_CITY_LEN: usize = 48;
 
-/// Serialized size: 4+4 + 1+32 + 1+64 + 1+48 + 4+4 + 4 + 4(crc) = 171 bytes (< 176).
+/// Serialized size: 4+4 + 1+32 + 1+64 + 1+48 + 4+4 + 4 + 4(crc) = 171 bytes (<
+/// 176).
 const RECORD_LEN: usize = 176;
 
 #[derive(Clone, Debug, Eq, PartialEq)]

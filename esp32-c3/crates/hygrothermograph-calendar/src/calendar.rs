@@ -30,7 +30,8 @@ struct LunarYearEntry {
     ny_day: u8,
     /// Leap month number (`0` = none, `1..=12`).
     leap_month: u8,
-    /// Bit `i` (from LSB `i = 0`) is 1 if lunar month index `i` has 30 days, else 29.
+    /// Bit `i` (from LSB `i = 0`) is 1 if lunar month index `i` has 30 days,
+    /// else 29.
     days_mask: u16,
 }
 
@@ -38,29 +39,89 @@ const LUNAR_BASE_YEAR: u16 = 2024;
 /// Standard Hong Kong Observatory / China Calendar lunar data for 2024–2035.
 const LUNAR_YEARS: [LunarYearEntry; 12] = [
     // 2024: 甲辰龙年 (CNY 2024-02-10, no leap)
-    LunarYearEntry { ny_month: 2, ny_day: 10, leap_month: 0, days_mask: 0x0554 },
+    LunarYearEntry {
+        ny_month: 2,
+        ny_day: 10,
+        leap_month: 0,
+        days_mask: 0x0554,
+    },
     // 2025: 乙巳蛇年 (CNY 2025-01-29, leap 6)
-    LunarYearEntry { ny_month: 1, ny_day: 29, leap_month: 6, days_mask: 0x09AB },
+    LunarYearEntry {
+        ny_month: 1,
+        ny_day: 29,
+        leap_month: 6,
+        days_mask: 0x09AB,
+    },
     // 2026: 丙午马年 (CNY 2026-02-17, no leap)
-    LunarYearEntry { ny_month: 2, ny_day: 17, leap_month: 0, days_mask: 0x095A },
+    LunarYearEntry {
+        ny_month: 2,
+        ny_day: 17,
+        leap_month: 0,
+        days_mask: 0x095A,
+    },
     // 2027: 丁未羊年 (CNY 2027-02-06, no leap)
-    LunarYearEntry { ny_month: 2, ny_day: 6, leap_month: 0, days_mask: 0x04D5 },
+    LunarYearEntry {
+        ny_month: 2,
+        ny_day: 6,
+        leap_month: 0,
+        days_mask: 0x04D5,
+    },
     // 2028: 戊申猴年 (CNY 2028-01-26, leap 5)
-    LunarYearEntry { ny_month: 1, ny_day: 26, leap_month: 5, days_mask: 0x0A9B },
+    LunarYearEntry {
+        ny_month: 1,
+        ny_day: 26,
+        leap_month: 5,
+        days_mask: 0x0A9B,
+    },
     // 2029: 己酉鸡年 (CNY 2029-02-13, no leap)
-    LunarYearEntry { ny_month: 2, ny_day: 13, leap_month: 0, days_mask: 0x04B5 },
+    LunarYearEntry {
+        ny_month: 2,
+        ny_day: 13,
+        leap_month: 0,
+        days_mask: 0x04B5,
+    },
     // 2030: 庚戌狗年 (CNY 2030-02-03, no leap)
-    LunarYearEntry { ny_month: 2, ny_day: 3, leap_month: 0, days_mask: 0x0AD5 },
+    LunarYearEntry {
+        ny_month: 2,
+        ny_day: 3,
+        leap_month: 0,
+        days_mask: 0x0AD5,
+    },
     // 2031: 辛亥猪年 (CNY 2031-01-23, leap 3)
-    LunarYearEntry { ny_month: 1, ny_day: 23, leap_month: 3, days_mask: 0x0D6A },
+    LunarYearEntry {
+        ny_month: 1,
+        ny_day: 23,
+        leap_month: 3,
+        days_mask: 0x0D6A,
+    },
     // 2032: 壬子鼠年 (CNY 2032-02-11, no leap)
-    LunarYearEntry { ny_month: 2, ny_day: 11, leap_month: 0, days_mask: 0x05A5 },
+    LunarYearEntry {
+        ny_month: 2,
+        ny_day: 11,
+        leap_month: 0,
+        days_mask: 0x05A5,
+    },
     // 2033: 癸丑牛年 (CNY 2033-01-31, leap 11)
-    LunarYearEntry { ny_month: 1, ny_day: 31, leap_month: 11, days_mask: 0x15D2 },
+    LunarYearEntry {
+        ny_month: 1,
+        ny_day: 31,
+        leap_month: 11,
+        days_mask: 0x15D2,
+    },
     // 2034: 甲寅虎年 (CNY 2034-02-19, no leap)
-    LunarYearEntry { ny_month: 2, ny_day: 19, leap_month: 0, days_mask: 0x0B54 },
+    LunarYearEntry {
+        ny_month: 2,
+        ny_day: 19,
+        leap_month: 0,
+        days_mask: 0x0B54,
+    },
     // 2035: 乙卯兔年 (CNY 2035-02-08, no leap)
-    LunarYearEntry { ny_month: 2, ny_day: 8, leap_month: 0, days_mask: 0x0D6A },
+    LunarYearEntry {
+        ny_month: 2,
+        ny_day: 8,
+        leap_month: 0,
+        days_mask: 0x0D6A,
+    },
 ];
 
 pub const SOLAR_TERM_NAMES: [&str; 24] = [
@@ -68,33 +129,57 @@ pub const SOLAR_TERM_NAMES: [&str; 24] = [
     "小暑", "大暑", "立秋", "处暑", "白露", "秋分", "寒露", "霜降", "立冬", "小雪", "大雪", "冬至",
 ];
 
-/// Approximate Beijing-time Gregorian day-of-month for each of the 24 solar terms
-/// (Jan..Dec, 2 terms/month) for 2024–2035.
+/// Approximate Beijing-time Gregorian day-of-month for each of the 24 solar
+/// terms (Jan..Dec, 2 terms/month) for 2024–2035.
 const SOLAR_TERM_DAYS: [[u8; 24]; 12] = [
     // 2024
-    [6, 20, 4, 19, 5, 20, 4, 19, 5, 20, 5, 21, 6, 22, 7, 22, 7, 22, 8, 23, 7, 22, 6, 21],
+    [
+        6, 20, 4, 19, 5, 20, 4, 19, 5, 20, 5, 21, 6, 22, 7, 22, 7, 22, 8, 23, 7, 22, 6, 21,
+    ],
     // 2025
-    [5, 20, 3, 18, 5, 20, 4, 20, 5, 21, 5, 21, 7, 22, 7, 23, 7, 23, 8, 23, 7, 22, 7, 21],
+    [
+        5, 20, 3, 18, 5, 20, 4, 20, 5, 21, 5, 21, 7, 22, 7, 23, 7, 23, 8, 23, 7, 22, 7, 21,
+    ],
     // 2026
-    [5, 20, 4, 18, 5, 20, 5, 20, 5, 21, 5, 21, 7, 23, 7, 23, 7, 23, 8, 23, 7, 22, 7, 22],
+    [
+        5, 20, 4, 18, 5, 20, 5, 20, 5, 21, 5, 21, 7, 23, 7, 23, 7, 23, 8, 23, 7, 22, 7, 22,
+    ],
     // 2027
-    [5, 20, 4, 19, 6, 21, 5, 20, 6, 21, 6, 21, 7, 23, 8, 23, 8, 23, 8, 23, 7, 22, 7, 22],
+    [
+        5, 20, 4, 19, 6, 21, 5, 20, 6, 21, 6, 21, 7, 23, 8, 23, 8, 23, 8, 23, 7, 22, 7, 22,
+    ],
     // 2028
-    [6, 20, 4, 19, 5, 20, 4, 19, 5, 20, 5, 21, 6, 22, 7, 22, 7, 22, 8, 23, 7, 22, 6, 21],
+    [
+        6, 20, 4, 19, 5, 20, 4, 19, 5, 20, 5, 21, 6, 22, 7, 22, 7, 22, 8, 23, 7, 22, 6, 21,
+    ],
     // 2029
-    [5, 20, 3, 18, 5, 20, 4, 20, 5, 21, 5, 21, 7, 22, 7, 23, 7, 23, 8, 23, 7, 22, 7, 21],
+    [
+        5, 20, 3, 18, 5, 20, 4, 20, 5, 21, 5, 21, 7, 22, 7, 23, 7, 23, 8, 23, 7, 22, 7, 21,
+    ],
     // 2030
-    [5, 20, 4, 18, 5, 20, 5, 20, 5, 21, 5, 21, 7, 23, 7, 23, 7, 23, 8, 23, 7, 22, 7, 22],
+    [
+        5, 20, 4, 18, 5, 20, 5, 20, 5, 21, 5, 21, 7, 23, 7, 23, 7, 23, 8, 23, 7, 22, 7, 22,
+    ],
     // 2031
-    [5, 20, 4, 19, 6, 21, 5, 20, 6, 21, 6, 21, 7, 23, 8, 23, 8, 23, 8, 23, 7, 22, 7, 22],
+    [
+        5, 20, 4, 19, 6, 21, 5, 20, 6, 21, 6, 21, 7, 23, 8, 23, 8, 23, 8, 23, 7, 22, 7, 22,
+    ],
     // 2032
-    [6, 20, 4, 19, 5, 20, 4, 19, 5, 20, 5, 21, 6, 22, 7, 22, 7, 22, 8, 23, 7, 22, 6, 21],
+    [
+        6, 20, 4, 19, 5, 20, 4, 19, 5, 20, 5, 21, 6, 22, 7, 22, 7, 22, 8, 23, 7, 22, 6, 21,
+    ],
     // 2033
-    [5, 20, 3, 18, 5, 20, 4, 20, 5, 21, 5, 21, 7, 22, 7, 23, 7, 23, 8, 23, 7, 22, 7, 21],
+    [
+        5, 20, 3, 18, 5, 20, 4, 20, 5, 21, 5, 21, 7, 22, 7, 23, 7, 23, 8, 23, 7, 22, 7, 21,
+    ],
     // 2034
-    [5, 20, 4, 18, 5, 20, 5, 20, 5, 21, 5, 21, 7, 23, 7, 23, 7, 23, 8, 23, 7, 22, 7, 22],
+    [
+        5, 20, 4, 18, 5, 20, 5, 20, 5, 21, 5, 21, 7, 23, 7, 23, 7, 23, 8, 23, 7, 22, 7, 22,
+    ],
     // 2035
-    [5, 20, 4, 19, 6, 21, 5, 20, 6, 21, 6, 21, 7, 23, 8, 23, 8, 23, 8, 23, 7, 22, 7, 22],
+    [
+        5, 20, 4, 19, 6, 21, 5, 20, 6, 21, 6, 21, 7, 23, 8, 23, 8, 23, 8, 23, 7, 22, 7, 22,
+    ],
 ];
 
 const STEMS: [&str; 10] = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
@@ -179,9 +264,7 @@ pub const fn weekday_of(y: u16, m: u8, d: u8) -> u8 {
     (days_from_ymd(y, m, d) + 3).rem_euclid(7) as u8
 }
 
-pub const fn weekday_name(weekday: u8) -> &'static str {
-    WEEKDAY_NAMES[(weekday as usize) % 7]
-}
+pub const fn weekday_name(weekday: u8) -> &'static str { WEEKDAY_NAMES[(weekday as usize) % 7] }
 
 pub const fn stem_branch_year(lunar_year: u16) -> (&'static str, &'static str, &'static str) {
     let idx = (lunar_year as isize - 4).rem_euclid(60) as usize;
@@ -195,7 +278,9 @@ pub fn lunar_month_name(month: u8, is_leap: bool) -> (&'static str, &'static str
 }
 
 pub fn lunar_day_name(day: u8) -> (&'static str, &'static str) {
-    const ONES: [&str; 11] = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
+    const ONES: [&str; 11] = [
+        "", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十",
+    ];
     match day {
         1..=10 => ("初", ONES[day as usize]),
         11..=19 => ("十", ONES[(day - 10) as usize]),
@@ -261,7 +346,8 @@ pub fn solar_term_on(y: u16, m: u8, d: u8) -> Option<&'static str> {
     }
 }
 
-/// Returns the next solar term on or after `(y, m, d)` as `(day_of_month, name)`.
+/// Returns the next solar term on or after `(y, m, d)` as `(day_of_month,
+/// name)`.
 pub fn next_solar_term(y: u16, m: u8, d: u8) -> Option<(u8, &'static str)> {
     if !(LUNAR_BASE_YEAR..=LUNAR_BASE_YEAR + 11).contains(&y) || !(1..=12).contains(&m) {
         return None;

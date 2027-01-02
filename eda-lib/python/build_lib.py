@@ -72,7 +72,10 @@ def write_kicad_project() -> None:
     pro = {
         "board": {"3dviewports": [], "design_settings": {}},
         "erc": {"erc_exclusions": [], "meta": {"version": 0}},
-        "libraries": {"pinned_footprint_libs": [LIB_NAME], "pinned_symbol_libs": [LIB_NAME]},
+        "libraries": {
+            "pinned_footprint_libs": [LIB_NAME],
+            "pinned_symbol_libs": [LIB_NAME],
+        },
         "meta": {"filename": f"{PROJECT_NAME}.kicad_pro", "version": 3},
         "schematic": {"legacy_lib_dir": "", "legacy_lib_list": []},
         "sheets": [],
@@ -123,7 +126,9 @@ def build_sheets_and_verify_top() -> tuple[Path, list[SchematicBuilder]]:
     )
 
     top.add_box(20, 20, 220, 62, "Master Verification Power Flags")
-    for idx, rail in enumerate(("GND", "VBUS_LIPO", "VBUS_18650", "VBUS_21700", "VBUS_USB16")):
+    for idx, rail in enumerate(
+        ("GND", "VBUS_LIPO", "VBUS_18650", "VBUS_21700", "VBUS_USB16")
+    ):
         top.add_sym(
             "PWR_FLAG",
             f"#FLG0{idx + 1}",
@@ -339,13 +344,25 @@ def run_kicad_verification(verify_path: Path) -> None:
     ]
     print(f"[ERC] Total violations: {len(violations)} (exit={res.returncode})")
     for path, v in violations:
-        print(f"  - [{v.get('severity')}] {path}: {v.get('type')} — {v.get('description')}")
+        print(
+            f"  - [{v.get('severity')}] {path}: {v.get('type')} — {v.get('description')}"
+        )
     if violations:
         raise SystemExit(1)
 
     print("[NETLIST] Exporting kicadxml netlist...")
     subprocess.run(
-        [cli, "sch", "export", "netlist", "--format", "kicadxml", "-o", str(netlist_xml), str(verify_path)],
+        [
+            cli,
+            "sch",
+            "export",
+            "netlist",
+            "--format",
+            "kicadxml",
+            "-o",
+            str(netlist_xml),
+            str(verify_path),
+        ],
         check=True,
     )
 
@@ -396,7 +413,9 @@ def run_kicad_verification(verify_path: Path) -> None:
                     ix = min(x1, a1) - max(x0, a0)
                     iy = min(y1, b1) - max(y0, b0)
                     if ix > 0.05 and iy > 0.05:
-                        print(f"  [SVG OVERLAP] {svg.name}: {d1!r} <-> {d2!r} ({ix:.2f}x{iy:.2f}mm)")
+                        print(
+                            f"  [SVG OVERLAP] {svg.name}: {d1!r} <-> {d2!r} ({ix:.2f}x{iy:.2f}mm)"
+                        )
                         svg_overlaps += 1
     if svg_overlaps:
         raise SystemExit(1)
@@ -411,9 +430,13 @@ def main() -> None:
 
     sym_dir = EDA_LIB_DIR / "symbols"
     sym_dir.mkdir(parents=True, exist_ok=True)
-    (sym_dir / f"{LIB_NAME}.kicad_sym").write_text(build_symbol_library(), encoding="utf-8")
+    (sym_dir / f"{LIB_NAME}.kicad_sym").write_text(
+        build_symbol_library(), encoding="utf-8"
+    )
 
-    fps = export_footprints(REPO_ROOT, EDA_LIB_DIR / "footprints" / f"{LIB_NAME}.pretty")
+    fps = export_footprints(
+        REPO_ROOT, EDA_LIB_DIR / "footprints" / f"{LIB_NAME}.pretty"
+    )
     print(f"[FP] Exported {len(fps)} footprints into footprints/{LIB_NAME}.pretty")
 
     write_lib_tables()

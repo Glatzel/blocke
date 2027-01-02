@@ -8,7 +8,6 @@ critical-section.workspace = true
 driver-sht4x.workspace = true
 driver-ssd1680.workspace = true
 embassy-executor.workspace = true
-embassy-futures.workspace = true
 embassy-net.workspace = true
 embassy-time.workspace = true
 embedded-hal-bus.workspace = true

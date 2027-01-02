@@ -88,4 +88,3 @@
    - 重点做好：`J1` 充电口固定脚焊满、`L1` 电极方向对准、`U3` 少锡对齐。
 3. **一步到位（推荐）**：
    - 直接打已经通过 ERC/DRC 0 报错的 **`PCB v8.1`**（[hygrothermograph-calendar.kicad_pcb](file:///D:/project/blocke/.worktree/hygrothermograph-calendar/hygrothermograph-calendar/eda/hygrothermograph-calendar.kicad_pcb)）——**零 BOM 变更**，已修复电池/调试 USB 反灌问题并增加 `L1` 方向丝印。
-

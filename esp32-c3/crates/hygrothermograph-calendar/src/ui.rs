@@ -58,7 +58,8 @@ pub struct DayForecast {
 
 #[derive(Debug, Clone, Copy, Eq, PartialEq)]
 pub struct PrecipAlert {
-    /// Hours from now until precipitation starts (`0` = currently raining/snowing).
+    /// Hours from now until precipitation starts (`0` = currently
+    /// raining/snowing).
     pub hours_ahead: u8,
     pub wmo_code: u8,
 }
@@ -234,20 +235,8 @@ const DROPLET_SMALL: [&str; 11] = [
 ];
 
 const THERMO_SMALL: [&str; 14] = [
-    "  ###  ",
-    " #...# ",
-    " #...# ",
-    " #.#.# ",
-    " #.#.# ",
-    " #.#.# ",
-    " #.#.# ",
-    "##.#.##",
-    "#..#..#",
-    "#.###.#",
-    "#.###.#",
-    "#..#..#",
-    " ## ## ",
-    "  ###  ",
+    "  ###  ", " #...# ", " #...# ", " #.#.# ", " #.#.# ", " #.#.# ", " #.#.# ", "##.#.##",
+    "#..#..#", "#.###.#", "#.###.#", "#..#..#", " ## ## ", "  ###  ",
 ];
 
 const UMBRELLA_SMALL: [&str; 10] = [
@@ -858,7 +847,15 @@ fn render_home(cv: &mut Canvas<'_>, ctx: &RenderContext<'_>) {
     if let Some(w) = ctx.weather {
         let today = w.days[0];
         cv.draw_weather_med(3, 6, wmo_kind(w.current_wmo));
-        cv.text(&FONT_16, wmo_short_label(w.current_wmo), 35, 25, true, 0, true);
+        cv.text(
+            &FONT_16,
+            wmo_short_label(w.current_wmo),
+            35,
+            25,
+            true,
+            0,
+            true,
+        );
         let mut rng = StackStr::<16>::new();
         let _ = write!(rng, "{}~{}℃", today.low_c, today.high_c);
         cv.text(&FONT_16, rng.as_str(), 71, 25, true, 0, true);
@@ -870,7 +867,12 @@ fn render_home(cv: &mut Canvas<'_>, ctx: &RenderContext<'_>) {
             if alert.hours_ahead == 0 {
                 let _ = write!(msg, "正在{}", wmo_short_label(alert.wmo_code));
             } else {
-                let _ = write!(msg, "{}时后{}", alert.hours_ahead, wmo_short_label(alert.wmo_code));
+                let _ = write!(
+                    msg,
+                    "{}时后{}",
+                    alert.hours_ahead,
+                    wmo_short_label(alert.wmo_code)
+                );
             }
             cv.text(&FONT_12, msg.as_str(), 190, 22, false, 1, false);
         } else {
@@ -959,7 +961,15 @@ fn render_home(cv: &mut Canvas<'_>, ctx: &RenderContext<'_>) {
         let term = solar_term_on(dt.year, dt.month, dt.day);
         if let Some(tname) = term {
             cv.round_rect(cx - 46, 108, 44, 22, 3, true);
-            cv.text(&FONT_16, weekday_name(dt.weekday), cx - 24, 125, false, 1, false);
+            cv.text(
+                &FONT_16,
+                weekday_name(dt.weekday),
+                cx - 24,
+                125,
+                false,
+                1,
+                false,
+            );
             cv.round_rect_stroke(cx + 2, 108, 44, 22, 3, 2, true);
             cv.text(&FONT_16, tname, cx + 24, 125, true, 1, true);
         } else {
@@ -988,7 +998,15 @@ fn render_home(cv: &mut Canvas<'_>, ctx: &RenderContext<'_>) {
 fn render_calendar(cv: &mut Canvas<'_>, ctx: &RenderContext<'_>) {
     let Some(dt) = ctx.now else {
         cv.text(&FONT_16, "日历 · 未校时", 132, 84, true, 1, true);
-        cv.text(&FONT_12, "长按左键进入配网同步时间", 132, 112, true, 1, false);
+        cv.text(
+            &FONT_12,
+            "长按左键进入配网同步时间",
+            132,
+            112,
+            true,
+            1,
+            false,
+        );
         return;
     };
 
@@ -1005,7 +1023,10 @@ fn render_calendar(cv: &mut Canvas<'_>, ctx: &RenderContext<'_>) {
 
     cv.round_rect(2, 22, 260, 21, 2, true);
     const COLS: [i32; 7] = [20, 57, 94, 132, 170, 207, 244];
-    for (i, d) in ["一", "二", "三", "四", "五", "六", "日"].iter().enumerate() {
+    for (i, d) in ["一", "二", "三", "四", "五", "六", "日"]
+        .iter()
+        .enumerate()
+    {
         cv.text(&FONT_16, d, COLS[i], 39, false, 1, true);
     }
 
@@ -1081,7 +1102,15 @@ fn render_forecast(cv: &mut Canvas<'_>, ctx: &RenderContext<'_>) {
 
     let Some(w) = ctx.weather else {
         cv.text(&FONT_16, "暂无天气数据", 132, 92, true, 1, true);
-        cv.text(&FONT_12, "请等待网络同步或长按右键刷新", 132, 118, true, 1, false);
+        cv.text(
+            &FONT_12,
+            "请等待网络同步或长按右键刷新",
+            132,
+            118,
+            true,
+            1,
+            false,
+        );
         return;
     };
 
@@ -1100,7 +1129,15 @@ fn render_forecast(cv: &mut Canvas<'_>, ctx: &RenderContext<'_>) {
 
     for (i, d) in w.days.iter().enumerate() {
         cv.draw_weather_med(COLS[i] - 14, 52, wmo_kind(d.wmo_code));
-        cv.text(&FONT_16, wmo_short_label(d.wmo_code), COLS[i], 93, true, 1, true);
+        cv.text(
+            &FONT_16,
+            wmo_short_label(d.wmo_code),
+            COLS[i],
+            93,
+            true,
+            1,
+            true,
+        );
     }
 
     let mut t_min = i32::from(w.days[0].low_c);

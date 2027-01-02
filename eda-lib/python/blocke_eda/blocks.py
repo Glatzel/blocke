@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 
 from . import parts as P
 from .schematic import PortDef, SchematicBuilder
@@ -27,7 +27,13 @@ def _net(net_map: dict[str, str], default_name: str, net_prefix: str = "") -> st
     return f"{net_prefix}{default_name}" if net_prefix else default_name
 
 
-def _place_ports(sch: SchematicBuilder, ports: tuple[PortDef, ...], x_left: float, x_right: float, y_top: float) -> None:
+def _place_ports(
+    sch: SchematicBuilder,
+    ports: tuple[PortDef, ...],
+    x_left: float,
+    x_right: float,
+    y_top: float,
+) -> None:
     li = 0
     ri = 0
     for port in ports:
@@ -65,7 +71,13 @@ def add_eink_24p_ssd1680(
     nm = nets or {}
     g = lambda k: _net(nm, k)
 
-    sch.add_box(ox, oy, ox + 250, oy + 255, "E-Ink 24P 0.5mm FPC (DESPI-C02 V1.0 Exact / SSD1680) [Verified]")
+    sch.add_box(
+        ox,
+        oy,
+        ox + 250,
+        oy + 255,
+        "E-Ink 24P 0.5mm FPC (DESPI-C02 V1.0 Exact / SSD1680) [Verified]",
+    )
     if emit_ports:
         _place_ports(sch, EINK_PORTS, ox - 7.62, ox + 257.62, oy + 25.4)
 
@@ -106,7 +118,9 @@ def add_eink_24p_ssd1680(
     )
 
     # Top-right: Boost + charge-pump diodes & control resistors (x = ox+155, ox+210)
-    sch.add_part(P.L_10U, f"L{ref_base + 1}", ox + 150, oy + 28, {"1": g("3V3"), "2": "EPD_SW"})
+    sch.add_part(
+        P.L_10U, f"L{ref_base + 1}", ox + 150, oy + 28, {"1": g("3V3"), "2": "EPD_SW"}
+    )
     sch.add_part(
         P.Q_AO3400A,
         f"Q{ref_base + 1}",
@@ -114,14 +128,44 @@ def add_eink_24p_ssd1680(
         oy + 52,
         {"1": "EPD_GDR", "3": "EPD_SW", "2": "EPD_RESE"},
     )
-    sch.add_part(P.R_3R, f"R{ref_base + 1}", ox + 150, oy + 76, {"1": "EPD_RESE", "2": g("GND")})
-    sch.add_part(P.R_10K, f"R{ref_base + 2}", ox + 150, oy + 96, {"1": "EPD_GDR", "2": g("GND")})
+    sch.add_part(
+        P.R_3R, f"R{ref_base + 1}", ox + 150, oy + 76, {"1": "EPD_RESE", "2": g("GND")}
+    )
+    sch.add_part(
+        P.R_10K, f"R{ref_base + 2}", ox + 150, oy + 96, {"1": "EPD_GDR", "2": g("GND")}
+    )
 
-    sch.add_part(P.D_B5819W, f"D{ref_base + 1}", ox + 212, oy + 28, {"2": "EPD_SW", "1": "EPD_PREVGH"})
-    sch.add_part(P.D_B5819W, f"D{ref_base + 2}", ox + 212, oy + 48, {"2": "EPD_CP", "1": g("GND")})
-    sch.add_part(P.D_B5819W, f"D{ref_base + 3}", ox + 212, oy + 68, {"2": "EPD_PREVGL", "1": "EPD_CP"})
-    sch.add_part(P.R_3R, f"R{ref_base + 3}", ox + 212, oy + 88, {"1": "EPD_BS", "2": g("GND")})
-    sch.add_part(P.R_10K, f"R{ref_base + 4}", ox + 212, oy + 108, {"1": g("3V3"), "2": g("EPD_CS")})
+    sch.add_part(
+        P.D_B5819W,
+        f"D{ref_base + 1}",
+        ox + 212,
+        oy + 28,
+        {"2": "EPD_SW", "1": "EPD_PREVGH"},
+    )
+    sch.add_part(
+        P.D_B5819W,
+        f"D{ref_base + 2}",
+        ox + 212,
+        oy + 48,
+        {"2": "EPD_CP", "1": g("GND")},
+    )
+    sch.add_part(
+        P.D_B5819W,
+        f"D{ref_base + 3}",
+        ox + 212,
+        oy + 68,
+        {"2": "EPD_PREVGL", "1": "EPD_CP"},
+    )
+    sch.add_part(
+        P.R_3R, f"R{ref_base + 3}", ox + 212, oy + 88, {"1": "EPD_BS", "2": g("GND")}
+    )
+    sch.add_part(
+        P.R_10K,
+        f"R{ref_base + 4}",
+        ox + 212,
+        oy + 108,
+        {"1": g("3V3"), "2": g("EPD_CS")},
+    )
 
     # Bottom: 12 charge-pump & decoupling capacitors in 3 wide columns x 4 spacious rows
     caps = [
@@ -187,8 +231,12 @@ def _add_1s_charger_and_path(
             "0": g("GND"),
         },
     )
-    sch.add_part(P.R_5K1, f"R{ref_base + 1}", ox + 46, oy + 68, {"1": "CC1", "2": g("GND")})
-    sch.add_part(P.R_5K1, f"R{ref_base + 2}", ox + 46, oy + 88, {"1": "CC2", "2": g("GND")})
+    sch.add_part(
+        P.R_5K1, f"R{ref_base + 1}", ox + 46, oy + 68, {"1": "CC1", "2": g("GND")}
+    )
+    sch.add_part(
+        P.R_5K1, f"R{ref_base + 2}", ox + 46, oy + 88, {"1": "CC2", "2": g("GND")}
+    )
 
     # Column 2 (x = ox + 132): TP4056 + PROG + NTC divider + power path
     sch.add_part(
@@ -208,10 +256,30 @@ def _add_1s_charger_and_path(
             "6": "STDBY_N",
         },
     )
-    sch.add_part(prog_r, f"R{ref_base + 3}", ox + 132, oy + 72, {"1": "PROG", "2": g("GND")})
-    sch.add_part(P.R_5K1, f"R{ref_base + 4}", ox + 132, oy + 92, {"1": g("VBUS"), "2": "NTC_TEMP"})
-    sch.add_part(P.NTC_10K, f"RT{ref_base + 1}", ox + 132, oy + 112, {"1": "NTC_TEMP", "2": g("GND")})
-    sch.add_part(P.R_51K, f"R{ref_base + 5}", ox + 132, oy + 132, {"1": "NTC_TEMP", "2": g("GND")})
+    sch.add_part(
+        prog_r, f"R{ref_base + 3}", ox + 132, oy + 72, {"1": "PROG", "2": g("GND")}
+    )
+    sch.add_part(
+        P.R_5K1,
+        f"R{ref_base + 4}",
+        ox + 132,
+        oy + 92,
+        {"1": g("VBUS"), "2": "NTC_TEMP"},
+    )
+    sch.add_part(
+        P.NTC_10K,
+        f"RT{ref_base + 1}",
+        ox + 132,
+        oy + 112,
+        {"1": "NTC_TEMP", "2": g("GND")},
+    )
+    sch.add_part(
+        P.R_51K,
+        f"R{ref_base + 5}",
+        ox + 132,
+        oy + 132,
+        {"1": "NTC_TEMP", "2": g("GND")},
+    )
 
     sch.add_part(
         P.Q_AO3401A,
@@ -225,7 +293,14 @@ def _add_1s_charger_and_path(
         f"U{ref_base + 2}",
         ox + 132,
         oy + 196,
-        {"1": g("VBAT"), "3": g("VSYS"), "2": g("GND"), "6": g("VSYS"), "5": "NC", "4": "NC"},
+        {
+            "1": g("VBAT"),
+            "3": g("VSYS"),
+            "2": g("GND"),
+            "6": g("VSYS"),
+            "5": "NC",
+            "4": "NC",
+        },
     )
     sch.add_part(
         P.D_B5819W,
@@ -236,17 +311,57 @@ def _add_1s_charger_and_path(
     )
 
     # Column 3 (x = ox + 216): Dual status LEDs + bulk caps + low-Iq VBAT ADC divider
-    sch.add_part(P.LED_RED, f"LED{ref_base + 1}", ox + 216, oy + 28, {"1": g("VBUS"), "2": "CHRG_A"})
-    sch.add_part(P.R_1K, f"R{ref_base + 6}", ox + 216, oy + 48, {"1": "CHRG_A", "2": "CHRG_N"})
-    sch.add_part(P.LED_GREEN, f"LED{ref_base + 2}", ox + 216, oy + 68, {"1": g("VBUS"), "2": "STDBY_A"})
-    sch.add_part(P.R_1K, f"R{ref_base + 7}", ox + 216, oy + 88, {"1": "STDBY_A", "2": "STDBY_N"})
+    sch.add_part(
+        P.LED_RED,
+        f"LED{ref_base + 1}",
+        ox + 216,
+        oy + 28,
+        {"1": g("VBUS"), "2": "CHRG_A"},
+    )
+    sch.add_part(
+        P.R_1K, f"R{ref_base + 6}", ox + 216, oy + 48, {"1": "CHRG_A", "2": "CHRG_N"}
+    )
+    sch.add_part(
+        P.LED_GREEN,
+        f"LED{ref_base + 2}",
+        ox + 216,
+        oy + 68,
+        {"1": g("VBUS"), "2": "STDBY_A"},
+    )
+    sch.add_part(
+        P.R_1K, f"R{ref_base + 7}", ox + 216, oy + 88, {"1": "STDBY_A", "2": "STDBY_N"}
+    )
 
-    sch.add_part(P.C_10U, f"C{ref_base + 1}", ox + 216, oy + 114, {"1": g("VBUS"), "2": g("GND")})
-    sch.add_part(P.C_10U, f"C{ref_base + 2}", ox + 216, oy + 134, {"1": g("VBAT"), "2": g("GND")})
-    sch.add_part(P.C_10U, f"C{ref_base + 3}", ox + 216, oy + 154, {"1": g("VSYS"), "2": g("GND")})
-    sch.add_part(P.R_470K, f"R{ref_base + 8}", ox + 216, oy + 178, {"1": g("VBAT"), "2": g("VBAT_ADC")})
-    sch.add_part(P.R_470K, f"R{ref_base + 9}", ox + 216, oy + 198, {"1": g("VBAT_ADC"), "2": g("GND")})
-    sch.add_part(P.C_100N, f"C{ref_base + 4}", ox + 216, oy + 218, {"1": g("VBAT_ADC"), "2": g("GND")})
+    sch.add_part(
+        P.C_10U, f"C{ref_base + 1}", ox + 216, oy + 114, {"1": g("VBUS"), "2": g("GND")}
+    )
+    sch.add_part(
+        P.C_10U, f"C{ref_base + 2}", ox + 216, oy + 134, {"1": g("VBAT"), "2": g("GND")}
+    )
+    sch.add_part(
+        P.C_10U, f"C{ref_base + 3}", ox + 216, oy + 154, {"1": g("VSYS"), "2": g("GND")}
+    )
+    sch.add_part(
+        P.R_470K,
+        f"R{ref_base + 8}",
+        ox + 216,
+        oy + 178,
+        {"1": g("VBAT"), "2": g("VBAT_ADC")},
+    )
+    sch.add_part(
+        P.R_470K,
+        f"R{ref_base + 9}",
+        ox + 216,
+        oy + 198,
+        {"1": g("VBAT_ADC"), "2": g("GND")},
+    )
+    sch.add_part(
+        P.C_100N,
+        f"C{ref_base + 4}",
+        ox + 216,
+        oy + 218,
+        {"1": g("VBAT_ADC"), "2": g("GND")},
+    )
 
 
 def add_power_lipo_1s_tp4056(
@@ -298,16 +413,35 @@ def _add_cylinder_1s_with_protection(
         _place_ports(sch, POWER_1S_PORTS, ox - 7.62, ox + 272.62, oy + 25.4)
 
     # Column 1 bottom: Battery holder + DW01A RC network
-    sch.add_part(cell_part, f"BT{ref_base + 1}", ox + 46, oy + 128, {"1": "B_POS", "2": "B_NEG"})
-    sch.add_part(P.R_100R, f"R{ref_base + 10}", ox + 46, oy + 160, {"1": "B_POS", "2": "PROT_VDD"})
-    sch.add_part(P.C_100N, f"C{ref_base + 5}", ox + 46, oy + 180, {"1": "PROT_VDD", "2": "B_NEG"})
-    sch.add_part(P.R_1K, f"R{ref_base + 11}", ox + 46, oy + 200, {"1": "PROT_CS", "2": g("GND")})
+    sch.add_part(
+        cell_part, f"BT{ref_base + 1}", ox + 46, oy + 128, {"1": "B_POS", "2": "B_NEG"}
+    )
+    sch.add_part(
+        P.R_100R,
+        f"R{ref_base + 10}",
+        ox + 46,
+        oy + 160,
+        {"1": "B_POS", "2": "PROT_VDD"},
+    )
+    sch.add_part(
+        P.C_100N, f"C{ref_base + 5}", ox + 46, oy + 180, {"1": "PROT_VDD", "2": "B_NEG"}
+    )
+    sch.add_part(
+        P.R_1K, f"R{ref_base + 11}", ox + 46, oy + 200, {"1": "PROT_CS", "2": g("GND")}
+    )
     sch.add_part(
         P.DW01A,
         f"U{ref_base + 3}",
         ox + 46,
         oy + 236,
-        {"5": "PROT_VDD", "2": "PROT_CS", "6": "B_NEG", "1": "PROT_OD", "3": "PROT_OC", "4": "NC"},
+        {
+            "5": "PROT_VDD",
+            "2": "PROT_CS",
+            "6": "B_NEG",
+            "1": "PROT_OD",
+            "3": "PROT_OC",
+            "4": "NC",
+        },
     )
     # Column 2 bottom: FS8205A dual MOSFET
     sch.add_part(
@@ -327,8 +461,26 @@ def _add_cylinder_1s_with_protection(
         },
     )
     # Column 3 bottom: Power flags for isolated B_NEG and PROT_VDD rails
-    sch.add_sym("PWR_FLAG", f"#FLG{ref_base + 1}", "PWR_FLAG", "", ox + 200, oy + 262, {"1": "B_NEG"}, in_bom=False)
-    sch.add_sym("PWR_FLAG", f"#FLG{ref_base + 2}", "PWR_FLAG", "", ox + 232, oy + 262, {"1": "PROT_VDD"}, in_bom=False)
+    sch.add_sym(
+        "PWR_FLAG",
+        f"#FLG{ref_base + 1}",
+        "PWR_FLAG",
+        "",
+        ox + 200,
+        oy + 262,
+        {"1": "B_NEG"},
+        in_bom=False,
+    )
+    sch.add_sym(
+        "PWR_FLAG",
+        f"#FLG{ref_base + 2}",
+        "PWR_FLAG",
+        "",
+        ox + 232,
+        oy + 262,
+        {"1": "PROT_VDD"},
+        in_bom=False,
+    )
     sch.add_note(
         ox + 12,
         oy + 305,
@@ -396,7 +548,9 @@ def add_power_ldo_me6211_3v3(
     nm = nets or {}
     g = lambda k: _net(nm, k)
 
-    sch.add_box(ox, oy, ox + 170, oy + 100, "Power: ME6211C33M5G-N 3.3V 500mA LDO [Draft]")
+    sch.add_box(
+        ox, oy, ox + 170, oy + 100, "Power: ME6211C33M5G-N 3.3V 500mA LDO [Draft]"
+    )
     if emit_ports:
         _place_ports(sch, LDO_3V3_PORTS, ox - 7.62, ox + 177.62, oy + 25.4)
 
@@ -407,8 +561,16 @@ def add_power_ldo_me6211_3v3(
         oy + 38,
         {"1": g("VIN"), "2": g("GND"), "3": g("EN"), "4": "NC", "5": g("VOUT_3V3")},
     )
-    sch.add_part(P.C_1U, f"C{ref_base + 1}", ox + 46, oy + 76, {"1": g("VIN"), "2": g("GND")})
-    sch.add_part(P.C_10U, f"C{ref_base + 2}", ox + 124, oy + 76, {"1": g("VOUT_3V3"), "2": g("GND")})
+    sch.add_part(
+        P.C_1U, f"C{ref_base + 1}", ox + 46, oy + 76, {"1": g("VIN"), "2": g("GND")}
+    )
+    sch.add_part(
+        P.C_10U,
+        f"C{ref_base + 2}",
+        ox + 124,
+        oy + 76,
+        {"1": g("VOUT_3V3"), "2": g("GND")},
+    )
 
 
 USB_C_16P_PORTS: tuple[PortDef, ...] = (
@@ -465,8 +627,12 @@ def add_usb_c_16p_native(
             "SH": g("GND"),
         },
     )
-    sch.add_part(P.R_5K1, f"R{ref_base + 1}", ox + 52, oy + 100, {"1": "CC1", "2": g("GND")})
-    sch.add_part(P.R_5K1, f"R{ref_base + 2}", ox + 132, oy + 100, {"1": "CC2", "2": g("GND")})
+    sch.add_part(
+        P.R_5K1, f"R{ref_base + 1}", ox + 52, oy + 100, {"1": "CC1", "2": g("GND")}
+    )
+    sch.add_part(
+        P.R_5K1, f"R{ref_base + 2}", ox + 132, oy + 100, {"1": "CC2", "2": g("GND")}
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -491,7 +657,13 @@ def add_sensor_gy_sht40(
     nm = nets or {}
     g = lambda k: _net(nm, k)
 
-    sch.add_box(ox, oy, ox + 175, oy + 90, "Sensor: GY-SHT40 Breakout Module (No Duplicate Passives) [Verified]")
+    sch.add_box(
+        ox,
+        oy,
+        ox + 175,
+        oy + 90,
+        "Sensor: GY-SHT40 Breakout Module (No Duplicate Passives) [Verified]",
+    )
     if emit_ports:
         _place_ports(sch, I2C_SENSOR_PORTS, ox - 7.62, ox + 182.62, oy + 25.4)
 
@@ -502,7 +674,12 @@ def add_sensor_gy_sht40(
         oy + 42,
         {"1": g("I2C_SDA"), "2": g("I2C_SCL"), "3": g("GND"), "4": g("3V3")},
     )
-    sch.add_note(ox + 12, oy + 72, "GY-SHT40 module already has 10k I2C pull-ups & 100nF decoupling.", size=1.1)
+    sch.add_note(
+        ox + 12,
+        oy + 72,
+        "GY-SHT40 module already has 10k I2C pull-ups & 100nF decoupling.",
+        size=1.1,
+    )
 
 
 def add_sensor_sht40_ic(
@@ -533,10 +710,29 @@ def add_sensor_sht40_ic(
         oy + 38,
         {"1": g("I2C_SDA"), "2": g("I2C_SCL"), "3": g("3V3"), "4": g("GND")},
     )
-    sch.add_part(P.C_100N, f"C{ref_base + 1}", ox + 46, oy + 78, {"1": g("3V3"), "2": g("GND")})
-    sch.add_part(P.R_10K, f"R{ref_base + 1}", ox + 118, oy + 78, {"1": g("3V3"), "2": g("I2C_SDA")})
-    sch.add_part(P.R_10K, f"R{ref_base + 2}", ox + 190, oy + 78, {"1": g("3V3"), "2": g("I2C_SCL")})
-    sch.add_note(ox + 12, oy + 98, "Official KiCad Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad footprint.", size=1.1)
+    sch.add_part(
+        P.C_100N, f"C{ref_base + 1}", ox + 46, oy + 78, {"1": g("3V3"), "2": g("GND")}
+    )
+    sch.add_part(
+        P.R_10K,
+        f"R{ref_base + 1}",
+        ox + 118,
+        oy + 78,
+        {"1": g("3V3"), "2": g("I2C_SDA")},
+    )
+    sch.add_part(
+        P.R_10K,
+        f"R{ref_base + 2}",
+        ox + 190,
+        oy + 78,
+        {"1": g("3V3"), "2": g("I2C_SCL")},
+    )
+    sch.add_note(
+        ox + 12,
+        oy + 98,
+        "Official KiCad Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad footprint.",
+        size=1.1,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -613,12 +809,20 @@ def add_mcu_esp32c3_wroom02u(
         },
     )
     # Column 1 (x = ox + 46): 3V3 decoupling
-    sch.add_part(P.C_10U, f"C{ref_base + 1}", ox + 46, oy + 110, {"1": g("3V3"), "2": g("GND")})
-    sch.add_part(P.C_100N, f"C{ref_base + 2}", ox + 46, oy + 132, {"1": g("3V3"), "2": g("GND")})
+    sch.add_part(
+        P.C_10U, f"C{ref_base + 1}", ox + 46, oy + 110, {"1": g("3V3"), "2": g("GND")}
+    )
+    sch.add_part(
+        P.C_100N, f"C{ref_base + 2}", ox + 46, oy + 132, {"1": g("3V3"), "2": g("GND")}
+    )
 
     # Column 2 (x = ox + 122): EN RC delay + RST button
-    sch.add_part(P.R_10K, f"R{ref_base + 1}", ox + 122, oy + 110, {"1": g("3V3"), "2": "EN"})
-    sch.add_part(P.C_1U, f"C{ref_base + 3}", ox + 122, oy + 132, {"1": "EN", "2": g("GND")})
+    sch.add_part(
+        P.R_10K, f"R{ref_base + 1}", ox + 122, oy + 110, {"1": g("3V3"), "2": "EN"}
+    )
+    sch.add_part(
+        P.C_1U, f"C{ref_base + 3}", ox + 122, oy + 132, {"1": "EN", "2": g("GND")}
+    )
     sch.add_part(
         P.SW_TS1187A,
         f"SW{ref_base + 1}",
@@ -629,9 +833,27 @@ def add_mcu_esp32c3_wroom02u(
     )
 
     # Column 3 (x = ox + 198): Strapping pull-ups + BOOT button
-    sch.add_part(P.R_10K, f"R{ref_base + 2}", ox + 198, oy + 110, {"1": g("3V3"), "2": g("GPIO2")})
-    sch.add_part(P.R_10K, f"R{ref_base + 3}", ox + 198, oy + 130, {"1": g("3V3"), "2": g("GPIO8")})
-    sch.add_part(P.R_10K, f"R{ref_base + 4}", ox + 198, oy + 150, {"1": g("3V3"), "2": g("GPIO9")})
+    sch.add_part(
+        P.R_10K,
+        f"R{ref_base + 2}",
+        ox + 198,
+        oy + 110,
+        {"1": g("3V3"), "2": g("GPIO2")},
+    )
+    sch.add_part(
+        P.R_10K,
+        f"R{ref_base + 3}",
+        ox + 198,
+        oy + 130,
+        {"1": g("3V3"), "2": g("GPIO8")},
+    )
+    sch.add_part(
+        P.R_10K,
+        f"R{ref_base + 4}",
+        ox + 198,
+        oy + 150,
+        {"1": g("3V3"), "2": g("GPIO9")},
+    )
     sch.add_part(
         P.SW_TS1187A,
         f"SW{ref_base + 2}",
@@ -681,7 +903,13 @@ def add_mcu_esp32c3_zero(
     nm = nets or {}
     g = lambda k: _net(nm, k)
 
-    sch.add_box(ox, oy, ox + 195, oy + 120, "MCU: Waveshare ESP32-C3-Zero (Lab / Prototyping) [Verified]")
+    sch.add_box(
+        ox,
+        oy,
+        ox + 195,
+        oy + 120,
+        "MCU: Waveshare ESP32-C3-Zero (Lab / Prototyping) [Verified]",
+    )
     if emit_ports:
         _place_ports(sch, ESP32_C3_ZERO_PORTS, ox - 7.62, ox + 202.62, oy + 20.32)
 
@@ -740,12 +968,30 @@ def add_ui_button_rc(
     nm = nets or {}
     g = lambda k: _net(nm, k)
 
-    sch.add_box(ox, oy, ox + 180, oy + 95, "UI: Active-Low Tactile Button + 100k/100nF RC Debounce [Verified]")
+    sch.add_box(
+        ox,
+        oy,
+        ox + 180,
+        oy + 95,
+        "UI: Active-Low Tactile Button + 100k/100nF RC Debounce [Verified]",
+    )
     if emit_ports:
         _place_ports(sch, BUTTON_RC_PORTS, ox - 7.62, ox + 187.62, oy + 25.4)
 
-    sch.add_part(P.R_100K, f"R{ref_base + 1}", ox + 48, oy + 38, {"1": g("3V3"), "2": g("BTN_OUT")})
-    sch.add_part(P.C_100N, f"C{ref_base + 1}", ox + 48, oy + 62, {"1": g("BTN_OUT"), "2": g("GND")})
+    sch.add_part(
+        P.R_100K,
+        f"R{ref_base + 1}",
+        ox + 48,
+        oy + 38,
+        {"1": g("3V3"), "2": g("BTN_OUT")},
+    )
+    sch.add_part(
+        P.C_100N,
+        f"C{ref_base + 1}",
+        ox + 48,
+        oy + 62,
+        {"1": g("BTN_OUT"), "2": g("GND")},
+    )
     sch.add_part(
         P.SW_TS1187A,
         f"SW{ref_base + 1}",
@@ -775,7 +1021,13 @@ def add_ui_ec11_encoder(
     nm = nets or {}
     g = lambda k: _net(nm, k)
 
-    sch.add_box(ox, oy, ox + 245, oy + 125, "UI: Vertical THT EC11 Rotary Encoder (Alps Official Footprint) [Draft]")
+    sch.add_box(
+        ox,
+        oy,
+        ox + 245,
+        oy + 125,
+        "UI: Vertical THT EC11 Rotary Encoder (Alps Official Footprint) [Draft]",
+    )
     if emit_ports:
         _place_ports(sch, EC11_PORTS, ox - 7.62, ox + 252.62, oy + 25.4)
 
@@ -794,8 +1046,20 @@ def add_ui_ec11_encoder(
         },
     )
     for idx, sig in enumerate(("ENC_A", "ENC_B", "ENC_SW")):
-        sch.add_part(P.R_10K, f"R{ref_base + 1 + idx}", ox + 128, oy + 36 + idx * 28, {"1": g("3V3"), "2": g(sig)})
-        sch.add_part(P.C_100N, f"C{ref_base + 1 + idx}", ox + 198, oy + 36 + idx * 28, {"1": g(sig), "2": g("GND")})
+        sch.add_part(
+            P.R_10K,
+            f"R{ref_base + 1 + idx}",
+            ox + 128,
+            oy + 36 + idx * 28,
+            {"1": g("3V3"), "2": g(sig)},
+        )
+        sch.add_part(
+            P.C_100N,
+            f"C{ref_base + 1 + idx}",
+            ox + 198,
+            oy + 36 + idx * 28,
+            {"1": g(sig), "2": g("GND")},
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -819,14 +1083,40 @@ def add_audio_buzzer_passive(
     nm = nets or {}
     g = lambda k: _net(nm, k)
 
-    sch.add_box(ox, oy, ox + 185, oy + 105, "Audio: Passive 8.5x8.5mm Buzzer (AO3400A + B5819W Flyback) [Draft]")
+    sch.add_box(
+        ox,
+        oy,
+        ox + 185,
+        oy + 105,
+        "Audio: Passive 8.5x8.5mm Buzzer (AO3400A + B5819W Flyback) [Draft]",
+    )
     if emit_ports:
         _place_ports(sch, BUZZER_PORTS, ox - 7.62, ox + 192.62, oy + 25.4)
 
-    sch.add_part(P.BUZZER_PASSIVE, f"BZ{ref_base + 1}", ox + 52, oy + 38, {"1": g("VSYS"), "2": "BZ_NEG"})
-    sch.add_part(P.D_B5819W, f"D{ref_base + 1}", ox + 132, oy + 38, {"1": g("VSYS"), "2": "BZ_NEG"})
-    sch.add_part(P.R_10K, f"R{ref_base + 1}", ox + 52, oy + 76, {"1": g("BZ_PWM"), "2": g("GND")})
-    sch.add_part(P.Q_AO3400A, f"Q{ref_base + 1}", ox + 132, oy + 76, {"1": g("BZ_PWM"), "3": "BZ_NEG", "2": g("GND")})
+    sch.add_part(
+        P.BUZZER_PASSIVE,
+        f"BZ{ref_base + 1}",
+        ox + 52,
+        oy + 38,
+        {"1": g("VSYS"), "2": "BZ_NEG"},
+    )
+    sch.add_part(
+        P.D_B5819W,
+        f"D{ref_base + 1}",
+        ox + 132,
+        oy + 38,
+        {"1": g("VSYS"), "2": "BZ_NEG"},
+    )
+    sch.add_part(
+        P.R_10K, f"R{ref_base + 1}", ox + 52, oy + 76, {"1": g("BZ_PWM"), "2": g("GND")}
+    )
+    sch.add_part(
+        P.Q_AO3400A,
+        f"Q{ref_base + 1}",
+        ox + 132,
+        oy + 76,
+        {"1": g("BZ_PWM"), "3": "BZ_NEG", "2": g("GND")},
+    )
 
 
 ALL_BLOCKS: tuple[BlockMeta, ...] = (

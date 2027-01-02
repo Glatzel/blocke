@@ -1,4 +1,5 @@
-//! Minimal `no_std` ISO/IEC 18004 QR Code encoder (Version 3-M, 29x29, Byte mode).
+//! Minimal `no_std` ISO/IEC 18004 QR Code encoder (Version 3-M, 29x29, Byte
+//! mode).
 //!
 //! Direct integer port of `generate_qr_matrix` in `ui/scripts/generate_ui.py`.
 
@@ -100,7 +101,11 @@ fn format_bits(mask: usize) -> u16 {
 fn place_finder(m: &mut [[i8; QR_SIZE]; QR_SIZE], r0: usize, c0: usize) {
     for r in 0..7usize {
         for c in 0..7usize {
-            let dark = r == 0 || r == 6 || c == 0 || c == 6 || (2..=4).contains(&r) && (2..=4).contains(&c);
+            let dark = r == 0
+                || r == 6
+                || c == 0
+                || c == 6
+                || (2..=4).contains(&r) && (2..=4).contains(&c);
             m[r0 + r][c0 + c] = if dark { 1 } else { 0 };
         }
     }
