@@ -289,7 +289,7 @@ name = "driver-i2c-char-lcd"
 version = "0.1.0"
 dependencies = [
  "embedded-hal 1.0.0",
- "mischief-api 2026.12.1",
+ "mischief-api",
 ]
 
 [[package]]
@@ -298,7 +298,7 @@ version = "0.1.0"
 dependencies = [
  "embedded-hal 1.0.0",
  "fixed",
- "mischief-api 2026.12.1",
+ "mischief-api",
  "sensirion-i2c",
 ]
 
@@ -950,11 +950,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "gloss"
-version = "2026.12.1"
-source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.1#026f290e4fc6c3055ecfc3ca14beb4f27e05bbc3"
-
-[[package]]
 name = "half"
 version = "2.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1151,9 +1146,9 @@ name = "mischief"
 version = "2026.12.0"
 source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.0#5f8e4e8b569f358f2c300d81b93511ee00aae0d8"
 dependencies = [
- "mischief-api 2026.12.0",
- "mischief-core 2026.12.0",
- "mischief-macros 2026.12.0",
+ "mischief-api",
+ "mischief-core",
+ "mischief-macros",
 ]
 
 [[package]]
@@ -1161,31 +1156,14 @@ name = "mischief-api"
 version = "2026.12.0"
 source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.0#5f8e4e8b569f358f2c300d81b93511ee00aae0d8"
 dependencies = [
- "mischief-core 2026.12.0",
- "mischief-macros 2026.12.0",
-]
-
-[[package]]
-name = "mischief-api"
-version = "2026.12.1"
-source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.1#026f290e4fc6c3055ecfc3ca14beb4f27e05bbc3"
-dependencies = [
- "mischief-core 2026.12.1",
- "mischief-macros 2026.12.1",
+ "mischief-core",
+ "mischief-macros",
 ]
 
 [[package]]
 name = "mischief-core"
 version = "2026.12.0"
 source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.0#5f8e4e8b569f358f2c300d81b93511ee00aae0d8"
-
-[[package]]
-name = "mischief-core"
-version = "2026.12.1"
-source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.1#026f290e4fc6c3055ecfc3ca14beb4f27e05bbc3"
-dependencies = [
- "gloss",
-]
 
 [[package]]
 name = "mischief-macros"
@@ -1196,18 +1174,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.15",
- "toml_edit",
-]
-
-[[package]]
-name = "mischief-macros"
-version = "2026.12.1"
-source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.1#026f290e4fc6c3055ecfc3ca14beb4f27e05bbc3"
-dependencies = [
- "proc-macro-crate",
- "proc-macro2",
- "quote",
- "syn 3.0.10",
  "toml_edit",
 ]
 
