@@ -193,7 +193,8 @@ where
         self.trigger_full_refresh()
     }
 
-    /// Performs a fast differential partial refresh (`~0.3-0.5 s`) from `prev` to `next`.
+    /// Performs a fast differential partial refresh (`~0.3-0.5 s`) from `prev`
+    /// to `next`.
     pub fn display_frame_partial(&mut self, prev: &[u8], next: &[u8]) -> Result<(), Ssd1680Error> {
         self.validate_len(prev.len(), self.panel.buffer_len())?;
         self.validate_len(next.len(), self.panel.buffer_len())?;
@@ -388,7 +389,8 @@ where
         self.trigger_full_refresh().await
     }
 
-    /// Performs a fast differential partial refresh (`~0.3-0.5 s`) from `prev` to `next`.
+    /// Performs a fast differential partial refresh (`~0.3-0.5 s`) from `prev`
+    /// to `next`.
     pub async fn display_frame_partial(
         &mut self,
         prev: &[u8],
