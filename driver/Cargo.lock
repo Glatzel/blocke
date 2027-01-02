@@ -97,6 +97,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "driver-ws2812"
+version = "0.1.0"
+dependencies = [
+ "defmt",
+ "embedded-hal",
+ "embedded-hal-async",
+ "mischief-api",
+ "smart-leds-trait",
+]
+
+[[package]]
 name = "embedded-hal"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -128,6 +139,11 @@ dependencies = [
  "half",
  "typenum",
 ]
+
+[[package]]
+name = "gloss"
+version = "2026.12.1"
+source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.1#6588253a61bfe9889dd628a4a28af2744dfe9b12"
 
 [[package]]
 name = "half"
@@ -164,8 +180,8 @@ checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
 name = "mischief-api"
-version = "2026.12.0"
-source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.0#5f8e4e8b569f358f2c300d81b93511ee00aae0d8"
+version = "2026.12.1"
+source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.1#6588253a61bfe9889dd628a4a28af2744dfe9b12"
 dependencies = [
  "mischief-core",
  "mischief-macros",
@@ -173,13 +189,16 @@ dependencies = [
 
 [[package]]
 name = "mischief-core"
-version = "2026.12.0"
-source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.0#5f8e4e8b569f358f2c300d81b93511ee00aae0d8"
+version = "2026.12.1"
+source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.1#6588253a61bfe9889dd628a4a28af2744dfe9b12"
+dependencies = [
+ "gloss",
+]
 
 [[package]]
 name = "mischief-macros"
-version = "2026.12.0"
-source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.0#5f8e4e8b569f358f2c300d81b93511ee00aae0d8"
+version = "2026.12.1"
+source = "git+https://github.com/Glatzel/toolbox?tag=v2026.12.1#6588253a61bfe9889dd628a4a28af2744dfe9b12"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -222,6 +241,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "rgb"
+version = "0.8.53"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "47b34b781b31e5d73e9fbc8689c70551fd1ade9a19e3e28cfec8580a79290cc4"
+
+[[package]]
 name = "sensirion-i2c"
 version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -249,6 +274,15 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.15",
+]
+
+[[package]]
+name = "smart-leds-trait"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a7f4441a131924d58da6b83a7ad765c460e64630cce504376c3a87a2558c487f"
+dependencies = [
+ "rgb",
 ]
 
 [[package]]

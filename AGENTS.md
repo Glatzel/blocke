@@ -10,6 +10,7 @@ This repository contains two independent Cargo workspaces:
   - `driver/crates/driver-i2c-char-lcd` (`driver_i2c_char_lcd`) — I2C character LCD driver (`Pcf8574`, `Pcf8574Dual`, `Mcp23008`, `Aip31068`, `St7032i`).
   - `driver/crates/driver-max7219` (`driver_max7219`) — SPI MAX7219 LED matrix / 7-segment driver.
   - `driver/crates/driver-sht4x` (`driver_sht4x`) — I2C Sensirion SHT4x temperature/humidity sensor driver.
+  - `driver/crates/driver-ws2812` (`driver_ws2812`) — SPI WS2812 / WS2812B / SK6812 addressable LED driver.
 - `esp32-c3/` — RISC-V (`riscv32imc-unknown-none-elf`) firmware workspace pinned to Rust `1.100.1` via `esp32-c3/rust-toolchain.toml`:
   - `esp32-c3/crates/esp32-c3-zero-example` — Standalone hardware example binaries (`src/bin/*.rs`).
   - `esp32-c3/crates/hygrothermograph` — SHT40 + 16x2 I2C LCD hygrothermograph with light sleep.
