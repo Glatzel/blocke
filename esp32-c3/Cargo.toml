@@ -6,10 +6,10 @@ members = ["./crates/*"]
 edition = "2024"
 
 [workspace.dependencies]
-clerk = { git = "https://github.com/Glatzel/toolbox", tag = "v2026.12.0" }
+clerk = { git = "https://github.com/Glatzel/toolbox", tag = "v2026.12.1" }
 driver-i2c-char-lcd = { path = "../driver/crates/driver-i2c-char-lcd" }
 driver-sht4x = { path = "../driver/crates/driver-sht4x" }
-mischief = { git = "https://github.com/Glatzel/toolbox", tag = "v2026.12.0", default-features = false, features = ["macros"] }
+mischief = { git = "https://github.com/Glatzel/toolbox", tag = "v2026.12.1", default-features = false, features = ["macros"] }
 pain = { path = "./crates/pain" }
 
 defmt = "1.2.0"
