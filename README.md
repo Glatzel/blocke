@@ -28,10 +28,3 @@ Build the ESP32-C3 firmware workspace:
 cd esp32-c3
 cargo build --workspace
 ```
-
-## Documentation
-
-- [Documentation Index](docs/README.md) — Navigation entry point for the whole repository.
-- [Architecture Overview](docs/architecture/overview.md) — Workspaces, shared hardware libraries, and CI flow.
-- [Roadmaps](docs/roadmaps/) — Living roadmaps for drivers and hardware projects.
-- [Agent Workflow](docs/agent-workflow.md) — Branching, planning, validation commands, and conventions.

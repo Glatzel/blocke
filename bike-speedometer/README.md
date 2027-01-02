@@ -53,7 +53,7 @@ Waterproof, portrait stem-mounted GPS + barometer e-ink bicycle speedometer buil
 
 ## Documentation
 
-- [Implementation Plan](../docs/archive/plans/feat-bike-speedometer.md)
+- [Implementation Plan](PLAN.md)
 - [Bill of Materials & Power Budget](docs/bom.md)
 - [Hardware Pinout & KiCad 10 Notes](docs/hardware.md)
 - [Waterproofing & Enclosure Guide](docs/enclosure.md)
