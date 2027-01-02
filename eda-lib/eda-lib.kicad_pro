@@ -1,0 +1,29 @@
+{
+  "board": {
+    "3dviewports": [],
+    "design_settings": {}
+  },
+  "erc": {
+    "erc_exclusions": [],
+    "meta": {
+      "version": 0
+    }
+  },
+  "libraries": {
+    "pinned_footprint_libs": [
+      "blocke"
+    ],
+    "pinned_symbol_libs": [
+      "blocke"
+    ]
+  },
+  "meta": {
+    "filename": "eda-lib.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": []
+}

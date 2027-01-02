@@ -39,7 +39,7 @@ Per `solidcraft-checking` (*Kept in a repo*):
   solidcraft-cli run build_part.json --save part.json --out output/part.step
   ```
 
-- **Render verification snapshots:**
+- **Render verification snapshots (ONLY when explicitly requested/permitted by the user — prohibited by default to save tokens):**
 
   ```bash
   solidcraft-cli snapshot part.json --out shot.png --view iso --width 960 --height 720

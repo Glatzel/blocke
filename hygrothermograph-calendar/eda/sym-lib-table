@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "hygrothermograph-calendar")(type "KiCad")(uri "${KIPRJMOD}/hygrothermograph-calendar.kicad_sym")(options "")(descr "Project symbols"))
+)

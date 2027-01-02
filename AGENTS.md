@@ -15,6 +15,7 @@ This repository contains two independent Cargo workspaces:
   - `esp32-c3/crates/hygrothermograph` — SHT40 + 16x2 I2C LCD hygrothermograph with light sleep.
   - `esp32-c3/crates/pain` — Panic handler crate (`esp-backtrace` in debug, `panic-halt` in release).
 - `bike-speedometer/` — **(Paused)** GPS + barometer bicycle speedometer hardware/enclosure design (paused because e-ink is not a suitable display choice; preserved for future revisit).
+- `eda-lib/` — Shared KiCad 10 reusable schematic blocks (`sheets/*.kicad_sch`), symbol/footprint libraries (`symbols/blocke.kicad_sym`, `footprints/blocke.pretty/`), and Python builder package (`python/blocke_eda/`), verified with `kicad-cli sch erc` = 0 violations.
 - `model/` — Shared SolidCraft 3D component reference models.
 - `parts/` — Shared DIY reusable parts library (`lcsc-bom.csv` and `non-lcsc-bom.csv`); use the `diy-parts-library` project skill (`.agents/skills/diy-parts-library/SKILL.md`) before designing new hardware or BOMs.
 - `scripts/` — Repository maintenance scripts; `update_solidcraft.py` validates and updates SolidCraft design JSON files using the installed `solidcraft` CLI.
@@ -47,6 +48,13 @@ cargo clippy --workspace -- -D warnings
 cargo build --workspace
 cargo build --workspace --release
 ```
+
+## CAD / PCB Verification Policy
+
+- **No visual checks unless explicitly requested or permitted by the user:** Do NOT run `solidcraft snapshot`, render/open PCB or CAD PNG screenshots, or perform image-based inspections, to avoid wasting tokens.
+- Use deterministic programmatic verification instead (`solidcraft eval`, `inspect.interference`, `kicad-cli sch erc`, `kicad-cli pcb drc`, netlist equivalence, footprint/pinout/polarity scripts).
+- **Reference-first EDA design (copy official/verified designs directly):** For any MCU, IC, sensor, or connector, **copy verified reference schematics and footprints verbatim** from official manufacturer datasheets/devkits (e.g. Espressif, Sensirion), Waveshare open schematics, KiCad 10 official standard libraries, LCSC product pages, or OSHWHub (立创开源平台) instead of designing from memory or guessing footprint dimensions.
+- **Standard ESP32 MCU policy:** Use **Waveshare `ESP32-C3-Zero`** for bench experiments/prototyping, and self-soldered official **`ESP32-C3-WROOM-02U-N4` (`C2926676`, 18-pin 1.27 mm castellated + IPEX/U.FL external antenna)** + native USB-C (`TYPE-C-31-M-12`, `C165948`) for production Wi-Fi/BLE PCBs (keep `ESP32-C3 SuperMini` only in historical `hygrothermograph-calendar` revisions; migrate on next PCB spin).
 
 ## Repo & PR Hygiene
 
