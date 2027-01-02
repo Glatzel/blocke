@@ -1195,15 +1195,15 @@ fn portal_html(
          qEl.oninput=function(){{\
          var q=qEl.value.replace(/\\s+/g,'');hits.innerHTML='';if(!q)return;\
          var n=0;\
-         for(var a=0;a<data.length&&n<6;a++){{var pn=data[a][0];\
+         for(var a=0;a<data.length&&n<6;a++){{var pv=data[a][0];\
          for(var b=0;b<data[a][1].length&&n<6;b++){{var cn=data[a][1][b][0];\
          for(var e=0;e<data[a][1][b][1].length&&n<6;e++){{var dn=data[a][1][b][1][e][0];\
-         if((pn+cn+dn).indexOf(q)>=0){{\
+         if((pv+cn+dn).indexOf(q)>=0){{\
          (function(ia,ib,ie,lbl){{\
          var btn=document.createElement('button');btn.type='button';btn.className='chip';btn.textContent=lbl;\
          btn.onclick=function(){{sP.value=ia;fill(sC,data[ia][1]);sC.value=ib;fill(sD,data[ia][1][ib][1]);sD.value=ie;syncOut();hits.innerHTML='';qEl.value='';}};\
          hits.appendChild(btn);\
-         }})(a,b,e,cn===dn?pn+'·'+dn:cn+'·'+dn);n++;\
+         }})(a,b,e,cn===dn?pv+'·'+dn:cn+'·'+dn);n++;\
          }}}}}}}}\
          }};\
          }})();</script></body></html>"

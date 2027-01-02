@@ -11,8 +11,9 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-PYTHON_DIR = Path(__file__).resolve().parent
-EDA_LIB_DIR = PYTHON_DIR.parent
+SCRIPTS_DIR = Path(__file__).resolve().parent
+EDA_LIB_DIR = SCRIPTS_DIR.parent
+PYTHON_DIR = EDA_LIB_DIR / "python"
 REPO_ROOT = EDA_LIB_DIR.parent
 
 if str(PYTHON_DIR) not in sys.path:
@@ -410,11 +411,11 @@ def run_kicad_verification(verify_path: Path) -> None:
             for j in range(i + 1, len(tboxes)):
                 d2, a0, b0, a1, b1 = tboxes[j]
                 if x0 < a1 and x1 > a0 and y0 < b1 and y1 > b0:
-                    ix = min(x1, a1) - max(x0, a0)
-                    iy = min(y1, b1) - max(y0, b0)
-                    if ix > 0.05 and iy > 0.05:
+                    overlap_x = min(x1, a1) - max(x0, a0)
+                    overlap_y = min(y1, b1) - max(y0, b0)
+                    if overlap_x > 0.05 and overlap_y > 0.05:
                         print(
-                            f"  [SVG OVERLAP] {svg.name}: {d1!r} <-> {d2!r} ({ix:.2f}x{iy:.2f}mm)"
+                            f"  [SVG OVERLAP] {svg.name}: {d1!r} <-> {d2!r} ({overlap_x:.2f}x{overlap_y:.2f}mm)"
                         )
                         svg_overlaps += 1
     if svg_overlaps:

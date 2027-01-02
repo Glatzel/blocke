@@ -52,7 +52,27 @@ def _text_height(text: str, font_size: float) -> float:
 
 
 class SchematicBuilder:
-    """Generates KiCad 10 `.kicad_sch` files with deterministic UUIDs and collision tracking."""
+    """Build KiCad 10 `.kicad_sch` files with deterministic UUIDs and collision checks.
+
+    Parameters
+    ----------
+    project_name : str
+        KiCad project name used for sheet instances.
+    sheet_id : str
+        Stable identifier for this schematic sheet.
+    title : str
+        Title block heading.
+    comment : str
+        Title block comment line.
+    rev : str, optional
+        Schematic revision string.
+    paper : str, optional
+        Paper size name (e.g., ``"A3"``).
+    label_mode : str, optional
+        Label style: ``"local"`` or ``"global"``.
+    instance_path : str or None, optional
+        Explicit hierarchical instance path override.
+    """
 
     def __init__(
         self,
@@ -136,13 +156,18 @@ class SchematicBuilder:
         self.add_note(x0 + 2.54, y0 + 2.54, title, size=1.6, bold=True)
 
     def _emit_label(self, net: str, x: float, y: float, side: str) -> None:
-        """Emits a local or global label extending cleanly AWAY from the wire endpoint.
+        """Emit a local or global label extending away from a wire endpoint.
 
-        side:
-          "L" -> extends LEFT (-X) from (x, y)
-          "R" -> extends RIGHT (+X) from (x, y)
-          "U" -> extends UP (-Y) from (x, y)
-          "D" -> extends DOWN (+Y) from (x, y)
+        Parameters
+        ----------
+        net : str
+            Net name to attach to the label.
+        x : float
+            Wire endpoint X coordinate in millimeters.
+        y : float
+            Wire endpoint Y coordinate in millimeters.
+        side : str
+            Direction to extend the label: ``"L"``, ``"R"``, ``"U"``, or ``"D"``.
         """
         if self.label_mode == "global":
             rot, just = {
@@ -206,7 +231,19 @@ class SchematicBuilder:
     def add_port(
         self, port: PortDef, x: float, y: float, net: str | None = None
     ) -> None:
-        """Exposes a sheet port via hierarchical_label + 2.54mm stub + matching local label."""
+        """Expose a sheet port via hierarchical label and matching local label.
+
+        Parameters
+        ----------
+        port : PortDef
+            Port definition describing name, shape, and side.
+        x : float
+            Port anchor X coordinate in millimeters.
+        y : float
+            Port anchor Y coordinate in millimeters.
+        net : str or None, optional
+            Local net name override; defaults to ``port.name``.
+        """
         self.ports.append(port)
         if self.label_mode != "local":
             return
@@ -367,7 +404,29 @@ class SchematicBuilder:
         port_nets: dict[str, str],
         page_num: str,
     ) -> None:
-        """Instantiates a reusable hierarchical sub-sheet inside a parent schematic."""
+        """Instantiate a reusable hierarchical sub-sheet inside a parent schematic.
+
+        Parameters
+        ----------
+        sheet_name : str
+            Display name of the sheet instance.
+        sheet_file : str
+            Relative path to the child ``.kicad_sch`` file.
+        sheet_uuid : str
+            Deterministic UUID of the sheet instance.
+        x : float
+            Top-left X coordinate in millimeters.
+        y : float
+            Top-left Y coordinate in millimeters.
+        w : float
+            Sheet rectangle width in millimeters.
+        ports : list of PortDef
+            Port definitions exposed on the sheet boundary.
+        port_nets : dict of str to str
+            Mapping from port name to parent net name (or ``"NC"``).
+        page_num : str
+            Page number string recorded in sheet instances.
+        """
         x, y, w = snap(x), snap(y), snap(w)
         left_ports = [p for p in ports if p.side == "L"]
         right_ports = [p for p in ports if p.side == "R"]
@@ -454,7 +513,13 @@ class SchematicBuilder:
         self.items.extend(wire_blocks)
 
     def find_overlaps(self) -> list[str]:
-        """Detects any geometric overlap between text boxes or text-vs-symbol/sheet bodies."""
+        """Detect geometric overlaps between text boxes or text and bodies.
+
+        Returns
+        -------
+        list of str
+            Human-readable descriptions of every detected overlap.
+        """
         issues: list[str] = []
         n = len(self.boxes)
         for i in range(n):

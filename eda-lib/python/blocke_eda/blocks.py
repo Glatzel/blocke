@@ -766,7 +766,21 @@ def add_mcu_esp32c3_wroom02u(
     nets: dict[str, str] | None = None,
     emit_ports: bool = True,
 ) -> None:
-    """Official Espressif ESP32-C3-WROOM-02U-N4 reference circuit (IPEX antenna + native USB)."""
+    """Add Espressif ESP32-C3-WROOM-02U-N4 reference circuit.
+
+    Parameters
+    ----------
+    sch : SchematicBuilder
+        Schematic builder instance to populate.
+    origin : tuple of float, optional
+        Top-left placement origin in millimeters.
+    ref_base : int, optional
+        Starting reference designator number.
+    nets : dict of str to str, optional
+        Mapping of port names to net names.
+    emit_ports : bool, optional
+        Whether to emit hierarchical sheet ports.
+    """
     ox, oy = origin
     nm = nets or {}
     g = lambda k: _net(nm, k)
@@ -1017,6 +1031,21 @@ def add_ui_ec11_encoder(
     nets: dict[str, str] | None = None,
     emit_ports: bool = True,
 ) -> None:
+    """Add vertical THT EC11 rotary encoder UI block.
+
+    Parameters
+    ----------
+    sch : SchematicBuilder
+        Schematic builder instance to populate.
+    origin : tuple of float, optional
+        Top-left placement origin in millimeters.
+    ref_base : int, optional
+        Starting reference designator number.
+    nets : dict of str to str, optional
+        Mapping of port names to net names.
+    emit_ports : bool, optional
+        Whether to emit hierarchical sheet ports.
+    """
     ox, oy = origin
     nm = nets or {}
     g = lambda k: _net(nm, k)

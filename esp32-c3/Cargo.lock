@@ -1321,7 +1321,6 @@ dependencies = [
  "driver-sht4x",
  "driver-ssd1680",
  "embassy-executor",
- "embassy-futures",
  "embassy-net",
  "embassy-time",
  "embedded-hal-bus",

@@ -37,8 +37,8 @@ import urllib.request
 import uuid
 from pathlib import Path
 
-EDA_DIR = Path(__file__).resolve().parent
-PROJ_DIR = EDA_DIR.parent
+PROJ_DIR = Path(__file__).resolve().parent.parent
+EDA_DIR = PROJ_DIR / "eda"
 REPO_ROOT = PROJ_DIR.parent
 OUT_DIR = EDA_DIR / "output"
 REF_EDA = REPO_ROOT / "bike-speedometer" / "eda"

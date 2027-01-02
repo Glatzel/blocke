@@ -11,7 +11,7 @@ All blocks follow the **Reference-First Rule**: schematics and footprints are co
 - [sheets/](sheets/) — 13 native KiCad 10 reusable hierarchical sheets (`.kicad_sch`).
 - [eda-lib.kicad_pro](eda-lib.kicad_pro) & [eda-lib.kicad_sch](eda-lib.kicad_sch) — Master integration testbench instantiating all 13 sheets (`kicad-cli sch erc --severity-all` = **0 errors, 0 warnings**).
 - [python/blocke_eda/](python/blocke_eda/) — Python library (`parts`, `symbols`, `footprints`, `schematic`, `blocks`) for programmatic project `build_eda.py` scripts.
-- [python/build_lib.py](python/build_lib.py) — Deterministic generator + `kicad-cli` ERC and XML netlist verifier.
+- [scripts/build_lib.py](scripts/build_lib.py) — Deterministic generator + `kicad-cli` ERC and XML netlist verifier.
 
 ## MCU Standard
 
@@ -63,7 +63,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "eda-lib" / "python
 from blocke_eda import blocks
 from blocke_eda.schematic import SchematicBuilder
 
-sch = SchematicBuilder("my-project", "main", "My Board", "Built from eda-lib", label_mode="global")
+sch = SchematicBuilder(
+    "my-project", "main", "My Board", "Built from eda-lib", label_mode="global"
+)
 blocks.add_power_18650_1s(sch, origin=(20, 20), ref_base=200, emit_ports=False)
 blocks.add_power_ldo_me6211_3v3(sch, origin=(20, 310), ref_base=700, emit_ports=False)
 blocks.add_usb_c_16p_native(sch, origin=(175, 310), ref_base=750, emit_ports=False)
@@ -75,7 +77,7 @@ blocks.add_sensor_sht40_ic(sch, origin=(460, 270), ref_base=650, emit_ports=Fals
 ### 3. Regenerate & Verify ERC
 
 ```bash
-pixi run --manifest-path hygrothermograph-calendar/pixi.toml python eda-lib/python/build_lib.py
+pixi run --manifest-path hygrothermograph-calendar/pixi.toml python eda-lib/scripts/build_lib.py
 ```
 
 This regenerates all symbols, footprints (copying official KiCad 10 standard footprints verbatim), sheets, and the master testbench, then runs `kicad-cli sch erc --severity-all` and exports an XML netlist into gitignored `eda-lib/output/`.

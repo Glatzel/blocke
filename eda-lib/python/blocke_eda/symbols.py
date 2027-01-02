@@ -591,7 +591,13 @@ def build_sym_pins() -> dict[str, dict[str, tuple[float, float, str]]]:
 
 
 def build_sym_boxes() -> dict[str, tuple[float, float]]:
-    """Returns `(half_w, half_h)` for each symbol body so Reference/Value sit cleanly outside."""
+    """Build half-width and half-height bounds for each symbol body.
+
+    Returns
+    -------
+    dict of str to tuple of (float, float)
+        Mapping from symbol name to ``(half_w, half_h)`` in millimeters.
+    """
     boxes: dict[str, tuple[float, float]] = {
         "R_0805": (2.54, 1.016),
         "C_0805": (2.54, 1.016),

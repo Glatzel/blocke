@@ -10,11 +10,11 @@ python = ">=3.11"
 kicad = "*"
 
 [target.win-64.tasks]
-build-eda = "$CONDA_PREFIX/kicad/bin/python.exe eda/build_eda.py"
+build-eda = "$CONDA_PREFIX/kicad/bin/python.exe scripts/build_eda.py"
 export-production = "$CONDA_PREFIX/kicad/bin/python.exe scripts/export_production.py"
 
 [tasks]
-build-eda = "python eda/build_eda.py"
+build-eda = "python scripts/build_eda.py"
 build-enclosure = "python enclosure/verify_assembly.py"
 export-frames = "python ui/scripts/generate_ui.py --export-frames ui-test/frames"
 export-production = "python scripts/export_production.py"

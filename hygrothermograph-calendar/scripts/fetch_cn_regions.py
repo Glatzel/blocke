@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Fetch China GB/T 2260 3-level administrative divisions (省 -> 市 -> 区/县)
 with GCJ-02 -> WGS-84 coordinates and write compact `cn_regions.txt`.
 
